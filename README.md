@@ -1,0 +1,31 @@
+# lume
+
+The planning and documentation home for lume: the vision, the roadmap, business documents, decisions
+that cross deployables, and every task. Code lives in its own repos.
+
+## What lives here
+
+- Anything about the business.
+- Anything that concerns more than one deployable.
+- Every task, for every repo, labelled with the repo it belongs to.
+
+What concerns only one deployable (its internals, its own decisions) lives in that deployable's repo.
+
+## Where to start
+
+To be written as the first documents land.
+
+Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
+`backlog task list --plain`, or `backlog browser` for the board.
+
+## How work is planned
+
+1. Vision: rarely changes, commits to nothing.
+2. Roadmap: releases in order, each with its "done when".
+3. Milestones and tasks: only for the current release. A milestone is named "R1: ...", 1-3 weeks long,
+   something you can show. Its tasks carry the release label (`r1`) and the repo label.
+
+## Code repos
+
+| Repo | Deployable |
+|---|---|
