@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-20T01:31:00Z'
+updated_date: '2026-11-20T12:25:00Z'
 ---
 What lume runs on, and why. This doc describes the system as it is: when a choice changes, the doc
 changes, and git keeps the earlier version. A deployable's own internals are documented in its repo.
@@ -66,14 +66,6 @@ There is one environment, production, until there are customers. Development hap
 Budget: at most EUR 62 a month including VAT. There is no redundancy yet (one node, one database node).
 Adding it, and a staging environment, is the first spend once there are paying customers, and comes
 before the POS.
-
-## How a change reaches production
-
-1. An app repo's CI builds an image and pushes it to the Container Registry.
-2. The CI commits the new image tag to the app's chart values in `lume-infra`.
-3. Argo CD sees the commit and rolls the app out.
-
-The back office is the exception: its CI publishes the built files to Cloudflare Pages.
 
 ## Choices
 
