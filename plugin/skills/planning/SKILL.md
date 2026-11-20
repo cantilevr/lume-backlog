@@ -54,5 +54,5 @@ the user signs off. A fork the plan depends on is asked, never decided.
 
 ## 6. Starting a milestone
 
-Mark the deliverable In progress in its release document, then create the integration branches
-(doc-6).
+Mark the deliverable In progress in its release document. Each repo's integration branch is created by
+the milestone's first task in that repo.

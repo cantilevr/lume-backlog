@@ -1,0 +1,49 @@
+---
+name: task
+description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-backoffice, lume-cellar, lume-ui, lume-cli or lume-infra, and before answering a review on one.
+---
+
+# Implementing a lume task
+
+## 1. Read first
+
+- Pull `lume-backlog`, then read the task: `BACKLOG_CWD=../lume-backlog backlog task view LUME-<n> --plain`.
+- Its deliverable in the release document, and the product and app documents it names.
+- The Glossary; the System overview if the task touches a deployable, a package, an address or the
+  infrastructure; the Engineering conventions; and this repo's own docs.
+
+## 2. Branch
+
+- Branch from the milestone's integration branch, named after the milestone in lower case with its
+  release and deliverable separated by a slash ("Cellar: Foundation" is `cellar/foundation`). If it does
+  not exist in this repo yet, create it from `main` and push it.
+- Name the task branch `lume-<n>/<what-it-does>` (`lume-12/invite-sellers`).
+
+## 3. Build
+
+- Build the task's one outcome and nothing else. Something else worth doing becomes a draft for the
+  user, not part of this pull request.
+- Every acceptance criterion gets a test, or, where no test can reach it, a check on staging that the
+  pull request describes.
+- A choice the documents do not settle, or a departure from what they say, is asked, never decided.
+  Once agreed, it goes under "Docs to update".
+
+## 4. Commit
+
+- `LUME-<n>: <what it does>`: a subject line only, no description, no trailers. Commit as often as is
+  useful.
+- Once the pull request is open, each round of review fixes is a new commit, never an amend or a
+  force-push, so the user can review only what changed.
+
+## 5. Pull request
+
+- Into the integration branch. Its title is `LUME-<n>: <what it does>`, and it becomes the squashed
+  commit.
+- Its description lists each acceptance criterion and the test or check that verifies it, and a "Docs to
+  update" section: what this task changed in a document, or "none".
+- In `lume-ui`, add the release label (doc-6).
+
+## 6. Never
+
+- Write to `lume-backlog`. Task status follows the pull request.
+- Merge the pull request. The user does.
