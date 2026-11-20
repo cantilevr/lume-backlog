@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-20T20:40:00Z'
+updated_date: '2026-11-20T21:20:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -22,6 +22,7 @@ terms and policies themselves get a legal review before launch.
 | Business details: name, logo, address, WhatsApp contact | Customers | Shown to buyers and guests; personal data when the customer is a sole trader | Backoffice, Cellar | Controller |
 | Name, email, role, PIN, shifts, clock-in times | Staff | Accounts, schedules, working-time records | Team | Processor |
 | Name, phone, party size | Guests on the waiting list | The text message when a table frees up | Floor | Processor |
+| Name, phone, party size, date and time, allergies, notes | Guests who book | Bookings, confirmations, reminders, cancellations | Reservations | Processor |
 
 ## Services that receive personal data
 
@@ -31,6 +32,8 @@ terms and policies themselves get a legal review before launch.
 | Cloudflare | Traffic to the back office, DNS | Global |
 | Resend | Email addresses, email content | To check |
 | Twilio | Phone numbers, message content | To check |
+| TheFork | Bookings made there, which it sends to lume | To check |
+| Google | Bookings made there, which it sends to lume | To check |
 | The AI model behind import and translation | Uploaded menus and catalogues; translated text | Not chosen yet |
 
 ## Before the first customer
@@ -51,5 +54,5 @@ terms and policies themselves get a legal review before launch.
   the EU.
 - **How long each kind of data is kept.** Portuguese labour law requires employers to keep working-time
   records for a set period, so clock-in times cannot simply be deleted; the period needs checking.
-- **Allergies in booking notes are health data,** a special category under GDPR, to be decided with
-  Reservations.
+- **Allergies are health data,** a special category under GDPR. Bookings keep them in a field of their
+  own and do not delete them for now; whether to delete them after the visit is open.

@@ -24,6 +24,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-13 Menu | A restaurant's menu, kept in Backoffice and read by guests |
 | doc-16 Team | Who works at the restaurant, in which role, and when |
 | doc-18 Floor | The restaurant's room, its tables and what happens at each |
+| doc-21 Reservations | Bookings from every channel, placed on the floor automatically |
 | doc-8 Backoffice | The app customers manage their products from |
 | doc-10 lume-cli | The internal tool that invites customers and turns products on |
 | doc-14 lume-guest | The web app restaurant guests use |

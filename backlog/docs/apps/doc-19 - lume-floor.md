@@ -3,7 +3,7 @@ id: doc-19
 title: lume-floor
 type: specification
 created_date: '2026-11-20T20:32:00Z'
-updated_date: '2026-11-20T20:32:00Z'
+updated_date: '2026-11-20T21:20:00Z'
 ---
 The shared tablet at the restaurant's entrance, where the room manager runs the room. Several people use
 one device.
@@ -19,7 +19,7 @@ A manager signs the device in for the restaurant. Each staff member identifies w
 | See every table's state live; seat guests; join tables; mark a table for cleaning | Floor |
 | Get a suggested table for arriving guests | Floor |
 | Keep the waiting list, with estimated waits and the text message when a table frees up | Floor |
-| See who is booked and when | Reservations |
+| See today's bookings; take bookings by phone | Reservations |
 
 Everything is gated by a permission the staff member's role grants. `lume-staff` offers the same on a
 phone.
