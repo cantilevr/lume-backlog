@@ -29,8 +29,8 @@ This repo holds lume's business documents, the vision and roadmap, decisions tha
 and every task for every repo. A doc or decision that concerns only one deployable goes in that
 deployable's repo instead. README.md describes the layout.
 
-- Milestones and tasks exist only for the current release. Later releases stay a
-  row in the Roadmap until they are next.
+- Every product has a full-picture document from the start. Milestones and tasks exist only for the
+  deliverable that is next.
 - A milestone is named after its release and deliverable ("Cellar: Foundation") and is something
   you can show, 1-3 weeks long.
 - Every task carries the release label (`cellar`, ...) and the label of the repo it changes.

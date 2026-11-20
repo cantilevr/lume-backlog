@@ -3,10 +3,9 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-20T13:12:00Z'
+updated_date: '2026-11-20T14:12:00Z'
 ---
-The web console where lume customers manage their whole operation from one place. It is not a product
-and is not sold: it is the app every account has, where it manages the products it has.
+The web console where lume customers manage their whole operation from one place.
 
 ## Who uses it
 
@@ -15,11 +14,11 @@ links to.
 
 ## How it holds the products
 
-A product's module lives inside Backoffice: Cellar's catalogue is managed here, and so is the team, in
-Team's module. A product's app, such as a floor app for waiters, is linked from Backoffice.
+Each product's management screens live inside Backoffice: Cellar's catalogue is managed here, and so is
+the team, as Team's module. Products the team works in, such as Floor for waiters, are apps of their own
+that Backoffice links to.
 
-An account sees only the modules of the products it has: a customer without Team does not see Team's
-module.
+An account sees only the products it has: a customer without Team does not see Team's module.
 
 ## Devices
 
@@ -50,9 +49,9 @@ Portuguese.
 
 ## Deliverables
 
-| # | Deliverable | Contents |
-|---|---|---|
-| 1 | v1 | Ships with Cellar's Foundation: magic-link sign-in, account details, Cellar in the console |
+| # | Deliverable | Contents | Status |
+|---|---|---|---|
+| 1 | v1 | Ships with Cellar's Foundation: magic-link sign-in, account details, Cellar in the console | Planned |
 
 Later deliverables are cut when their products need them.
 

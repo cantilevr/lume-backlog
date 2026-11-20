@@ -25,6 +25,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
 | doc-6 Development lifecycle | How work goes from a task to production |
 | doc-7 Engineering conventions | The rules every repo follows |
+| doc-11 Workspace | How the repos sit on disk and how agents work in them |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
 `backlog task list --plain`, or `backlog browser` for the board.
@@ -33,12 +34,18 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 
 1. Vision: rarely changes, commits to nothing.
 2. Roadmap: the order the products ship in, kept broad.
-3. Products: a living document per product under `products/`, holding its capabilities, where it is used
-   (its module in Backoffice, its app) and its deliverables, written when work on it starts. An app that
-   serves several products, such as Backoffice, has its own document under `apps/`.
-4. Milestones and tasks: only for the current release. A milestone is named after its release and
-   deliverable ("Cellar: Foundation"), 1-3 weeks long, something you can show. Its tasks carry the
-   release label (`cellar`) and the repo label.
+3. Products: every product has a living document under `products/` from the start. It holds the full
+   picture (capabilities, where the product is used: its module in Backoffice, its app), and its
+   deliverables in order, each a named group of capabilities with a status: Planned, In progress, or
+   Delivered with its date. An app that serves several products, such as Backoffice, has its own
+   document under `apps/`.
+4. Milestones and tasks: a deliverable's detail (exact scope, acceptance criteria, tasks) is written as a
+   milestone when the deliverable is next. One milestone is implemented at a time. A milestone is named
+   after its release and deliverable ("Cellar: Foundation"), 1-3 weeks long, something you can show. Its
+   tasks carry the release label (`cellar`) and the repo label.
+
+What changed, task by task, is in Backlog's milestones and tasks and in the `LUME-<n>` commits between
+two release tags; there is no changelog file.
 
 ## Code repos
 
