@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-20T13:46:00Z'
+updated_date: '2026-11-20T14:58:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -40,6 +40,19 @@ flowchart LR
 Production runs exactly the images staging ran: the same commits, the same SHAs, nothing rebuilt.
 Configuration and data differ between the two; configuration differences are a diff between the two
 environment folders.
+
+## Task status
+
+A task's status follows its pull request; nobody moves it by hand. A code repo's CI tells `lume-backlog`
+when the task branch is first pushed (In Progress), when its pull request opens (In Review), and when it
+merges into the integration branch (Done, with its acceptance criteria and Definition of Done ticked).
+`lume-backlog`'s own workflow makes the change and commits it as the bot, one event at a time.
+
+Agents never write to `lume-backlog` from a code repo. What a task changed in the documents goes in the
+"Docs to update" section of its pull request, and landing applies it. Squash commits take the pull
+request's title only. Anything reading the board pulls `lume-backlog` first.
+
+Until the repos are on GitHub, statuses are moved by hand.
 
 ## Versions
 
@@ -94,3 +107,8 @@ A fix that cannot wait for the running milestone:
 
 The flow is the same. Step 3 stops at versioning and building, and step 5 writes the milestone's
 versions straight into `environments/production/`.
+
+## Open
+
+- **Doc updates at landing:** applying the milestone's "Docs to update" automatically, as a pull request
+  in `lume-backlog` for the user to review.
