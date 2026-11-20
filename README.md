@@ -21,6 +21,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-4 Cellar | The first product: what it is and its deliverables |
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
 | doc-6 Development lifecycle | How work goes from a task to production |
+| doc-7 Engineering conventions | The rules every repo follows |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
 `backlog task list --plain`, or `backlog browser` for the board.

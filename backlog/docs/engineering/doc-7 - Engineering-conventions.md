@@ -1,0 +1,57 @@
+---
+id: doc-7
+title: Engineering conventions
+type: guide
+created_date: '2026-11-20T12:34:00Z'
+updated_date: '2026-11-20T12:34:00Z'
+---
+The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
+in that repo. How work moves from a task to production is in the Development lifecycle.
+
+## Commits
+
+- The subject is `LUME-<n>: <what it does>`, with the id of the task in `lume-backlog`. Work with no
+  task uses `LUME-0`.
+- A subject line only: no description and no trailers (no `Co-Authored-By`).
+- You author every commit, except the commits CI makes to `lume-infra` to record a version, which the
+  GitHub Actions bot authors.
+- commitlint enforces these rules, with a copy of the same configuration in each repo:
+  - a header pattern for `LUME-<n>: <what it does>`, at most 72 characters;
+  - `body-empty` and `footer-empty`, so no description and no trailers;
+  - locally, in a `commit-msg` hook (in `lume-api` the hook calls it through `pnpm dlx`);
+  - in CI, on every pull request's commits and on its title, since the title becomes the squashed
+    commit.
+
+## CI
+
+Every pull request runs build, format check, lint, type check, tests and commitlint, and nothing merges
+unless they all pass. `lume-ui` pull requests also need a release label, and `lume-api` pull requests
+also run oasdiff.
+
+## Dependencies
+
+- Renovate runs on every repo. Minor and patch updates come grouped in one weekly pull request.
+- New versions of `lume-ui` and `lume-api-client` get their own pull request in each app.
+- Every Renovate pull request is merged by hand. A major upgrade gets fixed in the same pull request.
+
+## Testing
+
+- Test behaviour, not configuration. Every piece of logic gets a test at the level that owns it.
+- Business rules: unit tests.
+- The API's data access: tests against a real Postgres.
+- The apps: a few end-to-end tests each, for the paths that matter most (signing in, adding a wine,
+  opening a catalogue).
+- No coverage percentage target.
+
+## Language and characters
+
+- Code, comments, commits and docs are in English. Product copy is in Portuguese.
+- Code and docs are written in ASCII: no typographic quotes, dashes, ellipses or arrows. Product copy,
+  words of other languages, emoji and currency symbols keep their own characters.
+
+## Comments
+
+- Write a comment only for what the code does not already say: a non-obvious constraint, a measured
+  reason for an unusual choice, or a pointer to the doc that explains it.
+- No narrating, no comment that restates the line below it, no doc block added for its own sake, no
+  section banners. Long reasoning goes in a doc, and the comment points to it.
