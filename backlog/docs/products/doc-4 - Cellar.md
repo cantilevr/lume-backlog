@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-20T00:56:00Z'
+updated_date: '2026-11-20T01:54:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in the back office and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -38,7 +38,7 @@ Everyone gets the same link. Prices show both with and without VAT.
 
 | # | Deliverable | Contents |
 |---|---|---|
-| 1 | Foundation | Deployed; sign-in for sellers you invite; Configuration v1 (the seller's details and WhatsApp contact); the back office |
+| 1 | Foundation | Deployed; sign-in for sellers you invite; the first version of Backoffice, holding the seller's details and WhatsApp contact |
 | 2 | Catalogue | Add and edit wines, their formats and prices, photos, tasting notes and technical sheets |
 | 3 | Shared catalogue | The link a seller shares: browse and filter by producer, region and grape; a page per wine; contact on WhatsApp |
 | 4 | Import | An agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews |

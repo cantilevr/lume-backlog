@@ -3,18 +3,18 @@ id: doc-2
 title: Product lines
 type: other
 created_date: '2026-11-20T00:20:00Z'
-updated_date: '2026-11-20T00:20:00Z'
+updated_date: '2026-11-20T01:54:00Z'
 ---
 lume is made of products. Each one is something a business turns on and pays for on its own, and
 products can be bundled later. Automation is not a product; every product has it.
 
 | Product | For | What it does | Needs |
 |---|---|---|---|
-| Configuration | Restaurants, wine sellers | Venue settings, several venues per account, lume's own subscription | - |
-| Team | Restaurants | Staff accounts, roles, tasks, scheduling | Configuration |
-| Menu | Restaurants | Menus, dishes, prices, photos, allergens, translations; shown on phones, kiosks and the web | Configuration |
-| Cellar | Wine sellers | The wine catalogue: wines, vintages, prices and stock shown to buyers | Configuration |
-| Floor | Restaurants | The room: tables, turns, who sits where | Configuration |
+| Backoffice | Restaurants, wine sellers | The app staff work in: venue settings, several venues per account, lume's own subscription | - |
+| Team | Restaurants | Staff accounts, roles, tasks, scheduling | Backoffice |
+| Menu | Restaurants | Menus, dishes, prices, photos, allergens, translations; shown on phones, kiosks and the web | Backoffice |
+| Cellar | Wine sellers | The wine catalogue: wines, vintages, prices and stock shown to buyers | Backoffice |
+| Floor | Restaurants | The room: tables, turns, who sits where | Backoffice |
 | Reservations | Restaurants | Bookings, including through TheFork and WhatsApp | Floor |
 | Orders | Restaurants | Orders taken by waiters or by guests themselves | Menu |
 | Kitchen | Restaurants | What the kitchen makes next, and its progress | Orders |
