@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-20T20:05:00Z'
+updated_date: '2026-11-20T20:09:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -29,7 +29,7 @@ targets on the same screens. Every screen is checked at both.
 
 ## Language
 
-Portuguese.
+Portuguese. English comes later.
 
 ## Capabilities
 
