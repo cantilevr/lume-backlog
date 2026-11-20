@@ -13,7 +13,9 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 
 ## Where to start
 
-To be written as the first documents land.
+| Read | For |
+|---|---|
+| doc-1 Vision | What lume is, who it is for, where it goes |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
 `backlog task list --plain`, or `backlog browser` for the board.
