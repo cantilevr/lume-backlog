@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-20T01:54:00Z'
+updated_date: '2026-11-20T13:03:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in the back office and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -34,6 +34,15 @@ Everyone gets the same link. Prices show both with and without VAT.
 | Tasting notes | No |
 | Technical sheet | No; a PDF the seller uploads |
 
+## Capabilities
+
+| Capability | Arrives in |
+|---|---|
+| The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets | Catalogue |
+| The shared link: browse and filter, a page per wine, contact on WhatsApp | Shared catalogue |
+| Import from a spreadsheet, a PDF or photos of labels | Import |
+| Stock, typed in by the seller | Later |
+
 ## Deliverables
 
 | # | Deliverable | Contents |
@@ -43,11 +52,9 @@ Everyone gets the same link. Prices show both with and without VAT.
 | 3 | Shared catalogue | The link a seller shares: browse and filter by producer, region and grape; a page per wine; contact on WhatsApp |
 | 4 | Import | An agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews |
 
-## Not yet
+## Not planned
 
-- Stock. When it comes, the seller types it in.
 - Orders.
-- Sign-up for anyone. At launch you invite sellers yourself.
 
 ## Open
 

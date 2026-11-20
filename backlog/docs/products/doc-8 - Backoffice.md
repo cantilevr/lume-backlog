@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-20T12:59:00Z'
+updated_date: '2026-11-20T13:02:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -17,6 +17,8 @@ links to.
 Each product's management screens live inside Backoffice: Cellar's catalogue is managed here, and so is
 the team, as Team's module. Products the team works in, such as Floor for waiters, are apps of their own
 that Backoffice links to.
+
+An account sees only the products it has: a customer without Team does not see Team's module.
 
 ## Devices
 
