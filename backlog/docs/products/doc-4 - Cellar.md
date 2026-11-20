@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-20T14:12:00Z'
+updated_date: '2026-11-20T14:22:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Backoffice and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -43,21 +43,10 @@ Everyone gets the same link. Prices show both with and without VAT.
 
 ## Capabilities
 
-| Capability | Arrives in |
-|---|---|
-| The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets | Catalogue |
-| The shared link: browse and filter, a page per wine, contact on WhatsApp | Shared catalogue |
-| Import from a spreadsheet, a PDF or photos of labels | Import |
-| Stock, typed in by the seller | Later |
-
-## Deliverables
-
-| # | Deliverable | Contents | Status |
-|---|---|---|---|
-| 1 | Foundation | Deployed; sign-in for sellers you invite; the first version of Backoffice, holding the seller's details and WhatsApp contact; `lume-cli`, to invite a seller and turn Cellar on | Planned |
-| 2 | Catalogue | Add and edit wines, their formats and prices, photos, tasting notes and technical sheets | Planned |
-| 3 | Shared catalogue | The link a seller shares: browse and filter by producer, region and grape; a page per wine; contact on WhatsApp | Planned |
-| 4 | Import | An agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews | Planned |
+- The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets.
+- The shared link: browse and filter by producer, region and grape, a page per wine, contact on WhatsApp.
+- Import: an agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews.
+- Stock, typed in by the seller.
 
 ## Not planned
 

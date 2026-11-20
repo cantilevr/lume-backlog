@@ -3,11 +3,10 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-11-20T13:18:00Z'
+updated_date: '2026-11-20T14:22:00Z'
 ---
-The order lume's products ship in. Each product ships as several deliverables, planned in that product's
-own document under products/ when work on it starts. The order can change later; this is the current
-plan.
+The order lume's releases ship in. Each release ships as several deliverables, listed in order in its
+own release document next to this one. The order can change later; this is the current plan.
 
 | # | Release | Products | Notes |
 |---|---|---|---|

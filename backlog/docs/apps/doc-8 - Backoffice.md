@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-20T14:12:00Z'
+updated_date: '2026-11-20T14:22:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -33,27 +33,17 @@ Portuguese.
 
 ## Capabilities
 
-| Capability | Arrives in |
-|---|---|
-| Sign in with a magic link | v1 |
-| Account details: name, logo, WhatsApp contact | v1 |
-| The products the account has (Cellar's catalogue at launch), and links to the products its team uses | v1 |
-| Team: the customer creates the team's accounts | Later |
-| Settings: address, tax number, opening hours, currency, languages | Later |
-| Several venues per account | Later |
-| Products turned on by the account itself, with lume's subscription and billing | Later |
-| Onboarding for a new account | Later |
-| Notifications | Later |
-| A history of changes, with undo | Later |
-| Search across products | Later |
-
-## Deliverables
-
-| # | Deliverable | Contents | Status |
-|---|---|---|---|
-| 1 | v1 | Ships with Cellar's Foundation: magic-link sign-in, account details, Cellar in the console | Planned |
-
-Later deliverables are cut when their products need them.
+- Sign in with a magic link.
+- Account details: name, logo, WhatsApp contact.
+- The modules of the products the account has, and links to the apps its team uses.
+- Team: the customer creates the team's accounts.
+- Settings: address, tax number, opening hours, currency, languages.
+- Several venues per account.
+- Products turned on by the account itself, with lume's subscription and billing.
+- Onboarding for a new account.
+- Notifications.
+- A history of changes, with undo.
+- Search across products.
 
 ## Outside Backoffice
 

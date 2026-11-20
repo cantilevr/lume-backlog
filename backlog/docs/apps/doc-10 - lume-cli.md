@@ -3,7 +3,7 @@ id: doc-10
 title: lume-cli
 type: specification
 created_date: '2026-11-20T13:32:00Z'
-updated_date: '2026-11-20T13:46:00Z'
+updated_date: '2026-11-20T14:22:00Z'
 ---
 lume's internal command-line tool. You use it to invite customers and turn products on. It runs on your
 machine and calls `lume-api`'s admin endpoints.
@@ -14,12 +14,12 @@ You only, directly or through agents.
 
 ## Commands
 
-| Command | What it does | Arrives in |
-|---|---|---|
-| Invite | Creates the account if it does not exist and emails its owner a link that signs them in. Inviting again invalidates the previous link and sends a new one, so a resend is another invite | Foundation |
-| Products on or off | Turns a product on or off for an account | Foundation |
-| List accounts | The accounts, with their products | Foundation |
-| Invite by SMS | The same link, sent by text message | Later |
+| Command | What it does |
+|---|---|
+| Invite | Creates the account if it does not exist and emails its owner a link that signs them in. Inviting again invalidates the previous link and sends a new one, so a resend is another invite |
+| Products on or off | Turns a product on or off for an account |
+| List accounts | The accounts, with their products |
+| Invite by SMS | The same link, sent by text message |
 
 ## Environments
 

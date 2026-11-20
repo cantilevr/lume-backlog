@@ -17,8 +17,9 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 |---|---|
 | doc-1 Vision | What lume is, who it is for, where it goes |
 | doc-2 Product lines | The products lume is made of and what each needs |
-| doc-3 Roadmap | The order the products ship in |
-| doc-4 Cellar | The first product: what it is and its deliverables |
+| doc-3 Roadmap | The order the releases ship in |
+| doc-12 Cellar release | The Cellar release's deliverables and their status |
+| doc-4 Cellar | The first product: what it is and does |
 | doc-8 Backoffice | The app customers manage their products from |
 | doc-10 lume-cli | The internal tool that invites customers and turns products on |
 | doc-9 Glossary | The words lume uses, and what each means |
@@ -34,15 +35,18 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 
 1. Vision: rarely changes, commits to nothing.
 2. Roadmap: the order the products ship in, kept broad.
-3. Products: every product has a living document under `products/` from the start. It holds the full
-   picture (capabilities, where the product is used: its module in Backoffice, its app), and its
-   deliverables in order, each a named group of capabilities with a status: Planned, In progress, or
-   Delivered with its date. An app that serves several products, such as Backoffice, has its own
-   document under `apps/`.
-4. Milestones and tasks: a deliverable's detail (exact scope, acceptance criteria, tasks) is written as a
-   milestone when the deliverable is next. One milestone is implemented at a time. A milestone is named
-   after its release and deliverable ("Cellar: Foundation"), 1-3 weeks long, something you can show. Its
-   tasks carry the release label (`cellar`) and the repo label.
+3. Products and apps: every product has a living document under `products/` from the start, holding the
+   full picture: what it is, who uses it, where it is used (its module in Backoffice, its app) and its
+   capabilities. An app that serves several products, such as Backoffice, has its own document under
+   `apps/`. They describe what a product does, never when.
+4. Releases: each release in the Roadmap has a release document under `roadmap/` listing its
+   deliverables in order. A deliverable is a named group of capabilities across the products and apps
+   it touches, with a status: Planned, In progress, or Delivered with its date.
+5. Milestones and tasks: each deliverable is one milestone, named after its release and deliverable
+   ("Cellar: Foundation"), 1-3 weeks long; a deliverable too big for that is split into two. The
+   milestone and its tasks hold the detail (exact scope, acceptance criteria) and are written when the
+   deliverable is next. One milestone is implemented at a time. Tasks carry the release label (`cellar`)
+   and the repo label.
 
 What changed, task by task, is in Backlog's milestones and tasks and in the `LUME-<n>` commits between
 two release tags; there is no changelog file.
