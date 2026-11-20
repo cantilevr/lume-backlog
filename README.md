@@ -28,6 +28,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-10 lume-cli | The internal tool that invites customers and turns products on |
 | doc-14 lume-guest | The web app restaurant guests use |
 | doc-17 lume-staff | The app each staff member uses on their phone |
+| doc-19 lume-floor | The shared tablet at the entrance where the room is run |
 | doc-9 Glossary | The words lume uses, and what each means |
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
 | doc-6 Development lifecycle | How work goes from a task to production |
