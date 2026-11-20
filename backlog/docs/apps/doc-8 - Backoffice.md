@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-20T14:22:00Z'
+updated_date: '2026-11-20T20:05:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -33,7 +33,7 @@ Portuguese.
 
 ## Capabilities
 
-- Sign in with a magic link.
+- Sign in with a magic link or with Google.
 - Account details: name, logo, WhatsApp contact.
 - The modules of the products the account has, and links to the apps its team uses.
 - Team: the customer creates the team's accounts.
