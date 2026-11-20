@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-20T21:46:00Z'
+updated_date: '2026-11-20T22:07:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -25,6 +25,7 @@ terms and policies themselves get a legal review before launch.
 | Name, phone, party size, date and time, allergies, notes | Guests who book | Bookings, confirmations, reminders, cancellations | Reservations | Processor |
 | Phone, visits, average spend, allergies, consent to marketing | Guests | Guest history, campaigns, review requests | CRM | Processor |
 | Name, phone | Guests ordering takeaway | The message when the order is ready | Orders | Processor |
+| Email or phone | Gift card recipients | Sending the gift card | Payments | Processor |
 
 ## Services that receive personal data
 
@@ -34,6 +35,7 @@ terms and policies themselves get a legal review before launch.
 | Cloudflare | Traffic to the back office, DNS | Global |
 | Resend | Email addresses, email content | To check |
 | Twilio | Phone numbers, message content | To check |
+| Stripe | Payers' details; MB WAY phone numbers | To check |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
 | The AI model behind import and translation | Uploaded menus and catalogues; translated text | Not chosen yet |

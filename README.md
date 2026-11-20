@@ -28,6 +28,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-22 CRM | What a restaurant knows about its guests, and how it stays in touch |
 | doc-23 Orders | Orders from staff and guests, sent straight to the kitchen |
 | doc-24 Kitchen | What the kitchen makes next, split by station |
+| doc-26 Payments | How guests pay, at the table or the counter |
 | doc-8 Backoffice | The app customers manage their products from |
 | doc-10 lume-cli | The internal tool that invites customers and turns products on |
 | doc-14 lume-guest | The web app restaurant guests use |
