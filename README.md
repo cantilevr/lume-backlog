@@ -19,6 +19,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-2 Product lines | The products lume is made of and what each needs |
 | doc-3 Roadmap | The order the products ship in |
 | doc-4 Cellar | The first product: what it is and its deliverables |
+| doc-5 System overview | The deployables, repos and infrastructure, and why |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
 `backlog task list --plain`, or `backlog browser` for the board.
@@ -34,5 +35,10 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 
 ## Code repos
 
-| Repo | Deployable |
+| Repo | Holds |
 |---|---|
+| `lume-api` | The API (Kotlin + Spring Boot) |
+| `lume-backoffice` | The back office (Vite + React) |
+| `lume-cellar` | Cellar's public catalogue (Next.js) |
+| `lume-ui` | Shared React components |
+| `lume-infra` | Terraform, Helm charts, Argo CD |
