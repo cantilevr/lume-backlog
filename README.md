@@ -48,3 +48,4 @@ None created yet.
 | `lume-cellar` | Cellar's public catalogue (Next.js) |
 | `lume-ui` | Shared React components |
 | `lume-infra` | Terraform, Helm charts, Argo CD |
+| `lume-cli` | The internal command-line tool (TypeScript) |

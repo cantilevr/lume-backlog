@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-20T12:31:00Z'
+updated_date: '2026-11-20T13:09:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -49,8 +49,8 @@ integration branch. Nothing is written back into the repo.
 | Repo | How the bump is decided |
 |---|---|
 | `lume-api` | oasdiff: a breaking contract change is major, additions are minor, anything else is a patch |
-| `lume-api-client` | Takes `lume-api`'s version; published only on a major or minor bump |
-| `lume-backoffice`, `lume-cellar` | A patch on every merge |
+| `lume-api-client`, `lume-api-admin-client` | Take `lume-api`'s version; each is published only when a major or minor bump changes its part of the spec |
+| `lume-backoffice`, `lume-cellar`, `lume-cli` | A patch on every merge |
 | `lume-ui` | A label on the pull request, required by CI (see below) |
 
 Images and deploys carry the version and the commit SHA.

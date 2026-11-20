@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-20T12:25:00Z'
+updated_date: '2026-11-20T13:09:00Z'
 ---
 What lume runs on, and why. This doc describes the system as it is: when a choice changes, the doc
 changes, and git keeps the earlier version. A deployable's own internals are documented in its repo.
@@ -15,6 +15,9 @@ changes, and git keeps the earlier version. A deployable's own internals are doc
 | API | `lume-api` | Every product's business rules and data | Kubernetes |
 | Back office | `lume-backoffice` | The app staff work in, for every product | Cloudflare Pages |
 | Cellar | `lume-cellar` | Cellar's public catalogue, the link a seller shares | Kubernetes |
+
+An internal command-line tool, `lume-cli` in its own repo, is how you invite customers and turn products
+on. It runs on your machine and calls the API's admin endpoints.
 
 Each product with a public side gets its own public app, named after it (`lume-menu` when Menu ships,
 and so on), each with its own look for its own audience.
@@ -28,6 +31,7 @@ flowchart LR
   api --> db[(Postgres)]
   api --> files[(Spaces<br/>photos, PDFs)]
   api --> email[Resend<br/>email]
+  cli([lume-cli]) -->|lume-api-admin-client| api
 ```
 
 ## Addresses
@@ -45,6 +49,7 @@ A seller's own domain for their catalogue may come later, if sellers ask for it.
 | Package | Repo | What it holds |
 |---|---|---|
 | `@cantilevr/lume-api-client` | `lume-api` | The typed API client, generated from the API's OpenAPI spec and published by its CI |
+| `@cantilevr/lume-api-admin-client` | `lume-api` | The client for the admin endpoints, from their own group in the spec, for `lume-cli` only |
 | `@cantilevr/lume-ui` | `lume-ui` | React components built on shadcn/ui |
 
 ## Infrastructure
@@ -80,6 +85,12 @@ orders, payments and certified invoicing. Kotlin's strict types and sealed class
 well, and Spring has mature libraries for all of it.
 *Considered:* Effect, plain TypeScript (Hono), NestJS, Java + Spring, C# / .NET, Go, Rust, Django,
 Elixir / Phoenix.
+
+**`lume-cli` in TypeScript, on its own client.** The typed client already exists, so each command is a
+few typed calls, and a Node tool starts instantly. The admin endpoints get their own client so the apps'
+client carries none of them.
+*Considered:* Kotlin, which needs a second generated client and starts slowly; admin endpoints in the
+same client as the apps'.
 
 **Postgres.** It handles everything on the roadmap, invoicing and stock included.
 
