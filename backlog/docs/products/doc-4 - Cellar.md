@@ -3,11 +3,11 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-20T20:09:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Backoffice and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
-orders. The catalogue is in Portuguese; English comes later.
+orders. The catalogue is in Portuguese and English.
 
 ## Who uses it
 

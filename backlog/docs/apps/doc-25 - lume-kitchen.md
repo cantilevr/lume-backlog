@@ -3,7 +3,7 @@ id: doc-25
 title: lume-kitchen
 type: specification
 created_date: '2026-11-20T21:51:00Z'
-updated_date: '2026-11-20T21:51:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 The screen at a kitchen station. Shared by everyone working the station, with no sign-in of their own.
 
@@ -24,7 +24,7 @@ A tablet or a big screen, shared.
 
 ## Language
 
-Portuguese. English comes later.
+Portuguese and English.
 
 ## Look
 

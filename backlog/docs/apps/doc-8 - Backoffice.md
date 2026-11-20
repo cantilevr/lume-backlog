@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-20T20:09:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -29,7 +29,7 @@ targets on the same screens. Every screen is checked at both.
 
 ## Language
 
-Portuguese. English comes later.
+Portuguese and English.
 
 ## Capabilities
 
@@ -39,7 +39,8 @@ Portuguese. English comes later.
 - Team: the customer creates the team's accounts.
 - Settings: address, tax number, opening hours, currency, languages.
 - Several venues per account.
-- Products turned on by the account itself, with lume's subscription and billing.
+- Products turned on by the account itself, with lume's subscription and billing, and lume's own
+  certified invoices to its customers.
 - Onboarding for a new account.
 - Notifications.
 - A history of changes, with undo.

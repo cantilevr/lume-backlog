@@ -3,7 +3,7 @@ id: doc-16
 title: Team
 type: specification
 created_date: '2026-11-20T20:05:00Z'
-updated_date: '2026-11-20T20:09:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 The restaurant's team: who works there, in which role, and when. The owner or manager runs it in
 Backoffice; staff see their part in `lume-staff`.
@@ -26,8 +26,8 @@ Backoffice; staff see their part in `lume-staff`.
 ## Capabilities
 
 - Team members, invited by the owner or manager.
-- Roles, which decide what each person can do in each product. Accounts start with default roles;
-  customers can later change them and create their own.
+- Roles, which decide what each person can do in each product. Accounts start with default roles, which
+  customers can change, and they can create their own.
 - Shifts: who works when.
 - Schedule: staff see their own shifts in `lume-staff`.
 - Clocking in and out in `lume-staff`; signing in to the POS app with a PIN clocks a staff member in,

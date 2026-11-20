@@ -3,7 +3,7 @@ id: doc-19
 title: lume-floor
 type: specification
 created_date: '2026-11-20T20:32:00Z'
-updated_date: '2026-11-20T21:28:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 The shared tablet at the restaurant's entrance, where the room manager runs the room. Several people use
 one device.
@@ -31,7 +31,7 @@ A tablet or a big screen, shared.
 
 ## Language
 
-Portuguese. English comes later.
+Portuguese and English.
 
 ## Look
 

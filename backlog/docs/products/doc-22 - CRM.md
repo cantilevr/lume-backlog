@@ -3,7 +3,7 @@ id: doc-22
 title: CRM
 type: specification
 created_date: '2026-11-20T21:28:00Z'
-updated_date: '2026-11-20T21:28:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 What a restaurant knows about its guests, and how it stays in touch with them.
 
@@ -30,7 +30,7 @@ allergies, and their consent to marketing.
 
 ## Capabilities
 
-- Guest records, built from bookings, the waiting list and, later, orders.
+- Guest records, built from bookings, the waiting list and orders.
 - A guest's history shown to staff when they arrive.
 - Consent to marketing, asked when a guest books or joins the waiting list, and recorded.
 - Campaigns by SMS and WhatsApp, to guests who consented.

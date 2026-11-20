@@ -3,7 +3,7 @@ id: doc-21
 title: Reservations
 type: specification
 created_date: '2026-11-20T21:20:00Z'
-updated_date: '2026-11-20T21:28:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 Bookings for a restaurant's tables, taken from every channel guests use and placed on the floor
 automatically.
@@ -27,7 +27,7 @@ automatically.
 
 ## What a booking holds
 
-Name, phone (stored in international format, so CRM can later link a guest's bookings and visits), party
+Name, phone (stored in international format, so CRM can link a guest's bookings and visits), party
 size, date and time, allergies (a field of its own), and notes.
 
 ## Capabilities

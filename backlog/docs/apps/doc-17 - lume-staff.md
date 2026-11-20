@@ -3,7 +3,7 @@ id: doc-17
 title: lume-staff
 type: specification
 created_date: '2026-11-20T20:09:00Z'
-updated_date: '2026-11-20T21:51:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 The app each staff member uses on their own phone, signed in as themselves. It gives them their part of
 Team, and the products their role allows.
@@ -34,7 +34,7 @@ Phones.
 
 ## Language
 
-Portuguese. English comes later.
+Portuguese and English.
 
 ## Look
 

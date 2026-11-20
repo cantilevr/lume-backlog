@@ -3,7 +3,7 @@ id: doc-26
 title: Payments
 type: specification
 created_date: '2026-11-20T22:07:00Z'
-updated_date: '2026-11-20T22:07:00Z'
+updated_date: '2026-11-20T23:25:00Z'
 ---
 How guests pay their bill: at the table on their phone, or at the counter. The money goes straight to
 the restaurant.
@@ -33,7 +33,7 @@ the restaurant.
   phone, to the restaurant. A restaurant can pool every tip instead.
 - Refunds, at `lume-pos`, with a permission.
 - Gift cards: a manager issues one at the counter, sent to the recipient by email, WhatsApp or SMS, and
-  redeemed once against a bill. Guests will buy them themselves later, in Restaurant apps.
+  redeemed once against a bill. Guests can also buy them themselves, in Restaurant apps.
 - Money: each restaurant's own Stripe account receives its payments. lume takes no fee; it earns only
   from its subscription.
 - Receipts: the invoice from Invoicing is the guest's receipt.

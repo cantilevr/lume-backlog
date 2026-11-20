@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-20T22:07:00Z'
+updated_date: '2026-11-20T23:09:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -26,6 +26,7 @@ terms and policies themselves get a legal review before launch.
 | Phone, visits, average spend, allergies, consent to marketing | Guests | Guest history, campaigns, review requests | CRM | Processor |
 | Name, phone | Guests ordering takeaway | The message when the order is ready | Orders | Processor |
 | Email or phone | Gift card recipients | Sending the gift card | Payments | Processor |
+| NIF, email | Guests who ask for an invoice with their NIF | The invoice | Invoicing | Processor |
 
 ## Services that receive personal data
 
@@ -36,6 +37,7 @@ terms and policies themselves get a legal review before launch.
 | Resend | Email addresses, email content | To check |
 | Twilio | Phone numbers, message content | To check |
 | Stripe | Payers' details; MB WAY phone numbers | To check |
+| The invoicing provider | Invoices, with guests' NIFs | Not chosen yet |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
 | The AI model behind import and translation | Uploaded menus and catalogues; translated text | Not chosen yet |
@@ -49,7 +51,11 @@ terms and policies themselves get a legal review before launch.
 
 ## Before the POS
 
-- Invoicing software certified by the tax authority (AT), with SAF-T exports.
+- Invoices issued through a provider certified by the tax authority (AT).
+
+## After the POS
+
+- lume's own invoicing certified by the AT, replacing the provider.
 
 ## Open
 
