@@ -19,6 +19,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-2 Product lines | The products lume is made of and what each needs |
 | doc-3 Roadmap | The order the releases ship in |
 | doc-12 Cellar release | The Cellar release's deliverables and their status |
+| doc-15 Menu release | The Menu release's deliverables and their status |
 | doc-4 Cellar | The first product: what it is and does |
 | doc-13 Menu | A restaurant's menu, kept in Backoffice and read by guests |
 | doc-8 Backoffice | The app customers manage their products from |
