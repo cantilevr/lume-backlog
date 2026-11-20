@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-20T14:58:00Z'
+updated_date: '2026-11-20T15:01:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -53,6 +53,20 @@ Agents never write to `lume-backlog` from a code repo. What a task changed in th
 request's title only. Anything reading the board pulls `lume-backlog` first.
 
 Until the repos are on GitHub, statuses are moved by hand.
+
+## Doc updates at landing
+
+After promotion, the "land milestone" workflow updates the documents:
+
+1. It marks the deliverable Delivered, with the date, in its release document.
+2. It collects the "Docs to update" sections of the milestone's merged pull requests.
+3. An agent (Claude Code's GitHub Action, on the user's subscription token) applies them, following
+   `plugin/skills/docs/SKILL.md`.
+4. The result is a pull request in `lume-backlog`.
+
+Landing is finished when the user merges that pull request, and the next milestone starts only after
+it, so agents always read current documents. When CI cannot run the agent, the landing skill applies the
+same items in a local session with the user.
 
 ## Versions
 
@@ -107,8 +121,3 @@ A fix that cannot wait for the running milestone:
 
 The flow is the same. Step 3 stops at versioning and building, and step 5 writes the milestone's
 versions straight into `environments/production/`.
-
-## Open
-
-- **Doc updates at landing:** applying the milestone's "Docs to update" automatically, as a pull request
-  in `lume-backlog` for the user to review.
