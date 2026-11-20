@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-20T16:33:00Z'
+updated_date: '2026-11-20T20:39:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -32,6 +32,7 @@ flowchart LR
   api --> db[(Postgres)]
   api --> files[(Spaces<br/>photos, PDFs)]
   api --> email[Resend<br/>email]
+  api --> sms[Twilio<br/>SMS, WhatsApp]
 ```
 
 ## Addresses
@@ -60,6 +61,7 @@ flowchart LR
 | Back office hosting | Cloudflare Pages |
 | DNS | Cloudflare |
 | Email | Resend |
+| SMS and WhatsApp | Twilio |
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
 | Infrastructure as code | `lume-infra`: Terraform for DigitalOcean resources, a Helm chart per app |
 | Deploys | Argo CD syncs the cluster from `lume-infra` |
