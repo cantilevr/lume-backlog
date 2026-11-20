@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-20T13:52:00Z'
+updated_date: '2026-11-20T16:33:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -16,7 +16,8 @@ changes. A deployable's own internals are documented in its repo.
 | Back office | `lume-backoffice` | The app customers manage their products from | React, Vite, TanStack Router, TanStack Query | Cloudflare Pages |
 | Cellar | `lume-cellar` | Cellar's public catalogue, the link a seller shares | React, Next.js | Kubernetes |
 
-Each product with a public side has its own public app, named after it.
+Public apps are named for their audience: `lume-cellar` for wine buyers, `lume-guest` for restaurant
+guests, shared by every product that faces them.
 
 `lume-cli`, in its own repo, is the internal command-line tool that invites customers and turns products
 on. It is built with TypeScript and oclif, runs on your machine, and calls the API's admin endpoints.
