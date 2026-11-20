@@ -18,6 +18,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-1 Vision | What lume is, who it is for, where it goes |
 | doc-2 Product lines | The products lume is made of and what each needs |
 | doc-3 Roadmap | The order the products ship in |
+| doc-4 Cellar | The first product: what it is and its deliverables |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
 `backlog task list --plain`, or `backlog browser` for the board.
