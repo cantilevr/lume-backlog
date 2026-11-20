@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-20T13:09:00Z'
+updated_date: '2026-11-20T13:34:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -50,25 +50,26 @@ integration branch. Nothing is written back into the repo.
 |---|---|
 | `lume-api` | oasdiff: a breaking contract change is major, additions are minor, anything else is a patch |
 | `lume-api-client`, `lume-api-admin-client` | Take `lume-api`'s version; each is published only when a major or minor bump changes its part of the spec |
-| `lume-backoffice`, `lume-cellar`, `lume-cli` | A patch on every merge |
-| `lume-ui` | A label on the pull request, required by CI (see below) |
+| `lume-backoffice`, `lume-cellar` | A patch on every merge |
+| `lume-ui`, `lume-cli` | A label on the pull request, required by CI (see below) |
 
 Images and deploys carry the version and the commit SHA.
 
-### lume-ui labels
+### Labels
 
-The public surface is what an app can depend on: exported components, hooks and types; props, their
-types and defaults; variants; design tokens and CSS variables; peer dependency ranges (React, Tailwind).
+The public surface is what a user of the repo can depend on. For `lume-ui`: exported components, hooks
+and types; props, their types and defaults; variants; design tokens and CSS variables; peer dependency
+ranges (React, Tailwind). For `lume-cli`: commands, flags, `--json` field names and exit codes.
 
 | Label | When |
 |---|---|
-| `major` | Something an app uses stops working or changes meaning: an export, prop, variant or token is removed or renamed; a prop's type narrows or an optional prop becomes required; a default changes; a peer dependency's minimum moves up a major version |
-| `minor` | Something new or deliberately different that existing usage survives: a new component, hook, prop, variant or token; a deprecation that still works; a deliberate change in a component's look with no API change |
+| `major` | Something a user depends on stops working or changes meaning: an export, prop, variant, token, command, flag or field is removed or renamed; a prop's type narrows or an optional prop or flag becomes required; a default changes; a peer dependency's minimum moves up a major version |
+| `minor` | Something new or deliberately different that existing usage survives: a new component, hook, prop, variant, token, command, flag or field; a deprecation that still works; a deliberate change in a component's look with no API change |
 | `patch` | Something now works as intended: a bug fix, an accessibility fix, a refactor with no visible change, a dependency update that leaves peer ranges alone |
 | `no-release` | Nothing published changes: tests, CI, stories, repo docs |
 
-- When in doubt, take the larger label. An unneeded major costs an upgrade pull request; a breaking
-  change shipped as minor breaks an app.
+- When in doubt, take the larger label. An unneeded major costs an upgrade; a breaking change shipped as
+  minor breaks its user.
 - Deprecate first: a `minor` deprecates, the apps move off it, a `major` removes it.
 
 ## Using another repo's change within a milestone

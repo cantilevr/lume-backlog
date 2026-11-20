@@ -20,6 +20,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-3 Roadmap | The order the products ship in |
 | doc-4 Cellar | The first product: what it is and its deliverables |
 | doc-8 Backoffice | The app customers manage their products from |
+| doc-10 lume-cli | The internal tool that invites customers and turns products on |
 | doc-9 Glossary | The words lume uses, and what each means |
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
 | doc-6 Development lifecycle | How work goes from a task to production |

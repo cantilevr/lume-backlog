@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-11-20T12:34:00Z'
+updated_date: '2026-11-20T13:34:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -25,7 +25,7 @@ in that repo. How work moves from a task to production is in the Development lif
 ## CI
 
 Every pull request runs build, format check, lint, type check, tests and commitlint, and nothing merges
-unless they all pass. `lume-ui` pull requests also need a release label, and `lume-api` pull requests
+unless they all pass. `lume-ui` and `lume-cli` pull requests also need a release label, and `lume-api` pull requests
 also run oasdiff.
 
 ## Dependencies
