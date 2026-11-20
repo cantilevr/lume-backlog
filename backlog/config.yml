@@ -1,7 +1,11 @@
 project_name: "lume"
 default_status: "To Do"
-statuses: ["To Do", "In Progress", "Done"]
-labels: []
+statuses: ["To Do", "In Progress", "In Review", "Done"]
+labels: ["cellar", "backoffice", "cli"]
+priorities: ["High", "Low"]
+types: ["feature", "bug", "chore", "docs", "spike"]
+projects: ["lume-api", "lume-backoffice", "lume-cellar", "lume-ui", "lume-cli", "lume-infra", "lume-backlog"]
+definition_of_done: ["Acceptance criteria verified", "CI green", "Docs to update noted, or none needed"]
 date_format: yyyy-mm-dd
 max_column_width: 20
 auto_open_browser: true

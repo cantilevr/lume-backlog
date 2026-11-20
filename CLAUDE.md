@@ -33,6 +33,7 @@ deployable's repo instead. README.md describes the layout.
   the deliverables. Milestones and tasks exist only for the deliverable that is next.
 - Each deliverable is one milestone, named after its release and deliverable ("Cellar: Foundation"),
   something you can show, 1-3 weeks long.
-- Every task carries the release label (`cellar`, ...) and the label of the repo it changes.
+- How tasks and milestones are planned, and the rules a task must meet, are in the `cantilevr:planning`
+  skill; `scripts/check-tasks.sh` enforces them.
 - Open questions in a doc are the user's to settle: list them as questions, never write an answer as
   settled.

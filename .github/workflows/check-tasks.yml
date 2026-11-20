@@ -1,0 +1,12 @@
+name: check tasks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global backlog.md
+      - run: scripts/check-tasks.sh

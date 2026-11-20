@@ -45,11 +45,21 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 5. Milestones and tasks: each deliverable is one milestone, named after its release and deliverable
    ("Cellar: Foundation"), 1-3 weeks long; a deliverable too big for that is split into two. The
    milestone and its tasks hold the detail (exact scope, acceptance criteria) and are written when the
-   deliverable is next. One milestone is implemented at a time. Tasks carry the release label (`cellar`)
-   and the repo label.
+   deliverable is next. One milestone is implemented at a time.
+
+A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a project (the one repo it changes),
+one to five acceptance criteria, and labels naming the product or app it is for (`cellar`, `backoffice`,
+`cli`). A feature belongs to a milestone; other types may not. Only a bug has a priority, and `High`
+means it takes the urgent-fix path. Anything not yet decided is a draft. `scripts/check-tasks.sh` checks
+these rules on every commit and in CI.
 
 What changed, task by task, is in Backlog's milestones and tasks and in the `LUME-<n>` commits between
 two release tags; there is no changelog file.
+
+## Setup
+
+After cloning, run `git config core.hooksPath .githooks` once, so the task check runs before every
+commit. It needs `backlog` and `jq`.
 
 ## Code repos
 
