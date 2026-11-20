@@ -3,7 +3,7 @@ id: doc-21
 title: Reservations
 type: specification
 created_date: '2026-11-20T21:20:00Z'
-updated_date: '2026-11-20T21:20:00Z'
+updated_date: '2026-11-20T21:28:00Z'
 ---
 Bookings for a restaurant's tables, taken from every channel guests use and placed on the floor
 automatically.
@@ -42,6 +42,7 @@ size, date and time, allergies (a field of its own), and notes.
   cancel. Reminders the same way.
 - Cancellations by the guest, from that link.
 - No-shows recorded.
+- The guest's consent to marketing, asked when they book, for CRM.
 
 ## Not planned
 

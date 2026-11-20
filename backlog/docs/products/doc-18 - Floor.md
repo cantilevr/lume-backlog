@@ -3,7 +3,7 @@ id: doc-18
 title: Floor
 type: specification
 created_date: '2026-11-20T20:29:00Z'
-updated_date: '2026-11-20T21:20:00Z'
+updated_date: '2026-11-20T21:28:00Z'
 ---
 The restaurant's room: its tables, where they are, and what is happening at each one. The manager draws
 the room in Backoffice, and the room manager runs it live at the entrance.
@@ -51,6 +51,7 @@ the room in Backoffice, and the room manager runs it live at the entrance.
   already seated, or arriving within a set time (15 minutes by default), are not moved.
 - A suggested table for guests arriving, from their party size, the tables free and the bookings coming.
 - A waiting list for walk-ins when the restaurant is full, with an estimated wait for each party, and a
-  text message sent automatically when their table is free.
+  text message sent automatically when their table is free. Joining it asks the guest's consent to
+  marketing, for CRM.
 - An expected length of stay, set by the restaurant, used to estimate when tables free up. A table can
   be used more than once in a service, and bookings are not tied to fixed times.
