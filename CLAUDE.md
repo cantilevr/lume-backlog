@@ -31,7 +31,8 @@ deployable's repo instead. README.md describes the layout.
 
 - Milestones and tasks exist only for the current release. Later releases stay a
   row in the Roadmap until they are next.
-- A milestone is named "R<n>: ..." and is something you can show, 1-3 weeks long.
-- Every task carries the release label (`r1`, ...) and the label of the repo it changes.
+- A milestone is named after its release and deliverable ("Cellar: Foundation") and is something
+  you can show, 1-3 weeks long.
+- Every task carries the release label (`cellar`, ...) and the label of the repo it changes.
 - Open questions in a doc are the user's to settle: list them as questions, never write an answer as
   settled.

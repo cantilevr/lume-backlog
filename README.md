@@ -30,10 +30,13 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 2. Roadmap: the order the products ship in, kept broad.
 3. Products: a living document per product under `products/`, holding its deliverables, written when
    work on it starts.
-4. Milestones and tasks: only for the current release. A milestone is named "R1: ...", 1-3 weeks long,
-   something you can show. Its tasks carry the release label (`r1`) and the repo label.
+4. Milestones and tasks: only for the current release. A milestone is named after its release and
+   deliverable ("Cellar: Foundation"), 1-3 weeks long, something you can show. Its tasks carry the
+   release label (`cellar`) and the repo label.
 
 ## Code repos
+
+None created yet.
 
 | Repo | Holds |
 |---|---|
