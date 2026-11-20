@@ -19,6 +19,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-2 Product lines | The products lume is made of and what each needs |
 | doc-3 Roadmap | The order the products ship in |
 | doc-4 Cellar | The first product: what it is and its deliverables |
+| doc-8 Backoffice | The console customers run their operation from |
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
 | doc-6 Development lifecycle | How work goes from a task to production |
 | doc-7 Engineering conventions | The rules every repo follows |
