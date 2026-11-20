@@ -3,7 +3,7 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-11-20T01:54:00Z'
+updated_date: '2026-11-20T13:18:00Z'
 ---
 The order lume's products ship in. Each product ships as several deliverables, planned in that product's
 own document under products/ when work on it starts. The order can change later; this is the current
@@ -11,7 +11,7 @@ plan.
 
 | # | Release | Products | Notes |
 |---|---|---|---|
-| 1 | **Cellar** | Cellar, with the first version of Backoffice | No fixed date; out before Menu |
+| 1 | **Cellar** | Cellar, with the first versions of Backoffice and `lume-cli` | No fixed date; out before Menu |
 | 2 | **Menu** | Menu | Out by **1 March 2027** |
 | 3 | **Team** | Team | Staff need accounts before they use Floor |
 | 4 | **Floor** | Floor | |
