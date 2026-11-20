@@ -1,0 +1,93 @@
+---
+id: doc-6
+title: Development lifecycle
+type: guide
+created_date: '2026-11-20T12:31:00Z'
+updated_date: '2026-11-20T12:31:00Z'
+---
+How work goes from a task to production, across every repo.
+
+## One milestone at a time
+
+One milestone is implemented at a time. While it is, the next one is prepared in `lume-backlog`: its
+tasks refined, its designs and assets made, so implementation always starts from a milestone that is
+ready.
+
+## From task to production
+
+```mermaid
+flowchart LR
+  task[Task branch<br/>lume-12/invite-sellers] -->|squash| int[Integration branch<br/>cellar/foundation]
+  int -->|version, build| staging[Staging]
+  staging -->|land milestone| main[main in every repo]
+  main -->|promote| prod[Production]
+```
+
+1. **Plan.** The milestone and its tasks are in `lume-backlog`. A task that needs another repo's change
+   depends on that task (LUME-13 depends on LUME-12).
+2. **Implement.** Every repo the milestone touches gets an integration branch from `main`, named after
+   the milestone (`cellar/foundation`). Each task is a branch from it (`lume-12/invite-sellers`) and a
+   pull request back into it. CI must pass, and the pull request is squashed: one commit per task.
+3. **Version.** Each task merge versions and builds the repo it changed (see Versions). Packages are
+   published. A deployable's version is committed to `environments/staging/` in `lume-infra`, and Argo
+   CD deploys it to staging. The back office's staging is the Cloudflare Pages preview of its
+   integration branch.
+4. **Review on staging.** Staging is always `main` plus the running milestone and nothing else, so the
+   milestone is tried as it will reach production.
+5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's integration branch
+   onto its `main`, then copies staging's versions into `environments/production/`. Argo CD deploys them.
+
+Production runs exactly the images staging ran: the same commits, the same SHAs, nothing rebuilt.
+Configuration and data differ between the two; configuration differences are a diff between the two
+environment folders.
+
+## Versions
+
+Every repo uses semantic versions kept in git tags, computed by CI when a task merges into the
+integration branch. Nothing is written back into the repo.
+
+| Repo | How the bump is decided |
+|---|---|
+| `lume-api` | oasdiff: a breaking contract change is major, additions are minor, anything else is a patch |
+| `lume-api-client` | Takes `lume-api`'s version; published only on a major or minor bump |
+| `lume-backoffice`, `lume-cellar` | A patch on every merge |
+| `lume-ui` | A label on the pull request, required by CI (see below) |
+
+Images and deploys carry the version and the commit SHA.
+
+### lume-ui labels
+
+The public surface is what an app can depend on: exported components, hooks and types; props, their
+types and defaults; variants; design tokens and CSS variables; peer dependency ranges (React, Tailwind).
+
+| Label | When |
+|---|---|
+| `major` | Something an app uses stops working or changes meaning: an export, prop, variant or token is removed or renamed; a prop's type narrows or an optional prop becomes required; a default changes; a peer dependency's minimum moves up a major version |
+| `minor` | Something new or deliberately different that existing usage survives: a new component, hook, prop, variant or token; a deprecation that still works; a deliberate change in a component's look with no API change |
+| `patch` | Something now works as intended: a bug fix, an accessibility fix, a refactor with no visible change, a dependency update that leaves peer ranges alone |
+| `no-release` | Nothing published changes: tests, CI, stories, repo docs |
+
+- When in doubt, take the larger label. An unneeded major costs an upgrade pull request; a breaking
+  change shipped as minor breaks an app.
+- Deprecate first: a `minor` deprecates, the apps move off it, a `major` removes it.
+
+## Using another repo's change within a milestone
+
+A task that needs a version published earlier in the same milestone installs it itself; Renovate only
+watches `main`. Versions are public from the moment their task merges. If review later changes that
+code, the fix is the next version; nothing is withdrawn.
+
+## Urgent fixes
+
+A fix that cannot wait for the running milestone:
+
+1. The fix gets an integration branch of its own, from `main`.
+2. Staging runs `main` plus the fix only; the running milestone comes off staging.
+3. The fix is reviewed on staging, then landed and promoted.
+4. The running milestone rebases onto the new `main`, its versions are rebuilt, and staging deploys it
+   again.
+
+## Until staging exists
+
+The flow is the same. Step 3 stops at versioning and building, and step 5 writes the milestone's
+versions straight into `environments/production/`.
