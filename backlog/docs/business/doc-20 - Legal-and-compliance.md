@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-20T21:28:00Z'
+updated_date: '2026-11-20T21:46:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -24,6 +24,7 @@ terms and policies themselves get a legal review before launch.
 | Name, phone, party size | Guests on the waiting list | The text message when a table frees up | Floor | Processor |
 | Name, phone, party size, date and time, allergies, notes | Guests who book | Bookings, confirmations, reminders, cancellations | Reservations | Processor |
 | Phone, visits, average spend, allergies, consent to marketing | Guests | Guest history, campaigns, review requests | CRM | Processor |
+| Name, phone | Guests ordering takeaway | The message when the order is ready | Orders | Processor |
 
 ## Services that receive personal data
 

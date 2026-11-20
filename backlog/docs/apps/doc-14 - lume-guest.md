@@ -3,10 +3,10 @@ id: doc-14
 title: lume-guest
 type: specification
 created_date: '2026-11-20T16:50:00Z'
-updated_date: '2026-11-20T21:25:00Z'
+updated_date: '2026-11-20T21:46:00Z'
 ---
 The app restaurant guests use, for every product that faces them. It is web-only: a guest opens it from
-a QR code, a link or a kiosk, does what they came for, and needs no account.
+a QR code or a link, does what they came for, and needs no account.
 
 ## What guests can do
 
@@ -21,11 +21,11 @@ a QR code, a link or a kiosk, does what they came for, and needs no account.
 ## How it is opened
 
 A QR code with or without a table, a link (the restaurant's website, its Google Business Profile, social
-media), or a kiosk.
+media).
 
 ## Devices
 
-Phones, and kiosks: a tablet the restaurant sets up. A kiosk has no mode of its own.
+Phones.
 
 ## Language
 

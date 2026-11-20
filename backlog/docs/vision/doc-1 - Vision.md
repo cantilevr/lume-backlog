@@ -3,7 +3,7 @@ id: doc-1
 title: Vision
 type: other
 created_date: '2026-11-20T00:11:00Z'
-updated_date: '2026-11-20T00:11:00Z'
+updated_date: '2026-11-20T21:46:00Z'
 ---
 ## The problem
 
@@ -41,7 +41,7 @@ Portugal is the first market.
 
 A complete suite set up from one back office:
 
-- **Front of house:** menus on phones and kiosks, a floor manager, a POS.
+- **Front of house:** menus on phones, a floor manager, a POS.
 - **Back office:** invoicing, payments, stock, analytics, guest relationships (CRM).
 - **Integrations:** Uber Eats, Glovo, Bolt Food, TheFork, and WhatsApp for bookings.
 
