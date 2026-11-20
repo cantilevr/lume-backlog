@@ -1,0 +1,55 @@
+---
+name: docs
+description: How lume's documents are organised and written, and how a change to one is agreed. Read before writing, changing or reviewing anything in lume-backlog - a product, app, release, roadmap, vision, architecture or engineering document, a decision, the Glossary, the README or CLAUDE.md. Also read when a document looks stale or contradicts another.
+---
+
+# Writing lume's documents
+
+lume's documents live in `lume-backlog/backlog/docs/`. They are read and written only through the
+`backlog` CLI.
+
+## 1. Find where it belongs
+
+| Folder | Holds | Never holds |
+|---|---|---|
+| `vision/` | Vision, Product lines, Glossary | Plans with dates |
+| `roadmap/` | The Roadmap (order of releases) and one release document per release (its deliverables, in order, each with a status) | What a product does |
+| `products/` | One per product: what it is, who uses it, where it is used, its capabilities | When anything ships |
+| `apps/` | One per app that serves several products (Backoffice, lume-cli): what belongs to the app rather than to any product | A single product's behaviour |
+| `architecture/` | The System overview: a snapshot of the deployed system | Justifications, options considered, plans, how it got there |
+| `engineering/` | Development lifecycle, Engineering conventions, Workspace | A single repo's conventions |
+| `business/` | Pricing, market, brand, legal, once they exist | Engineering |
+
+Whatever concerns one repo only (how it is built, its folder layout, its own conventions) goes in that
+repo's docs, not here.
+
+## 2. Read before writing
+
+- The Glossary, and use its terms (product, app, module...). A new term, or a term used two ways, goes
+  into the Glossary in the same change.
+- Every document that mentions the same thing. Search for it, so a change in one is not contradicted by
+  another.
+
+## 3. Agree it with the user
+
+- The user decides; you suggest. Ask your questions first, then show the draft in chat. Create or
+  change the document only after they sign it off.
+- Recommend one option rather than listing every option, and start from the problem, in plain words.
+- A fork the user has not settled goes under "Open" as a question. It is never written as decided.
+
+## 4. Write it
+
+- In ASCII: no typographic quotes, dashes, ellipses or arrows. Product copy, words of other languages,
+  emoji and currency symbols keep their own characters.
+- Tables for anything with structure; mermaid for diagrams.
+- Describe the present. Reasons and history live in git, not in the document.
+
+## 5. Save it
+
+- `backlog doc create "<Title>" -p <folder> -t <type>`, then `backlog doc update <id> --content "..."`.
+  Never edit the markdown files directly.
+- A new document gets a row in the README's "Where to start" table.
+- Fix whatever the change made stale in other documents, the README, CLAUDE.md and the skills under
+  `lume-backlog/plugin/skills/`, in the same commit.
+- Commit as `LUME-0: <what it does>`: a subject line only, no description, no trailers. A fix to the
+  latest commit is amended into it.

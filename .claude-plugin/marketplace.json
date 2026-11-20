@@ -1,0 +1,11 @@
+{
+  "name": "cantilevr",
+  "owner": { "name": "cantilevr" },
+  "plugins": [
+    {
+      "name": "cantilevr",
+      "source": "./plugin",
+      "description": "How lume's work is organised: where its documents live, and when agents read and update them."
+    }
+  ]
+}
