@@ -3,7 +3,7 @@ id: doc-17
 title: lume-staff
 type: specification
 created_date: '2026-11-20T20:09:00Z'
-updated_date: '2026-11-20T21:28:00Z'
+updated_date: '2026-11-20T21:51:00Z'
 ---
 The app each staff member uses on their own phone, signed in as themselves. It gives them their part of
 Team, and the products their role allows.
@@ -19,6 +19,7 @@ An invite from the owner or manager, then a magic link or Google.
 | See their schedule | Team |
 | Clock in and out | Team |
 | Take orders | Orders |
+| Hear when an order is ready | Kitchen |
 | See and manage the floor | Floor |
 | See today's bookings; take bookings by phone | Reservations |
 | See a guest's history when they arrive | CRM |
