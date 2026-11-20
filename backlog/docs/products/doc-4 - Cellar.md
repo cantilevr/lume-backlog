@@ -3,9 +3,9 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-20T13:18:00Z'
+updated_date: '2026-11-20T13:21:00Z'
 ---
-A wine seller's catalogue, shared online. A seller lists their wines in the back office and shares a
+A wine seller's catalogue, shared online. A seller lists their wines in Backoffice and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
 orders. The catalogue is in Portuguese.
 
@@ -18,6 +18,13 @@ orders. The catalogue is in Portuguese.
 | People online | Browse the wines and contact the seller |
 
 Everyone gets the same link. Prices show both with and without VAT.
+
+## Where it's used
+
+| Where | What happens there |
+|---|---|
+| Cellar's module in Backoffice | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import |
+| `lume-cellar`, at `cellar.<domain>/<seller>` | Buyers browse the shared catalogue and contact the seller, on phones and desktops |
 
 ## What a wine holds
 
