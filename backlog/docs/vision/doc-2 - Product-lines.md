@@ -3,7 +3,7 @@ id: doc-2
 title: Product lines
 type: other
 created_date: '2026-11-20T00:20:00Z'
-updated_date: '2026-11-20T13:12:00Z'
+updated_date: '2026-11-20T16:50:00Z'
 ---
 lume is made of products. Each one is something a business turns on and pays for on its own, and
 products can be bundled later. A product has a module in Backoffice, an app of its own, or both (see
@@ -25,6 +25,7 @@ products. An account sees only the products it has. Automation is not a product;
 | CRM | Restaurants | Guests, their visits and preferences, loyalty, staying in touch | Reservations or Orders |
 | Delivery | Restaurants | Uber Eats, Glovo and Bolt Food: menu sync and incoming orders | Menu, Orders |
 | Analytics | Restaurants | What the owner learns from the other products | Any product |
+| Restaurant apps | Restaurants | Each restaurant's own branded app, where its customers book, sign in, collect loyalty and serve themselves. Distant; how lume gets there is open | Menu, Orders, Payments, Reservations, CRM |
 
 ## Automation in every product
 
