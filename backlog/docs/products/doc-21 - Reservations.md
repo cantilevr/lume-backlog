@@ -3,7 +3,7 @@ id: doc-21
 title: Reservations
 type: specification
 created_date: '2026-11-20T21:20:00Z'
-updated_date: '2026-11-20T23:25:00Z'
+updated_date: '2026-11-21T01:26:00Z'
 ---
 Bookings for a restaurant's tables, taken from every channel guests use and placed on the floor
 automatically.
@@ -12,7 +12,7 @@ automatically.
 
 | Who | Uses Reservations to |
 |---|---|
-| Guests | Book through TheFork, Google, WhatsApp or by phone |
+| Guests | Book through TheFork, Google, WhatsApp, Restaurant apps or by phone |
 | Room manager and staff | See today's bookings, take bookings by phone |
 | Owner or manager | Set the booking rules |
 
@@ -32,7 +32,7 @@ size, date and time, allergies (a field of its own), and notes.
 
 ## Capabilities
 
-- Bookings from TheFork, Google, WhatsApp and by phone.
+- Bookings from TheFork, Google, WhatsApp, Restaurant apps and by phone.
 - Availability worked out from the tables, the expected length of stay and the opening hours, within the
   restaurant's limits: guests arriving per 15 minutes, closed dates, and tables kept for walk-ins.
 - Tables assigned automatically: every new booking makes Floor recompute the best layout. Bookings

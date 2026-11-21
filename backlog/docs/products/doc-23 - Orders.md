@@ -3,7 +3,7 @@ id: doc-23
 title: Orders
 type: specification
 created_date: '2026-11-20T21:46:00Z'
-updated_date: '2026-11-20T21:46:00Z'
+updated_date: '2026-11-21T01:26:00Z'
 ---
 Orders taken by staff, and by guests at their table or for takeaway, sent straight to the kitchen.
 
@@ -32,7 +32,8 @@ and the guest's name and phone, and who placed it.
 
 ## Capabilities
 
-- Orders from `lume-pos`, `lume-staff`, `lume-guest` and, with Delivery, the delivery platforms.
+- Orders from `lume-pos`, `lume-staff`, `lume-guest`, Restaurant apps and, with Delivery, the delivery
+  platforms.
 - Every order sent to the kitchen at once, whoever placed it.
 - A tab per table that grows with each round. It can be moved to another table, merged with another
   table's, and split by person or by individual items.

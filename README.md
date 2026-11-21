@@ -33,6 +33,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-28 Delivery | Orders delivered through the platforms or the restaurant's own couriers |
 | doc-29 Stock | What the restaurant holds, drawn down by sales, topped up from suppliers |
 | doc-30 Analytics | What the restaurant learns from everything lume sees |
+| doc-31 Restaurant apps | Each restaurant's own branded app for its guests |
 | doc-8 Backoffice | The app customers manage their products from |
 | doc-10 lume-cli | The internal tool that invites customers and turns products on |
 | doc-14 lume-guest | The web app restaurant guests use |

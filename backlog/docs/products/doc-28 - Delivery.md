@@ -3,7 +3,7 @@ id: doc-28
 title: Delivery
 type: specification
 created_date: '2026-11-21T00:59:00Z'
-updated_date: '2026-11-21T00:59:00Z'
+updated_date: '2026-11-21T01:26:00Z'
 ---
 Orders delivered to guests, through Uber Eats, Glovo and Bolt Food, or by the restaurant's own couriers.
 
@@ -35,7 +35,7 @@ Orders delivered to guests, through Uber Eats, Glovo and Bolt Food, or by the re
 - Platform orders accepted automatically and sent straight to the kitchen; their status (preparing,
   ready for pickup) goes back to the platform.
 - Delivery paused on every platform at once, from `lume-pos`.
-- Own delivery: guests order in `lume-guest` or by WhatsApp. The address is checked against the delivery
+- Own delivery: guests order in `lume-guest`, in Restaurant apps or by WhatsApp. The address is checked against the delivery
   area, a radius from the restaurant with fees by distance, and the guest sees the fee and an estimated
   time.
 - Couriers, in `lume-staff`: their deliveries with the address, navigation there, and marking each one

@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T01:20:00Z'
+updated_date: '2026-11-21T01:26:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -28,6 +28,7 @@ terms and policies themselves get a legal review before launch.
 | Email or phone | Gift card recipients | Sending the gift card | Payments | Processor |
 | Name, phone, address | Guests ordering delivery | Delivering the order, the message when it is on its way | Delivery | Processor |
 | Name, email, phone | Suppliers' contacts | Sending orders to suppliers | Stock | Processor |
+| Phone, email, Apple or Google account | Guests with an account | Signing in, loyalty, notifications | Restaurant apps | Processor |
 | NIF, email | Guests who ask for an invoice with their NIF | The invoice | Invoicing | Processor |
 
 ## Services that receive personal data
@@ -41,6 +42,7 @@ terms and policies themselves get a legal review before launch.
 | SAFE (AMA) | Invoice hashes, and the owner's identity when they create a signing account | Portugal |
 | Stripe | Payers' details; MB WAY phone numbers | To check |
 | Uber Eats, Glovo, Bolt Food | Orders placed there, with the guest's details, which they send to lume | To check |
+| Apple, Google | Guests' sign-in; notifications sent to their phones | Global |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
 | The AI model behind import and translation | Uploaded menus and catalogues; translated text | Not chosen yet |
