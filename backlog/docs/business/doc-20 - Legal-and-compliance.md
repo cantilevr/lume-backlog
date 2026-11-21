@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T00:31:00Z'
+updated_date: '2026-11-21T00:35:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -53,6 +53,10 @@ terms and policies themselves get a legal review before launch.
 
 - lume's invoicing software certified by the tax authority (AT): the Modelo 24 declaration, then the
   AT's review, at least 30 days, longer if it runs conformity tests.
+- lume's SAFE integration approved: an email to eid@ama.pt, a protocol with the state agency (free of
+  charge, renewed yearly), a signed report showing lume follows the integration guidelines, then a demo
+  video, five signed sample invoices and lume's source code for review (or an eIDAS-accredited
+  auditor's certification instead). Credentials follow.
 - A qualified electronic signature or seal on PDF invoices sent electronically.
 
 ## Open
@@ -63,9 +67,10 @@ terms and policies themselves get a legal review before launch.
 - **How long each kind of data is kept.** Portuguese labour law requires employers to keep working-time
   records for a set period, so clock-in times cannot simply be deleted; the period needs checking.
 - **Signing PDF invoices through SAFE:** the signature must be the restaurant's, not lume's (GNS,
-  Comunicacao 01/2021). lume signs through SAFE, AMA's invoice-signing service, with the owner's
-  signing account; SAFE receives only each invoice's hash. To confirm with AMA: its price, any volume
-  limits, how long a signing account lasts, and what approving lume's integration requires. The requirement
+  Comunicacao 01/2021). lume signs through SAFE, the state's invoice-signing service, with the owner's
+  signing account; SAFE receives only each invoice's hash. Still to confirm: whether owners of
+  restaurants run as sole traders can use it, since SAFE verifies board members and managers of
+  companies and cooperatives. The requirement
   starts on 1 January 2027; the 2027 State Budget proposal may extend PDF acceptance to the end of
   2027.
 - **Allergies are health data,** a special category under GDPR. Bookings keep them in a field of their

@@ -3,7 +3,7 @@ id: doc-27
 title: Invoicing
 type: specification
 created_date: '2026-11-20T23:09:00Z'
-updated_date: '2026-11-21T00:31:00Z'
+updated_date: '2026-11-21T00:35:00Z'
 ---
 The legal invoice for every payment, issued as Portuguese law requires, and the records the restaurant
 and its accountant need.
@@ -36,4 +36,4 @@ and its accountant need.
 - Invoices issued by lume's own invoicing software, certified by the AT.
 - PDF invoices sent electronically carry a qualified signature through SAFE, the state's invoice-signing
   service: the owner creates a signing account for the restaurant with their Chave Movel Digital or
-  Citizen Card, and lume reminds them to renew it before it expires.
+  Citizen Card, and lume reminds them to renew it before it expires, at most every 45 days.
