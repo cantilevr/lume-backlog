@@ -3,7 +3,7 @@ id: doc-31
 title: Restaurant apps
 type: specification
 created_date: '2026-11-21T01:26:00Z'
-updated_date: '2026-11-21T01:26:00Z'
+updated_date: '2026-11-21T01:31:00Z'
 ---
 Each restaurant's own app, in its name and colours, where its guests do everything with it in one place:
 book, order, pay, collect loyalty and hear its news. One app per account, covering all its venues.
@@ -24,7 +24,7 @@ book, order, pay, collect loyalty and hear its news. One app per account, coveri
 
 ## Capabilities
 
-- Native apps for iPhone and Android, built with React Native.
+- Native apps for iPhone and Android.
 - Guest accounts, signed in with a phone number (a code by SMS), or with Apple or Google. An email can be
   linked afterwards. The phone number links the account to the guest's record in CRM, history included.
 - Booking (Reservations).

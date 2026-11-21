@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-20T22:07:00Z'
+updated_date: '2026-11-21T01:31:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -18,6 +18,8 @@ changes. A deployable's own internals are documented in its repo.
 
 Public apps are named for their audience: `lume-cellar` for wine buyers, `lume-guest` for restaurant
 guests, shared by every product that faces them.
+
+Restaurant apps are built with React Native, for iPhone and Android.
 
 `lume-cli`, in its own repo, is the internal command-line tool that invites customers and turns products
 on. It is built with TypeScript and oclif, runs on your machine, and calls the API's admin endpoints.
