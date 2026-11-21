@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T00:21:00Z'
+updated_date: '2026-11-21T00:31:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -36,6 +36,7 @@ terms and policies themselves get a legal review before launch.
 | Cloudflare | Traffic to the back office, DNS | Global |
 | Resend | Email addresses, email content | To check |
 | Twilio | Phone numbers, message content | To check |
+| SAFE (AMA) | Invoice hashes, and the owner's identity when they create a signing account | Portugal |
 | Stripe | Payers' details; MB WAY phone numbers | To check |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
@@ -61,10 +62,10 @@ terms and policies themselves get a legal review before launch.
   the EU.
 - **How long each kind of data is kept.** Portuguese labour law requires employers to keep working-time
   records for a set period, so clock-in times cannot simply be deleted; the period needs checking.
-- **The qualified electronic seal on PDF invoices:** it must be each restaurant's own, not lume's (GNS,
-  Comunicacao 01/2021): a qualified seal of the restaurant's company, or a qualified signature of
-  someone with powers to represent it, issued by a trust service provider and connected to lume. Which
-  provider, and its cost, are open. The requirement
+- **Signing PDF invoices through SAFE:** the signature must be the restaurant's, not lume's (GNS,
+  Comunicacao 01/2021). lume signs through SAFE, AMA's invoice-signing service, with the owner's
+  signing account; SAFE receives only each invoice's hash. To confirm with AMA: its price, any volume
+  limits, how long a signing account lasts, and what approving lume's integration requires. The requirement
   starts on 1 January 2027; the 2027 State Budget proposal may extend PDF acceptance to the end of
   2027.
 - **Allergies are health data,** a special category under GDPR. Bookings keep them in a field of their
