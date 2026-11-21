@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T00:35:00Z'
+updated_date: '2026-11-21T00:45:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -57,7 +57,11 @@ terms and policies themselves get a legal review before launch.
   charge, renewed yearly), a signed report showing lume follows the integration guidelines, then a demo
   video, five signed sample invoices and lume's source code for review (or an eIDAS-accredited
   auditor's certification instead). Credentials follow.
-- A qualified electronic signature or seal on PDF invoices sent electronically.
+- A qualified signature on PDF invoices sent electronically. It must be the restaurant's, not lume's
+  (GNS, Comunicacao 01/2021), so lume signs through SAFE, the state's free invoice-signing service, with
+  the owner's signing account; SAFE receives only each invoice's hash. SAFE covers companies and
+  cooperatives, not sole traders, so a sole trader's invoices are printed by default. The requirement
+  starts on 1 January 2027; the 2027 State Budget proposal may extend PDF acceptance to the end of 2027.
 
 ## Open
 
@@ -66,12 +70,5 @@ terms and policies themselves get a legal review before launch.
   the EU.
 - **How long each kind of data is kept.** Portuguese labour law requires employers to keep working-time
   records for a set period, so clock-in times cannot simply be deleted; the period needs checking.
-- **Signing PDF invoices through SAFE:** the signature must be the restaurant's, not lume's (GNS,
-  Comunicacao 01/2021). lume signs through SAFE, the state's invoice-signing service, with the owner's
-  signing account; SAFE receives only each invoice's hash. Still to confirm: whether owners of
-  restaurants run as sole traders can use it, since SAFE verifies board members and managers of
-  companies and cooperatives. The requirement
-  starts on 1 January 2027; the 2027 State Budget proposal may extend PDF acceptance to the end of
-  2027.
 - **Allergies are health data,** a special category under GDPR. Bookings keep them in a field of their
   own and do not delete them for now; whether to delete them after the visit is open.
