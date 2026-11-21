@@ -3,7 +3,7 @@ id: doc-14
 title: lume-guest
 type: specification
 created_date: '2026-11-20T16:50:00Z'
-updated_date: '2026-11-20T21:46:00Z'
+updated_date: '2026-11-21T00:59:00Z'
 ---
 The app restaurant guests use, for every product that faces them. It is web-only: a guest opens it from
 a QR code or a link, does what they came for, and needs no account.
@@ -17,6 +17,7 @@ a QR code or a link, does what they came for, and needs no account.
 | Order takeaway, or add their table by hand, from a QR code or link without one | Orders |
 | Pay: split the bill, tip | Payments |
 | Cancel a booking, from the link in its confirmation | Reservations |
+| Order the restaurant's own delivery | Delivery |
 
 ## How it is opened
 
