@@ -3,7 +3,7 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-11-21T00:13:00Z'
+updated_date: '2026-11-21T01:46:00Z'
 ---
 The order lume's releases ship in. Each release ships as several deliverables, listed in order in its
 own release document next to this one. The order can change later; this is the current plan.
@@ -20,3 +20,4 @@ own release document next to this one. The order can change later; this is the c
 | 8 | **Delivery** | Delivery | Platforms approve partners on their own timelines, so apply early |
 | 9 | **Stock** | Stock | |
 | 10 | **Analytics** | Analytics | Each product may add its own reports along the way |
+| 11 | **Restaurant apps** | Restaurant apps | Each restaurant's own app, needing Menu, Orders, Payments, Reservations and CRM first |
