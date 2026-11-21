@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T01:26:00Z'
+updated_date: '2026-11-21T01:44:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -62,6 +62,11 @@ terms and policies themselves get a legal review before launch.
   charge, renewed yearly), a signed report showing lume follows the integration guidelines, then a demo
   video, five signed sample invoices and lume's source code for review (or an eIDAS-accredited
   auditor's certification instead). Credentials follow.
+- Each restaurant keeps a book of pre-printed invoices from an authorised printer, for outages: the AT
+  requires invoices to be issued on them when the software cannot be reached, and recovered into it
+  afterwards (DL 28/2019, article 4(4), and the AT's FAQ on it). A restaurant that skips the paper
+  invoice and lets lume issue it once the connection returns goes against that guidance; the restaurant
+  carries that choice.
 - A qualified signature on PDF invoices sent electronically. It must be the restaurant's, not lume's
   (GNS, Comunicacao 01/2021), so lume signs through SAFE, the state's free invoice-signing service, with
   the owner's signing account; SAFE receives only each invoice's hash. SAFE covers companies and

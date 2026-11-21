@@ -40,6 +40,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-17 lume-staff | The app each staff member uses on their phone |
 | doc-19 lume-floor | The shared tablet at the entrance where the room is run |
 | doc-25 lume-kitchen | The screen at a kitchen station |
+| doc-32 lume-pos | The shared tablet at the counter for orders and payments |
 | doc-9 Glossary | The words lume uses, and what each means |
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
 | doc-6 Development lifecycle | How work goes from a task to production |
