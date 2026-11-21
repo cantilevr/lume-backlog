@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T00:59:00Z'
+updated_date: '2026-11-21T01:08:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -27,6 +27,7 @@ terms and policies themselves get a legal review before launch.
 | Name, phone | Guests ordering takeaway | The message when the order is ready | Orders | Processor |
 | Email or phone | Gift card recipients | Sending the gift card | Payments | Processor |
 | Name, phone, address | Guests ordering delivery | Delivering the order, the message when it is on its way | Delivery | Processor |
+| Name, email, phone | Suppliers' contacts | Sending orders to suppliers | Stock | Processor |
 | NIF, email | Guests who ask for an invoice with their NIF | The invoice | Invoicing | Processor |
 
 ## Services that receive personal data
