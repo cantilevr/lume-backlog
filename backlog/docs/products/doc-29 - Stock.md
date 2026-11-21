@@ -3,7 +3,7 @@ id: doc-29
 title: Stock
 type: specification
 created_date: '2026-11-21T01:08:00Z'
-updated_date: '2026-11-21T01:08:00Z'
+updated_date: '2026-11-21T01:20:00Z'
 ---
 What the restaurant holds, drawn down by what it sells and topped up from its suppliers.
 
@@ -25,7 +25,8 @@ What the restaurant holds, drawn down by what it sells and topped up from its su
 
 - **Item:** an ingredient with its unit (kg, litres, units), a product sold as it is (a bottled drink),
   or, optionally, a dish itself.
-- **Recipe:** a dish's ingredients and their quantities, for the dishes the restaurant chooses to track.
+- **Recipe:** a dish's ingredients and their quantities, and how its options change them ("extra
+  cheese" uses 30 g more), for the dishes the restaurant chooses to track.
 - **Supplier:** who the restaurant buys from, and how to reach them.
 
 ## Capabilities

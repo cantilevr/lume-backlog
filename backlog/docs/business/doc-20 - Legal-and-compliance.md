@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T01:08:00Z'
+updated_date: '2026-11-21T01:20:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -73,5 +73,7 @@ terms and policies themselves get a legal review before launch.
   the EU.
 - **How long each kind of data is kept.** Portuguese labour law requires employers to keep working-time
   records for a set period, so clock-in times cannot simply be deleted; the period needs checking.
+- **Tracking what guests do in `lume-guest`** (dishes opened, filters used) for Analytics needs their
+  consent; whether anonymous, aggregated measures need it too is open.
 - **Allergies are health data,** a special category under GDPR. Bookings keep them in a field of their
   own and do not delete them for now; whether to delete them after the visit is open.
