@@ -3,7 +3,7 @@ id: doc-27
 title: Invoicing
 type: specification
 created_date: '2026-11-20T23:09:00Z'
-updated_date: '2026-11-20T23:09:00Z'
+updated_date: '2026-11-21T00:13:00Z'
 ---
 The legal invoice for every payment, issued as Portuguese law requires, and the records the restaurant
 and its accountant need.
@@ -33,6 +33,5 @@ and its accountant need.
   otherwise by SMS, otherwise printed.
 - Every invoice reported to the AT, as the law requires.
 - The SAF-T, exported each month in Backoffice and emailed to the accountant on the first of the month.
-- Invoices issued first through a certified provider's API, then by lume's own certified
-  implementation, built and certified while Orders and Payments are in use. The provider can be swapped
-  for lume's own implementation without changing the products around it.
+- Invoices issued by lume's own invoicing software, certified by the AT.
+- PDF invoices sent electronically carry a qualified electronic signature or seal.

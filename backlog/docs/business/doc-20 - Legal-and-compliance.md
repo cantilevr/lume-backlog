@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-20T23:09:00Z'
+updated_date: '2026-11-21T00:13:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -37,7 +37,6 @@ terms and policies themselves get a legal review before launch.
 | Resend | Email addresses, email content | To check |
 | Twilio | Phone numbers, message content | To check |
 | Stripe | Payers' details; MB WAY phone numbers | To check |
-| The invoicing provider | Invoices, with guests' NIFs | Not chosen yet |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
 | The AI model behind import and translation | Uploaded menus and catalogues; translated text | Not chosen yet |
@@ -51,11 +50,9 @@ terms and policies themselves get a legal review before launch.
 
 ## Before the POS
 
-- Invoices issued through a provider certified by the tax authority (AT).
-
-## After the POS
-
-- lume's own invoicing certified by the AT, replacing the provider.
+- lume's invoicing software certified by the tax authority (AT): the Modelo 24 declaration, then the
+  AT's review, at least 30 days, longer if it runs conformity tests.
+- A qualified electronic signature or seal on PDF invoices sent electronically.
 
 ## Open
 
@@ -64,5 +61,9 @@ terms and policies themselves get a legal review before launch.
   the EU.
 - **How long each kind of data is kept.** Portuguese labour law requires employers to keep working-time
   records for a set period, so clock-in times cannot simply be deleted; the period needs checking.
+- **The qualified electronic signature or seal on PDF invoices:** whose it must be (each restaurant's,
+  or lume's on their behalf), which trust service provider issues it, and its cost. The requirement
+  starts on 1 January 2027; the 2027 State Budget proposal may extend PDF acceptance to the end of
+  2027.
 - **Allergies are health data,** a special category under GDPR. Bookings keep them in a field of their
   own and do not delete them for now; whether to delete them after the visit is open.
