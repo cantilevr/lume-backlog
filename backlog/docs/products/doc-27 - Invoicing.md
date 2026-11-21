@@ -3,7 +3,7 @@ id: doc-27
 title: Invoicing
 type: specification
 created_date: '2026-11-20T23:09:00Z'
-updated_date: '2026-11-21T00:13:00Z'
+updated_date: '2026-11-21T00:21:00Z'
 ---
 The legal invoice for every payment, issued as Portuguese law requires, and the records the restaurant
 and its accountant need.
@@ -20,7 +20,7 @@ and its accountant need.
 
 | Where | What happens there |
 |---|---|
-| Invoicing's module in Backoffice | Invoices; the SAF-T export; the accountant's email |
+| Invoicing's module in Backoffice | Invoices; the SAF-T export; the accountant's email; connecting the restaurant's qualified seal |
 | `lume-guest` | The guest gives their NIF when paying |
 | `lume-pos` | The guest's NIF at the counter; credit notes on refunds |
 
@@ -34,4 +34,5 @@ and its accountant need.
 - Every invoice reported to the AT, as the law requires.
 - The SAF-T, exported each month in Backoffice and emailed to the accountant on the first of the month.
 - Invoices issued by lume's own invoicing software, certified by the AT.
-- PDF invoices sent electronically carry a qualified electronic signature or seal.
+- PDF invoices sent electronically carry the restaurant's own qualified electronic seal, which the
+  restaurant connects in Backoffice.
