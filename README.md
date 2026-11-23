@@ -75,9 +75,9 @@ Each capability has a value, an effort and what it needs first.
 
 | Level | Value | Effort |
 |---|---|---|
-| High | Needed to use the product on its own, or to switch to it | More than a week |
-| Medium | Makes the product worth paying for | About a week |
-| Low | Makes the product better | A few days |
+| High | Needed to use the product on its own, or to switch to it | About four days |
+| Medium | Makes the product worth paying for | About two days |
+| Low | Makes the product better | About a day |
 
 The order follows from them:
 
