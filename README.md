@@ -21,6 +21,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-33 Foundation release | The Foundation release's deliverables and their status |
 | doc-12 Cellar release | The Cellar release's deliverables and their status |
 | doc-15 Menu release | The Menu release's deliverables and their status |
+| doc-34 Team release | The Team release's deliverables and their status |
 | doc-4 Cellar | The first product: what it is and does |
 | doc-13 Menu | A restaurant's menu, kept in Backoffice and read by guests |
 | doc-16 Team | Who works at the restaurant, in which role, and when |
@@ -65,7 +66,8 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 4. Releases: each release in the Roadmap has a release document under `roadmap/` listing its
    deliverables in order. A deliverable is a named group of capabilities across the products and apps
    it touches, named by their numbers in those documents, with a status: Planned, In progress, or
-   Delivered with its date.
+   Delivered with its date. Low-value capabilities are listed under Later, as deliverables whose order
+   follows what customers ask for.
 5. Milestones and tasks: each deliverable is one milestone, named after its release and deliverable
    ("Cellar: Catalogue"), something you can show. The milestone and its tasks hold the detail (exact
    scope, acceptance criteria) and are written when the deliverable is next. One milestone is

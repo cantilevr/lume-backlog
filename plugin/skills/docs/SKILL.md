@@ -13,7 +13,7 @@ lume's documents live in `lume-backlog/backlog/docs/`. They are read and written
 | Folder | Holds | Never holds |
 |---|---|---|
 | `vision/` | Vision, Product lines, Glossary | Plans with dates |
-| `roadmap/` | The Roadmap (stages and releases in order, and lead times) and one release document per release (its deliverables, in order, each with a status) | What a product does |
+| `roadmap/` | The Roadmap (stages and releases in order, and lead times) and one release document per release (its deliverables, in order, each with a status, and its Low-value ones under Later) | What a product does |
 | `products/` | One per product: what it is, who uses it, where it is used, its capabilities in order of priority | When anything ships |
 | `apps/` | One per app that serves several products (Backoffice, lume-cli): what belongs to the app rather than to any product | A single product's behaviour |
 | `architecture/` | The System overview: a snapshot of the deployed system | Justifications, options considered, plans, how it got there |
