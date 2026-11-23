@@ -65,9 +65,9 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
    it touches, named by their numbers in those documents, with a status: Planned, In progress, or
    Delivered with its date.
 5. Milestones and tasks: each deliverable is one milestone, named after its release and deliverable
-   ("Cellar: Foundation"), 1-3 weeks long; a deliverable too big for that is split into two. The
-   milestone and its tasks hold the detail (exact scope, acceptance criteria) and are written when the
-   deliverable is next. One milestone is implemented at a time.
+   ("Cellar: Foundation"), something you can show. The milestone and its tasks hold the detail (exact
+   scope, acceptance criteria) and are written when the deliverable is next. One milestone is
+   implemented at a time.
 
 ### How capabilities are ordered
 

@@ -14,11 +14,10 @@ description: How lume's work is planned into milestones and tasks, and the rules
 
 ## 2. Milestones
 
-- Each deliverable is one milestone, named after its release and deliverable ("Cellar: Foundation").
+- Each deliverable is one milestone, named after its release and deliverable ("Cellar: Foundation"),
+  something you can show.
 - Only the next deliverable gets a milestone. One milestone is implemented at a time; while it is, the
   next one is prepared.
-- A milestone is 1-3 weeks of work. A deliverable too big for that is split into two deliverables in
-  the release document, with the user, never into two milestones.
 
 ## 3. Tasks
 
