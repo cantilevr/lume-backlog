@@ -57,15 +57,38 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 2. Roadmap: the order the products ship in, kept broad.
 3. Products and apps: every product has a living document under `products/` from the start, holding the
    full picture: what it is, who uses it, where it is used (its module in Backoffice, its app) and its
-   capabilities. An app that serves several products, such as Backoffice, has its own document under
-   `apps/`. They describe what a product does, never when.
+   capabilities, in order of priority. An app that serves several products, such as Backoffice, has its
+   own document under `apps/`, with its capabilities ordered the same way. They describe what a product
+   does, never when.
 4. Releases: each release in the Roadmap has a release document under `roadmap/` listing its
    deliverables in order. A deliverable is a named group of capabilities across the products and apps
-   it touches, with a status: Planned, In progress, or Delivered with its date.
+   it touches, named by their numbers in those documents, with a status: Planned, In progress, or
+   Delivered with its date.
 5. Milestones and tasks: each deliverable is one milestone, named after its release and deliverable
    ("Cellar: Foundation"), 1-3 weeks long; a deliverable too big for that is split into two. The
    milestone and its tasks hold the detail (exact scope, acceptance criteria) and are written when the
    deliverable is next. One milestone is implemented at a time.
+
+### How capabilities are ordered
+
+Each capability has a value, an effort and what it needs first.
+
+| Level | Value | Effort |
+|---|---|---|
+| High | Needed to use the product on its own, or to switch to it | More than a week |
+| Medium | Makes the product worth paying for | About a week |
+| Low | Makes the product better | A few days |
+
+The order follows from them:
+
+1. A capability never comes before what it needs.
+2. Then by value minus effort, counting High as 3, Medium as 2 and Low as 1 on both.
+3. A capability others need takes the best score among them.
+4. On a tie, the higher value first.
+5. Anything still tied is the user's call, and the user can override any position.
+
+Effort is scored as if the capability were built on its own; work it shares with another is noted
+where it matters.
 
 A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a project (the one repo it changes),
 one to five acceptance criteria, and labels naming the product or app it is for (`cellar`, `backoffice`,

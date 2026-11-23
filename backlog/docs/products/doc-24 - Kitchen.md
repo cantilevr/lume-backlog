@@ -3,7 +3,7 @@ id: doc-24
 title: Kitchen
 type: specification
 created_date: '2026-11-20T21:51:00Z'
-updated_date: '2026-11-21T01:31:00Z'
+updated_date: '2026-11-23T16:39:00Z'
 ---
 What the kitchen makes next. Orders arrive on screens in the kitchen, split by station, and the kitchen
 marks each one as it goes.
@@ -26,14 +26,18 @@ marks each one as it goes.
 
 ## Capabilities
 
-- Stations: one by default, which gets everything. The restaurant can add stations and send each dish to
-  one.
-- Each station's screen shows its orders in arrival order: the table or "takeaway", the lines with their
-  options and notes, and the time since the order arrived.
-- Each order moves from new, to in preparation, to ready.
-- When an order is ready, the waiter hears in `lume-staff`, `lume-pos` alerts, and a takeaway
-  guest gets a message (Orders).
-- Printed tickets.
+In order of priority. How the order is set is in the README, under "How work is planned".
+
+| # | Capability | Value | Effort | Needs |
+|---|---|---|---|---|
+| 1 | A station screen in `lume-kitchen`, showing its orders in arrival order: the table or "takeaway", the lines with their options and notes, and the time since the order arrived. One station by default, which gets everything | High | Medium | Orders 1 |
+| 2 | Each order moves from new, to in preparation, to ready | High | Low | 1 |
+| 3 | Several stations, with each dish sent to one | High | Medium | 1 |
+| 4 | Printed tickets | High | Medium | Orders 1 |
+| 5 | An alert at `lume-pos` when an order is ready | Medium | Low | 2 |
+| 6 | The waiter hears in `lume-staff` when an order is ready | Medium | Low | 2, Team 1 |
+
+A takeaway guest gets a message when their order is ready (Orders 8).
 
 ## Not planned
 

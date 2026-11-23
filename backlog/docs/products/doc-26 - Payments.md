@@ -3,7 +3,7 @@ id: doc-26
 title: Payments
 type: specification
 created_date: '2026-11-20T22:07:00Z'
-updated_date: '2026-11-20T23:25:00Z'
+updated_date: '2026-11-23T16:39:00Z'
 ---
 How guests pay their bill: at the table on their phone, or at the counter. The money goes straight to
 the restaurant.
@@ -26,17 +26,23 @@ the restaurant.
 
 ## Capabilities
 
-- Payment methods: card, Apple Pay, Google Pay, MB WAY and cash. Cash is recorded at the counter.
-- Splitting: by person, or by individual items (Orders).
-- Tips: the guest chooses a percentage or an amount. A tip goes to whoever took the payment; when the
-  guest paid on their own phone, to whoever took the order; when the guest also ordered on their own
-  phone, to the restaurant. A restaurant can pool every tip instead.
-- Refunds, at `lume-pos`, with a permission.
-- Gift cards: a manager issues one at the counter, sent to the recipient by email, WhatsApp or SMS, and
-  redeemed once against a bill. Guests can also buy them themselves, in Restaurant apps.
-- Money: each restaurant's own Stripe account receives its payments. lume takes no fee; it earns only
-  from its subscription.
-- Receipts: the invoice from Invoicing is the guest's receipt.
+In order of priority. How the order is set is in the README, under "How work is planned".
+
+| # | Capability | Value | Effort | Needs |
+|---|---|---|---|---|
+| 1 | Cash at `lume-pos`, recorded on the tab | High | Low | Orders 1 |
+| 2 | Card at `lume-pos`, with a card reader or Tap to Pay, into the restaurant's own Stripe account, connected in Backoffice | High | High | Orders 1 |
+| 3 | Refunds at `lume-pos`, with a permission | High | Low | 2 |
+| 4 | MB WAY at `lume-pos`: the guest approves the payment in the MB WAY app | High | Medium | 2 |
+| 5 | Splitting the bill by person or by individual items | High | Medium | 1, Orders 4 |
+| 6 | Offline: cash taken as usual, and card payments queued by the card reader | High | Medium | 1, 2, Orders 7 |
+| 7 | Tips at `lume-pos`: the guest chooses a percentage or an amount, and the tip goes to whoever took the payment | Medium | Low | 2 |
+| 8 | Paying at the table in `lume-guest`: card, Apple Pay, Google Pay or MB WAY, with a tip, which goes to whoever took the order | Medium | High | 2, Invoicing 8 |
+| 9 | Splitting the bill on the guest's phone | Medium | Medium | 8 |
+| 10 | Gift cards: a manager issues one at the counter, sent to the recipient by email, WhatsApp or SMS, and redeemed once against a bill | Low | Medium | 2 |
+| 11 | Tip rules: when the guest also ordered on their own phone, the tip goes to the restaurant; a restaurant can pool every tip instead | Low | Medium | 7 |
+
+Each restaurant's own Stripe account receives its payments. lume takes no fee; it earns only from its subscription. The guest's receipt is the invoice from Invoicing. Guests buy gift cards themselves in Restaurant apps (Restaurant apps 11).
 
 ## Not planned
 

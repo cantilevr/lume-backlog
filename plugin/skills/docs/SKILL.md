@@ -14,7 +14,7 @@ lume's documents live in `lume-backlog/backlog/docs/`. They are read and written
 |---|---|---|
 | `vision/` | Vision, Product lines, Glossary | Plans with dates |
 | `roadmap/` | The Roadmap (order of releases) and one release document per release (its deliverables, in order, each with a status) | What a product does |
-| `products/` | One per product: what it is, who uses it, where it is used, its capabilities | When anything ships |
+| `products/` | One per product: what it is, who uses it, where it is used, its capabilities in order of priority | When anything ships |
 | `apps/` | One per app that serves several products (Backoffice, lume-cli): what belongs to the app rather than to any product | A single product's behaviour |
 | `architecture/` | The System overview: a snapshot of the deployed system | Justifications, options considered, plans, how it got there |
 | `engineering/` | Development lifecycle, Engineering conventions, Workspace | A single repo's conventions |
@@ -43,6 +43,11 @@ repo's docs, not here.
   emoji and currency symbols keep their own characters.
 - Tables for anything with structure; mermaid for diagrams.
 - Describe the present. Reasons and history live in git, not in the document.
+- A product's or app's capabilities are one table, in order of priority: number, capability, value,
+  effort (High, Medium or Low, written in full) and what it needs, by number, or as "Menu 6" for
+  another document's. How the order is set is in the README, under "How work is planned"; agree each
+  value, effort and position with the user. A capability lives in one document only; any other that
+  mentions it points to it by number.
 
 ## 5. Save it
 

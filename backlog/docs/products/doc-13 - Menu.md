@@ -3,7 +3,7 @@ id: doc-13
 title: Menu
 type: specification
 created_date: '2026-11-20T16:33:00Z'
-updated_date: '2026-11-20T21:46:00Z'
+updated_date: '2026-11-23T16:39:00Z'
 ---
 A restaurant's menu, kept in Backoffice and read by guests on their phones and on the web, in the
 languages the restaurant chooses. Every restaurant's guest menu carries lume's branding.
@@ -33,13 +33,16 @@ languages the restaurant chooses. Every restaurant's guest menu carries lume's b
 
 ## Capabilities
 
-- Dishes, sections and menus.
-- Options on dishes.
-- Schedules: a menu turns on and off by day and time, or by hand.
-- Availability: a dish is turned off for the day by hand, and automatically from Stock once the
-  restaurant has Stock.
-- Translations: into any languages the manager chooses, added at any time; typed by hand, or translated
-  automatically and reviewed.
-- Import: an agent turns a photo or PDF of a paper menu into a draft menu the manager reviews.
-- QR codes to print, with or without a table.
-- The guest menu: opened from a QR code or a link.
+In order of priority. How the order is set is in the README, under "How work is planned".
+
+| # | Capability | Value | Effort | Needs |
+|---|---|---|---|---|
+| 1 | Dishes, sections and menus, with photos, prices, allergens and dietary tags; the guest menu in `lume-guest`, opened from a QR code without a table or a link | High | Medium | Backoffice 1, Backoffice 3 |
+| 2 | Import: an agent turns a photo or PDF of a paper menu into a draft menu the manager reviews | High | Medium | 1 |
+| 3 | Translations: into any languages the manager chooses, added at any time; translated automatically and reviewed, or typed by hand | Medium | Medium | 1, Backoffice 6 |
+| 4 | Availability: a dish turned off for the day by hand | Low | Low | 1 |
+| 5 | Schedules: a menu turns on and off by day and time, or by hand | Low | Medium | 1 |
+| 6 | Options on dishes | Low | Medium | 1 |
+| 7 | QR codes with a table | Medium | Low | 1, Floor 1, Orders 1 |
+
+A dish is also turned off automatically when an ingredient runs out, once the restaurant has Stock (Stock 5).

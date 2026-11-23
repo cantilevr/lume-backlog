@@ -3,7 +3,7 @@ id: doc-2
 title: Product lines
 type: other
 created_date: '2026-11-20T00:20:00Z'
-updated_date: '2026-11-21T01:26:00Z'
+updated_date: '2026-11-23T16:44:00Z'
 ---
 lume is made of products. Each one is something a business turns on and pays for on its own, and
 products can be bundled later. A product has a module in Backoffice, an app of its own, or both (see
@@ -12,7 +12,7 @@ products. An account sees only the products it has. Automation is not a product;
 
 | Product | For | What it does | Needs |
 |---|---|---|---|
-| Team | Restaurants | Staff accounts, roles, tasks, scheduling | - |
+| Team | Restaurants | Staff accounts, roles, shifts, clocking in and out | - |
 | Menu | Restaurants | Menus, dishes, prices, photos, allergens, translations; shown on phones and the web | - |
 | Cellar | Wine sellers | The wine catalogue: wines, vintages, prices and stock shown to buyers | - |
 | Floor | Restaurants | The room: tables, turns, who sits where | - |

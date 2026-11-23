@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-20T23:25:00Z'
+updated_date: '2026-11-23T16:39:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Backoffice and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -43,10 +43,15 @@ Everyone gets the same link. Prices show both with and without VAT.
 
 ## Capabilities
 
-- The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets.
-- The shared link: browse and filter by producer, region and grape, a page per wine, contact on WhatsApp.
-- Import: an agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews.
-- Stock, typed in by the seller.
+In order of priority. How the order is set is in the README, under "How work is planned".
+
+| # | Capability | Value | Effort | Needs |
+|---|---|---|---|---|
+| 1 | The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets | High | High | Backoffice 1 |
+| 2 | The shared link: browse and filter by producer, region and grape, a page per wine, contact on WhatsApp | High | Medium | 1, Backoffice 2 |
+| 3 | Trade price list: a list for trade buyers (see Open) | Medium | Low | 1 |
+| 4 | Import: an agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews | High | Medium | 1 |
+| 5 | Stock, typed in by the seller | Low | Low | 1 |
 
 ## Not planned
 

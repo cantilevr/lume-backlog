@@ -3,7 +3,7 @@ id: doc-16
 title: Team
 type: specification
 created_date: '2026-11-20T20:05:00Z'
-updated_date: '2026-11-20T23:25:00Z'
+updated_date: '2026-11-23T16:39:00Z'
 ---
 The restaurant's team: who works there, in which role, and when. The owner or manager runs it in
 Backoffice; staff see their part in `lume-staff`.
@@ -25,15 +25,20 @@ Backoffice; staff see their part in `lume-staff`.
 
 ## Capabilities
 
-- Team members, invited by the owner or manager.
-- Roles, which decide what each person can do in each product. Accounts start with default roles, which
-  customers can change, and they can create their own.
-- Shifts: who works when.
-- Schedule: staff see their own shifts in `lume-staff`.
-- Clocking in and out in `lume-staff`; signing in to the POS app with a PIN clocks a staff member in,
-  and signing out clocks them out.
-- Venues: once an account has several, a team member belongs to the account and is assigned to one or
-  more venues, with a role in each.
+In order of priority. How the order is set is in the README, under "How work is planned".
+
+| # | Capability | Value | Effort | Needs |
+|---|---|---|---|---|
+| 1 | Team members, invited by the owner or manager, who sign in to `lume-staff` | High | Medium | Backoffice 1 |
+| 2 | Default roles, which decide what each person can do in each product. Accounts start with them | High | Medium | 1 |
+| 3 | A personal PIN for each team member, for the shared devices | High | Low | 1 |
+| 4 | Shifts: who works when | High | Medium | 1 |
+| 5 | Schedule: staff see their own shifts in `lume-staff` | Medium | Low | 4 |
+| 6 | Clocking in and out in `lume-staff` | Medium | Medium | 1 |
+| 7 | Custom roles: customers change the default roles and create their own | Low | Medium | 2 |
+| 8 | Clocking in and out by signing in to and out of `lume-pos` with a PIN | Medium | Low | 3, Orders 1 |
+
+Venues, with each team member assigned to one or more of them, are Backoffice's (Backoffice 11).
 
 ## Not planned
 

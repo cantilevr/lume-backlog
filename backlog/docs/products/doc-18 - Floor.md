@@ -3,7 +3,7 @@ id: doc-18
 title: Floor
 type: specification
 created_date: '2026-11-20T20:29:00Z'
-updated_date: '2026-11-20T21:28:00Z'
+updated_date: '2026-11-23T16:39:00Z'
 ---
 The restaurant's room: its tables, where they are, and what is happening at each one. The manager draws
 the room in Backoffice, and the room manager runs it live at the entrance.
@@ -44,14 +44,17 @@ the room in Backoffice, and the room manager runs it live at the entrance.
 
 ## Capabilities
 
-- Rooms and tables drawn on a floor plan, with tables joined for bigger groups.
-- Every table's state, live.
-- Seating guests, from a booking or as walk-ins.
-- Bookings placed on tables automatically: every new booking recomputes the best layout. Bookings
-  already seated, or arriving within a set time (15 minutes by default), are not moved.
-- A suggested table for guests arriving, from their party size, the tables free and the bookings coming.
-- A waiting list for walk-ins when the restaurant is full, with an estimated wait for each party, and a
-  text message sent automatically when their table is free. Joining it asks the guest's consent to
-  marketing, for CRM.
-- An expected length of stay, set by the restaurant, used to estimate when tables free up. A table can
-  be used more than once in a service, and bookings are not tied to fixed times.
+In order of priority. How the order is set is in the README, under "How work is planned".
+
+| # | Capability | Value | Effort | Needs |
+|---|---|---|---|---|
+| 1 | Rooms and tables drawn on a floor plan, in Backoffice | High | Medium | Backoffice 1 |
+| 2 | Every table's state, live in `lume-floor`, set by hand (free, seated, cleaning); seating walk-ins | High | High | 1, Team 2, Team 3 |
+| 3 | A waiting list for walk-ins when the restaurant is full, with a text message sent automatically when their table is free | High | Medium | 2 |
+| 4 | An expected length of stay, set by the restaurant, used to estimate when tables free up, and an estimated wait for each party on the waiting list. A table can be used more than once in a service, and bookings are not tied to fixed times | Medium | Low | 3 |
+| 5 | Tables joined for bigger groups | Medium | Medium | 2 |
+| 6 | A suggested table for arriving guests, from their party size and the tables free | Medium | Low | 2 |
+| 7 | The floor in `lume-staff`, on a phone | Low | Medium | 2, Team 1 |
+| 8 | The Ordered and Paying states, set automatically | Medium | Low | 2, Orders 1, Payments 1 |
+
+Bookings on the floor are Reservations': the Reserved state and seating from a booking (Reservations 1), bookings placed on tables and the suggested table taking bookings into account (Reservations 5, 10). The consent to marketing asked when a guest joins the waiting list is CRM's (CRM 2).

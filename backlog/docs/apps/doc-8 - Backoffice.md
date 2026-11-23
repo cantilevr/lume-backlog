@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-20T23:25:00Z'
+updated_date: '2026-11-23T16:39:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -33,18 +33,25 @@ Portuguese and English.
 
 ## Capabilities
 
-- Sign in with a magic link or with Google.
-- Account details: name, logo, WhatsApp contact.
-- The modules of the products the account has, and links to the apps its team uses.
-- Team: the customer creates the team's accounts.
-- Settings: address, tax number, opening hours, currency, languages.
-- Several venues per account.
-- Products turned on by the account itself, with lume's subscription and billing, and lume's own
-  certified invoices to its customers.
-- Onboarding for a new account.
-- Notifications.
-- A history of changes, with undo.
-- Search across products.
+In order of priority. How the order is set is in the README, under "How work is planned".
+
+| # | Capability | Value | Effort | Needs |
+|---|---|---|---|---|
+| 1 | Sign in with a magic link, into the console: the modules of the products the account has, and links to the apps its team uses | High | Medium | - |
+| 2 | Account details: name, logo, WhatsApp contact | High | Low | 1 |
+| 3 | Settings: address, opening hours, currency (euros only) | High | Low | 1 |
+| 4 | Settings: the tax number | High | Low | 1 |
+| 5 | lume's subscription and billing. Until Invoicing is certified, lume's own invoices to its customers come from an outside certified invoicing tool; then from Invoicing | High | Medium | 1 |
+| 6 | Settings: languages | Medium | Low | 1 |
+| 7 | Sign in with Google | Medium | Low | 1 |
+| 8 | Notifications | Medium | Medium | 1 |
+| 9 | Onboarding for a new account | Medium | Medium | 1 |
+| 10 | Products turned on by the account itself | Medium | Medium | 5 |
+| 11 | Several venues per account. A team member belongs to the account and is assigned to one or more venues, with a role in each | Medium | High | 1, Team 1 |
+| 12 | Search across products | Low | Medium | 1 |
+| 13 | A history of changes, with undo | Low | High | 1 |
+
+The team's accounts are Team's (Team 1).
 
 ## Outside Backoffice
 
