@@ -15,9 +15,9 @@ description: How a lume task is implemented in a code repo, from reading it to i
 ## 2. Branch
 
 - Branch from the milestone's integration branch, named after the milestone in lower case with its
-  release and deliverable separated by a slash ("Cellar: Foundation" is `cellar/foundation`). If it does
+  release and deliverable separated by a slash ("Cellar: Catalogue" is `cellar/catalogue`). If it does
   not exist in this repo yet, create it from `main` and push it.
-- Name the task branch `lume-<n>/<what-it-does>` (`lume-12/invite-sellers`).
+- Name the task branch `lume-<n>/<what-it-does>` (`lume-12/add-wines`).
 
 ## 3. Build
 

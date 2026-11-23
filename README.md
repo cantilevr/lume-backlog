@@ -17,7 +17,8 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 |---|---|
 | doc-1 Vision | What lume is, who it is for, where it goes |
 | doc-2 Product lines | The products lume is made of and what each needs |
-| doc-3 Roadmap | The order the releases ship in |
+| doc-3 Roadmap | The stages and releases lume ships in, in order, and their lead times |
+| doc-33 Foundation release | The Foundation release's deliverables and their status |
 | doc-12 Cellar release | The Cellar release's deliverables and their status |
 | doc-15 Menu release | The Menu release's deliverables and their status |
 | doc-4 Cellar | The first product: what it is and does |
@@ -54,7 +55,8 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 ## How work is planned
 
 1. Vision: rarely changes, commits to nothing.
-2. Roadmap: the order the products ship in, kept broad.
+2. Roadmap: the stages lume is built in, each a set of releases after which lume can sell something
+   new, and the lead times to start early; kept broad.
 3. Products and apps: every product has a living document under `products/` from the start, holding the
    full picture: what it is, who uses it, where it is used (its module in Backoffice, its app) and its
    capabilities, in order of priority. An app that serves several products, such as Backoffice, has its
@@ -65,7 +67,7 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
    it touches, named by their numbers in those documents, with a status: Planned, In progress, or
    Delivered with its date.
 5. Milestones and tasks: each deliverable is one milestone, named after its release and deliverable
-   ("Cellar: Foundation"), something you can show. The milestone and its tasks hold the detail (exact
+   ("Cellar: Catalogue"), something you can show. The milestone and its tasks hold the detail (exact
    scope, acceptance criteria) and are written when the deliverable is next. One milestone is
    implemented at a time.
 

@@ -31,7 +31,7 @@ deployable's repo instead. README.md describes the layout.
 
 - Every product has a full-picture document from the start; release documents under `roadmap/` hold
   the deliverables. Milestones and tasks exist only for the deliverable that is next.
-- Each deliverable is one milestone, named after its release and deliverable ("Cellar: Foundation"),
+- Each deliverable is one milestone, named after its release and deliverable ("Cellar: Catalogue"),
   something you can show.
 - How tasks and milestones are planned, and the rules a task must meet, are in the `cantilevr:planning`
   skill; `scripts/check-tasks.sh` enforces them.

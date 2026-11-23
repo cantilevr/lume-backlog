@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-20T15:01:00Z'
+updated_date: '2026-11-23T23:19:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -17,7 +17,7 @@ ready.
 
 ```mermaid
 flowchart LR
-  task[Task branch<br/>lume-12/invite-sellers] -->|squash| int[Integration branch<br/>cellar/foundation]
+  task[Task branch<br/>lume-12/add-wines] -->|squash| int[Integration branch<br/>cellar/catalogue]
   int -->|version, build| staging[Staging]
   staging -->|land milestone| main[main in every repo]
   main -->|promote| prod[Production]
@@ -26,7 +26,7 @@ flowchart LR
 1. **Plan.** The milestone and its tasks are in `lume-backlog`. A task that needs another repo's change
    depends on that task (LUME-13 depends on LUME-12).
 2. **Implement.** Every repo the milestone touches gets an integration branch from `main`, named after
-   the milestone (`cellar/foundation`). Each task is a branch from it (`lume-12/invite-sellers`) and a
+   the milestone (`cellar/catalogue`). Each task is a branch from it (`lume-12/add-wines`) and a
    pull request back into it. CI must pass, and the pull request is squashed: one commit per task.
 3. **Version.** Each task merge versions and builds the repo it changed (see Versions). Packages are
    published. A deployable's version is committed to `environments/staging/` in `lume-infra`, and Argo

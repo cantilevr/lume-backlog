@@ -3,21 +3,57 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-11-21T01:46:00Z'
+updated_date: '2026-11-23T23:18:00Z'
 ---
-The order lume's releases ship in. Each release ships as several deliverables, listed in order in its
-own release document next to this one. The order can change later; this is the current plan.
+The order lume is built in. The work is grouped into stages: after each one, lume can sell something it
+could not before. A stage holds one or more releases, each with its own release document next to this
+one, listing its deliverables in order. The order can change later; this is the current plan.
 
-| # | Release | Products | Notes |
+## Stages
+
+A stage brings the High and Medium capabilities of its products. Low ones wait until customers ask for
+them, in the order they ask; Menu 4, 5 and 6 are the exception, in stage 2.
+
+| # | Stage | Releases | Brings |
 |---|---|---|---|
-| 1 | **Cellar** | Cellar, with the first versions of Backoffice and `lume-cli` | No fixed date; out before Menu |
-| 2 | **Menu** | Menu | Out by **1 March 2027** |
-| 3 | **Team** | Team | Staff need accounts before they use Floor |
-| 4 | **Floor** | Floor | |
-| 5 | **Reservations** | Reservations | |
-| 6 | **CRM** | CRM | Reservations give it its first guests |
-| 7 | **POS** | Orders, Kitchen, Payments, Invoicing | They replace a POS only together, so they ship as one release, the largest on the roadmap. Invoicing is lume's own, certified by the AT; the AT's review, at least 30 days, has to finish before the release ships. |
-| 8 | **Delivery** | Delivery | Platforms approve partners on their own timelines, so apply early |
-| 9 | **Stock** | Stock | |
-| 10 | **Analytics** | Analytics | Each product may add its own reports along the way |
-| 11 | **Restaurant apps** | Restaurant apps | Each restaurant's own app, needing Menu, Orders, Payments, Reservations and CRM first |
+| 0 | **Foundation** | Foundation | Infrastructure. Backoffice 1, 2. `lume-cli` 1, 2, 3 |
+| 1 | **Cellar** | Cellar | Cellar 1, 2, 4. Backoffice 5 |
+| 2 | **Menu** | Menu | Menu 1 to 6. Backoffice 3, 6, 9 |
+| 3 | **Run the room** | Team, Floor, Reservations, CRM | Team 1 to 6. Floor 1 to 6. Reservations 1 to 7, 10, 11. CRM 1 to 6, 8, 9. Backoffice 4, 7, 8, 10, 11 |
+| 4 | **POS** | POS | Invoicing 1 to 3 first, then Orders 1 to 10, Kitchen 1 to 6, Payments 1 to 9, Invoicing 4 to 9. Team 8, Floor 8, CRM 7 |
+| 5 | **Growth** | Delivery, Stock, Analytics, Restaurant apps | Their High and Medium capabilities |
+
+A capability waiting on an outside approval that has not come when its turn does moves to the end of
+its stage, and the stage ships without it if it is still waiting.
+
+## Releases
+
+Within a stage, releases ship in this order.
+
+| # | Release | Stage | Notes |
+|---|---|---|---|
+| 0 | **Foundation** | 0 | |
+| 1 | **Cellar** | 1 | |
+| 2 | **Menu** | 2 | Out by **1 March 2027** |
+| 3 | **Team** | 3 | Staff need accounts before they use Floor |
+| 4 | **Floor** | 3 | |
+| 5 | **Reservations** | 3 | |
+| 6 | **CRM** | 3 | Reservations give it its first guests |
+| 7 | **POS** | 4 | Orders, Kitchen, Payments and Invoicing replace a POS only together, so they ship as one release, the largest on the roadmap. Invoicing is lume's own, certified by the AT, and is built first so the AT's review runs while the rest is built |
+| 8 | **Delivery** | 5 | |
+| 9 | **Stock** | 5 | |
+| 10 | **Analytics** | 5 | Each product may add its own reports along the way |
+| 11 | **Restaurant apps** | 5 | Each restaurant's own app, needing Menu, Orders, Payments, Reservations and CRM first |
+
+## Lead times
+
+What outside parties take their own time over, and when to start it.
+
+| Start | What | Needed by |
+|---|---|---|
+| Now | Apply to TheFork, Meta (WhatsApp Business) and Google (Reserve with Google) | Reservations 4, 7, 11 |
+| Now | What doc-20 Legal and compliance requires before selling | The first sale, in stage 1 |
+| During stage 2 | lume's Apple and Google developer accounts, as a company, with a D-U-N-S number | The first staff app, in stage 3 |
+| During stage 3 | Stripe Terminal, a card reader, Apple's Tap to Pay permission | Payments 2 |
+| Start of stage 4 | Invoicing submitted to the AT, a review of at least 30 days | The POS release |
+| During stage 4 | Apply to Uber Eats, Glovo and Bolt Food | Delivery 1, 4, 9 |
