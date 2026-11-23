@@ -3,7 +3,7 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-11-23T23:18:00Z'
+updated_date: '2026-11-23T23:41:00Z'
 ---
 The order lume is built in. The work is grouped into stages: after each one, lume can sell something it
 could not before. A stage holds one or more releases, each with its own release document next to this
@@ -17,9 +17,9 @@ them, in the order they ask; Menu 4, 5 and 6 are the exception, in stage 2.
 | # | Stage | Releases | Brings |
 |---|---|---|---|
 | 0 | **Foundation** | Foundation | Infrastructure. Backoffice 1, 2. `lume-cli` 1, 2, 3 |
-| 1 | **Cellar** | Cellar | Cellar 1, 2, 4. Backoffice 5 |
+| 1 | **Cellar** | Cellar | Cellar 1, 2, 4. Backoffice 4, 5 |
 | 2 | **Menu** | Menu | Menu 1 to 6. Backoffice 3, 6, 9 |
-| 3 | **Run the room** | Team, Floor, Reservations, CRM | Team 1 to 6. Floor 1 to 6. Reservations 1 to 7, 10, 11. CRM 1 to 6, 8, 9. Backoffice 4, 7, 8, 10, 11 |
+| 3 | **Run the room** | Team, Floor, Reservations, CRM | Team 1 to 6. Floor 1 to 6. Reservations 1 to 7, 10, 11. CRM 1 to 6, 8, 9. Backoffice 7, 8, 10, 11 |
 | 4 | **POS** | POS | Invoicing 1 to 3 first, then Orders 1 to 10, Kitchen 1 to 6, Payments 1 to 9, Invoicing 4 to 9. Team 8, Floor 8, CRM 7 |
 | 5 | **Growth** | Delivery, Stock, Analytics, Restaurant apps | Their High and Medium capabilities |
 
