@@ -3,7 +3,7 @@ id: doc-36
 title: Reservations release
 type: specification
 created_date: '2026-11-23T23:43:00Z'
-updated_date: '2026-11-23T23:43:00Z'
+updated_date: '2026-11-23T23:58:00Z'
 ---
 The deliverables of the Reservations release, in order. Each deliverable is one milestone, named after
 it ("Reservations: Availability"). The numbers are capabilities in the product and app docs named before
@@ -25,6 +25,8 @@ them.
 TheFork, WhatsApp and Google need TheFork, Meta and Google to approve lume first. A deliverable whose
 approval has not come when its turn does moves to the end of its stage, as the Roadmap says.
 
+Reservations 9, no-shows recorded, ships with the Analytics release, which needs it.
+
 ## Later
 
 Low-value deliverables, in the order customers ask for them.
@@ -32,5 +34,4 @@ Low-value deliverables, in the order customers ask for them.
 | Deliverable | Brings |
 |---|---|
 | Reminders | **Reservations:** 8 reminders by SMS |
-| No-shows | **Reservations:** 9 no-shows recorded |
 | Bookings on a phone | **Reservations:** 12 today's bookings, and bookings taken by phone, in `lume-staff` |
