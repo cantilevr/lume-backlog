@@ -27,6 +27,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-37 CRM release | The CRM release's deliverables and their status |
 | doc-38 POS release | The POS release's deliverables and their status |
 | doc-39 Delivery release | The Delivery release's deliverables and their status |
+| doc-40 Stock release | The Stock release's deliverables and their status |
 | doc-4 Cellar | The first product: what it is and does |
 | doc-13 Menu | A restaurant's menu, kept in Backoffice and read by guests |
 | doc-16 Team | Who works at the restaurant, in which role, and when |
