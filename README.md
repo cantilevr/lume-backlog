@@ -121,7 +121,7 @@ commit. It needs `backlog` and `jq`.
 
 ## Code repos
 
-None created yet.
+Created so far, local only with no remote: `lume-api`.
 
 | Repo | Holds |
 |---|---|
