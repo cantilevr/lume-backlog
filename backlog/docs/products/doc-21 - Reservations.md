@@ -3,7 +3,7 @@ id: doc-21
 title: Reservations
 type: specification
 created_date: '2026-11-20T21:20:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 Bookings for a restaurant's tables, taken from every channel guests use and placed on the floor
 automatically.
@@ -45,11 +45,12 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 7 | Booking by WhatsApp: an agent holds the conversation with the guest and books automatically; the confirmation and reminders go by WhatsApp | High | High | 3, 6 |
 | 8 | Reminders by SMS | Low | Low | 3 |
 | 9 | No-shows recorded | Low | Low | 1 |
-| 10 | Every new booking makes Floor recompute the best layout. Bookings already seated, or arriving within a set time (15 minutes by default, changed in the booking rules), are not moved | Medium | High | 5 |
-| 11 | Bookings from Google | Medium | High | 2 |
-| 12 | Today's bookings, and bookings taken by phone, in `lume-staff` | Low | Medium | 1, Team 1 |
+| 10 | Undo: the last change to a booking undone, in `lume-floor` | Low | Low | 1 |
+| 11 | Every new booking makes Floor recompute the best layout. Bookings already seated, or arriving within a set time (15 minutes by default, changed in the booking rules), are not moved | Medium | High | 5 |
+| 12 | Bookings from Google | Medium | High | 2 |
+| 13 | Today's bookings, and bookings taken by phone, in `lume-staff` | Low | Medium | 1, Team 1 |
 
-Items 4, 7 and 11 need TheFork, Meta and Google to approve lume first. Bookings from Restaurant apps are Restaurant apps' (Restaurant apps 3). The consent to marketing asked when a guest books is CRM's (CRM 2).
+Items 4, 7 and 12 need TheFork, Meta and Google to approve lume first. Bookings from Restaurant apps are Restaurant apps' (Restaurant apps 3). The consent to marketing asked when a guest books is CRM's (CRM 2).
 
 ## Not planned
 

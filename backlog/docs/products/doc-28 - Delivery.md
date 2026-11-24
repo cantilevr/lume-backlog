@@ -3,7 +3,7 @@ id: doc-28
 title: Delivery
 type: specification
 created_date: '2026-11-21T00:59:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 Orders delivered to guests, through Uber Eats, Glovo and Bolt Food, or by the restaurant's own couriers.
 
@@ -41,7 +41,8 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 6 | Own delivery: guests order in `lume-guest`. The address is checked against the delivery area, a radius from the restaurant with fees by distance, and the guest sees the fee and an estimated time and pays online | Medium | High | Payments 8 |
 | 7 | Couriers, in `lume-staff`: their deliveries with the address, navigation there, and marking each one delivered. The guest gets a message when it is on its way | Medium | Medium | 6, Team 1 |
 | 8 | Own delivery paid in cash to the courier | Low | Low | 7 |
-| 9 | Bolt Food, connected the same way | Medium | High | 1 |
-| 10 | Own delivery ordered by WhatsApp, through an agent | Medium | High | 6, Reservations 7 |
+| 9 | Undo: the last pause, or the last delivery marked, undone, in `lume-pos` and `lume-staff` | Low | Low | 3 |
+| 10 | Bolt Food, connected the same way | Medium | High | 1 |
+| 11 | Own delivery ordered by WhatsApp, through an agent | Medium | High | 6, Reservations 7 |
 
-Items 1, 4 and 9 each need the platform to approve lume as a partner first. Own delivery in Restaurant apps is Restaurant apps' (Restaurant apps 9).
+Items 1, 4 and 10 each need the platform to approve lume as a partner first. Own delivery in Restaurant apps is Restaurant apps' (Restaurant apps 9).

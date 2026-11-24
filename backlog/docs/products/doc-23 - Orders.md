@@ -3,7 +3,7 @@ id: doc-23
 title: Orders
 type: specification
 created_date: '2026-11-20T21:46:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 Orders taken by staff, and by guests at their table or for takeaway, sent straight to the kitchen.
 
@@ -44,10 +44,11 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 6 | Past orders, in Backoffice | Medium | Low | 1 |
 | 7 | Offline: orders taken as usual at `lume-pos` while the internet is down, printed for the kitchen on a printer on the restaurant's local network | High | High | 1 |
 | 8 | Takeaway: the guest orders in `lume-guest`, gives their name and phone, chooses a pickup time, and gets a message when the order is ready | Medium | Medium | 1, Kitchen 2 |
-| 9 | Guests ordering at their table in `lume-guest`, from a QR code with a table | Medium | High | 1, Menu 7 |
-| 10 | Orders taken in `lume-staff`, on waiters' phones | Medium | High | 1, Team 1 |
+| 9 | Undo: the last change to a tab undone, in `lume-pos`; once sent to the kitchen, only with the permission in 3 | Low | Low | 1 |
+| 10 | Guests ordering at their table in `lume-guest`, from a QR code with a table | Medium | High | 1, Menu 7 |
+| 11 | Orders taken in `lume-staff`, on waiters' phones | Medium | High | 1, Team 1 |
 
-Orders also come in from Restaurant apps (Restaurant apps 7) and the delivery platforms (Delivery 1, 4, 9). Takeaway guests join the guest records through CRM (CRM 7).
+Orders also come in from Restaurant apps (Restaurant apps 7) and the delivery platforms (Delivery 1, 4, 10). Takeaway guests join the guest records through CRM (CRM 7).
 
 ## Not planned
 

@@ -3,7 +3,7 @@ id: doc-24
 title: Kitchen
 type: specification
 created_date: '2026-11-20T21:51:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 What the kitchen makes next. Orders arrive on screens in the kitchen, split by station, and the kitchen
 marks each one as it goes.
@@ -36,6 +36,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 4 | Printed tickets | High | Medium | Orders 1 |
 | 5 | An alert at `lume-pos` when an order is ready | Medium | Low | 2 |
 | 6 | The waiter hears in `lume-staff` when an order is ready | Medium | Low | 2, Team 1 |
+| 7 | Undo: an order's last move undone, in `lume-kitchen` | Low | Low | 2 |
 
 A takeaway guest gets a message when their order is ready (Orders 8).
 

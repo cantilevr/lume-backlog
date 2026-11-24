@@ -3,7 +3,7 @@ id: doc-34
 title: Team release
 type: specification
 created_date: '2026-11-23T23:38:00Z'
-updated_date: '2026-11-23T23:38:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 The deliverables of the Team release, in order. Each deliverable is one milestone, named after it
 ("Team: Roles"). The numbers are capabilities in the product and app docs named before them.
@@ -24,4 +24,4 @@ Low-value deliverables, in the order customers ask for them.
 
 | Deliverable | Brings |
 |---|---|
-| Custom roles | **Team:** 7 customers change the default roles and create their own |
+| Custom roles | **Team:** 8 customers change the default roles and create their own |

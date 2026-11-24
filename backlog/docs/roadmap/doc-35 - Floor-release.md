@@ -3,7 +3,7 @@ id: doc-35
 title: Floor release
 type: specification
 created_date: '2026-11-23T23:41:00Z'
-updated_date: '2026-11-23T23:41:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 The deliverables of the Floor release, in order. Each deliverable is one milestone, named after it
 ("Floor: Waiting list"). The numbers are capabilities in the product and app docs named before them.
@@ -23,4 +23,4 @@ Low-value deliverables, in the order customers ask for them.
 
 | Deliverable | Brings |
 |---|---|
-| The floor on a phone | **Floor:** 7 the floor in `lume-staff` |
+| The floor on a phone | **Floor:** 8 the floor in `lume-staff` |

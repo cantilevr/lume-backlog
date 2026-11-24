@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -51,7 +51,8 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 12 | Search across products | Low | Medium | 1 |
 | 13 | A history of changes, with undo | Low | High | 1 |
 
-The team's accounts are Team's (Team 1).
+The team's accounts are Team's (Team 1). Undo in the apps is each product's (Team 7, Floor 7,
+Reservations 10, Orders 9, Kitchen 7, Delivery 9, Stock 10); the history is Backoffice's alone.
 
 ## Outside Backoffice
 

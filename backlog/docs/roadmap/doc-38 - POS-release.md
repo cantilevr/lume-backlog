@@ -3,7 +3,7 @@ id: doc-38
 title: POS release
 type: specification
 created_date: '2026-11-23T23:52:00Z'
-updated_date: '2026-11-23T23:52:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 The deliverables of the POS release, in order. Each deliverable is one milestone, named after it
 ("POS: Kitchen screen"). The numbers are capabilities in the product and app docs named before them.
@@ -32,16 +32,16 @@ runs while the rest is built; it is submitted once the SAF-T works.
 | 17 | Ready alert at the counter | **Kitchen:** 5 an alert at `lume-pos` when an order is ready | Planned |
 | 18 | Tips | **Payments:** 7 tips at `lume-pos` | Planned |
 | 19 | SAF-T to the accountant | **Invoicing:** 6 the SAF-T emailed to the accountant each month | Planned |
-| 20 | Clocking at the counter | **Team:** 8 clocking in and out by signing in to and out of `lume-pos` | Planned |
-| 21 | Ordered and Paying states | **Floor:** 8 the Ordered and Paying states, set automatically | Planned |
+| 20 | Clocking at the counter | **Team:** 9 clocking in and out by signing in to and out of `lume-pos` | Planned |
+| 21 | Ordered and Paying states | **Floor:** 9 the Ordered and Paying states, set automatically | Planned |
 | 22 | Ready alert on a phone | **Kitchen:** 6 the waiter hears in `lume-staff` when an order is ready. **Infrastructure:** push notifications to `lume-staff` | Planned |
 | 23 | Takeaway | **Orders:** 8 takeaway ordered in `lume-guest` | Planned |
 | 24 | Guests from orders | **CRM:** 7 guest records from orders: the average spend, and takeaway guests | Planned |
 | 25 | Invoice by link | **Invoicing:** 7 SAFE signing, 8 the invoice sent to the guest as a link | Planned |
-| 26 | Ordering at the table | **Menu:** 7 QR codes with a table. **Orders:** 9 guests ordering at their table in `lume-guest` | Planned |
+| 26 | Ordering at the table | **Menu:** 7 QR codes with a table. **Orders:** 10 guests ordering at their table in `lume-guest` | Planned |
 | 27 | Paying at the table | **Payments:** 8 paying at the table in `lume-guest`. **Invoicing:** 9 the guest's NIF in `lume-guest` | Planned |
 | 28 | Split on the phone | **Payments:** 9 splitting the bill on the guest's phone | Planned |
-| 29 | Orders on a phone | **Orders:** 10 orders taken in `lume-staff` | Planned |
+| 29 | Orders on a phone | **Orders:** 11 orders taken in `lume-staff` | Planned |
 
 ## Later
 

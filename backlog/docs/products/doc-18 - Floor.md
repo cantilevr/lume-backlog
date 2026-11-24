@@ -3,7 +3,7 @@ id: doc-18
 title: Floor
 type: specification
 created_date: '2026-11-20T20:29:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 The restaurant's room: its tables, where they are, and what is happening at each one. The manager draws
 the room in Backoffice, and the room manager runs it live at the entrance.
@@ -54,7 +54,8 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 4 | An expected length of stay, set by the restaurant, used to estimate when tables free up, and an estimated wait for each party on the waiting list. A table can be used more than once in a service, and bookings are not tied to fixed times | Medium | Low | 3 |
 | 5 | Tables joined for bigger groups | Medium | Medium | 2 |
 | 6 | A suggested table for arriving guests, from their party size and the tables free | Medium | Low | 2 |
-| 7 | The floor in `lume-staff`, on a phone | Low | Medium | 2, Team 1 |
-| 8 | The Ordered and Paying states, set automatically | Medium | Low | 2, Orders 1, Payments 1 |
+| 7 | Undo: the last change to a table undone, in `lume-floor` | Low | Low | 2 |
+| 8 | The floor in `lume-staff`, on a phone | Low | Medium | 2, Team 1 |
+| 9 | The Ordered and Paying states, set automatically | Medium | Low | 2, Orders 1, Payments 1 |
 
-Bookings on the floor are Reservations': the Reserved state and seating from a booking (Reservations 1), bookings placed on tables and the suggested table taking bookings into account (Reservations 5, 10). The consent to marketing asked when a guest joins the waiting list is CRM's (CRM 2).
+Bookings on the floor are Reservations': the Reserved state and seating from a booking (Reservations 1), bookings placed on tables and the suggested table taking bookings into account (Reservations 5, 11). The consent to marketing asked when a guest joins the waiting list is CRM's (CRM 2).

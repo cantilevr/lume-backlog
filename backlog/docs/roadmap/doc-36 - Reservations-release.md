@@ -3,7 +3,7 @@ id: doc-36
 title: Reservations release
 type: specification
 created_date: '2026-11-23T23:43:00Z'
-updated_date: '2026-11-23T23:58:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 The deliverables of the Reservations release, in order. Each deliverable is one milestone, named after
 it ("Reservations: Availability"). The numbers are capabilities in the product and app docs named before
@@ -19,8 +19,8 @@ them.
 | 6 | Assigned table | **Reservations:** 5 a table assigned automatically when a booking is made | Planned |
 | 7 | Booking limits | **Reservations:** 6 guests arriving per 15 minutes, closed dates, tables kept for walk-ins | Planned |
 | 8 | WhatsApp | **Reservations:** 7 booking by WhatsApp, with an agent that books automatically | Planned |
-| 9 | Layout recompute | **Reservations:** 10 every new booking makes Floor recompute the best layout | Planned |
-| 10 | Google | **Reservations:** 11 bookings from Google | Planned |
+| 9 | Layout recompute | **Reservations:** 11 every new booking makes Floor recompute the best layout | Planned |
+| 10 | Google | **Reservations:** 12 bookings from Google | Planned |
 
 TheFork, WhatsApp and Google need TheFork, Meta and Google to approve lume first. A deliverable whose
 approval has not come when its turn does moves to the end of its stage, as the Roadmap says.
@@ -34,4 +34,4 @@ Low-value deliverables, in the order customers ask for them.
 | Deliverable | Brings |
 |---|---|
 | Reminders | **Reservations:** 8 reminders by SMS |
-| Bookings on a phone | **Reservations:** 12 today's bookings, and bookings taken by phone, in `lume-staff` |
+| Bookings on a phone | **Reservations:** 13 today's bookings, and bookings taken by phone, in `lume-staff` |

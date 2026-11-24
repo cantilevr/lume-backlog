@@ -3,7 +3,7 @@ id: doc-40
 title: Stock release
 type: specification
 created_date: '2026-11-23T23:56:00Z'
-updated_date: '2026-11-23T23:56:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 The deliverables of the Stock release, in order. Each deliverable is one milestone, named after it
 ("Stock: Stocktakes"). The numbers are capabilities in the product and app docs named before them.
@@ -26,5 +26,5 @@ Low-value deliverables, in the order customers ask for them.
 
 | Deliverable | Brings |
 |---|---|
-| Suggested quantities | **Stock:** 10 suggested quantities on orders to suppliers |
-| Options in recipes | **Stock:** 11 how a dish's options change its recipe |
+| Suggested quantities | **Stock:** 11 suggested quantities on orders to suppliers |
+| Options in recipes | **Stock:** 12 how a dish's options change its recipe |

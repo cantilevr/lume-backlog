@@ -3,7 +3,7 @@ id: doc-31
 title: Restaurant apps
 type: specification
 created_date: '2026-11-21T01:26:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T00:09:00Z'
 ---
 Each restaurant's own app, in its name and colours, where its guests do everything with it in one place:
 book, order, pay, collect loyalty and hear its news. One app per account, covering all its venues.
@@ -34,7 +34,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 4 | Loyalty, with the restaurant's rules (CRM) | High | Medium | 2, CRM 12 |
 | 5 | The guest's visits | Medium | Low | 2 |
 | 6 | The restaurant's news and campaigns, as notifications | Medium | Medium | 1, CRM 4 |
-| 7 | Ordering to the table or for takeaway (Orders) | Medium | Medium | 2, Orders 8, Orders 9 |
+| 7 | Ordering to the table or for takeaway (Orders) | Medium | Medium | 2, Orders 8, Orders 10 |
 | 8 | Paying (Payments) | Medium | Medium | 7, Payments 8 |
 | 9 | Ordering the restaurant's own delivery (Delivery) | Medium | Medium | 7, Delivery 6 |
 | 10 | Signing in with Apple or Google; an email linked afterwards | Low | Medium | 2 |
