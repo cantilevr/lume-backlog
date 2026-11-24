@@ -3,18 +3,46 @@ id: doc-27
 title: Invoicing
 type: specification
 created_date: '2026-11-20T23:09:00Z'
-updated_date: '2026-11-24T01:21:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 The legal invoice for every payment, issued as Portuguese law requires, and the records the restaurant
 and its accountant need.
 
 ## Who uses it
 
-| Who | Uses Invoicing to |
-|---|---|
-| Guests | Get their invoice, with their NIF if they ask |
-| Staff | Take the guest's NIF at the counter; issue credit notes on refunds |
-| Owner or manager | See invoices, export the SAF-T, set the accountant's email |
+```mermaid
+usecase-beta
+direction LR
+actor guest("Guests")
+actor staff("Staff")
+actor owner("Owner or manager")
+actor at("AT")
+actor accountant("Accountant")
+systemBoundary invoicing["Invoicing"]
+  uc1("1 Get an invoice, with a NIF if asked")
+  uc2("2 Export the SAF-T")
+  uc3("3 Report invoices to the AT")
+  uc4("4 Issue a credit note on a refund")
+  uc5("5 Recover paper invoices after an outage")
+  uc6("6 Get the SAF-T by email")
+  uc7("7 Sign invoices through SAFE")
+  uc8("8 Get the invoice as a link")
+  uc9("9 Give the NIF in lume-guest")
+end
+guest --> uc1
+staff --> uc1
+owner --> uc2
+at --> uc3
+staff --> uc4
+staff --> uc5
+owner --> uc6
+accountant --> uc6
+owner --> uc7
+guest --> uc8
+guest --> uc9
+uc1 ..> : include uc3
+uc8 ..> : include uc7
+```
 
 ## Where it's used
 

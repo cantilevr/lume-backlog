@@ -3,17 +3,53 @@ id: doc-30
 title: Analytics
 type: specification
 created_date: '2026-11-21T01:20:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 What the restaurant learns from everything lume sees: what it sells, how its room and its bookings
 work, what things cost, who comes back, and what guests want.
 
 ## Who uses it
 
-| Who | Uses Analytics to |
-|---|---|
-| Owner | See how the restaurant is doing |
-| Managers, with permission | The same |
+```mermaid
+usecase-beta
+direction LR
+actor owner("Owner")
+actor manager("Managers, with permission")
+systemBoundary analytics["Analytics"]
+  uc1("1 Read sales reports")
+  uc2("2 Get the weekly summary")
+  uc3("3 See costs and margins")
+  uc4("4 Export to spreadsheets")
+  uc5("5 See delivery sales and commissions")
+  uc6("6 See returning guests")
+  uc7("7 See no-shows and cancellations")
+  uc8("8 See hours against sales, and tips")
+  uc9("9 Follow today's service live")
+  uc10("10 Read what changed and why")
+  uc11("11 Get notices")
+  uc12("12 See how the room is used")
+  uc13("13 See what guests look for on the menu")
+  uc14("14 Ask the agent about the numbers")
+  uc15("15 Enjoy the weekly look back")
+end
+owner --> uc1
+owner --> uc2
+owner --> uc3
+owner --> uc4
+owner --> uc5
+owner --> uc6
+owner --> uc7
+owner --> uc8
+owner --> uc9
+owner --> uc10
+owner --> uc11
+owner --> uc12
+owner --> uc13
+owner --> uc14
+owner --> uc15
+manager --|> owner
+uc10 ..> : extend uc2
+```
 
 ## Where it's used
 

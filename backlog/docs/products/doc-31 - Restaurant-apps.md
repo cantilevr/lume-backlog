@@ -3,17 +3,43 @@ id: doc-31
 title: Restaurant apps
 type: specification
 created_date: '2026-11-21T01:26:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 Each restaurant's own app, in its name and colours, where its guests do everything with it in one place:
 book, order, pay, collect loyalty and hear its news. One app per account, covering all its venues.
 
 ## Who uses it
 
-| Who | Uses Restaurant apps to |
-|---|---|
-| Guests | Book, order, pay, collect loyalty, see their visits, buy gift cards, get the restaurant's news |
-| Owner or manager | Brand the app and have it published |
+```mermaid
+usecase-beta
+direction LR
+actor guest("Guests")
+actor owner("Owner or manager")
+systemBoundary restaurantapps["Restaurant apps"]
+  uc1("1 Brand and publish the app")
+  uc2("2 Sign in with a phone number")
+  uc3("3 Book")
+  uc4("4 Collect loyalty")
+  uc5("5 See their visits")
+  uc6("6 Get news and campaigns")
+  uc7("7 Order")
+  uc8("8 Pay")
+  uc9("9 Order own delivery")
+  uc10("10 Sign in with Apple or Google")
+  uc11("11 Buy gift cards")
+end
+owner --> uc1
+guest --> uc2
+guest --> uc3
+guest --> uc4
+guest --> uc5
+guest --> uc6
+guest --> uc7
+guest --> uc8
+guest --> uc9
+guest --> uc10
+guest --> uc11
+```
 
 ## Where it's used
 

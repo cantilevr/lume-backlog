@@ -3,17 +3,36 @@ id: doc-13
 title: Menu
 type: specification
 created_date: '2026-11-20T16:33:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 A restaurant's menu, kept in Backoffice and read by guests on their phones and on the web, in the
 languages the restaurant chooses. Every restaurant's guest menu carries lume's branding.
 
 ## Who uses it
 
-| Who | Uses Menu to |
-|---|---|
-| Owner or manager | Keep the menu |
-| Guests | Read the menu |
+```mermaid
+usecase-beta
+direction LR
+actor owner("Owner or manager")
+actor guest("Guests")
+systemBoundary menu["Menu"]
+  uc1("1 Keep the menu, read it from a QR code")
+  uc2("2 Import a paper menu")
+  uc3("3 Translate the menu")
+  uc4("4 Turn a dish off for the day")
+  uc5("5 Schedule menus")
+  uc6("6 Set options on dishes")
+  uc7("7 Print QR codes with a table")
+end
+owner --> uc1
+guest --> uc1
+owner --> uc2
+owner --> uc3
+owner --> uc4
+owner --> uc5
+owner --> uc6
+owner --> uc7
+```
 
 ## Where it's used
 

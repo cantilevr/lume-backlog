@@ -3,16 +3,51 @@ id: doc-22
 title: CRM
 type: specification
 created_date: '2026-11-20T21:28:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 What a restaurant knows about its guests, and how it stays in touch with them.
 
 ## Who uses it
 
-| Who | Uses CRM to |
-|---|---|
-| Owner or manager | See guests and their history, run campaigns, follow reviews, set loyalty rules |
-| Room manager and staff | See a guest's history when they arrive |
+```mermaid
+usecase-beta
+direction LR
+actor owner("Owner or manager")
+actor staff("Room manager and staff")
+actor guest("Guests")
+actor google("Google")
+actor thefork("TheFork")
+systemBoundary crm["CRM"]
+  uc1("1 See guest records from bookings")
+  uc2("2 Give consent to marketing")
+  uc3("3 See a guest's history at arrival")
+  uc4("4 Run campaigns")
+  uc5("5 See guest records from the waiting list")
+  uc6("6 Get a review request after a visit")
+  uc7("7 See guest records from orders")
+  uc8("8 Follow Google reviews")
+  uc9("9 Approve replies drafted by an agent")
+  uc10("10 See a guest's history on a phone")
+  uc11("11 Follow TheFork reviews")
+  uc12("12 Set loyalty rules, collect loyalty")
+end
+owner --> uc1
+guest --> uc2
+staff --> uc3
+owner --> uc4
+guest --> uc4
+owner --> uc5
+guest --> uc6
+owner --> uc7
+owner --> uc8
+google --> uc8
+owner --> uc9
+staff --> uc10
+owner --> uc11
+thefork --> uc11
+owner --> uc12
+guest --> uc12
+```
 
 ## Where it's used
 

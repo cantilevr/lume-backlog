@@ -3,18 +3,43 @@ id: doc-18
 title: Floor
 type: specification
 created_date: '2026-11-20T20:29:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 The restaurant's room: its tables, where they are, and what is happening at each one. The manager draws
 the room in Backoffice, and the room manager runs it live at the entrance.
 
 ## Who uses it
 
-| Who | Uses Floor to |
-|---|---|
-| Owner or manager | Draw the room and set it up |
-| Room manager | Seat guests, see every table's state, keep the waiting list |
-| Waiters, with permission | See and manage the floor |
+```mermaid
+usecase-beta
+direction LR
+actor owner("Owner or manager")
+actor room("Room manager")
+actor waiter("Waiters, with permission")
+actor guest("Guests")
+systemBoundary floor["Floor"]
+  uc1("1 Draw rooms and tables")
+  uc2("2 Seat walk-ins, set table states")
+  uc3("3 Keep the waiting list")
+  uc4("4 Set the length of stay, see estimated waits")
+  uc5("5 Join tables")
+  uc6("6 Get a suggested table")
+  uc7("7 Undo a change to a table")
+  uc8("8 Manage the floor on a phone")
+  uc9("9 See the Ordered and Paying states")
+end
+owner --> uc1
+room --> uc2
+room --> uc3
+guest --> uc3
+owner --> uc4
+room --> uc4
+room --> uc5
+room --> uc6
+room --> uc7
+waiter --> uc8
+room --> uc9
+```
 
 ## Where it's used
 

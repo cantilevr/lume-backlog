@@ -3,17 +3,40 @@ id: doc-16
 title: Team
 type: specification
 created_date: '2026-11-20T20:05:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 The restaurant's team: who works there, in which role, and when. The owner or manager runs it in
 Backoffice; staff see their part in `lume-staff`.
 
 ## Who uses it
 
-| Who | Uses Team to |
-|---|---|
-| Owner or manager | Manage team members, roles and shifts |
-| Staff | See their schedule, clock in and out |
+```mermaid
+usecase-beta
+direction LR
+actor owner("Owner or manager")
+actor staff("Staff")
+systemBoundary team["Team"]
+  uc1("1 Invite team members")
+  uc2("2 Give default roles")
+  uc3("3 Use a personal PIN")
+  uc4("4 Plan shifts")
+  uc5("5 See their schedule")
+  uc6("6 Clock in and out")
+  uc7("7 Undo a clock-in or clock-out")
+  uc8("8 Change roles, create custom ones")
+  uc9("9 Clock in by signing in to lume-pos")
+end
+owner --> uc1
+owner --> uc2
+staff --> uc3
+owner --> uc4
+staff --> uc5
+staff --> uc6
+staff --> uc7
+owner --> uc8
+staff --> uc9
+uc9 --|> uc6
+```
 
 ## Where it's used
 

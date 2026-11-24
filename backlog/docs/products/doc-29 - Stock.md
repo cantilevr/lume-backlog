@@ -3,16 +3,46 @@ id: doc-29
 title: Stock
 type: specification
 created_date: '2026-11-21T01:08:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 What the restaurant holds, drawn down by what it sells and topped up from its suppliers.
 
 ## Who uses it
 
-| Who | Uses Stock to |
-|---|---|
-| Owner or manager | Set up items, recipes and suppliers; order from suppliers |
-| Staff | Receive deliveries, record waste, count stock |
+```mermaid
+usecase-beta
+direction LR
+actor owner("Owner or manager")
+actor staff("Staff")
+actor supplier("Suppliers")
+systemBoundary stock["Stock"]
+  uc1("1 Set up items, recipes and suppliers")
+  uc2("2 Draw stock down from sales")
+  uc3("3 Receive deliveries")
+  uc4("4 Count stock")
+  uc5("5 Turn a dish off when an ingredient runs out")
+  uc6("6 Get a low-stock alert")
+  uc7("7 Record waste")
+  uc8("8 Fill in a delivery from the supplier's invoice")
+  uc9("9 Order from suppliers")
+  uc10("10 Undo a delivery, count or waste record")
+  uc11("11 Get suggested quantities")
+  uc12("12 Set how options change a recipe")
+end
+owner --> uc1
+staff --> uc3
+staff --> uc4
+owner --> uc6
+staff --> uc7
+staff --> uc8
+owner --> uc9
+supplier --> uc9
+staff --> uc10
+owner --> uc11
+owner --> uc12
+uc8 ..> : extend uc3
+uc11 ..> : extend uc9
+```
 
 ## Where it's used
 

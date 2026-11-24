@@ -3,18 +3,61 @@ id: doc-21
 title: Reservations
 type: specification
 created_date: '2026-11-20T21:20:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 Bookings for a restaurant's tables, taken from every channel guests use and placed on the floor
 automatically.
 
 ## Who uses it
 
-| Who | Uses Reservations to |
-|---|---|
-| Guests | Book through TheFork, Google, WhatsApp, Restaurant apps or by phone |
-| Room manager and staff | See today's bookings, take bookings by phone |
-| Owner or manager | Set the booking rules |
+```mermaid
+usecase-beta
+direction LR
+actor guest("Guests")
+actor room("Room manager and staff")
+actor owner("Owner or manager")
+actor thefork("TheFork")
+actor google("Google")
+systemBoundary reservations["Reservations"]
+  uc1("1 Take a phone booking, seat from a booking")
+  uc2("2 Check availability")
+  uc3("3 Get a confirmation, cancel from its link")
+  uc4("4 Book through TheFork")
+  uc5("5 Assign a table automatically")
+  uc6("6 Set booking limits")
+  uc7("7 Book by WhatsApp")
+  uc8("8 Get a reminder by SMS")
+  uc9("9 Record no-shows")
+  uc10("10 Undo a change to a booking")
+  uc11("11 Recompute the layout")
+  uc12("12 Book through Google")
+  uc13("13 Take bookings on a phone")
+end
+room --> uc1
+guest --> uc1
+room --> uc2
+guest --> uc3
+guest --> uc4
+thefork --> uc4
+owner --> uc6
+guest --> uc7
+guest --> uc8
+room --> uc10
+guest --> uc12
+google --> uc12
+room --> uc13
+uc1 ..> : include uc2
+uc1 ..> : include uc5
+uc1 ..> : include uc11
+uc4 ..> : include uc5
+uc4 ..> : include uc11
+uc7 ..> : include uc5
+uc7 ..> : include uc11
+uc12 ..> : include uc5
+uc12 ..> : include uc11
+uc13 ..> : include uc5
+uc13 ..> : include uc11
+```
 
 ## Where it's used
 

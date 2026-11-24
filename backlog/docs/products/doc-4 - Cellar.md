@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Backoffice and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -11,13 +11,28 @@ orders. The catalogue is in Portuguese and English.
 
 ## Who uses it
 
-| Who | Uses Cellar to |
-|---|---|
-| Seller (first partner: a distributor) | Keep the catalogue and share it with clients |
-| Trade buyers (restaurants, mostly) | Browse the wines and contact the seller |
-| People online | Browse the wines and contact the seller |
-
-Everyone gets the same link. Prices show both with and without VAT.
+```mermaid
+usecase-beta
+direction LR
+actor seller("Seller")
+actor trade("Trade buyers")
+actor online("People online")
+systemBoundary cellar["Cellar"]
+  uc1("1 Keep the catalogue")
+  uc2("2 Browse the shared link, contact the seller")
+  uc3("3 Read the trade price list")
+  uc4("4 Import wines")
+  uc5("5 Type in stock")
+end
+seller --> uc1
+seller --> uc2
+trade --> uc2
+online --> uc2
+seller --> uc3
+trade --> uc3
+seller --> uc4
+seller --> uc5
+```
 
 ## Where it's used
 

@@ -3,18 +3,61 @@ id: doc-28
 title: Delivery
 type: specification
 created_date: '2026-11-21T00:59:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 Orders delivered to guests, through Uber Eats, Glovo and Bolt Food, or by the restaurant's own couriers.
 
 ## Who uses it
 
-| Who | Uses Delivery to |
-|---|---|
-| Guests | Order on the platforms, or order the restaurant's own delivery in `lume-guest` or by WhatsApp |
-| Staff | Follow delivery orders, pause delivery when the kitchen is full |
-| Couriers | Deliver the restaurant's own orders |
-| Owner or manager | Connect the platforms, set delivery prices or a delivery menu, set the delivery area and fees |
+```mermaid
+usecase-beta
+direction LR
+actor guest("Guests")
+actor staff("Staff")
+actor courier("Couriers")
+actor owner("Owner or manager")
+actor uber("Uber Eats")
+actor glovo("Glovo")
+actor bolt("Bolt Food")
+systemBoundary delivery["Delivery"]
+  uc1("1 Take Uber Eats orders")
+  uc2("2 Invoice every delivery order")
+  uc3("3 Pause delivery everywhere")
+  uc4("4 Take Glovo orders")
+  uc5("5 Set delivery prices or a delivery menu")
+  uc6("6 Order the restaurant's own delivery")
+  uc7("7 Deliver own orders")
+  uc8("8 Pay the courier in cash")
+  uc9("9 Undo a pause or a delivery mark")
+  uc10("10 Take Bolt Food orders")
+  uc11("11 Order own delivery by WhatsApp")
+end
+guest --> uc1
+owner --> uc1
+uber --> uc1
+staff --> uc3
+guest --> uc4
+owner --> uc4
+glovo --> uc4
+owner --> uc5
+guest --> uc6
+owner --> uc6
+courier --> uc7
+guest --> uc7
+guest --> uc8
+courier --> uc8
+staff --> uc9
+courier --> uc9
+guest --> uc10
+owner --> uc10
+bolt --> uc10
+guest --> uc11
+uc1 ..> : include uc2
+uc4 ..> : include uc2
+uc6 ..> : include uc2
+uc10 ..> : include uc2
+uc11 ..> : include uc2
+```
 
 ## Where it's used
 

@@ -3,17 +3,38 @@ id: doc-24
 title: Kitchen
 type: specification
 created_date: '2026-11-20T21:51:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 What the kitchen makes next. Orders arrive on screens in the kitchen, split by station, and the kitchen
 marks each one as it goes.
 
 ## Who uses it
 
-| Who | Uses Kitchen to |
-|---|---|
-| Cooks and bar staff | See what to make, mark progress |
-| Owner or manager | Set up stations |
+```mermaid
+usecase-beta
+direction LR
+actor cooks("Cooks and bar staff")
+actor owner("Owner or manager")
+actor staff("Waiters")
+systemBoundary kitchen["Kitchen"]
+  uc1("1 See the station's orders")
+  uc2("2 Move an order to in preparation and ready")
+  uc3("3 Set up stations")
+  uc4("4 Print tickets")
+  uc5("5 Get a ready alert at lume-pos")
+  uc6("6 Hear a ready alert on a phone")
+  uc7("7 Undo an order's last move")
+end
+cooks --> uc1
+cooks --> uc2
+owner --> uc3
+cooks --> uc4
+staff --> uc5
+staff --> uc6
+cooks --> uc7
+uc2 ..> : include uc5
+uc2 ..> : include uc6
+```
 
 ## Where it's used
 

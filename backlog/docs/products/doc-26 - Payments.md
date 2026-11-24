@@ -3,18 +3,50 @@ id: doc-26
 title: Payments
 type: specification
 created_date: '2026-11-20T22:07:00Z'
-updated_date: '2026-11-24T01:21:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 How guests pay their bill: at the table on their phone, or at the counter. The money goes straight to
 the restaurant.
 
 ## Who uses it
 
-| Who | Uses Payments to |
-|---|---|
-| Guests | Pay their bill, split it, tip |
-| Staff | Take payment at the counter, refund, sell gift cards |
-| Owner or manager | Connect the restaurant's Stripe account, choose how tips are shared |
+```mermaid
+usecase-beta
+direction LR
+actor guest("Guests")
+actor staff("Staff")
+actor owner("Owner or manager")
+systemBoundary payments["Payments"]
+  uc1("1 Pay in cash")
+  uc2("2 Pay by card")
+  uc3("3 Refund")
+  uc4("4 Pay with MB WAY")
+  uc5("5 Split the bill")
+  uc6("6 Take payments offline")
+  uc7("7 Tip at the counter")
+  uc8("8 Pay at the table")
+  uc9("9 Split the bill on the phone")
+  uc10("10 Issue and redeem gift cards")
+  uc11("11 Choose how tips are shared")
+end
+guest --> uc1
+staff --> uc1
+guest --> uc2
+staff --> uc2
+owner --> uc2
+staff --> uc3
+guest --> uc4
+staff --> uc4
+guest --> uc5
+staff --> uc5
+staff --> uc6
+guest --> uc7
+guest --> uc8
+guest --> uc9
+owner --> uc10
+guest --> uc10
+owner --> uc11
+```
 
 ## Where it's used
 

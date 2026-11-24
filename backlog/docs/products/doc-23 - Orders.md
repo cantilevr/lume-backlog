@@ -3,17 +3,46 @@ id: doc-23
 title: Orders
 type: specification
 created_date: '2026-11-20T21:46:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:09:00Z'
 ---
 Orders taken by staff, and by guests at their table or for takeaway, sent straight to the kitchen.
 
 ## Who uses it
 
-| Who | Uses Orders to |
-|---|---|
-| Staff | Take orders, manage each table's tab |
-| Guests | Order at their table or for takeaway |
-| Owner or manager | See past orders, set up takeaway |
+```mermaid
+usecase-beta
+direction LR
+actor staff("Staff")
+actor guest("Guests")
+actor owner("Owner or manager")
+systemBoundary orders["Orders"]
+  uc1("1 Take orders at lume-pos, keep tabs")
+  uc2("2 Send orders to the kitchen")
+  uc3("3 Change or cancel a sent order")
+  uc4("4 Split a tab")
+  uc5("5 Move or merge tabs")
+  uc6("6 See past orders")
+  uc7("7 Take orders offline")
+  uc8("8 Order takeaway")
+  uc9("9 Undo a change to a tab")
+  uc10("10 Order at the table")
+  uc11("11 Take orders on a phone")
+end
+staff --> uc1
+staff --> uc3
+staff --> uc4
+staff --> uc5
+owner --> uc6
+staff --> uc7
+guest --> uc8
+staff --> uc9
+guest --> uc10
+staff --> uc11
+uc1 ..> : include uc2
+uc8 ..> : include uc2
+uc10 ..> : include uc2
+uc11 ..> : include uc2
+```
 
 ## Where it's used
 
