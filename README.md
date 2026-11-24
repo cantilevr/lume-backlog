@@ -53,7 +53,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-32 lume-pos | The shared tablet at the counter for orders and payments |
 | doc-9 Glossary | The words lume uses, and what each means |
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
-| doc-43 Target architecture | The structure lume builds toward: its context, containers, tenancy and identity |
+| doc-43 Target architecture | The structure lume builds toward: its context, containers, tenancy and identity, and the use cases across products |
 | doc-6 Development lifecycle | How work goes from a task to production |
 | doc-7 Engineering conventions | The rules every repo follows |
 | doc-11 Workspace | How the repos sit on disk and how agents work in them |

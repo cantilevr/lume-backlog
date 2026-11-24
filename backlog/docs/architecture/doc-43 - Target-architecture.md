@@ -3,7 +3,7 @@ id: doc-43
 title: Target architecture
 type: other
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-11-24T01:21:00Z'
+updated_date: '2026-11-24T02:21:00Z'
 ---
 The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
 and who belongs to which account and signs in where. What is deployed today is in the System overview
@@ -124,6 +124,119 @@ A Cellar seller is an account with one legal entity and no venues.
 | Guest | Restaurant apps | Their phone number and a code by SMS |
 | Guest, anonymous | `lume-guest` | Nobody; a name and phone where an order needs them |
 | lume | `lume-cli` | An API key for the admin endpoints, given to the tool from the environment |
+
+## Use cases across products
+
+How a booking, an order or a payment moves between products: only the use cases that take part in a
+relation between two products, numbered as in their product's document. Their actors, and each
+product's other use cases, are in the product documents.
+
+```mermaid
+usecase-beta
+direction LR
+systemBoundary reservations["Reservations"]
+  res1("1 Take a phone booking")
+  res4("4 Book through TheFork")
+  res7("7 Book by WhatsApp")
+  res12("12 Book through Google")
+  res13("13 Take bookings on a phone")
+end
+systemBoundary floor["Floor"]
+  flo2("2 Seat walk-ins, set table states")
+  flo3("3 Keep the waiting list")
+  flo9("9 The Ordered and Paying states")
+end
+systemBoundary crm["CRM"]
+  crm1("1 Guest records from bookings")
+  crm2("2 Consent to marketing")
+  crm5("5 Guest records from the waiting list")
+  crm7("7 Guest records from orders")
+  crm12("12 Loyalty")
+end
+systemBoundary orders["Orders"]
+  ord1("1 Take orders at lume-pos")
+  ord2("2 Send orders to the kitchen")
+  ord8("8 Order takeaway")
+  ord10("10 Order at the table")
+end
+systemBoundary kitchen["Kitchen"]
+  kit1("1 See the station's orders")
+  kit2("2 Move an order to ready")
+end
+systemBoundary payments["Payments"]
+  pay1("1 Pay in cash")
+  pay2("2 Pay by card")
+  pay3("3 Refund")
+  pay4("4 Pay with MB WAY")
+  pay8("8 Pay at the table")
+end
+systemBoundary invoicing["Invoicing"]
+  inv1("1 Get an invoice")
+  inv4("4 Issue a credit note")
+  inv9("9 Give the NIF in lume-guest")
+end
+systemBoundary delivery["Delivery"]
+  del1("1 Take Uber Eats orders")
+  del2("2 Invoice every delivery order")
+  del4("4 Take Glovo orders")
+  del6("6 Order own delivery")
+  del10("10 Take Bolt Food orders")
+end
+systemBoundary stock["Stock"]
+  sto2("2 Draw stock down from sales")
+  sto5("5 Turn a dish off when an ingredient runs out")
+end
+systemBoundary menu["Menu"]
+  men4("4 Turn a dish off for the day")
+end
+systemBoundary apps["Restaurant apps"]
+  ra3("3 Book")
+  ra4("4 Collect loyalty")
+  ra7("7 Order")
+  ra8("8 Pay")
+  ra9("9 Order own delivery")
+end
+res1 ..> : include crm1
+res1 ..> : include crm2
+res4 ..> : include crm1
+res4 ..> : include crm2
+res7 ..> : include crm1
+res7 ..> : include crm2
+res12 ..> : include crm1
+res12 ..> : include crm2
+res13 ..> : include crm1
+res13 ..> : include crm2
+ra3 ..> : include crm1
+ra3 ..> : include crm2
+res1 ..> : include flo2
+ord1 ..> : include flo9
+pay1 ..> : include flo9
+flo3 ..> : include crm2
+flo3 ..> : include crm5
+pay1 ..> : include inv1
+pay2 ..> : include inv1
+pay4 ..> : include inv1
+pay8 ..> : include inv1
+pay3 ..> : include inv4
+pay8 ..> : include inv9
+ord2 ..> : include kit1
+del1 ..> : include ord2
+del4 ..> : include ord2
+del10 ..> : include ord2
+del2 ..> : include inv1
+kit2 ..> : include ord8
+ord8 ..> : include crm7
+ord1 ..> : include sto2
+sto5 ..> : include men4
+ra4 --|> crm12
+ra7 --|> ord8
+ra7 --|> ord10
+ra8 --|> pay8
+ra9 --|> del6
+```
+
+Every way of booking includes the guest record and the consent, Restaurant apps' included. Sales draw
+stock down through Orders 1, which Stock 2 needs.
 
 ## Open
 
