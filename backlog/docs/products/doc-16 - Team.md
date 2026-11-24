@@ -3,7 +3,7 @@ id: doc-16
 title: Team
 type: specification
 created_date: '2026-11-20T20:05:00Z'
-updated_date: '2026-11-24T12:37:00Z'
+updated_date: '2026-11-24T19:05:00Z'
 ---
 The restaurant's team: who works there, in which role, and when. The owner or manager runs it in
 Backoffice; staff see their part in `lume-staff`.
@@ -59,7 +59,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 7 | Undo: the last clock-in or clock-out undone, in `lume-staff` and `lume-pos` | Low | Low | 6 |
 | 8 | Clocking in and out by signing in to and out of `lume-pos` with a PIN | Medium | Low | 3, Orders 1 |
 
-Venues, with each team member assigned to one or more of them, are Backoffice's (Backoffice 11).
+Venues, with each team member assigned to one or more of them, are Backoffice's (Backoffice 13).
 
 ## Not planned
 

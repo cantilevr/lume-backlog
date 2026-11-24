@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-24T13:58:00Z'
+updated_date: '2026-11-24T19:05:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -44,12 +44,14 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 5 | lume's subscription and billing. Until Invoicing is certified, lume's own invoices to its customers come from an outside certified invoicing tool; then from Invoicing | High | Medium | 1 |
 | 6 | Settings: languages | Medium | Low | 1 |
 | 7 | Sign in with Google | Medium | Low | 1 |
-| 8 | Notifications | Medium | Medium | 1 |
-| 9 | Onboarding for a new account | Medium | Medium | 1 |
-| 10 | Products turned on by the account itself | Medium | Medium | 5 |
-| 11 | Several venues per account, each belonging to one of the account's legal entities, which can be more than one. A team member belongs to the account and is assigned to one or more venues, with a role in each | Medium | High | 1, Team 1 |
-| 12 | Search across products | Low | Medium | 1 |
-| 13 | A history of changes, with undo | Low | High | 1 |
+| 8 | Export: owners download the account's data at any time: a CSV per kind of data, the invoices as PDFs, the SAF-T file and a readme. Each product adds its own part | High | Medium | 1 |
+| 9 | Closing the account: an owner closes it, or reopens it within the 30 days, as in `lume-cli` 3 | Medium | Low | 8, `lume-cli` 3 |
+| 10 | Notifications | Medium | Medium | 1 |
+| 11 | Onboarding for a new account | Medium | Medium | 1 |
+| 12 | Products turned on by the account itself | Medium | Medium | 5 |
+| 13 | Several venues per account, each belonging to one of the account's legal entities, which can be more than one. A team member belongs to the account and is assigned to one or more venues, with a role in each | Medium | High | 1, Team 1 |
+| 14 | Search across products | Low | Medium | 1 |
+| 15 | A history of changes, with undo | Low | High | 1 |
 
 The team's accounts are Team's (Team 1). Undo in the apps is each product's (Team 7, Floor 7,
 Reservations 10, Orders 9, Kitchen 7, Delivery 9, Stock 10); the history is Backoffice's alone.
