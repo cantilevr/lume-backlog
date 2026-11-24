@@ -3,7 +3,7 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-11-23T23:58:00Z'
+updated_date: '2026-11-24T00:00:00Z'
 ---
 The order lume is built in. The work is grouped into stages: after each one, lume can sell something it
 could not before. A stage holds one or more releases, each with its own release document next to this
@@ -58,3 +58,4 @@ What outside parties take their own time over, and when to start it.
 | During stage 3 | Stripe Terminal, a card reader, Apple's Tap to Pay permission | Payments 2 |
 | After POS: SAF-T | Invoicing submitted to the AT, a review of at least 30 days | The POS release |
 | During stage 4 | Apply to Uber Eats, Glovo and Bolt Food | Delivery 1, 4, 9 |
+| During stage 4, then with each new customer | Each restaurant's own Apple and Google developer accounts, with a D-U-N-S number | Restaurant apps 1 |
