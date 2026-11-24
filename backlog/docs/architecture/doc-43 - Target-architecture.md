@@ -1,0 +1,130 @@
+---
+id: doc-43
+title: Target architecture
+type: other
+created_date: '2026-11-24T01:21:00Z'
+updated_date: '2026-11-24T01:21:00Z'
+---
+The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
+and who belongs to which account and signs in where. What is deployed today is in the System overview
+(doc-5); the API's modules, classes and entities are in `lume-api`'s own docs.
+
+## Context
+
+```mermaid
+C4Context
+  title lume, in its surroundings
+  Person(owner, "Owner or manager", "Runs the business from Backoffice")
+  Person(staff, "Staff", "Phones and shared devices")
+  Person(guest, "Guest", "Menus, bookings, orders, payments, the restaurant's app")
+  Person(buyer, "Wine buyer", "Reads a seller's catalogue")
+  Person(operator, "lume", "Invites customers, turns products on")
+  System(lume, "lume")
+  System_Ext(stripe, "Stripe", "Card, MB WAY, lume's subscription")
+  System_Ext(twilio, "Twilio", "SMS, WhatsApp")
+  System_Ext(resend, "Resend", "Email")
+  System_Ext(at, "AT and SAFE", "Invoice reporting, SAF-T, signing")
+  System_Ext(booking, "TheFork, Google", "Bookings, reviews")
+  System_Ext(delivery, "Uber Eats, Glovo, Bolt Food", "Delivery orders")
+  System_Ext(stores, "Apple, Google", "App stores, sign-in, notifications")
+  System_Ext(ai, "AI model", "Import, translation, agents")
+  Rel(owner, lume, "Manages")
+  Rel(staff, lume, "Works in")
+  Rel(guest, lume, "Uses")
+  Rel(buyer, lume, "Reads")
+  Rel(operator, lume, "Administers")
+  Rel(lume, stripe, "Takes payments")
+  Rel(lume, twilio, "Sends messages")
+  Rel(lume, resend, "Sends email")
+  Rel(lume, at, "Reports invoices")
+  Rel(booking, lume, "Sends bookings")
+  Rel(delivery, lume, "Sends orders")
+  Rel(lume, stores, "Publishes apps")
+  Rel(lume, ai, "Asks")
+```
+
+## Containers
+
+```mermaid
+C4Container
+  title lume's containers
+  Person(owner, "Owner or manager")
+  Person(staff, "Staff")
+  Person(guest, "Guest")
+  Person(buyer, "Wine buyer")
+  Person(operator, "lume")
+  System_Boundary(lume, "lume") {
+    Container(backoffice, "lume-backoffice", "React, Vite", "Every product's module")
+    Container(cellar, "lume-cellar", "Next.js", "Sellers' public catalogues")
+    Container(guestweb, "lume-guest", "Open", "Menus, takeaway, ordering and paying at the table")
+    Container(staffapp, "lume-staff", "Open", "Each staff member's phone")
+    Container(shared, "lume-floor, lume-pos, lume-kitchen", "Open", "Shared devices at a venue")
+    Container(restapps, "Restaurant apps", "React Native", "One app per restaurant")
+    Container(cli, "lume-cli", "TypeScript, oclif", "Admin commands")
+    Container(api, "lume-api", "Kotlin, Spring Boot", "Every product's business rules and data")
+    ContainerDb(db, "Postgres", "DigitalOcean", "Everything lume stores")
+    ContainerDb(files, "Spaces", "DigitalOcean", "Photos, PDFs")
+  }
+  System_Ext(outside, "Outside services", "Stripe, Twilio, Resend, AT and SAFE, TheFork, Google, delivery platforms, Apple, AI model")
+  Rel(owner, backoffice, "Uses")
+  Rel(staff, staffapp, "Uses")
+  Rel(staff, shared, "Uses")
+  Rel(guest, guestweb, "Uses")
+  Rel(guest, restapps, "Uses")
+  Rel(buyer, cellar, "Reads")
+  Rel(operator, cli, "Runs")
+  Rel(backoffice, api, "Calls")
+  Rel(cellar, api, "Calls")
+  Rel(guestweb, api, "Calls")
+  Rel(staffapp, api, "Calls")
+  Rel(shared, api, "Calls")
+  Rel(restapps, api, "Calls")
+  Rel(cli, api, "Calls, with an API key")
+  Rel(api, db, "Reads and writes")
+  Rel(api, files, "Stores")
+  Rel(api, outside, "Calls")
+```
+
+Only `lume-api` holds data; every app reaches it through the API.
+
+## Tenancy and identity
+
+```mermaid
+erDiagram
+  ACCOUNT ||--|{ LEGAL_ENTITY : has
+  ACCOUNT ||--|| LEGAL_ENTITY : "billed as"
+  LEGAL_ENTITY ||--o{ VENUE : "trades as"
+  ACCOUNT ||--o{ MEMBERSHIP : has
+  PERSON ||--o{ MEMBERSHIP : holds
+  MEMBERSHIP ||--o{ VENUE_ROLE : "role in each venue"
+  VENUE ||--o{ DEVICE : "signed in to"
+  ACCOUNT ||--o{ GUEST : knows
+  GUEST ||--o| GUEST_ACCOUNT : "signs in as"
+```
+
+| Entity | Is |
+|---|---|
+| Account | A lume customer: what pays the subscription and has products turned on. It owns all of its data |
+| Legal entity | A company or sole trader inside an account: its NIF, name and address, the Stripe account its payments go into, its SAFE signing account, its AT credentials and its own SAF-T. An account has one or more; it starts with one, from the tax number (Backoffice 4), and is billed as one of them |
+| Venue | A restaurant's location, belonging to one legal entity, which issues its invoices. Floor, bookings, orders, the kitchen, stock and devices belong to a venue; the menu and guests belong to the account, and each venue chooses which menus it serves |
+| Person | Someone who signs in to Backoffice or `lume-staff`: an owner, a manager or a staff member, with one sign-in across every account they work for |
+| Membership | A person's place in an account, with a role in each of its venues |
+| Device | A shared tablet or screen a manager signed in for a venue: `lume-floor`, `lume-pos`, or `lume-kitchen` with its station |
+| Guest | One record per guest per account, matched by phone number |
+| Guest account | A guest signed in to the account's own app, linked to their guest record by phone |
+
+A Cellar seller is an account with one legal entity and no venues.
+
+| Who | Signs in to | With |
+|---|---|---|
+| Owner, manager | Backoffice | A magic link or Google |
+| Staff | `lume-staff` | A magic link or Google, after an invite |
+| Staff, on a shared device | `lume-floor`, `lume-pos` | A personal PIN, on a device signed in for the venue |
+| Kitchen | `lume-kitchen` | Nobody; the device is signed in for a station |
+| Guest | Restaurant apps | Their phone number and a code by SMS |
+| Guest, anonymous | `lume-guest` | Nobody; a name and phone where an order needs them |
+| lume | `lume-cli` | An API key for the admin endpoints, given to the tool from the environment |
+
+## Open
+
+- **The stacks of `lume-guest`, `lume-staff` and the shared-device apps.**

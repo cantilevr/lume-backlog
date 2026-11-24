@@ -3,7 +3,7 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T01:21:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
@@ -47,7 +47,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 8 | Notifications | Medium | Medium | 1 |
 | 9 | Onboarding for a new account | Medium | Medium | 1 |
 | 10 | Products turned on by the account itself | Medium | Medium | 5 |
-| 11 | Several venues per account. A team member belongs to the account and is assigned to one or more venues, with a role in each | Medium | High | 1, Team 1 |
+| 11 | Several venues per account, each belonging to one of the account's legal entities, which can be more than one. A team member belongs to the account and is assigned to one or more venues, with a role in each | Medium | High | 1, Team 1 |
 | 12 | Search across products | Low | Medium | 1 |
 | 13 | A history of changes, with undo | Low | High | 1 |
 

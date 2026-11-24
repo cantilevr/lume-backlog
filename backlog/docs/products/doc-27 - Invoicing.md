@@ -3,7 +3,7 @@ id: doc-27
 title: Invoicing
 type: specification
 created_date: '2026-11-20T23:09:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T01:21:00Z'
 ---
 The legal invoice for every payment, issued as Portuguese law requires, and the records the restaurant
 and its accountant need.
@@ -41,3 +41,5 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 9 | The guest gives their NIF in `lume-guest` when paying | Medium | Low | 8, Payments 8 |
 
 Delivery orders are invoiced too (Delivery 2).
+A venue invoices under the NIF of the legal entity it belongs to, which holds its SAFE signing account, its AT
+credentials and its own SAF-T.

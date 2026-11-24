@@ -3,7 +3,7 @@ id: doc-26
 title: Payments
 type: specification
 created_date: '2026-11-20T22:07:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T01:21:00Z'
 ---
 How guests pay their bill: at the table on their phone, or at the counter. The money goes straight to
 the restaurant.
@@ -42,7 +42,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 10 | Gift cards: a manager issues one at the counter, sent to the recipient by email, WhatsApp or SMS, and redeemed once against a bill | Low | Medium | 2 |
 | 11 | Tip rules: when the guest also ordered on their own phone, the tip goes to the restaurant; a restaurant can pool every tip instead | Low | Medium | 7 |
 
-Each restaurant's own Stripe account receives its payments. lume takes no fee; it earns only from its subscription. The guest's receipt is the invoice from Invoicing. Guests buy gift cards themselves in Restaurant apps (Restaurant apps 11).
+Each legal entity's own Stripe account receives the payments of its venues. lume takes no fee; it earns only from its subscription. The guest's receipt is the invoice from Invoicing. Guests buy gift cards themselves in Restaurant apps (Restaurant apps 11).
 
 ## Not planned
 
