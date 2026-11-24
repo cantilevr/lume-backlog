@@ -18,6 +18,9 @@ description: How lume's work is planned into milestones and tasks, and the rules
   something you can show.
 - Only the next deliverable gets a milestone. One milestone is implemented at a time; while it is, the
   next one is prepared.
+- Before a release's first milestone, the class diagrams and the sequence diagrams of the flows inside
+  `lume-api`, for all of its deliverables, are drawn and signed off together. Each task's diagrams are
+  cut from them.
 
 ## 3. Tasks
 
@@ -25,6 +28,11 @@ description: How lume's work is planned into milestones and tasks, and the rules
   sitting. If it needs a description of several things to make sense, it is two tasks.
 - Work across repos is split into one task per repo, linked by dependencies (LUME-13 depends on
   LUME-12).
+- A task that creates or changes structure in `lume-api` carries a mermaid `classDiagram` of it, and
+  the `sequenceDiagram` of each flow it changes inside the server, signed off with the task.
+- What a guest or staff member goes through (the user-facing flows) is settled in the task's acceptance
+  criteria; when the milestone lands, those flows move into the product document through "Docs to
+  update".
 - A task is done when its acceptance criteria are verified, CI is green, and "Docs to update" is noted
   if it changed what a document says. Backlog adds these as its Definition of Done.
 

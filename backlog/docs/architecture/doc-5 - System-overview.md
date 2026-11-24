@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-21T01:31:00Z'
+updated_date: '2026-11-24T01:58:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -64,7 +64,7 @@ flowchart LR
 | Back office hosting | Cloudflare Pages |
 | DNS | Cloudflare |
 | Email | Resend |
-| SMS and WhatsApp | Twilio |
+| SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
 | Payments | Stripe, each restaurant with its own connected account |
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
 | Infrastructure as code | `lume-infra`: Terraform for DigitalOcean resources, a Helm chart per app |

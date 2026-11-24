@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-11-20T13:46:00Z'
+updated_date: '2026-11-24T01:58:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -42,6 +42,12 @@ unless they all pass. `lume-ui` pull requests also need a release label, `lume-a
 - The apps: a few end-to-end tests each, for the paths that matter most (signing in, adding a wine,
   opening a catalogue).
 - No coverage percentage target.
+
+## Style
+
+- Style is enforced in the most automatic layer that can hold it: the formatter and linter first, then
+  structural tests, then the repo's written conventions.
+- A style miss found in review becomes a rule in that layer, in the same task.
 
 ## Language and characters
 

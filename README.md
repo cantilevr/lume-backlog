@@ -69,7 +69,8 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
    new, and the lead times to start early; kept broad.
 3. Products and apps: every product has a living document under `products/` from the start, holding the
    full picture: what it is, who uses it, where it is used (its module in Backoffice, its app) and its
-   capabilities, in order of priority. An app that serves several products, such as Backoffice, has its
+   capabilities, in order of priority, and, once delivered, how each behaves: the flows the people
+   using it go through. An app that serves several products, such as Backoffice, has its
    own document under `apps/`, with its capabilities ordered the same way. They describe what a product
    does, never when.
 4. Releases: each release in the Roadmap has a release document under `roadmap/` listing its

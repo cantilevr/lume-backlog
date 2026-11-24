@@ -3,10 +3,10 @@ id: doc-10
 title: lume-cli
 type: specification
 created_date: '2026-11-20T13:32:00Z'
-updated_date: '2026-11-23T16:39:00Z'
+updated_date: '2026-11-24T01:58:00Z'
 ---
 lume's internal command-line tool. You use it to invite customers and turn products on. It runs on your
-machine and calls `lume-api`'s admin endpoints.
+machine and calls `lume-api`'s admin endpoints with an API key, given to it from the environment.
 
 ## Who uses it
 
