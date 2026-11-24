@@ -3,7 +3,7 @@ id: doc-38
 title: POS release
 type: specification
 created_date: '2026-11-23T23:52:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T12:37:00Z'
 ---
 The deliverables of the POS release, in order. Each deliverable is one milestone, named after it
 ("POS: Kitchen screen"). The numbers are capabilities in the product and app docs named before them.
@@ -32,7 +32,7 @@ runs while the rest is built; it is submitted once the SAF-T works.
 | 17 | Ready alert at the counter | **Kitchen:** 5 an alert at `lume-pos` when an order is ready | Planned |
 | 18 | Tips | **Payments:** 7 tips at `lume-pos` | Planned |
 | 19 | SAF-T to the accountant | **Invoicing:** 6 the SAF-T emailed to the accountant each month | Planned |
-| 20 | Clocking at the counter | **Team:** 9 clocking in and out by signing in to and out of `lume-pos` | Planned |
+| 20 | Clocking at the counter | **Team:** 8 clocking in and out by signing in to and out of `lume-pos` | Planned |
 | 21 | Ordered and Paying states | **Floor:** 9 the Ordered and Paying states, set automatically | Planned |
 | 22 | Ready alert on a phone | **Kitchen:** 6 the waiter hears in `lume-staff` when an order is ready. **Infrastructure:** push notifications to `lume-staff` | Planned |
 | 23 | Takeaway | **Orders:** 8 takeaway ordered in `lume-guest` | Planned |
