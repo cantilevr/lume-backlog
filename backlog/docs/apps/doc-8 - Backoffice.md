@@ -3,14 +3,14 @@ id: doc-8
 title: Backoffice
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-24T01:21:00Z'
+updated_date: '2026-11-24T13:58:00Z'
 ---
 The web console where lume customers manage their whole operation from one place.
 
 ## Who uses it
 
-One user: the customer who pays for lume. Their team works in the other lume products, which Backoffice
-links to.
+The account's owners, and the team members whose role gives them a product's module. The rest of the
+team works in the other lume products, which Backoffice links to.
 
 ## How it holds the products
 
