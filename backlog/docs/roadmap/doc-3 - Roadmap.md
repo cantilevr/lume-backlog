@@ -3,7 +3,7 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-11-24T00:09:00Z'
+updated_date: '2026-11-24T02:16:00Z'
 ---
 The order lume is built in. The work is grouped into stages: after each one, lume can sell something it
 could not before. A stage holds one or more releases, each with its own release document next to this
@@ -56,7 +56,8 @@ Within a stage, releases ship in this order.
 
 ## Lead times
 
-What outside parties take their own time over, and when to start it.
+What outside parties take their own time over, and when to start it. How each is started, and where
+each stands, is in Approvals (doc-44).
 
 | Start | What | Needed by |
 |---|---|---|

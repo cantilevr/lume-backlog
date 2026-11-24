@@ -58,6 +58,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-7 Engineering conventions | The rules every repo follows |
 | doc-11 Workspace | How the repos sit on disk and how agents work in them |
 | doc-20 Legal and compliance | Personal data lume holds, and what must exist before selling |
+| doc-44 Approvals | The outside approvals lume needs, how each is started, and where each stands |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
 `backlog task list --plain`, or `backlog browser` for the board.
