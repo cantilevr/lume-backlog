@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-21T01:44:00Z'
+updated_date: '2026-11-24T00:35:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -37,8 +37,8 @@ terms and policies themselves get a legal review before launch.
 |---|---|---|
 | DigitalOcean | Everything lume stores | Frankfurt |
 | Cloudflare | Traffic to the back office, DNS | Global |
-| Resend | Email addresses, email content | To check |
-| Twilio | Phone numbers, message content | To check |
+| Resend | Email addresses, email content | United States, under the EU Standard Contractual Clauses and the EU-US Data Privacy Framework |
+| Twilio | Phone numbers, message content | SMS: Ireland (Twilio's IE1 region). WhatsApp: United States. Transfers under Twilio's Binding Corporate Rules, with the Standard Contractual Clauses as fallback |
 | SAFE (AMA) | Invoice hashes, and the owner's identity when they create a signing account | Portugal |
 | Stripe | Payers' details; MB WAY phone numbers | To check |
 | Uber Eats, Glovo, Bolt Food | Orders placed there, with the guest's details, which they send to lume | To check |
@@ -46,6 +46,27 @@ terms and policies themselves get a legal review before launch.
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
 | The AI model behind import and translation | Uploaded menus and catalogues; translated text | Not chosen yet |
+
+## How long data is kept
+
+Where lume is a processor, the restaurant decides; these are lume's defaults and the legal minimums.
+
+| Data | Kept | Because |
+|---|---|---|
+| Customer accounts and business details | While the account is open; deleted 30 days after it closes | lume's choice |
+| lume's invoices to its customers | 10 years | IRC Code, article 123(4) |
+| Staff accounts, roles, shifts | Until the person leaves the team | lume's choice |
+| PINs | Deleted when the person leaves the team | lume's choice |
+| Clock-in times | 5 years | Labour Code, article 202(4) |
+| Waiting list | Deleted when the restaurant's opening hours for that day end, unless it became a guest record (CRM 5) | lume's choice |
+| Bookings and guest records, allergies included | While the restaurant's account is open | lume's choice |
+| Invoices, with the guest's NIF, and the SAF-T | 10 years | IRC Code, article 123(4) |
+| A restaurant that leaves lume | Offered as an export, then deleted after 30 days; invoices and clock-in times are handed over, since keeping them is the restaurant's legal duty | The data processing agreement |
+| Backups | 7 days | Deletions take effect within a week |
+
+Allergies are health data, a special category under GDPR; bookings keep them in a field of their own.
+The VAT Code's article 52, rewritten by Decree-Law 49/2025, is checked with the accountant at the legal
+review.
 
 ## Before the first customer
 
@@ -76,11 +97,5 @@ terms and policies themselves get a legal review before launch.
 ## Open
 
 - **The company:** the legal entity that sells lume.
-- **Where Resend and Twilio keep data,** and whether that needs extra safeguards for transfers outside
-  the EU.
-- **How long each kind of data is kept.** Portuguese labour law requires employers to keep working-time
-  records for a set period, so clock-in times cannot simply be deleted; the period needs checking.
 - **Tracking what guests do in `lume-guest`** (dishes opened, filters used) for Analytics needs their
   consent; whether anonymous, aggregated measures need it too is open.
-- **Allergies are health data,** a special category under GDPR. Bookings keep them in a field of their
-  own and do not delete them for now; whether to delete them after the visit is open.
