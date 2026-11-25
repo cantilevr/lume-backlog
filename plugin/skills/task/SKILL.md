@@ -23,8 +23,8 @@ description: How a lume task is implemented in a code repo, from reading it to i
 
 - Build the task's one outcome and nothing else. Something else worth doing becomes a draft for the
   user, not part of this pull request.
-- In `lume-api`, the module's class diagrams and sequence diagrams in the repo's docs are updated to
-  match the code, in the same pull request; the reviewer checks they match.
+- In `lume-api`, the module's docs (its layer files, and each use case's file) are updated to match the
+  code, in the same pull request; the reviewer checks they match.
 - Every acceptance criterion gets a test, or, where no test can reach it, a check on staging that the
   pull request describes.
 - A choice the documents do not settle, or a departure from what they say, is asked, never decided.

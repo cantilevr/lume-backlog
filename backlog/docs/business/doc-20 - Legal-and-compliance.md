@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-24T01:58:00Z'
+updated_date: '2026-11-25T22:15:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -54,6 +54,8 @@ Where lume is a processor, the restaurant decides; these are lume's defaults and
 | Data | Kept | Because |
 |---|---|---|
 | Customer accounts and business details | While the account is open; deleted 30 days after it closes | lume's choice |
+| Sign-in sessions, with the browser each was started from | 30 days after the session ends | lume's choice |
+| Sign-in links | A day after being used, cancelled or expired | lume's choice |
 | lume's invoices to its customers | 10 years | IRC Code, article 123(4) |
 | Staff accounts, roles, shifts | Until the person leaves the team | lume's choice |
 | PINs | Deleted when the person leaves the team | lume's choice |
