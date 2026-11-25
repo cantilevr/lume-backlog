@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-25T22:34:00Z'
+updated_date: '2026-11-25T23:18:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -70,9 +70,10 @@ flowchart LR
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
 | Infrastructure as code | `lume-infra`: Terraform for DigitalOcean resources, a Helm chart per app |
 | Deploys | Argo CD syncs the cluster from `lume-infra` |
-| Logs, metrics, alerts | Grafana Cloud, free tier, EU region: logs and metrics kept 14 days |
+| Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
 | Errors | Sentry, free tier, EU region: the API, the back office and the restaurant apps report their errors |
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
+| Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry project with its rate limit, as Terraform |
 
 There is one environment, production. Budget: at most EUR 62 a month including VAT. There is no
 redundancy: one node, one database node.
@@ -80,9 +81,10 @@ redundancy: one node, one database node.
 ## Observability
 
 Apps write their logs to standard output as JSON and expose their metrics at an address; they don't
-know where either goes. Alloy collects the logs and metrics of every pod, the node's figures, and the
-database's from DigitalOcean's metrics address, and sends them to Grafana Cloud. Each app sends its
-errors straight to Sentry, with a cap on how often it reports.
+know where either goes. The API also sends its traces to Alloy. Alloy collects the logs and metrics
+of every pod, the node's figures, and the database's from DigitalOcean's metrics address, and sends
+them to Grafana Cloud with the traces. Each app sends its errors straight to Sentry, with a cap on
+how often it reports.
 
 Grafana's synthetic monitoring calls the API's health address every minute from two places in
 Europe. The health address checks the database too.
@@ -94,7 +96,7 @@ flowchart LR
     cellar[lume-cellar]
     alloy[Grafana Alloy]
   end
-  api -->|logs, metrics| alloy
+  api -->|logs, metrics, traces| alloy
   cellar -->|logs, metrics| alloy
   db[(Postgres)] -->|metrics| alloy
   alloy --> grafana[Grafana Cloud<br/>logs, metrics, alerts]
@@ -118,6 +120,7 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 | Errors rising | More than 1% of the API's requests answer 5xx for 15 minutes | Email |
 | An event can't be delivered | Its delivery has failed 10 times | Email |
 | A job failed | A scheduled job ends in an error | Email |
+| A job stopped running | A job hasn't succeeded in twice its interval | Email |
 | Database getting full or busy | Disk above 80%, or CPU above 80% for 30 minutes | Email |
 | A free tier running out | Grafana or Sentry use passes 80% of the month's allowance | Email |
 
