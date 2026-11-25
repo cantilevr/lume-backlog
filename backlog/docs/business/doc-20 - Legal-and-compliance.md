@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-25T22:15:00Z'
+updated_date: '2026-11-25T22:34:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -39,6 +39,8 @@ terms and policies themselves get a legal review before launch.
 | Cloudflare | Traffic to the back office, DNS | Global |
 | Resend | Email addresses, email content | United States, under the EU Standard Contractual Clauses and the EU-US Data Privacy Framework |
 | Twilio | Phone numbers, message content | SMS: Ireland (Twilio's IE1 region). WhatsApp: United States. Transfers under Twilio's Binding Corporate Rules, with the Standard Contractual Clauses as fallback |
+| Grafana Cloud | Logs, metrics and alert history, with whatever personal data reaches a log line | EU |
+| Sentry | Error reports, with whatever personal data reaches an error | EU |
 | SAFE (AMA) | Invoice hashes, and the owner's identity when they create a signing account | Portugal |
 | Stripe | Payers' details; MB WAY phone numbers | To check |
 | Uber Eats, Glovo, Bolt Food | Orders placed there, with the guest's details, which they send to lume | To check |

@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-25T22:15:00Z'
+updated_date: '2026-11-25T22:34:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -70,9 +70,56 @@ flowchart LR
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
 | Infrastructure as code | `lume-infra`: Terraform for DigitalOcean resources, a Helm chart per app |
 | Deploys | Argo CD syncs the cluster from `lume-infra` |
+| Logs, metrics, alerts | Grafana Cloud, free tier, EU region: logs and metrics kept 14 days |
+| Errors | Sentry, free tier, EU region: the API, the back office and the restaurant apps report their errors |
+| Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
 
 There is one environment, production. Budget: at most EUR 62 a month including VAT. There is no
 redundancy: one node, one database node.
+
+## Observability
+
+Apps write their logs to standard output as JSON and expose their metrics at an address; they don't
+know where either goes. Alloy collects the logs and metrics of every pod, the node's figures, and the
+database's from DigitalOcean's metrics address, and sends them to Grafana Cloud. Each app sends its
+errors straight to Sentry, with a cap on how often it reports.
+
+Grafana's synthetic monitoring calls the API's health address every minute from two places in
+Europe. The health address checks the database too.
+
+```mermaid
+flowchart LR
+  subgraph cluster[Kubernetes]
+    api[lume-api]
+    cellar[lume-cellar]
+    alloy[Grafana Alloy]
+  end
+  api -->|logs, metrics| alloy
+  cellar -->|logs, metrics| alloy
+  db[(Postgres)] -->|metrics| alloy
+  alloy --> grafana[Grafana Cloud<br/>logs, metrics, alerts]
+  grafana -->|health check every minute| api
+  api -->|errors| sentry[Sentry]
+  backoffice[lume-backoffice] -->|errors| sentry
+  grafana -->|urgent| phone([Phone, Grafana IRM app])
+  grafana -->|the rest| mail([Email])
+  sentry -->|new errors| mail
+```
+
+Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The rest arrive by email.
+
+| Alert | Fires when | Level |
+|---|---|---|
+| API unreachable | The uptime check fails from both places, 2 minutes in a row | Urgent |
+| API keeps restarting | The API's pod restarts 3 times in 15 minutes | Urgent |
+| Node out of memory | Above 90% for 10 minutes | Urgent |
+| Node out of disk | Above 90% | Urgent |
+| A new error | Sentry sees an error it hasn't grouped before | Email |
+| Errors rising | More than 1% of the API's requests answer 5xx for 15 minutes | Email |
+| An event can't be delivered | Its delivery has failed 10 times | Email |
+| A job failed | A scheduled job ends in an error | Email |
+| Database getting full or busy | Disk above 80%, or CPU above 80% for 30 minutes | Email |
+| A free tier running out | Grafana or Sentry use passes 80% of the month's allowance | Email |
 
 ## Open
 
