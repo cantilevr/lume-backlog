@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-26T11:44:00Z'
+updated_date: '2026-11-26T12:24:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -44,8 +44,6 @@ flowchart LR
 |---|---|
 | Console | `app.<domain>` |
 | API | `api.<domain>` |
-| Console, staging | `app.staging.<domain>` |
-| API, staging | `api.staging.<domain>` |
 | Cellar catalogues | `cellar.<domain>/<seller>` |
 | Public files (logos, photos) | `files.<domain>` |
 
