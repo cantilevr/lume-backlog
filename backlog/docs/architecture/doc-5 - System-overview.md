@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-26T12:24:00Z'
+updated_date: '2026-11-26T18:59:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -53,7 +53,7 @@ flowchart LR
 |---|---|---|
 | `@cantilevr/lume-api-client` | `lume-api` | The typed client for the apps, generated from the OpenAPI spec springdoc produces from the API's controllers |
 | `@cantilevr/lume-api-admin-client` | `lume-api` | The typed client for the admin endpoints, from their own group in the spec, for `lume-cli` only |
-| `@cantilevr/lume-ui` | `lume-ui` | React components built on shadcn/ui |
+| `@cantilevr/lume-tokens` | `lume-tokens` | The design tokens, built with Style Dictionary: CSS variables for the web apps, TypeScript values for the emails. Each app owns its components |
 
 ## Infrastructure
 

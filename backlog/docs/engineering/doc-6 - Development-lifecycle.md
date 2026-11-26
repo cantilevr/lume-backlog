@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-26T11:44:00Z'
+updated_date: '2026-11-26T18:59:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -80,23 +80,23 @@ integration branch. Nothing is written back into the repo.
 | `lume-api-client`, `lume-api-admin-client` | Take `lume-api`'s version; each is published only when a major or minor bump changes its part of the spec |
 | `lume-console`, `lume-cellar` | A patch on every merge |
 | `lume-cli` | The larger of two bumps, and at least a patch: the admin client's, when the pull request upgrades it (its `--json` output is the API's responses), and the command manifest's (a command or flag removed, renamed or made required is major; one added is minor) |
-| `lume-ui` | A label on the pull request, required by CI (see below) |
+| `lume-tokens` | A label on the pull request, required by CI (see below) |
 
 Each release stores the file its next release is compared with (the spec for `lume-api`, the manifest for
 `lume-cli`) as an asset on its GitHub release, and CI shows the computed version on the pull request
 before it merges. Images and deploys carry the version and the commit SHA.
 
-### lume-ui labels
+### lume-tokens labels
 
-The public surface is what an app can depend on: exported components, hooks and types; props, their
-types and defaults; variants; design tokens and CSS variables; peer dependency ranges (React, Tailwind).
+The public surface is every token: its name, its value, and the CSS variable and TypeScript name it's
+published under.
 
 | Label | When |
 |---|---|
-| `major` | Something an app uses stops working or changes meaning: an export, prop, variant or token is removed or renamed; a prop's type narrows or an optional prop becomes required; a default changes; a peer dependency's minimum moves up a major version |
-| `minor` | Something new or deliberately different that existing usage survives: a new component, hook, prop, variant or token; a deprecation that still works; a deliberate change in a component's look with no API change |
-| `patch` | Something now works as intended: a bug fix, an accessibility fix, a refactor with no visible change, a dependency update that leaves peer ranges alone |
-| `no-release` | Nothing published changes: tests, CI, stories, repo docs |
+| `major` | A token is removed or renamed |
+| `minor` | A token is added, or a value is changed on purpose |
+| `patch` | A wrong value is fixed |
+| `no-release` | Nothing published changes: CI, repo docs |
 
 - When in doubt, take the larger label. An unneeded major costs an upgrade pull request; a breaking
   change shipped as minor breaks an app.

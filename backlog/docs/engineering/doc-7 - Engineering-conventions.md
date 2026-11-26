@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-11-26T16:15:00Z'
+updated_date: '2026-11-26T18:59:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -25,13 +25,13 @@ in that repo. How work moves from a task to production is in the Development lif
 ## CI
 
 Every pull request runs build, format check, lint, type check, tests and commitlint, and nothing merges
-unless they all pass. `lume-ui` pull requests also need a release label, `lume-api` pull requests also run oasdiff, and
-`lume-cli` pull requests also compare their command manifest.
+unless they all pass. `lume-tokens` pull requests also need a release label, `lume-api` pull requests
+also run oasdiff, and `lume-cli` pull requests also compare their command manifest.
 
 ## Dependencies
 
 - Renovate runs on every repo. Minor and patch updates come grouped in one weekly pull request.
-- New versions of `lume-ui` and `lume-api-client` get their own pull request in each app.
+- New versions of `lume-tokens` and `lume-api-client` get their own pull request in each app.
 - Every Renovate pull request is merged by hand. A major upgrade gets fixed in the same pull request.
 
 ## Testing

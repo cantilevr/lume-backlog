@@ -1,6 +1,6 @@
 ---
 name: task
-description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-ui, lume-cli, lume-designs or lume-infra, and before answering a review on one.
+description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-tokens, lume-cli, lume-designs or lume-infra, and before answering a review on one.
 ---
 
 # Implementing a lume task
@@ -45,7 +45,7 @@ description: How a lume task is implemented in a code repo, from reading it to i
   commit.
 - Its description lists each acceptance criterion and the test or check that verifies it, and a "Docs to
   update" section: what this task changed in a document, or "none".
-- In `lume-ui`, add the release label (doc-6).
+- In `lume-tokens`, add the release label (doc-6).
 
 ## 6. Never
 
