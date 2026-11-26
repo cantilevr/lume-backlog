@@ -3,7 +3,7 @@ id: doc-10
 title: lume-cli
 type: specification
 created_date: '2026-11-20T13:32:00Z'
-updated_date: '2026-11-25T22:15:00Z'
+updated_date: '2026-11-26T02:15:00Z'
 ---
 lume's internal command-line tool. You use it to invite customers and turn products on. It runs on your
 machine and calls `lume-api`'s admin endpoints with an API key, given to it from the environment.
@@ -38,6 +38,6 @@ Installed globally from GitHub Packages: `npm i -g @cantilevr/lume-cli`. Your ma
 ## Output
 
 Human-readable tables by default, and `--json` on every command with stable field names, so agents and
-scripts can use it. The JSON is the API's responses, passed through. Every input is a flag, with no prompts.
-Errors exit non-zero, go to stderr, and say what to do next. Every command's `--help` has examples.
-Commands are safe to retry, and the ones that change something take `--dry-run`.
+scripts can use it. The JSON is the API's responses, passed through; a command the API answers with no
+body prints what it did. Every input is a flag, with no prompts. Errors exit non-zero, go to stderr, and
+say what to do next. Every command's `--help` has examples. Commands are safe to retry.
