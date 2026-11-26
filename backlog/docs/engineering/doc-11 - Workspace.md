@@ -3,7 +3,7 @@ id: doc-11
 title: Workspace
 type: guide
 created_date: '2026-11-20T14:12:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-11-26T16:15:00Z'
 ---
 How lume's repos sit on disk and how agents work in them.
 
@@ -20,6 +20,7 @@ Every repo is a sibling directory under `~/projects/cantilevr/lume/`:
   lume-cellar/
   lume-ui/
   lume-cli/
+  lume-designs/
   lume-infra/
 ```
 

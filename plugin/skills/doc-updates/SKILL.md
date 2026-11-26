@@ -16,6 +16,8 @@ description: How lume's documents are updated after a milestone lands. Read when
 - Apply each item following the docs skill: the right document, the Glossary's terms, ASCII, and
   whatever else the change makes stale.
 - Mark the deliverable Delivered, with today's date, in its release document.
+- Delete from `lume-designs` the designs of the pages the milestone built, and from each app's page
+  docs the links to them: one pull request in `lume-designs`, and one in each app.
 
 ## 3. Check the skills
 

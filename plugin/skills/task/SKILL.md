@@ -1,6 +1,6 @@
 ---
 name: task
-description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-ui, lume-cli or lume-infra, and before answering a review on one.
+description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-ui, lume-cli, lume-designs or lume-infra, and before answering a review on one.
 ---
 
 # Implementing a lume task
@@ -25,6 +25,8 @@ description: How a lume task is implemented in a code repo, from reading it to i
   user, not part of this pull request.
 - In `lume-api`, the module's docs (its layer files, and each use case's file) are updated to match the
   code, in the same pull request; the reviewer checks they match.
+- In an app, its patterns and page docs are updated to match the code, in the same pull request; the
+  reviewer checks they match. Each task links the page doc and the design states it implements.
 - Every acceptance criterion gets a test, or, where no test can reach it, a check on staging that the
   pull request describes.
 - A choice the documents do not settle, or a departure from what they say, is asked, never decided.

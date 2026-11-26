@@ -122,7 +122,7 @@ commit. It needs `backlog` and `jq`.
 
 ## Code repos
 
-Created so far, local only with no remote: `lume-api`.
+Created so far, local only with no remote: `lume-api`, `lume-cli`, `lume-console`, `lume-designs`.
 
 | Repo | Holds |
 |---|---|
@@ -132,3 +132,4 @@ Created so far, local only with no remote: `lume-api`.
 | `lume-ui` | Shared React components |
 | `lume-infra` | Terraform, Helm charts, Argo CD |
 | `lume-cli` | The internal command-line tool (TypeScript) |
+| `lume-designs` | Throwaway designs of the apps' pages (Vite, shadcn/ui), published only for review, never deployed |

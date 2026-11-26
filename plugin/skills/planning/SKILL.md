@@ -18,9 +18,11 @@ description: How lume's work is planned into milestones and tasks, and the rules
   something you can show.
 - Only the next deliverable gets a milestone. One milestone is implemented at a time; while it is, the
   next one is prepared.
-- Before a release's first milestone, its whole design in `lume-api` is drawn and signed off together:
-  every class it builds, `shared`'s and `platform`'s included, by module and layer, and every use
-  case's own file with its complete flow through every class. Each task's diagrams are cut from them.
+- Before a release's first milestone, its whole design is drawn and signed off together. In
+  `lume-api`: every class it builds, `shared`'s and `platform`'s included, by module and layer, and
+  every use case's own file with its complete flow through every class. In each app it touches: its
+  patterns, every page's doc (each state, with its text in both languages), and every state's design
+  in `lume-designs`. Each task's diagrams, page docs and design states are cut from them.
 
 ## 3. Tasks
 

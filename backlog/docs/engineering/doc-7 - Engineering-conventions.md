@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-11-24T01:58:00Z'
+updated_date: '2026-11-26T16:15:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -54,6 +54,13 @@ unless they all pass. `lume-ui` pull requests also need a release label, `lume-a
 - Code, comments, commits and docs are in English. Product copy is in Portuguese.
 - Code and docs are written in ASCII: no typographic quotes, dashes, ellipses or arrows. Product copy,
   words of other languages, emoji and currency symbols keep their own characters.
+
+## Docs in code repos
+
+- A doc describes the present. Reasons and history live in git.
+- Tables for anything with structure; mermaid for diagrams. A mermaid label holds no `;` or `#`, which
+  mermaid reads as syntax.
+- A doc changes in the pull request that changes what it describes.
 
 ## Comments
 
