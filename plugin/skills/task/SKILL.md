@@ -1,6 +1,6 @@
 ---
 name: task
-description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-tokens, lume-cli, lume-designs or lume-infra, and before answering a review on one.
+description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-tokens, lume-cli, lume-designs, lume-infra or lume-backlog, and before answering a review on one.
 ---
 
 # Implementing a lume task
@@ -18,6 +18,8 @@ description: How a lume task is implemented in a code repo, from reading it to i
   release and deliverable separated by a slash ("Cellar: Catalogue" is `cellar/catalogue`). If it does
   not exist in this repo yet, create it from `main` and push it.
 - Name the task branch `lume-<n>/<what-it-does>` (`lume-12/add-wines`).
+- In `lume-backlog`, the task branch comes from `main` and its pull request goes back into `main`
+  (doc-6, "lume-backlog's own tasks").
 
 ## 3. Build
 
@@ -49,5 +51,5 @@ description: How a lume task is implemented in a code repo, from reading it to i
 
 ## 6. Never
 
-- Write to `lume-backlog`. Task status follows the pull request.
+- Write to `lume-backlog`, except in a `lume-backlog` task. Task status follows the pull request.
 - Merge the pull request. The user does.

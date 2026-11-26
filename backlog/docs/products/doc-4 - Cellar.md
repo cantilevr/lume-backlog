@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-11-26T23:31:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -39,7 +39,7 @@ seller --> uc5
 | Where | What happens there |
 |---|---|
 | Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import |
-| `lume-cellar`, at `cellar.<domain>/<seller>` | Buyers browse the shared catalogue and contact the seller, on phones and desktops |
+| `lume-cellar`, at `cellar.lumeserve.com/<seller>` | Buyers browse the shared catalogue and contact the seller, on phones and desktops |
 
 ## What a wine holds
 

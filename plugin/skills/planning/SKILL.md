@@ -64,4 +64,5 @@ the user signs off. A fork the plan depends on is asked, never decided.
 ## 6. Starting a milestone
 
 Mark the deliverable In progress in its release document. Each repo's integration branch is created by
-the milestone's first task in that repo.
+the milestone's first task in that repo. Until staging exists, point Argo CD and Console's Pages
+production branch at the milestone's integration branches (doc-6).

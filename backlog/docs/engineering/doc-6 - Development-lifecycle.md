@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-26T18:59:00Z'
+updated_date: '2026-11-26T23:30:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -31,8 +31,8 @@ flowchart LR
 3. **Version.** Each task merge versions and builds the repo it changed (see Versions). Packages are
    published. A deployable's version is committed to `environments/staging/` in `lume-infra`, and Argo
    CD deploys it to staging. Console's staging is the Cloudflare Pages preview of its
-   integration branch, served at `app.staging.<domain>` so the session cookie reaches
-   `api.staging.<domain>`.
+   integration branch, served at `app.staging.lumeserve.com` so the session cookie reaches
+   `api.staging.lumeserve.com`.
 4. **Review on staging.** Staging is always `main` plus the running milestone and nothing else, so the
    milestone is tried as it will reach production.
 5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's integration branch
@@ -53,7 +53,14 @@ Agents never write to `lume-backlog` from a code repo. What a task changed in th
 "Docs to update" section of its pull request, and landing applies it. Squash commits take the pull
 request's title only. Anything reading the board pulls `lume-backlog` first.
 
-Until the repos are on GitHub, statuses are moved by hand.
+Until the task-status workflow exists, statuses are moved by hand.
+
+## lume-backlog's own tasks
+
+A task in `lume-backlog` (its workflows, scripts and skills) has no integration branch: its branch
+comes from `main` and its pull request goes back into `main`, since GitHub runs its workflows only from
+there. Its documents still change only through the doc updates at landing, or a `LUME-0` commit agreed
+with the user.
 
 ## Doc updates at landing
 
@@ -85,6 +92,13 @@ integration branch. Nothing is written back into the repo.
 Each release stores the file its next release is compared with (the spec for `lume-api`, the manifest for
 `lume-cli`) as an asset on its GitHub release, and CI shows the computed version on the pull request
 before it merges. Images and deploys carry the version and the commit SHA.
+
+### First versions
+
+A repo's first version is 0.1.0. With no earlier release there is nothing to compare, so the first
+release only stores the file the next one is compared with. `lume-api-client` and
+`lume-api-admin-client` are published at their first version whatever the bump; after that, only when a
+major or minor bump changes their part of the spec.
 
 ### lume-tokens labels
 
@@ -120,5 +134,12 @@ A fix that cannot wait for the running milestone:
 
 ## Until staging exists
 
-The flow is the same. Step 3 stops at versioning and building, and step 5 writes the milestone's
-versions straight into `environments/production/`.
+Production stands in for staging: what this document says of staging applies to production.
+
+- A task merge commits its deployable's version to `environments/production/` on `lume-infra`'s
+  integration branch.
+- While a milestone runs, Argo CD follows `lume-infra`'s integration branch, and Console's Cloudflare
+  Pages production branch is `lume-console`'s integration branch. Starting the milestone points them
+  there; landing points them back to `main`, which by then holds the same commits, so nothing is
+  rebuilt.
+- An urgent fix takes the milestone's place the same way while it lasts.

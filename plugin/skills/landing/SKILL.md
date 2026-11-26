@@ -8,14 +8,16 @@ description: How a lume milestone is landed. Read before landing a milestone, an
 ## 1. Before landing
 
 - Every task in the milestone is Done.
-- The user has reviewed the milestone on staging and says to land it.
+- The user has reviewed the milestone on staging, or on production until staging exists (doc-6), and
+  says to land it.
 
 ## 2. Land
 
 Trigger the "land milestone" workflow for the milestone. It fast-forwards every repo's integration
-branch onto `main`, promotes staging's versions to production, and runs the doc updates (doc-6). If a
-fast-forward fails because `main` moved, stop and tell the user: the milestone needs rebasing first
-(doc-6, urgent fixes).
+branch onto `main`, promotes staging's versions to production, and runs the doc updates (doc-6). Until
+staging exists, production already runs those versions, and the workflow points Argo CD and Console's
+Pages production branch back to `main`. If a fast-forward fails because `main` moved, stop and tell the
+user: the milestone needs rebasing first (doc-6, urgent fixes).
 
 ## 3. The docs pull request
 

@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-26T18:59:00Z'
+updated_date: '2026-11-26T23:30:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -32,7 +32,7 @@ flowchart LR
   cellar -->|lume-api-client| api
   cli([lume-cli]) -->|lume-api-admin-client| api
   api --> db[(Postgres)]
-  api --> files[(Spaces<br/>photos, PDFs)]
+  api --> files[(R2<br/>photos, PDFs)]
   api --> email[Resend<br/>email]
   api --> sms[Twilio<br/>SMS, WhatsApp]
   api --> stripe[Stripe<br/>payments]
@@ -42,10 +42,10 @@ flowchart LR
 
 | What | Address |
 |---|---|
-| Console | `app.<domain>` |
-| API | `api.<domain>` |
-| Cellar catalogues | `cellar.<domain>/<seller>` |
-| Public files (logos, photos) | `files.<domain>` |
+| Console | `app.lumeserve.com` |
+| API | `api.lumeserve.com` |
+| Cellar catalogues | `cellar.lumeserve.com/<seller>` |
+| Public files (logos, photos) | `files.lumeserve.com` |
 
 ## Shared packages
 
@@ -61,19 +61,22 @@ flowchart LR
 |---|---|
 | Cluster | DigitalOcean managed Kubernetes, Frankfurt: one 4 GB node and a load balancer |
 | Database | DigitalOcean managed Postgres, one node |
-| Files | DigitalOcean Spaces |
+| Files | Cloudflare R2: one public bucket, `lume-files`, served at `files.lumeserve.com` |
 | Console hosting | Cloudflare Pages |
-| DNS | Cloudflare |
-| Email | Resend, sending as `no-reply@<domain>`, with the domain's DNS records set up with Resend |
+| DNS | Cloudflare, for `lumeserve.com` |
+| Edge | Cloudflare proxies `api` and `files` and terminates TLS; the cluster serves Cloudflare's origin certificate |
+| Ingress | Traefik, behind DigitalOcean's load balancer |
+| Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
 | Payments | Stripe, each restaurant with its own connected account |
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
-| Infrastructure as code | `lume-infra`: Terraform for DigitalOcean resources, a Helm chart per app |
+| Infrastructure as code | `lume-infra`: Terraform for DigitalOcean (cluster, database), Cloudflare (DNS, Pages, R2), Grafana Cloud and Sentry, with its state in R2; a Helm chart per app |
+| Secrets | SOPS with age in `lume-infra`, decrypted by Argo CD with ksops; what Terraform generates, it writes into the cluster itself |
 | Deploys | Argo CD syncs the cluster from `lume-infra` |
 | Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
 | Errors | Sentry, free tier, EU region: the API, Console and the restaurant apps report their errors |
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
-| Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry project with its rate limit, as Terraform |
+| Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry projects with their rate limit, as Terraform |
 
 There is one environment, production. Budget: at most EUR 62 a month including VAT. There is no
 redundancy: one node, one database node.
@@ -123,7 +126,3 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 | A job stopped running | A job hasn't succeeded in twice its interval | Email |
 | Database getting full or busy | Disk above 80%, or CPU above 80% for 30 minutes | Email |
 | A free tier running out | Grafana or Sentry use passes 80% of the month's allowance | Email |
-
-## Open
-
-- **The domain.** lume has none yet; cantilevr may get its own.
