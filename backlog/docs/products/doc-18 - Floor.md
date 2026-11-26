@@ -3,10 +3,10 @@ id: doc-18
 title: Floor
 type: specification
 created_date: '2026-11-20T20:29:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 The restaurant's room: its tables, where they are, and what is happening at each one. The manager draws
-the room in Backoffice, and the room manager runs it live at the entrance.
+the room in Console, and the room manager runs it live at the entrance.
 
 ## Who uses it
 
@@ -45,7 +45,7 @@ room --> uc9
 
 | Where | What happens there |
 |---|---|
-| Floor's module in Backoffice | Drawing rooms and tables on the floor plan; the expected length of stay |
+| Floor's module in Console | Drawing rooms and tables on the floor plan; the expected length of stay |
 | `lume-floor` | Running the room live, on a shared tablet at the entrance |
 | `lume-staff` | The same as `lume-floor`, on a phone |
 
@@ -73,7 +73,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
-| 1 | Rooms and tables drawn on a floor plan, in Backoffice | High | Medium | Backoffice 1 |
+| 1 | Rooms and tables drawn on a floor plan, in Console | High | Medium | Console 1 |
 | 2 | Every table's state, live in `lume-floor`, set by hand (free, seated, cleaning); seating walk-ins | High | High | 1, Team 2, Team 3 |
 | 3 | A waiting list for walk-ins when the restaurant is full, with a text message sent automatically when their table is free | High | Medium | 2 |
 | 4 | An expected length of stay, set by the restaurant, used to estimate when tables free up, and an estimated wait for each party on the waiting list. A table can be used more than once in a service, and bookings are not tied to fixed times | Medium | Low | 3 |

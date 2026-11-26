@@ -3,7 +3,7 @@ id: doc-21
 title: Reservations
 type: specification
 created_date: '2026-11-20T21:20:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 Bookings for a restaurant's tables, taken from every channel guests use and placed on the floor
 automatically.
@@ -63,7 +63,7 @@ uc13 ..> : include uc11
 
 | Where | What happens there |
 |---|---|
-| Reservations' module in Backoffice | Bookings and booking rules |
+| Reservations' module in Console | Bookings and booking rules |
 | `lume-floor`, `lume-staff` | Today's bookings; bookings taken by phone |
 | WhatsApp | An agent holds the conversation with the guest and books automatically |
 | TheFork, Google | Bookings made there come into lume |
@@ -80,7 +80,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
 | 1 | Bookings taken by phone, and today's bookings, in `lume-floor`; the Reserved state; seating guests from their booking | High | Medium | Floor 2 |
-| 2 | Availability worked out from the tables, the expected length of stay and the opening hours, shown when taking a booking | High | Medium | 1, Floor 4, Backoffice 3 |
+| 2 | Availability worked out from the tables, the expected length of stay and the opening hours, shown when taking a booking | High | Medium | 1, Floor 4, Console 3 |
 | 3 | A confirmation by SMS when the guest books, with a link to cancel; cancelling from that link in `lume-guest` | Medium | Low | 1 |
 | 4 | Bookings from TheFork | High | High | 2 |
 | 5 | A table assigned automatically when a booking is made: the best free table, without moving other bookings; the state "Free, with a booking within the expected length of stay"; the suggested table taking the bookings coming into account | Medium | Medium | 2, Floor 6 |

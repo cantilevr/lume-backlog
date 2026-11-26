@@ -1,6 +1,6 @@
 ---
 name: task
-description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-backoffice, lume-cellar, lume-ui, lume-cli or lume-infra, and before answering a review on one.
+description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-ui, lume-cli or lume-infra, and before answering a review on one.
 ---
 
 # Implementing a lume task

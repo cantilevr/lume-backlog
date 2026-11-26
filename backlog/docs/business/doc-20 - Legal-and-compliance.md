@@ -3,14 +3,14 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-25T22:34:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
 
 ## Who is responsible for which data
 
-- lume is the controller for its customers' data: the people who sign up and sign in to Backoffice.
+- lume is the controller for its customers' data: the people who sign up and sign in to Console.
 - lume is a processor for the data a restaurant holds about its guests and staff; the restaurant is the
   controller. This needs a data processing agreement with every customer.
 
@@ -18,8 +18,8 @@ terms and policies themselves get a legal review before launch.
 
 | Data | Whose | Why | Product | lume is |
 |---|---|---|---|---|
-| Name, email, Google account | Customers | Signing in, invitations | Backoffice | Controller |
-| Business details: name, logo, address, WhatsApp contact | Customers | Shown to buyers and guests; personal data when the customer is a sole trader | Backoffice, Cellar | Controller |
+| Name, email, Google account | Customers | Signing in, invitations | Console | Controller |
+| Business details: name, logo, address, WhatsApp contact | Customers | Shown to buyers and guests; personal data when the customer is a sole trader | Console, Cellar | Controller |
 | Name, email, role, PIN, shifts, clock-in times | Staff | Accounts, schedules, working-time records | Team | Processor |
 | Name, phone, party size | Guests on the waiting list | The text message when a table frees up | Floor | Processor |
 | Name, phone, party size, date and time, allergies, notes | Guests who book | Bookings, confirmations, reminders, cancellations | Reservations | Processor |
@@ -36,7 +36,7 @@ terms and policies themselves get a legal review before launch.
 | Service | Receives | Where |
 |---|---|---|
 | DigitalOcean | Everything lume stores | Frankfurt |
-| Cloudflare | Traffic to the back office, DNS | Global |
+| Cloudflare | Traffic to Console, DNS | Global |
 | Resend | Email addresses, email content | United States, under the EU Standard Contractual Clauses and the EU-US Data Privacy Framework |
 | Twilio | Phone numbers, message content | SMS: Ireland (Twilio's IE1 region). WhatsApp: United States. Transfers under Twilio's Binding Corporate Rules, with the Standard Contractual Clauses as fallback |
 | Grafana Cloud | Logs, metrics and alert history, with whatever personal data reaches a log line | EU |

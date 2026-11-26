@@ -3,7 +3,7 @@ id: doc-22
 title: CRM
 type: specification
 created_date: '2026-11-20T21:28:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 What a restaurant knows about its guests, and how it stays in touch with them.
 
@@ -53,7 +53,7 @@ guest --> uc12
 
 | Where | What happens there |
 |---|---|
-| CRM's module in Backoffice | Guests, campaigns, reviews, loyalty rules |
+| CRM's module in Console | Guests, campaigns, reviews, loyalty rules |
 | `lume-floor`, `lume-staff` | A guest's history, when they arrive |
 | Restaurant apps | Loyalty, for guests with accounts |
 

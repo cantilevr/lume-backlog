@@ -3,7 +3,7 @@ id: doc-11
 title: Workspace
 type: guide
 created_date: '2026-11-20T14:12:00Z'
-updated_date: '2026-11-20T15:53:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 How lume's repos sit on disk and how agents work in them.
 
@@ -16,7 +16,7 @@ Every repo is a sibling directory under `~/projects/cantilevr/lume/`:
   CLAUDE.md          read by every session in every repo
   lume-backlog/
   lume-api/
-  lume-backoffice/
+  lume-console/
   lume-cellar/
   lume-ui/
   lume-cli/

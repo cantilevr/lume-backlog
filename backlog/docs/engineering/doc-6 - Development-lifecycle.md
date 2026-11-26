@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-23T23:19:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -30,7 +30,7 @@ flowchart LR
    pull request back into it. CI must pass, and the pull request is squashed: one commit per task.
 3. **Version.** Each task merge versions and builds the repo it changed (see Versions). Packages are
    published. A deployable's version is committed to `environments/staging/` in `lume-infra`, and Argo
-   CD deploys it to staging. The back office's staging is the Cloudflare Pages preview of its
+   CD deploys it to staging. Console's staging is the Cloudflare Pages preview of its
    integration branch.
 4. **Review on staging.** Staging is always `main` plus the running milestone and nothing else, so the
    milestone is tried as it will reach production.
@@ -77,7 +77,7 @@ integration branch. Nothing is written back into the repo.
 |---|---|
 | `lume-api` | oasdiff: a breaking contract change is major, additions are minor, anything else is a patch |
 | `lume-api-client`, `lume-api-admin-client` | Take `lume-api`'s version; each is published only when a major or minor bump changes its part of the spec |
-| `lume-backoffice`, `lume-cellar` | A patch on every merge |
+| `lume-console`, `lume-cellar` | A patch on every merge |
 | `lume-cli` | The larger of two bumps, and at least a patch: the admin client's, when the pull request upgrades it (its `--json` output is the API's responses), and the command manifest's (a command or flag removed, renamed or made required is major; one added is minor) |
 | `lume-ui` | A label on the pull request, required by CI (see below) |
 

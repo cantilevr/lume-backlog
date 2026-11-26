@@ -31,7 +31,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-41 Analytics release | The Analytics release's deliverables and their status |
 | doc-42 Restaurant apps release | The Restaurant apps release's deliverables and their status |
 | doc-4 Cellar | The first product: what it is and does |
-| doc-13 Menu | A restaurant's menu, kept in Backoffice and read by guests |
+| doc-13 Menu | A restaurant's menu, kept in Console and read by guests |
 | doc-16 Team | Who works at the restaurant, in which role, and when |
 | doc-18 Floor | The restaurant's room, its tables and what happens at each |
 | doc-21 Reservations | Bookings from every channel, placed on the floor automatically |
@@ -44,7 +44,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-29 Stock | What the restaurant holds, drawn down by sales, topped up from suppliers |
 | doc-30 Analytics | What the restaurant learns from everything lume sees |
 | doc-31 Restaurant apps | Each restaurant's own branded app for its guests |
-| doc-8 Backoffice | The app customers manage their products from |
+| doc-8 Console | The app customers manage their products from |
 | doc-10 lume-cli | The internal tool that invites customers and turns products on |
 | doc-14 lume-guest | The web app restaurant guests use |
 | doc-17 lume-staff | The app each staff member uses on their phone |
@@ -70,9 +70,9 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 2. Roadmap: the stages lume is built in, each a set of releases after which lume can sell something
    new, and the lead times to start early; kept broad.
 3. Products and apps: every product has a living document under `products/` from the start, holding the
-   full picture: what it is, who uses it, where it is used (its module in Backoffice, its app) and its
+   full picture: what it is, who uses it, where it is used (its module in Console, its app) and its
    capabilities, in order of priority, and, once delivered, how each behaves: the flows the people
-   using it go through. An app that serves several products, such as Backoffice, has its
+   using it go through. An app that serves several products, such as Console, has its
    own document under `apps/`, with its capabilities ordered the same way. They describe what a product
    does, never when.
 4. Releases: each release in the Roadmap has a release document under `roadmap/` listing its
@@ -107,7 +107,7 @@ Effort is scored as if the capability were built on its own; work it shares with
 where it matters.
 
 A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a project (the one repo it changes),
-one to five acceptance criteria, and labels naming the product or app it is for (`cellar`, `backoffice`,
+one to five acceptance criteria, and labels naming the product or app it is for (`cellar`, `console`,
 `cli`). A feature belongs to a milestone; other types may not. Only a bug has a priority, and `High`
 means it takes the urgent-fix path. Anything not yet decided is a draft. `scripts/check-tasks.sh` checks
 these rules on every commit and in CI.
@@ -127,7 +127,7 @@ Created so far, local only with no remote: `lume-api`.
 | Repo | Holds |
 |---|---|
 | `lume-api` | The API (Kotlin + Spring Boot) |
-| `lume-backoffice` | The back office (Vite + React) |
+| `lume-console` | Console (Vite + React) |
 | `lume-cellar` | Cellar's public catalogue (Next.js) |
 | `lume-ui` | Shared React components |
 | `lume-infra` | Terraform, Helm charts, Argo CD |

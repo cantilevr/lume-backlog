@@ -3,7 +3,7 @@ id: doc-43
 title: Target architecture
 type: other
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-11-24T02:21:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
 and who belongs to which account and signs in where. What is deployed today is in the System overview
@@ -14,7 +14,7 @@ and who belongs to which account and signs in where. What is deployed today is i
 ```mermaid
 C4Context
   title lume, in its surroundings
-  Person(owner, "Owner or manager", "Runs the business from Backoffice")
+  Person(owner, "Owner or manager", "Runs the business from Console")
   Person(staff, "Staff", "Phones and shared devices")
   Person(guest, "Guest", "Menus, bookings, orders, payments, the restaurant's app")
   Person(buyer, "Wine buyer", "Reads a seller's catalogue")
@@ -54,7 +54,7 @@ C4Container
   Person(buyer, "Wine buyer")
   Person(operator, "lume")
   System_Boundary(lume, "lume") {
-    Container(backoffice, "lume-backoffice", "React, Vite", "Every product's module")
+    Container(console, "lume-console", "React, Vite", "Every product's module")
     Container(cellar, "lume-cellar", "Next.js", "Sellers' public catalogues")
     Container(guestweb, "lume-guest", "Open", "Menus, takeaway, ordering and paying at the table")
     Container(staffapp, "lume-staff", "Open", "Each staff member's phone")
@@ -66,14 +66,14 @@ C4Container
     ContainerDb(files, "Spaces", "DigitalOcean", "Photos, PDFs")
   }
   System_Ext(outside, "Outside services", "Stripe, Twilio, Resend, AT and SAFE, TheFork, Google, delivery platforms, Apple, AI model")
-  Rel(owner, backoffice, "Uses")
+  Rel(owner, console, "Uses")
   Rel(staff, staffapp, "Uses")
   Rel(staff, shared, "Uses")
   Rel(guest, guestweb, "Uses")
   Rel(guest, restapps, "Uses")
   Rel(buyer, cellar, "Reads")
   Rel(operator, cli, "Runs")
-  Rel(backoffice, api, "Calls")
+  Rel(console, api, "Calls")
   Rel(cellar, api, "Calls")
   Rel(guestweb, api, "Calls")
   Rel(staffapp, api, "Calls")
@@ -105,9 +105,9 @@ erDiagram
 | Entity | Is |
 |---|---|
 | Account | A lume customer: what pays the subscription and has products turned on. It owns all of its data |
-| Legal entity | A company or sole trader inside an account: its NIF, name and address, the Stripe account its payments go into, its SAFE signing account, its AT credentials and its own SAF-T. An account has one or more; it starts with one, from the tax number (Backoffice 4), and is billed as one of them |
+| Legal entity | A company or sole trader inside an account: its NIF, name and address, the Stripe account its payments go into, its SAFE signing account, its AT credentials and its own SAF-T. An account has one or more; it starts with one, from the tax number (Console 4), and is billed as one of them |
 | Venue | A restaurant's location, belonging to one legal entity, which issues its invoices. Floor, bookings, orders, the kitchen, stock and devices belong to a venue; the menu and guests belong to the account, and each venue chooses which menus it serves |
-| Person | Someone who signs in to Backoffice or `lume-staff`: an owner, a manager or a staff member, with one sign-in across every account they work for |
+| Person | Someone who signs in to Console or `lume-staff`: an owner, a manager or a staff member, with one sign-in across every account they work for |
 | Membership | A person's place in an account, with a role in each of its venues |
 | Device | A shared tablet or screen a manager signed in for a venue: `lume-floor`, `lume-pos`, or `lume-kitchen` with its station |
 | Guest | One record per guest per account, matched by phone number |
@@ -117,7 +117,7 @@ A Cellar seller is an account with one legal entity and no venues.
 
 | Who | Signs in to | With |
 |---|---|---|
-| Owner, manager | Backoffice | A magic link or Google |
+| Owner, manager | Console | A magic link or Google |
 | Staff | `lume-staff` | A magic link or Google, after an invite |
 | Staff, on a shared device | `lume-floor`, `lume-pos` | A personal PIN, on a device signed in for the venue |
 | Kitchen | `lume-kitchen` | Nobody; the device is signed in for a station |

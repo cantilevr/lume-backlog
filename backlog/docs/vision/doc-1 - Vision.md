@@ -3,7 +3,7 @@ id: doc-1
 title: Vision
 type: other
 created_date: '2026-11-20T00:11:00Z'
-updated_date: '2026-11-20T21:46:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 ## The problem
 
@@ -31,7 +31,7 @@ Portugal is the first market.
 
 ## Why lume
 
-- **One platform:** everything a restaurant needs to run, set up from one back office, instead of
+- **One platform:** everything a restaurant needs to run, set up from one console, instead of
   several tools that don't talk to each other.
 - **Takes work off people:** smart automation handles what people currently keep in their heads and do
   by hand.
@@ -39,7 +39,7 @@ Portugal is the first market.
 
 ## Where it goes
 
-A complete suite set up from one back office:
+A complete suite set up from one console:
 
 - **Front of house:** menus on phones, a floor manager, a POS.
 - **Back office:** invoicing, payments, stock, analytics, guest relationships (CRM).

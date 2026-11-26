@@ -3,9 +3,9 @@ id: doc-13
 title: Menu
 type: specification
 created_date: '2026-11-20T16:33:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
-A restaurant's menu, kept in Backoffice and read by guests on their phones and on the web, in the
+A restaurant's menu, kept in Console and read by guests on their phones and on the web, in the
 languages the restaurant chooses. Every restaurant's guest menu carries lume's branding.
 
 ## Who uses it
@@ -38,7 +38,7 @@ owner --> uc7
 
 | Where | What happens there |
 |---|---|
-| Menu's module in Backoffice | The manager keeps dishes, sections and menus, their schedules, availability and translations, and imports a paper menu |
+| Menu's module in Console | The manager keeps dishes, sections and menus, their schedules, availability and translations, and imports a paper menu |
 | `lume-guest` | Guests read the menu, opened from a QR code (with or without a table), a link (the restaurant's website, its Google Business Profile, social media) |
 
 ## What a menu holds
@@ -56,9 +56,9 @@ In order of priority. How the order is set is in the README, under "How work is 
 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
-| 1 | Dishes, sections and menus, with photos, prices, allergens and dietary tags; the guest menu in `lume-guest`, opened from a QR code without a table or a link | High | Medium | Backoffice 1, Backoffice 3 |
+| 1 | Dishes, sections and menus, with photos, prices, allergens and dietary tags; the guest menu in `lume-guest`, opened from a QR code without a table or a link | High | Medium | Console 1, Console 3 |
 | 2 | Import: an agent turns a photo or PDF of a paper menu into a draft menu the manager reviews | High | Medium | 1 |
-| 3 | Translations: into any languages the manager chooses, added at any time; translated automatically and reviewed, or typed by hand | Medium | Medium | 1, Backoffice 6 |
+| 3 | Translations: into any languages the manager chooses, added at any time; translated automatically and reviewed, or typed by hand | Medium | Medium | 1, Console 6 |
 | 4 | Availability: a dish turned off for the day by hand | Low | Low | 1 |
 | 5 | Schedules: a menu turns on and off by day and time, or by hand | Low | Medium | 1 |
 | 6 | Options on dishes | Low | Medium | 1 |

@@ -3,7 +3,7 @@ id: doc-30
 title: Analytics
 type: specification
 created_date: '2026-11-21T01:20:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 What the restaurant learns from everything lume sees: what it sells, how its room and its bookings
 work, what things cost, who comes back, and what guests want.
@@ -55,7 +55,7 @@ uc10 ..> : extend uc2
 
 | Where | What happens there |
 |---|---|
-| Analytics' module in Backoffice | Today's service live; reports over any period, compared with earlier ones; the weekly look back; questions to the agent; exports |
+| Analytics' module in Console | Today's service live; reports over any period, compared with earlier ones; the weekly look back; questions to the agent; exports |
 | Email, WhatsApp | The weekly summary, and notices worth acting on |
 
 ## What it covers
@@ -91,4 +91,4 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 12 | The room: guests served, how long tables are used and how often they turn over, occupancy through the day, waiting time for guests who had to wait | Medium | Medium | 1, Floor 2 |
 | 13 | The guest menu: which dishes guests open and filter for, and which they want but end up not getting, recorded in `lume-guest` | Medium | Medium | 1, Menu 1 |
 | 14 | An agent that answers questions about the numbers in plain words | Medium | High | 1 |
-| 15 | A weekly look back in Backoffice, made to be enjoyed | Medium | High | 1 |
+| 15 | A weekly look back in Console, made to be enjoyed | Medium | High | 1 |

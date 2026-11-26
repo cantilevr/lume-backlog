@@ -3,7 +3,7 @@ id: doc-38
 title: POS release
 type: specification
 created_date: '2026-11-23T23:52:00Z'
-updated_date: '2026-11-24T12:37:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 The deliverables of the POS release, in order. Each deliverable is one milestone, named after it
 ("POS: Kitchen screen"). The numbers are capabilities in the product and app docs named before them.
@@ -15,7 +15,7 @@ runs while the rest is built; it is submitted once the SAF-T works.
 |---|---|---|---|
 | 1 | Counter orders | **Orders:** 1 orders taken at `lume-pos`, a tab per table. **lume-pos:** deployed on the shared tablet | Planned |
 | 2 | Cash and invoices | **Payments:** 1 cash, recorded on the tab. **Invoicing:** 1 the certified invoice for every payment, printed at `lume-pos` | Planned |
-| 3 | SAF-T | **Invoicing:** 2 the SAF-T, exported each month in Backoffice | Planned |
+| 3 | SAF-T | **Invoicing:** 2 the SAF-T, exported each month in Console | Planned |
 | 4 | Reported to the AT | **Invoicing:** 3 every invoice reported to the AT | Planned |
 | 5 | Kitchen screen | **Orders:** 2 every order sent to the kitchen at once. **Kitchen:** 1 a station screen in `lume-kitchen`. **lume-kitchen:** deployed | Planned |
 | 6 | Order states | **Kitchen:** 2 new, in preparation, ready | Planned |
@@ -28,7 +28,7 @@ runs while the rest is built; it is submitted once the SAF-T works.
 | 13 | Split bill | **Orders:** 4 a tab split by person or by item. **Payments:** 5 splitting the bill | Planned |
 | 14 | Offline | **Orders:** 7 orders taken offline, printed for the kitchen on the local network. **Payments:** 6 cash, and card payments queued by the reader. **Invoicing:** 5 paper invoices recovered | Planned |
 | 15 | Move and merge tabs | **Orders:** 5 a tab moved to another table, or merged with another's | Planned |
-| 16 | Past orders | **Orders:** 6 past orders, in Backoffice | Planned |
+| 16 | Past orders | **Orders:** 6 past orders, in Console | Planned |
 | 17 | Ready alert at the counter | **Kitchen:** 5 an alert at `lume-pos` when an order is ready | Planned |
 | 18 | Tips | **Payments:** 7 tips at `lume-pos` | Planned |
 | 19 | SAF-T to the accountant | **Invoicing:** 6 the SAF-T emailed to the accountant each month | Planned |

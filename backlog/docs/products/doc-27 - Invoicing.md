@@ -3,7 +3,7 @@ id: doc-27
 title: Invoicing
 type: specification
 created_date: '2026-11-20T23:09:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 The legal invoice for every payment, issued as Portuguese law requires, and the records the restaurant
 and its accountant need.
@@ -48,7 +48,7 @@ uc8 ..> : include uc7
 
 | Where | What happens there |
 |---|---|
-| Invoicing's module in Backoffice | Invoices; the SAF-T export; the accountant's email; connecting the owner's SAFE signing account |
+| Invoicing's module in Console | Invoices; the SAF-T export; the accountant's email; connecting the owner's SAFE signing account |
 | `lume-guest` | The guest gives their NIF when paying |
 | `lume-pos` | The guest's NIF at the counter; credit notes on refunds |
 
@@ -59,7 +59,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
 | 1 | A simplified invoice for every payment, or an invoice with the guest's NIF when they ask for one, given when paying and printed at `lume-pos`. Invoices are issued by lume's own invoicing software, certified by the AT | High | High | Payments 1 |
-| 2 | The SAF-T, exported each month in Backoffice | High | Medium | 1 |
+| 2 | The SAF-T, exported each month in Console | High | Medium | 1 |
 | 3 | Every invoice reported to the AT, as the law requires | High | Medium | 1 |
 | 4 | Credit notes, for refunds, issued at `lume-pos` | High | Medium | 1, Payments 3 |
 | 5 | Offline: invoices issued on paper during an outage, recovered from what `lume-pos` recorded, with nothing typed in again. When a restaurant skipped the paper invoice, lume issues the invoice once the connection returns | High | Medium | 1, Payments 6 |

@@ -3,7 +3,7 @@ id: doc-31
 title: Restaurant apps
 type: specification
 created_date: '2026-11-21T01:26:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 Each restaurant's own app, in its name and colours, where its guests do everything with it in one place:
 book, order, pay, collect loyalty and hear its news. One app per account, covering all its venues.
@@ -46,7 +46,7 @@ guest --> uc11
 | Where | What happens there |
 |---|---|
 | The restaurant's own app, on iPhone and Android | Everything guests do |
-| Restaurant apps' module in Backoffice | The app's name, logo, colours and icon; publishing it |
+| Restaurant apps' module in Console | The app's name, logo, colours and icon; publishing it |
 
 ## Capabilities
 
@@ -54,7 +54,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
-| 1 | Native apps for iPhone and Android, with the restaurant's branding (name, logo, colours, app icon) set in Backoffice. Published in the App Store and Google Play from the restaurant's own developer accounts, which Apple requires for apps made from a template; lume does the publishing | High | High | Backoffice 1 |
+| 1 | Native apps for iPhone and Android, with the restaurant's branding (name, logo, colours, app icon) set in Console. Published in the App Store and Google Play from the restaurant's own developer accounts, which Apple requires for apps made from a template; lume does the publishing | High | High | Console 1 |
 | 2 | Guest accounts, signed in with a phone number (a code by SMS). The phone number links the account to the guest's record in CRM, history included | High | Medium | 1, CRM 1 |
 | 3 | Booking (Reservations) | High | Medium | 2, Reservations 6 |
 | 4 | Loyalty, with the restaurant's rules (CRM) | High | Medium | 2, CRM 12 |

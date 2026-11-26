@@ -43,7 +43,7 @@ description: How lume's work is planned into milestones and tasks, and the rules
 | Type | Required. `feature`: new behaviour. `bug`: works differently from what a document or criterion says. `chore`: upkeep with no change in behaviour (dependencies, tooling, infrastructure). `docs`: documents only. `spike`: a time-boxed investigation whose result is a finding, not code |
 | Project | Required: the one repo the task changes |
 | Milestone | Required for a `feature`; other types may have none |
-| Labels | The product or app the outcome is for: `cellar`, `backoffice`, `cli`. A new product's label is added to `backlog/config.yml` when it starts |
+| Labels | The product or app the outcome is for: `cellar`, `console`, `cli`. A new product's label is added to `backlog/config.yml` when it starts |
 | Acceptance criteria | One to five, written as behaviour someone can check, never as implementation. Each becomes a test or a check on staging |
 | Priority | Only on a `bug`. `High` takes the urgent-fix path in the Development lifecycle |
 | Status | `To Do`, `In Progress`, `In Review` (pull request open, waiting for the user), `Done` |

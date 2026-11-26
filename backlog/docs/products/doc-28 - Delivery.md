@@ -3,7 +3,7 @@ id: doc-28
 title: Delivery
 type: specification
 created_date: '2026-11-21T00:59:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 Orders delivered to guests, through Uber Eats, Glovo and Bolt Food, or by the restaurant's own couriers.
 
@@ -63,7 +63,7 @@ uc11 ..> : include uc2
 
 | Where | What happens there |
 |---|---|
-| Delivery's module in Backoffice | Platform connections; delivery prices or menu; the delivery area and fees |
+| Delivery's module in Console | Platform connections; delivery prices or menu; the delivery area and fees |
 | `lume-pos` | Delivery orders; pausing delivery on every platform at once |
 | `lume-guest` | Guests order the restaurant's own delivery |
 | WhatsApp | An agent takes delivery orders by chat |

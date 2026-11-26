@@ -1,22 +1,22 @@
 ---
 id: doc-8
-title: Backoffice
+title: Console
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-11-24T19:05:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
-The web console where lume customers manage their whole operation from one place.
+The web app where lume customers manage their whole operation from one place.
 
 ## Who uses it
 
 The account's owners, and the team members whose role gives them a product's module. The rest of the
-team works in the other lume products, which Backoffice links to.
+team works in the other lume products, which Console links to.
 
 ## How it holds the products
 
-Each product's management screens live inside Backoffice: Cellar's catalogue is managed here, and so is
+Each product's management screens live inside Console: Cellar's catalogue is managed here, and so is
 the team, as Team's module. Products the team works in, such as Floor for waiters, are apps of their own
-that Backoffice links to.
+that Console links to.
 
 An account sees only the products it has: a customer without Team does not see Team's module.
 
@@ -37,7 +37,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
-| 1 | Sign in with a magic link, into the console: the modules of the products the account has, and links to the apps its team uses | High | Medium | - |
+| 1 | Sign in with a magic link, into the home: the modules of the products the account has, and links to the apps its team uses | High | Medium | - |
 | 2 | Account details: name, logo, WhatsApp contact | High | Low | 1 |
 | 3 | Settings: address, opening hours, currency (euros only) | High | Low | 1 |
 | 4 | Settings: the tax number | High | Low | 1 |
@@ -54,9 +54,9 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 15 | A history of changes, with undo | Low | High | 1 |
 
 The team's accounts are Team's (Team 1). Undo in the apps is each product's (Team 7, Floor 7,
-Reservations 10, Orders 9, Kitchen 7, Delivery 9, Stock 10); the history is Backoffice's alone.
+Reservations 10, Orders 9, Kitchen 7, Delivery 9, Stock 10); the history is Console's alone.
 
-## Outside Backoffice
+## Outside Console
 
 At launch, customers are invited and products turned on by you, through an internal command-line tool
 that calls `lume-api`.

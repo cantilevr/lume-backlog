@@ -3,7 +3,7 @@ id: doc-24
 title: Kitchen
 type: specification
 created_date: '2026-11-20T21:51:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 What the kitchen makes next. Orders arrive on screens in the kitchen, split by station, and the kitchen
 marks each one as it goes.
@@ -40,7 +40,7 @@ uc2 ..> : include uc6
 
 | Where | What happens there |
 |---|---|
-| Kitchen's module in Backoffice | Stations, and which dishes go to each |
+| Kitchen's module in Console | Stations, and which dishes go to each |
 | `lume-kitchen` | Each station's screen |
 | `lume-staff` | The waiter hears when an order is ready |
 | `lume-pos` | An alert when an order is ready |

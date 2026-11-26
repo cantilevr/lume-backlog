@@ -3,7 +3,7 @@ id: doc-44
 title: Approvals
 type: other
 created_date: '2026-11-24T02:16:00Z'
-updated_date: '2026-11-24T02:16:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 The outside approvals lume needs: what each unlocks, what it needs first, how it is started and carried
 through, and where it stands. When each starts is in the Roadmap's lead times. Researched in November
@@ -21,7 +21,7 @@ through, and where it stands. When each starts is in the Roadmap's lead times. R
 | Google Business Profile API | CRM 8 | No; needs a Business Profile verified for 60 days and a website | Up to 2 weeks | Not started |
 | Apple Developer Program, as an organization | Team 1, Payments 2 (Tap to Pay) | Yes, with a D-U-N-S number | D-U-N-S: up to 7 business days; review unknown | Not started |
 | Google Play, as an organization | Team 1 | Yes, with a D-U-N-S number | D-U-N-S: up to 30 days | Not started |
-| Stripe Connect and Terminal | Backoffice 5, Payments 2 | To go live; test mode before | Unknown | Not started |
+| Stripe Connect and Terminal | Console 5, Payments 2 | To go live; test mode before | Unknown | Not started |
 | Uber Eats | Delivery 1 | Likely, to sign the agreements | Unknown | Not started |
 | Glovo | Delivery 4 | Unknown | Unknown | Not started |
 | Bolt Food | Delivery 10 | Unknown | Unknown | Not started |

@@ -3,7 +3,7 @@ id: doc-26
 title: Payments
 type: specification
 created_date: '2026-11-20T22:07:00Z'
-updated_date: '2026-11-24T02:09:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 How guests pay their bill: at the table on their phone, or at the counter. The money goes straight to
 the restaurant.
@@ -52,7 +52,7 @@ owner --> uc11
 
 | Where | What happens there |
 |---|---|
-| Payments' module in Backoffice | The restaurant's Stripe account; tip settings |
+| Payments' module in Console | The restaurant's Stripe account; tip settings |
 | `lume-guest` | Guests pay at the table: split the bill, tip |
 | `lume-pos` | Payment at the counter, refunds, gift cards |
 
@@ -63,7 +63,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
 | 1 | Cash at `lume-pos`, recorded on the tab | High | Low | Orders 1 |
-| 2 | Card at `lume-pos`, with a card reader or Tap to Pay, into the restaurant's own Stripe account, connected in Backoffice | High | High | Orders 1 |
+| 2 | Card at `lume-pos`, with a card reader or Tap to Pay, into the restaurant's own Stripe account, connected in Console | High | High | Orders 1 |
 | 3 | Refunds at `lume-pos`, with a permission | High | Low | 2 |
 | 4 | MB WAY at `lume-pos`: the guest approves the payment in the MB WAY app | High | Medium | 2 |
 | 5 | Splitting the bill by person or by individual items | High | Medium | 1, Orders 4 |

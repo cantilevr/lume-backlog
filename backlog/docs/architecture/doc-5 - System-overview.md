@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-25T23:18:00Z'
+updated_date: '2026-11-26T02:43:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -13,7 +13,7 @@ changes. A deployable's own internals are documented in its repo.
 | Deployable | Repo | What it does | Built with | Runs on |
 |---|---|---|---|---|
 | API | `lume-api` | Every product's business rules and data | Kotlin, Spring Boot | Kubernetes |
-| Back office | `lume-backoffice` | The app customers manage their products from | React, Vite, TanStack Router, TanStack Query | Cloudflare Pages |
+| Console | `lume-console` | The app customers manage their products from | React, Vite, TanStack Router, TanStack Query | Cloudflare Pages |
 | Cellar | `lume-cellar` | Cellar's public catalogue, the link a seller shares | React, Next.js | Kubernetes |
 
 Public apps are named for their audience: `lume-cellar` for wine buyers, `lume-guest` for restaurant
@@ -26,9 +26,9 @@ on. It is built with TypeScript and oclif, runs on your machine, and calls the A
 
 ```mermaid
 flowchart LR
-  staff([Customers]) --> backoffice[lume-backoffice<br/>Cloudflare Pages]
+  staff([Customers]) --> console[lume-console<br/>Cloudflare Pages]
   buyers([Wine buyers]) --> cellar[lume-cellar<br/>Next.js]
-  backoffice -->|lume-api-client| api[lume-api<br/>Spring Boot]
+  console -->|lume-api-client| api[lume-api<br/>Spring Boot]
   cellar -->|lume-api-client| api
   cli([lume-cli]) -->|lume-api-admin-client| api
   api --> db[(Postgres)]
@@ -42,7 +42,7 @@ flowchart LR
 
 | What | Address |
 |---|---|
-| Back office | `app.<domain>` |
+| Console | `app.<domain>` |
 | API | `api.<domain>` |
 | Cellar catalogues | `cellar.<domain>/<seller>` |
 | Public files (logos, photos) | `files.<domain>` |
@@ -62,7 +62,7 @@ flowchart LR
 | Cluster | DigitalOcean managed Kubernetes, Frankfurt: one 4 GB node and a load balancer |
 | Database | DigitalOcean managed Postgres, one node |
 | Files | DigitalOcean Spaces |
-| Back office hosting | Cloudflare Pages |
+| Console hosting | Cloudflare Pages |
 | DNS | Cloudflare |
 | Email | Resend, sending as `no-reply@<domain>`, with the domain's DNS records set up with Resend |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
@@ -71,7 +71,7 @@ flowchart LR
 | Infrastructure as code | `lume-infra`: Terraform for DigitalOcean resources, a Helm chart per app |
 | Deploys | Argo CD syncs the cluster from `lume-infra` |
 | Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
-| Errors | Sentry, free tier, EU region: the API, the back office and the restaurant apps report their errors |
+| Errors | Sentry, free tier, EU region: the API, Console and the restaurant apps report their errors |
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
 | Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry project with its rate limit, as Terraform |
 
@@ -102,7 +102,7 @@ flowchart LR
   alloy --> grafana[Grafana Cloud<br/>logs, metrics, alerts]
   grafana -->|health check every minute| api
   api -->|errors| sentry[Sentry]
-  backoffice[lume-backoffice] -->|errors| sentry
+  console[lume-console] -->|errors| sentry
   grafana -->|urgent| phone([Phone, Grafana IRM app])
   grafana -->|the rest| mail([Email])
   sentry -->|new errors| mail
