@@ -1,10 +1,10 @@
 ---
 id: LUME-18
 title: CI
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T15:07:00Z'
+updated_date: '2026-11-27T15:13:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -54,3 +54,20 @@ From LUME-18, doc-7 (Commits, CI, Dependencies) and `docs/conventions.md` (CI). 
   - Gradle's version catalog and wrapper are covered by Renovate's built-in managers.
   - `renovate-config.yml` runs `renovate-config-validator --strict` when `renovate.json` changes.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Versions:** the actions are at their current majors: `actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6`. The validator is `renovate@45.3.0` and commitlint is `@commitlint/cli@21.2.4`, the same commitlint as lume-infra. lume-infra's own workflows are still on `checkout@v4` and `renovate@44`; Renovate will bring them up.
+- **The hook through `pnpm dlx`:** `pnpm dlx --package @commitlint/cli@21.2.4 commitlint --edit "$1"`. Renovate's regex manager already matches `--package <name>@<version>`, so the hook's pin is kept current too. `--edit` needs a git repository, as a hook always has.
+- **The Gradle cache:** `setup-gradle` writes its cache only from the default branch. That's why `check.yml` also runs on pushes to `main`. Until a push to `main` runs, each PR starts cold; this one took 3m15s.
+- **The task-status workflow came first,** as the PR's opening commit, so this PR reported itself: opening it moved LUME-18 to In Progress (`c956744` in lume-backlog).
+- **Verified:**
+  - CI ran the full `./gradlew check`: `spotlessCheck`, `detektMain`, `test`, `buildTest`.
+  - The PR title set to "run the checks" failed commitlint (`type-empty`, `subject-empty`, run 46022628142), and passed again once restored.
+  - Locally, the hook refused `bad message` with the same errors and made no commit.
+- **Turning the hook on:** each clone runs `git config core.hooksPath .githooks`, as doc-7 says. This clone has it on.
+- **Not checked here yet:**
+  - oasdiff waits for the committed spec in LUME-19.
+  - `conventions.md` says `./gradlew check` also produces Kover's coverage report. LUME-16 didn't add Kover, and it's outside LUME-18's criteria, so it's flagged for the user rather than added here.
+<!-- SECTION:NOTES:END -->
