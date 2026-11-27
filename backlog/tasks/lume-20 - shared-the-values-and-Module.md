@@ -1,10 +1,10 @@
 ---
 id: LUME-20
 title: 'shared: the values and Module'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T16:36:00Z'
+updated_date: '2026-11-27T16:42:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -53,6 +53,7 @@ Agreed with the user before starting:
 - **`Email`:** `Email.of(raw)` trims and lowercases. It refuses blank with `email.required`, over 254 characters with `email.too_long`, and a failed light format check with `email.invalid`. `toString()` prints `Email(***)`.
 - **`Language`:** `PT` and `EN`, with keys `pt` and `en`. `Language.of(raw)` refuses null or blank with `language.required` and anything else with `language.invalid`.
 - **`ValueSchema`:** a value type's rules as plain data: a name, plus any of `minLength`, `maxLength`, `format`, `pattern` and `values`. Each value type's companion holds one, and its `of` checks those same rules, so each rule is written once.
+- **Codes:** each value type refuses with `const val` codes in `SharedErrors`, `email.required` and the rest, so `@Refuses` can name them.
 
 **In `platform`:**
 
@@ -66,3 +67,22 @@ Agreed with the user before starting:
 - An id's timestamp and version come from the injected clock.
 - `openapi.json` is regenerated.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Choices agreed with the user:**
+  - The refusal types and `SharedErrors` are in `shared`.
+  - The codes are `email.too_long` and `language.required`.
+  - Ids are UUIDv7s from JUG behind `new(clock)`. The user asked whether writing our own generator was genuinely better than a dedicated library; it wasn't, since "shared depends on nothing" is about modules, not libraries.
+- **`SharedErrors` moved with the refusals.** `Invalid` uses `request.invalid`, so leaving `SharedErrors` in `platform` would have made `shared` depend on `platform`. Its list of the machinery's codes, which every operation's error enum gets, is renamed `SharedErrors.machinery`, because `SharedErrors` now holds the value codes too.
+- **UUIDv7 through JUG:**
+  - `Generators.timeBasedEpochRandomGenerator(SecureRandom, UUIDClock)`, with a `UUIDClock` that reads the injected `Clock`.
+  - Random bits fill the rest of each id, so ids made in the same millisecond differ. A test makes 1000 with a fixed clock.
+  - LUME-17's clock rule needs no exemption.
+- **The value types throw their constants,** and `ValueCodesTest` derives each code from the schema by openapi.md's table: `<name>.required`, `.too_long` and `.invalid`. A mismatch fails the test: with `EMAIL_TOO_LONG` changed to `email.too_big`, the email case failed.
+- **`Email.of`'s format check** is `local@domain.tld`, with no spaces and one `@`. It refuses once, through `refusalOf`, within detekt's `ThrowsCount`.
+- **Schemas in the spec:** each `ValueSchema` is a bean, and the `writeValueSchemas` customiser writes them. springdoc's `remove-broken-reference-definitions` is off, so `email` and `language` are in `openapi.json` before any endpoint uses them. `Problem` and `FieldError` now show there too.
+- **`Module` and `Language` in JSON** are their keys, through serialisers in `platform`'s `JsonConfig`, so `shared` doesn't import Jackson. An unknown key fails as a mismatched value, which is a 400 `request.malformed` on that field. I checked writing, reading and an unknown key with a throwaway test, then deleted it, in line with LUME-19's choice not to keep JSON tests.
+- **Not here:** the structural test that every module has an entry in `Module` comes with LUME-44, as LUME-17 recorded.
+<!-- SECTION:NOTES:END -->
