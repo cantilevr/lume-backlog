@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-27T04:07:00Z'
+updated_date: '2026-11-27T10:14:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -164,12 +164,13 @@ A fix that cannot wait for the running milestone:
 
 ## Until staging exists
 
-Production stands in for staging: what this document says of staging applies to production.
+Production is `main`, in every repo: Argo CD follows `lume-infra`'s `main`, Console's Cloudflare Pages
+production branch is `lume-console`'s `main`, and Terraform applies only from `lume-infra`'s `main`.
 
 - A task merge commits its deployable's version to `environments/production/` on `lume-infra`'s
-  integration branch.
-- While a milestone runs, Argo CD follows `lume-infra`'s integration branch, and Console's Cloudflare
-  Pages production branch is `lume-console`'s integration branch. Starting the milestone points them
-  there; landing points them back to `main`, which by then holds the same commits, so nothing is
-  rebuilt.
-- An urgent fix takes the milestone's place the same way while it lasts.
+  integration branch. It reaches production when that branch reaches `main`.
+- While a milestone runs, you fast-forward each repo's `main` to its integration branch whenever enough
+  of the milestone is worth seeing in production. Work goes on in the integration branch, and landing
+  fast-forwards what is left.
+- An urgent fix is a branch from `main`, and its pull request goes into `main`; the running milestone
+  then rebases onto it.
