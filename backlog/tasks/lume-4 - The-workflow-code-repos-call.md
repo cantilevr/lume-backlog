@@ -1,10 +1,10 @@
 ---
 id: LUME-4
 title: The workflow code repos call
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T04:00:00Z'
+updated_date: '2026-11-27T04:01:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -44,3 +44,12 @@ Built from: doc-6 Task status, lume-backlog's own tasks; lume-infra docs/README.
 3. A repo's only addition is `.github/workflows/report-task-status.yml`: `pull_request` types `opened`, `ready_for_review` and `closed`, calling `cantilevr/lume-backlog/.github/workflows/send-task-status.yml@main` with `secrets: inherit`. `lume-backlog` gets the same file.
 4. `scripts/test-task-event.sh` tests the decisions in CI (`scripts.yml`). The sending itself is checked on this PR once the workflow is on `main`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `lume-backlog` calls the workflow by its local path (`./.github/workflows/send-task-status.yml`), and the workflow checks out the script at the caller's commit when the caller is `lume-backlog`. So a `lume-backlog` PR runs the workflow and script it changes, and this PR's own `ready` and `merged` events test it before and at merge. Other repos call `@main` and run `main`'s script.
+- The job is skipped unless the head branch starts with `lume-`, so Renovate's PRs don't mint a token.
+- The token is limited to `lume-backlog`, the only repo it writes to.
+- The code repos' CI tasks (LUME-5, 7, 9, 18, 33, 37) already include "task status through LUME-4", so each adds its own `report-task-status.yml`.
+<!-- SECTION:NOTES:END -->
