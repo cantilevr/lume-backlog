@@ -1,10 +1,10 @@
 ---
 id: LUME-12
 title: Argo CD
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T11:15:00Z'
+updated_date: '2026-11-27T11:25:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -56,3 +56,16 @@ From lume-infra `docs/README.md` (Layout, Platform pieces, Secrets, One-time ste
   - After that, Argo CD manages itself, the root and the credential from `main`.
 - **CI**: a `charts` workflow running `helm lint` and `helm template` on `apps/`, and `helm template` of the `argo-cd` chart with production's values.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **ksops image:** `viaductoss/ksops:v4.5.1` has no shell, so the init container runs `ksops install --with-kustomize /custom-tools`, as in ksops' own Argo CD example.
+- **Release name:** the `argo-cd` Application renders with release name `argocd`, the name `bootstrap/apply.sh` uses, so Argo CD adopts what bootstrap applied (`argocd-server`, `argocd-repo-server`, …) and doesn't create a second copy.
+- **Server-side apply:** Argo CD's CRDs are too big for client-side apply, so bootstrap applies with `--server-side` and the `argo-cd` Application has `ServerSideApply=true`.
+- **Finalizers:** neither Application has the resources finalizer, so deleting one never cascades into deleting Argo CD.
+- **Trimmed install:** Dex and notifications are off; nothing uses them yet, and the node has 4 GB. `server.insecure` is on: nothing reaches the server yet except a port-forward, and Traefik will terminate TLS (LUME-13).
+- **Tested locally with a throwaway age key and a fake private key:** `make-repo-secret.sh` writes a file `scripts/check-sops.sh` accepts, and ksops' own image `kustomize build`s it back to the decrypted `lume-infra-repo` with the repository label. Both test files are deleted.
+- **Helm versions:** CI pins Helm 3.22.1, per the conventions. Your machine has Helm 4.3.2, which renders these charts the same.
+- **Order on `main`:** `secrets.sops.yaml` must be on `main` before `apply.sh` runs, because the `argo-cd` Application's kustomize source reads it.
+<!-- SECTION:NOTES:END -->
