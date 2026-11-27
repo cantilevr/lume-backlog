@@ -1,10 +1,10 @@
 ---
 id: LUME-82
 title: Only Cloudflare reaches the load balancer
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T12:41:18Z'
-updated_date: '2026-11-27T12:55:00Z'
+updated_date: '2026-11-27T12:56:00Z'
 labels: []
 milestone: m-0
 dependencies:
