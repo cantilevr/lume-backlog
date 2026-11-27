@@ -1,10 +1,10 @@
 ---
 id: LUME-5
 title: Commit rules and a PR template
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T04:10:00Z'
+updated_date: '2026-11-27T04:16:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -43,3 +43,12 @@ The same setup as `lume-backlog` (LUME-2, LUME-4), copied:
 4. `renovate.json` (weekly minor and patch group, `LUME-0:` prefix, the regex manager for pinned `--package` versions) and `.github/workflows/renovate-config.yml` running `renovate-config-validator --strict`.
 5. The README gets a Setup line: `git config core.hooksPath .githooks`, which needs Node.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Every file is an unchanged copy of `lume-backlog`'s, except that `report-task-status.yml` calls `cantilevr/lume-backlog/.github/workflows/send-task-status.yml@main`, not the local path.
+- `lume-designs` has no pre-commit hook: the task check is `lume-backlog`'s own.
+- This repo's clone already had `core.hooksPath .githooks`; it now has the hook to go with it.
+- The integration branch `foundation/sign-in` is created here from `main`, as this milestone's first task in the repo.
+<!-- SECTION:NOTES:END -->
