@@ -1,10 +1,10 @@
 ---
 id: LUME-18
 title: CI
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T15:13:00Z'
+updated_date: '2026-11-27T15:21:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -25,16 +25,16 @@ Built from: doc-7 Commits, CI; lume-api docs/conventions.md CI
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every PR runs `./gradlew check` and commitlint on its commits and its title
-- [ ] #2 A PR template with "Plan", "Implementation notes" and "Docs to update"; a commit-msg hook calling commitlint through pnpm dlx; Renovate's weekly group, with `LUME-0:` commits, passing `renovate-config-validator`
-- [ ] #3 Task status is reported through LUME-4
+- [x] #1 Every PR runs `./gradlew check` and commitlint on its commits and its title
+- [x] #2 A PR template with "Plan", "Implementation notes" and "Docs to update"; a commit-msg hook calling commitlint through pnpm dlx; Renovate's weekly group, with `LUME-0:` commits, passing `renovate-config-validator`
+- [x] #3 Task status is reported through LUME-4
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,7 +67,12 @@ From LUME-18, doc-7 (Commits, CI, Dependencies) and `docs/conventions.md` (CI). 
   - The PR title set to "run the checks" failed commitlint (`type-empty`, `subject-empty`, run 46022628142), and passed again once restored.
   - Locally, the hook refused `bad message` with the same errors and made no commit.
 - **Turning the hook on:** each clone runs `git config core.hooksPath .githooks`, as doc-7 says. This clone has it on.
-- **Not checked here yet:**
-  - oasdiff waits for the committed spec in LUME-19.
-  - `conventions.md` says `./gradlew check` also produces Kover's coverage report. LUME-16 didn't add Kover, and it's outside LUME-18's criteria, so it's flagged for the user rather than added here.
+- **Not checked here yet:** oasdiff waits for the committed spec in LUME-19.
+- **Kover is out:** the docs said `./gradlew check` produced Kover's coverage report, but LUME-16 never added Kover. The user chose to drop it from the docs rather than add it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
