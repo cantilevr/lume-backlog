@@ -1,0 +1,54 @@
+name: task status
+# Moves a task when a code repo's CI reports its pull request's stage (doc-6, Task status).
+# Sent as a repository_dispatch of type task-status, with client_payload {"task": "LUME-<n>", "stage":
+# "pushed" | "opened" | "merged"}.
+on:
+  repository_dispatch:
+    types: [task-status]
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - id: token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.LUME_BOT_APP_ID }}
+          private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.token.outputs.token }}
+      - run: npm install --global backlog.md@1.55.3
+      - name: Identify as lume-bot
+        run: |
+          id=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SLUG: ${{ steps.token.outputs.app-slug }}
+      # Events that arrive together each run in their own job; a push that loses the race starts again
+      # from the new main, so each event is applied on top of the one before it.
+      - name: Move the task
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            subject=$(scripts/move-task.sh "$TASK" "$STAGE")
+            if [ -z "$subject" ]; then
+              echo "$TASK is already at or past $STAGE"
+              exit 0
+            fi
+            git add backlog
+            git commit --quiet --no-verify -m "$subject"
+            if git push --quiet origin HEAD:main; then
+              echo "$subject"
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "gave up pushing $TASK after 10 attempts" >&2
+          exit 1
+        env:
+          TASK: ${{ github.event.client_payload.task }}
+          STAGE: ${{ github.event.client_payload.stage }}
