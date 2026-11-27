@@ -1,10 +1,10 @@
 ---
 id: LUME-22
 title: Deploy lume-api
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T18:10:00Z'
+updated_date: '2026-11-27T18:37:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -94,3 +94,36 @@ Agreed with the user before starting:
 
 **Checks:** after the integration branch reaches `main`, `https://api.lumeserve.com/health` should answer 200 through Cloudflare. The PR will list the commands.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Choices agreed with the user:**
+  - one `secrets.sops.yaml` holding both Secrets, with the check fixed;
+  - 250m and 768Mi, a 768Mi limit, and one replica that never drops to zero;
+  - the grant as a PreSync hook in this chart.
+- **Settings now, and later:** values.yaml has every setting with a value today. `lume.files.*` and the R2 keys wait for LUME-15, which says it adds them. `sentry.dsn` waits for LUME-14, and `management.otlp.tracing.endpoint` for LUME-77. The API doesn't read the datasource yet; it has no JDBC until LUME-24. Spring ignores settings nothing binds, so passing them now is harmless.
+- **`spring.datasource.url`** is the database's private address, read with `doctl databases get` (`private-lume-db-…:25060`, SSL), so it stays inside the VPC. It's an address, not a secret.
+- **Settings by their Spring names:** values.yaml's `config` names each one as configuration.md does. The chart turns it into Spring's relaxed environment variable: upper case, `.` to `_`, `-` dropped, so `lume.web.sign-in-url` is `LUME_WEB_SIGNINURL`. The Secrets carry the variable names: `LUME_EMAIL_RESENDAPIKEY` and `LUME_ADMIN_APIKEYHASH` in `lume-api-sops`, and `SPRING_*` in `lume-api-terraform`, which LUME-10 already writes.
+- **One file, two Secrets:** SOPS encrypts a multi-document file with metadata in each document. The old `check-sops.sh` read only the first document, so it would fail CI on such a file. It now checks each document. I tested it on scratch copies with dummy values: both Secrets encrypted passed, and an appended plain document failed with "document 2: no SOPS metadata".
+- **`bootstrap/make-api-secrets.sh`** mirrors `make-repo-secret.sh`:
+  - it takes the GitHub user for the pull token, and reads `RESEND_API_KEY`, `LUME_API_KEY` and `GHCR_TOKEN` from the environment;
+  - it stores the admin key only as its SHA-256;
+  - it builds both Secrets with `kubectl create --dry-run=client` and pipes them through `sops --encrypt`;
+  - it never prints a value.
+
+  Run with dummy values in a scratch copy, it wrote an encrypted file holding no plain dummy value.
+- **The grant Job:**
+  - It's a `PreSync` hook with `BeforeHookCreation`, so it runs before the pods change on each sync, and the previous run's Job is deleted first.
+  - `postgres:18-alpine`, as uid 70, read-only root filesystem.
+  - `psql -v ON_ERROR_STOP=1 -c 'GRANT CREATE ON DATABASE lume TO lume_owner'`, with `lume-db-admin`'s `PG*` variables, `PGSSLMODE=require` among them.
+- **The pod:**
+  - It runs as uid 10001, the image's user, with a read-only root filesystem and an emptyDir at `/tmp` for Tomcat.
+  - The startup probe allows two minutes before liveness takes over.
+  - The image tag is required: rendering without one fails with "image.tag is required".
+- **The Ingress** sets Traefik's `websecure` entrypoint and `router.tls`, with no secret, so Traefik serves its default certificate, Cloudflare's origin certificate.
+- **CI:** `charts.yml` lints `charts/lume-api` and renders it with production's values. The SOPS check passes on both encrypted files.
+- **Terraform's plan had shown one change this PR didn't make:** DigitalOcean's cloud controller had added `do-loadbalancer-type: REGIONAL` to Traefik's Service. That's fixed by #13 (LUME-0), already in `foundation/sign-in`. Rebased onto it, this PR's plan is "No changes".
+- **The rebase:** #13's README line conflicted with this PR's, in the same table, and GitHub runs no checks on a conflicting PR. lume-infra's commitlint refuses merge commits, so the branch was rebased while still a draft. The user ran the force-push.
+- **`secrets.sops.yaml` is committed,** made by the user with `bootstrap/make-api-secrets.sh`. It has two documents: `lume-api-sops` with `LUME_ADMIN_APIKEYHASH` and `LUME_EMAIL_RESENDAPIKEY`, and `ghcr-pull` with `.dockerconfigjson`. Every value is encrypted, and the SOPS check passes.
+<!-- SECTION:NOTES:END -->
