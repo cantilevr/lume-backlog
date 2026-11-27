@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-26T23:30:00Z'
+updated_date: '2026-11-27T00:08:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -47,7 +47,7 @@ environment folders.
 A task's status follows its pull request; nobody moves it by hand. A code repo's CI tells `lume-backlog`
 when the task branch is first pushed (In Progress), when its pull request opens (In Review), and when it
 merges into the integration branch (Done, with its acceptance criteria and Definition of Done ticked).
-`lume-backlog`'s own workflow makes the change and commits it as the bot, one event at a time.
+`lume-backlog`'s own workflow makes the change and commits it as `lume-bot`, one event at a time.
 
 Agents never write to `lume-backlog` from a code repo. What a task changed in the documents goes in the
 "Docs to update" section of its pull request, and landing applies it. Squash commits take the pull
@@ -69,7 +69,7 @@ After promotion, the "land milestone" workflow updates the documents:
 1. It marks the deliverable Delivered, with the date, in its release document.
 2. It collects the "Docs to update" sections of the milestone's merged pull requests.
 3. An agent (Claude Code's GitHub Action, on the user's subscription token) applies them, following
-   `plugin/skills/docs/SKILL.md`.
+   `plugin/skills/doc-updates/SKILL.md`.
 4. The result is a pull request in `lume-backlog`.
 
 Landing is finished when the user merges that pull request, and the next milestone starts only after

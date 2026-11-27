@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-26T23:30:00Z'
+updated_date: '2026-11-27T00:08:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -125,4 +125,4 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 | A job failed | A scheduled job ends in an error | Email |
 | A job stopped running | A job hasn't succeeded in twice its interval | Email |
 | Database getting full or busy | Disk above 80%, or CPU above 80% for 30 minutes | Email |
-| A free tier running out | Grafana or Sentry use passes 80% of the month's allowance | Email |
+| A free tier running out | Grafana's use passes 80% of the month's allowance; Sentry sends its own quota emails | Email |

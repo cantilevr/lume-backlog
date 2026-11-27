@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-11-26T18:59:00Z'
+updated_date: '2026-11-27T00:08:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -13,8 +13,9 @@ in that repo. How work moves from a task to production is in the Development lif
 - The subject is `LUME-<n>: <what it does>`, with the id of the task in `lume-backlog`. Work with no
   task uses `LUME-0`.
 - A subject line only: no description and no trailers (no `Co-Authored-By`).
-- You author every commit, except the commits CI makes to `lume-infra` to record a version, which the
-  GitHub Actions bot authors.
+- You author every commit, except those of `lume-bot`, lume's GitHub App: a version recorded in
+  `lume-infra`, a task's status in `lume-backlog`, and landing's fast-forwards (see `lume-infra`'s
+  docs).
 - commitlint enforces these rules, with a copy of the same configuration in each repo:
   - a header pattern for `LUME-<n>: <what it does>`, at most 72 characters;
   - `body-empty` and `footer-empty`, so no description and no trailers;
