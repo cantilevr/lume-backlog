@@ -4,6 +4,7 @@ title: Deploy lume-api
 status: To Do
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
+updated_date: '2026-11-27T12:41:20Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -11,6 +12,7 @@ dependencies:
   - LUME-14
   - LUME-15
   - LUME-21
+  - LUME-82
 type: chore
 project: lume-infra
 ordinal: 22000
