@@ -1,10 +1,10 @@
 ---
 id: LUME-12
 title: Argo CD
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T11:25:00Z'
+updated_date: '2026-11-27T11:28:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,16 +24,16 @@ Built from: lume-infra docs/README.md (Layout, One-time steps)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `.sops.yaml` holds the age public key; `bootstrap/` holds Argo CD with ksops, the root application, the repository credential `lume-infra-repo` from lume-bot's App, and the command that makes the Secret `sops-age` from your copy of the age key, which is never committed; you apply it once (One-time steps 5)
-- [ ] #2 The root application manages itself and every application in `apps/`, following `main`
-- [ ] #3 A change merged there is applied without anyone running a command, and a SOPS-encrypted Secret reaches the cluster decrypted
+- [x] #1 `.sops.yaml` holds the age public key; `bootstrap/` holds Argo CD with ksops, the root application, the repository credential `lume-infra-repo` from lume-bot's App, and the command that makes the Secret `sops-age` from your copy of the age key, which is never committed; you apply it once (One-time steps 5)
+- [x] #2 The root application manages itself and every application in `apps/`, following `main`
+- [x] #3 A change merged there is applied without anyone running a command, and a SOPS-encrypted Secret reaches the cluster decrypted
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ From lume-infra `docs/README.md` (Layout, Platform pieces, Secrets, One-time ste
 - **Helm versions:** CI pins Helm 3.22.1, per the conventions. Your machine has Helm 4.3.2, which renders these charts the same.
 - **Order on `main`:** `secrets.sops.yaml` must be on `main` before `apply.sh` runs, because the `argo-cd` Application's kustomize source reads it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/4
+<!-- SECTION:FINAL_SUMMARY:END -->
