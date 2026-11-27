@@ -123,7 +123,8 @@ commit and commitlint checks every commit message. The task check needs `backlog
 
 ## Code repos
 
-Created so far, local only with no remote: `lume-api`, `lume-cli`, `lume-console`, `lume-designs`, `lume-tokens`.
+Created so far, each on GitHub under `cantilevr`: `lume-api`, `lume-cli`, `lume-console`, `lume-designs`,
+`lume-infra`, `lume-tokens`.
 
 | Repo | Holds |
 |---|---|
