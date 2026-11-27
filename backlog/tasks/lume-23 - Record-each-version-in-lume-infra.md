@@ -4,6 +4,7 @@ title: Record each version in lume-infra
 status: To Do
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
+updated_date: '2026-11-27T10:16:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -23,7 +24,7 @@ Built from: doc-6 Until staging exists; lume-infra docs/README.md The GitHub App
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge into the integration branch commits its version to lume-infra's `environments/production/lume-api/values.yaml` on the same integration branch, as `lume-bot`, and Argo CD deploys it
+- [ ] #1 A merge into the integration branch commits its version to lume-infra's `environments/production/lume-api/values.yaml` on the same integration branch, as `lume-bot`
 <!-- AC:END -->
 
 ## Definition of Done
