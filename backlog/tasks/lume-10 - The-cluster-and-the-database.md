@@ -1,10 +1,10 @@
 ---
 id: LUME-10
 title: The cluster and the database
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T10:50:00Z'
+updated_date: '2026-11-27T10:57:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,17 +24,17 @@ Built from: lume-infra docs/README.md (The database, Secrets, One-time steps); l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A DigitalOcean Kubernetes cluster in Frankfurt with one 4 GB node
-- [ ] #2 A managed Postgres with one node, the `lume` database and the users `lume_owner` and `lume_app`, accepting connections only from the cluster
-- [ ] #3 Terraform creates the `lume`, `traefik` and `monitoring` namespaces, and writes each user's credentials, and `doadmin`'s for the grant Job, into Kubernetes Secrets
-- [ ] #4 A plan after the apply shows no changes
+- [x] #1 A DigitalOcean Kubernetes cluster in Frankfurt with one 4 GB node
+- [x] #2 A managed Postgres with one node, the `lume` database and the users `lume_owner` and `lume_app`, accepting connections only from the cluster
+- [x] #3 Terraform creates the `lume`, `traefik` and `monitoring` namespaces, and writes each user's credentials, and `doadmin`'s for the grant Job, into Kubernetes Secrets
+- [x] #4 A plan after the apply shows no changes
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ From docs/README.md (Layout, Secrets, The database, lume-api's configuration), l
 - The passwords and the Secrets' data show only as `(sensitive value)` in the plan comment.
 - The lock file pins DigitalOcean 2.109.0 and Kubernetes 3.5.0 for `linux_amd64` and `darwin_arm64`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/2
+<!-- SECTION:FINAL_SUMMARY:END -->
