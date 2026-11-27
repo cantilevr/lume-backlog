@@ -1,10 +1,10 @@
 ---
 id: LUME-82
 title: Only Cloudflare reaches the load balancer
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T12:41:18Z'
-updated_date: '2026-11-27T12:56:00Z'
+updated_date: '2026-11-27T12:59:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: doc-5 Edge; lume-infra docs/README.md (Traefik)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Traefik's load balancer accepts connections only from Cloudflare's IPv4 and IPv6 ranges, which Terraform reads from Cloudflare, so a change to them shows in the next plan
-- [ ] #2 A request straight to the load balancer's IP gets no answer, while https://api.lumeserve.com still reaches Traefik
+- [x] #1 Traefik's load balancer accepts connections only from Cloudflare's IPv4 and IPv6 ranges, which Terraform reads from Cloudflare, so a change to them shows in the next plan
+- [x] #2 A request straight to the load balancer's IP gets no answer, while https://api.lumeserve.com still reaches Traefik
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -54,3 +54,9 @@ From LUME-82, lume-infra `docs/README.md` (Traefik) and doc-5 (Edge):
 - **Only Cloudflare's IPv4 ranges strictly matter:** the `api` record is an A record, so Cloudflare reaches the origin over IPv4. The IPv6 ranges are there because the load balancer also has an IPv6 address, and an allow list blocks every source it doesn't list.
 - `terraform validate` and `fmt -check` pass, run locally in `hashicorp/terraform:1.17.2`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/11
+<!-- SECTION:FINAL_SUMMARY:END -->
