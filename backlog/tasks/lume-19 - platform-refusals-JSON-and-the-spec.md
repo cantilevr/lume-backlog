@@ -1,7 +1,7 @@
 ---
 id: LUME-19
 title: 'platform: refusals, JSON and the spec'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
 updated_date: '2026-11-27T16:20:00Z'
@@ -24,16 +24,16 @@ Built from: lume-api docs/modules/platform/error/errors.md, web/json.md, web/ope
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each refusal kind in platform/error/errors.md answers with its status and a problem details body with its code; a malformed body answers 400 with the fields at fault
-- [ ] #2 JSON is read and written as platform/web/json.md says
-- [ ] #3 springdoc generates the spec with each endpoint's @Refuses codes, and a test fails when the committed openapi.json differs from it
+- [x] #1 Each refusal kind in platform/error/errors.md answers with its status and a problem details body with its code; a malformed body answers 400 with the fields at fault
+- [x] #2 JSON is read and written as platform/web/json.md says
+- [x] #3 springdoc generates the spec with each endpoint's @Refuses codes, and a test fails when the committed openapi.json differs from it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -121,3 +121,9 @@ Agreed with the user before starting:
   - `Module` and `Language` in JSON come with LUME-20, which adds them.
   - `Change` and `Fields.change` come with LUME-71.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/4
+<!-- SECTION:FINAL_SUMMARY:END -->
