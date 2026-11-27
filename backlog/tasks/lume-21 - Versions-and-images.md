@@ -1,10 +1,10 @@
 ---
 id: LUME-21
 title: Versions and images
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T17:32:00Z'
+updated_date: '2026-11-27T17:45:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -75,3 +75,38 @@ Agreed with the user before starting:
 
 **Renovate** keeps the pinned oasdiff version current through a regex manager. The base images are covered by its Dockerfile manager.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Choices agreed with the user:**
+  - tags like `v0.1.0`;
+  - one sticky comment;
+  - the breaking-change gate in this task, comparing with the latest release rather than `main`, as LUME-21 says. testing.md changes to match.
+- **One `oasdiff changelog` call decides the bump.** Its JSON has every change with a level: 3 is ERR, which is breaking, 2 is WARN and 1 is INFO. Any level 3 makes it major, any other change minor, and none a patch. `oasdiff breaking` reports a subset of the same, so it isn't run separately.
+- **Before 1.0, a breaking change still bumps the major,** so `0.4.2` becomes `1.0.0`, as doc-6 says ("a breaking contract change is major").
+- **The script, checked locally** with oasdiff v1.41.0 in Docker:
+
+  | Case | Gives |
+  |---|---|
+  | No release | `0.1.0`, first |
+  | An endpoint added | `v0.1.0` → `0.2.0`, minor |
+  | An endpoint removed | `v0.3.2` → `1.0.0`, major |
+  | No change | `v0.1.0` → `0.1.1`, patch |
+  | A tag that isn't `vX.Y.Z` | fails |
+
+- **Both workflows compute the version through one composite action,** `.github/actions/version`: install oasdiff, download the latest release's `openapi.json`, run the script.
+- **The release builds the image before it tags and releases.** If the push fails, there's no release, and the next merge recomputes the same version. Releases share a `release` concurrency group, so each one compares with the one before. If several merges land while one runs, GitHub keeps only the newest pending run, and the middle merge isn't released on its own; the next release covers its changes.
+- **What counts as an integration merge:** `release.yml` runs on any merged pull request whose base isn't `main`, the same test `task-event.sh` uses for task status. Renovate's pull requests go into `main`, so they never release.
+- **The image:**
+  - Its dependencies resolve in their own layer, before the sources are copied, so a code change doesn't download them again.
+  - It runs as `lume`, uid 10001.
+  - Locally it answered `/health` 200 `{"status":"UP"}` on 8080 and readiness on 8081, at 588 MB.
+  - `check.yml` builds it on every PR without pushing; that took 2m38s here.
+- **Renovate** keeps `OASDIFF_VERSION` in the composite action current with a regex manager on oasdiff's GitHub releases, and the validator passes. The base images are covered by its Dockerfile manager.
+- **The `breaking-change` label** was created in lume-api.
+- **Checked on this PR:**
+  - The first run commented "Merging this releases **lume-api v0.1.0** (first: no earlier release)."
+  - Adding and removing the label ran the job three times, and it still left one comment, edited in place.
+  - The gate and a minor bump need an earlier release, so they're covered by the script's cases above, and will show on the first PR after this one.
+<!-- SECTION:NOTES:END -->
