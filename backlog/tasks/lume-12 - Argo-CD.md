@@ -1,10 +1,10 @@
 ---
 id: LUME-12
 title: Argo CD
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T10:16:00Z'
+updated_date: '2026-11-27T11:15:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -35,3 +35,24 @@ Built from: lume-infra docs/README.md (Layout, One-time steps)
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From lume-infra `docs/README.md` (Layout, Platform pieces, Secrets, One-time steps 3–5) and `docs/conventions.md`, with the choices agreed on the task:
+
+- **`.sops.yaml`**: one creation rule for `secrets\.sops\.yaml$`, encrypting every value to the age public key. There is no `encrypted_regex`, so `scripts/check-sops.sh` still passes on a whole Secret manifest.
+- **`apps/`**: a Helm chart following `main`, rendering:
+  - `lume-root`: the Application for `apps/` itself, so it manages itself and every application the chart adds.
+  - `argo-cd`: a multi-source Application. One source is the upstream `argo-cd` chart, pinned, with `$values/environments/production/argo-cd/values.yaml`. The other is `environments/production/argo-cd/`, built by kustomize with ksops.
+  - Both sync automatically, with prune and self-heal.
+- **`environments/production/argo-cd/`**:
+  - `values.yaml`: ksops on the repo server. An init container copies `ksops` and `kustomize` in, `SOPS_AGE_KEY_FILE` points at the mounted `sops-age` Secret, and `kustomize.buildOptions` is `--enable-alpha-plugins --enable-exec`. Dex and notifications are off.
+  - `kustomization.yaml` and a ksops generator over `secrets.sops.yaml`.
+  - `secrets.sops.yaml`: the repository credential `lume-infra-repo` (`lume-bot`'s App id, installation id and key), encrypted.
+- **`bootstrap/`**:
+  - `make-repo-secret.sh`: you run it with `lume-bot`'s key file. It builds the Secret and writes it straight into `secrets.sops.yaml` through `sops`, so the key is never shown or committed in plain text.
+  - `apply.sh`: you run it once (One-time steps 5). It creates `argocd`, renders the same `argo-cd` chart with the same values through `helm template` and applies it, and makes `sops-age` from your copy of the age key. It then applies `sops -d` of the repository credential and the rendered `apps/` chart.
+  - After that, Argo CD manages itself, the root and the credential from `main`.
+- **CI**: a `charts` workflow running `helm lint` and `helm template` on `apps/`, and `helm template` of the `argo-cd` chart with production's values.
+<!-- SECTION:PLAN:END -->
