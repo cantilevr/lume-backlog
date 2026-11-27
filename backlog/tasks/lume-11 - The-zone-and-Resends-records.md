@@ -1,10 +1,10 @@
 ---
 id: LUME-11
 title: The zone and Resend's records
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T11:10:00Z'
+updated_date: '2026-11-27T11:11:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: doc-5 Infrastructure
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cloudflare's zone settings for lumeserve.com are in Terraform, with SSL set to Full (strict)
-- [ ] #2 Resend's DNS records are in Terraform, their values as variables taken from Resend, and Resend shows the domain verified
+- [x] #1 Cloudflare's zone settings for lumeserve.com are in Terraform, with SSL set to Full (strict)
+- [x] #2 Resend's DNS records are in Terraform, their values as variables taken from Resend, and Resend shows the domain verified
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -57,3 +57,9 @@ Agreed with the user, not settled by the docs: the HTTPS and TLS 1.2 settings, D
 - The TXT values are sent wrapped in quotes, as Cloudflare recommends. If Cloudflare stores them differently, the first plan after apply will show a change on the TXT records; check that plan.
 - The lock file holds hashes for linux_amd64 (CI), linux_arm64 and darwin_arm64.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
