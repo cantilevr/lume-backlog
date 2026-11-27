@@ -1,0 +1,9 @@
+name: report task status
+on:
+  pull_request:
+    types: [opened, ready_for_review, closed]
+permissions: {}
+jobs:
+  send:
+    uses: ./.github/workflows/send-task-status.yml
+    secrets: inherit

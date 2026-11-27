@@ -15,3 +15,4 @@ jobs:
           git config --global user.name ci
           git config --global user.email ci@localhost
       - run: scripts/test-move-task.sh
+      - run: scripts/test-task-event.sh

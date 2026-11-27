@@ -1,0 +1,54 @@
+name: send task status
+# Tells lume-backlog a task pull request's stage (doc-6, Task status). Each repo calls it from
+# report-task-status.yml, on pull_request types opened, ready_for_review and closed:
+#   uses: cantilevr/lume-backlog/.github/workflows/send-task-status.yml@main
+#   secrets: inherit
+on:
+  workflow_call:
+    secrets:
+      LUME_BOT_APP_ID:
+        required: true
+      LUME_BOT_PRIVATE_KEY:
+        required: true
+jobs:
+  send:
+    if: startsWith(github.head_ref, 'lume-')
+    runs-on: ubuntu-latest
+    steps:
+      - id: token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.LUME_BOT_APP_ID }}
+          private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: lume-backlog
+      # lume-backlog's own pull requests run the script they change; every other repo runs main's.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/lume-backlog
+          ref: ${{ github.event.repository.name == 'lume-backlog' && github.sha || 'main' }}
+          token: ${{ steps.token.outputs.token }}
+          path: lume-backlog
+          sparse-checkout: scripts
+      - name: Send the stage
+        run: |
+          event=$(lume-backlog/scripts/task-event.sh "$REPO" "$HEAD" "$BASE" "$ACTION" "$DRAFT" "$MERGED")
+          if [ -z "$event" ]; then
+            echo "no task stage in this event"
+            exit 0
+          fi
+          read -r task stage <<<"$event"
+          gh api "repos/$OWNER/lume-backlog/dispatches" -f event_type=task-status \
+            -f "client_payload[task]=$task" -f "client_payload[stage]=$stage" \
+            -f "client_payload[repo]=$REPO" -F "client_payload[pr]=$PR"
+          echo "sent $task $stage for $REPO#$PR"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+          ACTION: ${{ github.event.action }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          PR: ${{ github.event.pull_request.number }}
