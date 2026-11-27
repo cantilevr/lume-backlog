@@ -1,10 +1,10 @@
 ---
 id: LUME-13
 title: The load balancer, Traefik and the origin certificate
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T11:32:00Z'
+updated_date: '2026-11-27T11:34:00Z'
 labels: []
 milestone: m-0
 dependencies:
