@@ -1,9 +1,10 @@
 ---
 id: LUME-81
 title: Copy the plan and notes onto the task
-status: To Do
+status: In Review
 assignee: []
 created_date: '2026-11-27T03:40:00Z'
+updated_date: '2026-11-27T03:44:00Z'
 labels: []
 milestone: m-0
 dependencies:
