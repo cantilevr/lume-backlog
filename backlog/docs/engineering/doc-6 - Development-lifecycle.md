@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-27T03:31:00Z'
+updated_date: '2026-11-27T03:56:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -46,17 +46,21 @@ environment folders.
 
 A task's status follows its pull request; nobody moves it by hand. A code repo's CI tells `lume-backlog`
 each stage of the task's pull request with a `repository_dispatch` event of type `task-status`, whose
-payload names the task and the stage: `{"task": "LUME-<n>", "stage": "<stage>"}`.
+payload names the task, the stage and the pull request:
+`{"task": "LUME-<n>", "stage": "<stage>", "repo": "<repo>", "pr": <number>}`.
 
 | Stage | Sent when | Status |
 |---|---|---|
-| `pushed` | The task branch is first pushed | In Progress |
-| `opened` | Its pull request opens | In Review |
-| `merged` | It merges into the integration branch | Done, with its acceptance criteria and Definition of Done ticked |
+| `started` | The task's pull request opens as a draft | In Progress |
+| `ready` | It is marked ready for review, or opens as a normal pull request | In Review |
+| `merged` | It merges into the integration branch | Done, with its acceptance criteria and Definition of Done ticked, and its final summary linking the pull request |
 
-`lume-backlog`'s own workflow makes the change and commits it as `lume-bot`, `LUME-<n>: move to
-<status>`, one event at a time. A task never moves back: an event for a stage behind the task's status
-changes nothing.
+Agents write a task's plan and implementation notes in its pull request's "Plan" and "Implementation
+notes" sections. On every event, `lume-backlog`'s own workflow copies them into the task's
+implementation plan and implementation notes, and commits as `lume-bot`, one event at a time:
+`LUME-<n>: move to <status>`, or `LUME-<n>: update the plan and notes` when only they changed. An
+event that changes nothing makes no commit. A task never moves back: an event for a stage behind the
+task's status leaves the status as it is.
 
 A task branch is `lume-<n>/<what-it-does>`; its pull request's base is the integration branch, any
 base other than `main`, except in `lume-backlog`, where it is `main`.
