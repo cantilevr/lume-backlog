@@ -1,0 +1,17 @@
+name: scripts
+on:
+  pull_request:
+    paths: [scripts/**]
+  push:
+    branches: [main]
+    paths: [scripts/**]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global backlog.md@1.55.3
+      - run: |
+          git config --global user.name ci
+          git config --global user.email ci@localhost
+      - run: scripts/test-move-task.sh
