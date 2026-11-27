@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-11-27T01:10:00Z'
+updated_date: '2026-11-27T03:31:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -19,6 +19,7 @@ in that repo. How work moves from a task to production is in the Development lif
 - commitlint enforces these rules, with a copy of the same configuration in each repo:
   - a header pattern for `LUME-<n>: <what it does>`, at most 72 characters;
   - `body-empty` and `footer-empty`, so no description and no trailers;
+  - `defaultIgnores: false`, so merge and `fixup!` commits are refused too;
   - locally, in a `commit-msg` hook (in `lume-api` the hook calls it through `pnpm dlx`), from
     `.githooks/`, turned on in each clone with `git config core.hooksPath .githooks`;
   - in CI, on every pull request's commits and on its title, since the title becomes the squashed

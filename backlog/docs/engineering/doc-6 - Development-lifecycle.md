@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-27T01:10:00Z'
+updated_date: '2026-11-27T03:31:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -45,9 +45,18 @@ environment folders.
 ## Task status
 
 A task's status follows its pull request; nobody moves it by hand. A code repo's CI tells `lume-backlog`
-when the task branch is first pushed (In Progress), when its pull request opens (In Review), and when it
-merges into the integration branch (Done, with its acceptance criteria and Definition of Done ticked).
-`lume-backlog`'s own workflow makes the change and commits it as `lume-bot`, one event at a time.
+each stage of the task's pull request with a `repository_dispatch` event of type `task-status`, whose
+payload names the task and the stage: `{"task": "LUME-<n>", "stage": "<stage>"}`.
+
+| Stage | Sent when | Status |
+|---|---|---|
+| `pushed` | The task branch is first pushed | In Progress |
+| `opened` | Its pull request opens | In Review |
+| `merged` | It merges into the integration branch | Done, with its acceptance criteria and Definition of Done ticked |
+
+`lume-backlog`'s own workflow makes the change and commits it as `lume-bot`, `LUME-<n>: move to
+<status>`, one event at a time. A task never moves back: an event for a stage behind the task's status
+changes nothing.
 
 A task branch is `lume-<n>/<what-it-does>`; its pull request's base is the integration branch, any
 base other than `main`, except in `lume-backlog`, where it is `main`.

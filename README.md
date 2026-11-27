@@ -118,7 +118,8 @@ two release tags; there is no changelog file.
 ## Setup
 
 After cloning, run `git config core.hooksPath .githooks` once, so the task check runs before every
-commit. It needs `backlog` and `jq`.
+commit and commitlint checks every commit message. The task check needs `backlog` and `jq`; the
+`commit-msg` hook runs commitlint through `npx`, so it needs Node.
 
 ## Code repos
 
