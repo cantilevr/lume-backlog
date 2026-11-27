@@ -1,10 +1,10 @@
 ---
 id: LUME-21
 title: Versions and images
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T17:45:00Z'
+updated_date: '2026-11-27T17:50:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,16 +24,16 @@ Built from: doc-6 Versions, First versions
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A PR shows the version oasdiff computes against the openapi.json on the latest GitHub release, or 0.1.0 when there is none
-- [ ] #2 The image is built from the multi-stage Dockerfile in docs/conventions.md
-- [ ] #3 A merge into the integration branch tags that version, stores openapi.json on its GitHub release, and pushes an image tagged with the version and the SHA to GHCR; a push to main never releases
+- [x] #1 A PR shows the version oasdiff computes against the openapi.json on the latest GitHub release, or 0.1.0 when there is none
+- [x] #2 The image is built from the multi-stage Dockerfile in docs/conventions.md
+- [x] #3 A merge into the integration branch tags that version, stores openapi.json on its GitHub release, and pushes an image tagged with the version and the SHA to GHCR; a push to main never releases
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -110,3 +110,9 @@ Agreed with the user before starting:
   - Adding and removing the label ran the job three times, and it still left one comment, edited in place.
   - The gate and a minor bump need an earlier release, so they're covered by the script's cases above, and will show on the first PR after this one.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/6
+<!-- SECTION:FINAL_SUMMARY:END -->
