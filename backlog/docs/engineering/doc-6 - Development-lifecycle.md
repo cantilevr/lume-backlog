@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-27T03:56:00Z'
+updated_date: '2026-11-27T04:07:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -62,13 +62,28 @@ implementation plan and implementation notes, and commits as `lume-bot`, one eve
 event that changes nothing makes no commit. A task never moves back: an event for a stage behind the
 task's status leaves the status as it is.
 
+A repo sends the events with one file, `.github/workflows/report-task-status.yml`, which calls
+`lume-backlog`'s reusable workflow on its pull requests:
+
+```yaml
+on:
+  pull_request:
+    types: [opened, ready_for_review, closed]
+permissions: {}
+jobs:
+  send:
+    uses: cantilevr/lume-backlog/.github/workflows/send-task-status.yml@main
+    secrets: inherit
+```
+
+`lume-backlog`'s own file calls it as `./.github/workflows/send-task-status.yml`, so its pull requests
+run the version they change.
+
 A task branch is `lume-<n>/<what-it-does>`; its pull request's base is the integration branch, any
 base other than `main`, except in `lume-backlog`, where it is `main`.
 Agents never write to `lume-backlog` from a code repo. What a task changed in the documents goes in the
 "Docs to update" section of its pull request, and landing applies it. Squash commits take the pull
 request's title only. Anything reading the board pulls `lume-backlog` first.
-
-Until the task-status workflow exists, statuses are moved by hand.
 
 ## lume-backlog's own tasks
 
