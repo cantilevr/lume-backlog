@@ -1,10 +1,10 @@
 ---
 id: LUME-9
 title: Terraform's root and CI
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T10:17:00Z'
+updated_date: '2026-11-27T10:37:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -47,7 +47,7 @@ From docs/README.md (Terraform's state, Credentials) and docs/conventions.md (Ru
 3. `terraform/`, the root module: `versions.tf` with `required_version` on the current 1.x (1.17) and the S3 backend for the R2 bucket `lume-terraform-state` (the account's R2 endpoint, `region = "auto"`, the AWS-only checks skipped, `use_path_style`, `use_lockfile = true`). The backend reads `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. No provider and no resource yet: each later task adds the provider it needs, with its version pinned in `.terraform.lock.hcl`, and its token in the workflow.
 4. `scripts/check-sops.sh`: every `secrets.sops.yaml` has SOPS metadata (`sops.mac`) and no value outside `sops` that isn't `ENC[...]`. A small test runs it against good and bad fixtures.
 5. `.github/workflows/terraform.yml`:
-   - On every pull request: `terraform fmt -check -recursive`, `init`, `validate`, the SOPS check and its test, then `plan` against production's state, posted by `lume-bot` as one comment that each push updates.
+   - On every pull request: `terraform fmt -check -recursive`, `init`, `validate`, the SOPS check and its test, then `plan` against production's state, posted by `lume-bot` as one comment that each run updates.
    - On a push to `main` only: `terraform apply -auto-approve`, whoever pushed. Applies never run at the same time (a concurrency group), and the lock file guards the state.
 6. Checks: this pull request's own run shows the plan comment (no changes) and the lock file working against R2. Apply can't run until this reaches `main`, so the pull request describes the check to run then.
 <!-- SECTION:PLAN:END -->
@@ -56,4 +56,12 @@ From docs/README.md (Terraform's state, Credentials) and docs/conventions.md (Ru
 
 <!-- SECTION:NOTES:BEGIN -->
 - The integration branch `foundation/sign-in` is created here from `main`, as this milestone's first task in the repo.
+- `lume-terraform-state` is in R2's EU jurisdiction, so the backend's endpoint is `https://<account>.eu.r2.cloudflarestorage.com`; the default address answers `AccessDenied`. The README's "Terraform's state" says so. The Cloudflare account ID is committed in `terraform/versions.tf` (agreed: not a secret, and a local `terraform init` needs nothing more).
+- The first R2 keys in the repo's secrets were refused (401); they were replaced with a new token's Access Key ID and Secret Access Key.
+- R2 takes S3's lock file: the plan's output ends with "Releasing state lock".
+- The workflow passes only the R2 keys. Each task that adds a provider adds its token (README, Credentials) to the workflow's `env`, and the provider's pin to `.terraform.lock.hcl`, which doesn't exist until then.
+- The plan comment is found by a marker (``) and edited in place; a rerun of the job left one comment.
+- `scripts/check-sops.sh` reads YAML with `yq`, which the Ubuntu runner has. With no arguments it checks every `secrets.sops.yaml` git knows of, outside `scripts/testdata/`; there are none yet, so it passes with 0 files.
+- Copied unchanged from `lume-designs`' `foundation/sign-in`: `commitlint.config.mjs`, `.githooks/commit-msg`, `commitlint.yml`, `renovate-config.yml`, `renovate.json`, `pull_request_template.md`, `report-task-status.yml`, and the README's Setup line.
+- Before this task, production was made `main` only (`LUME-0: make main the only branch production follows`, on `main` here and in `lume-backlog`), so apply runs only on a push to `main`.
 <!-- SECTION:NOTES:END -->
