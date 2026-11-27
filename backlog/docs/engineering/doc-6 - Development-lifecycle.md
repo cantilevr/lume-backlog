@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-27T00:08:00Z'
+updated_date: '2026-11-27T01:10:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -35,8 +35,8 @@ flowchart LR
    `api.staging.lumeserve.com`.
 4. **Review on staging.** Staging is always `main` plus the running milestone and nothing else, so the
    milestone is tried as it will reach production.
-5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's integration branch
-   onto its `main`, then copies staging's versions into `environments/production/`. Argo CD deploys them.
+5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's `main` to its
+   integration branch, then copies staging's versions into `environments/production/`. Argo CD deploys them.
 
 Production runs exactly the images staging ran: the same commits, the same SHAs, nothing rebuilt.
 Configuration and data differ between the two; configuration differences are a diff between the two
@@ -49,6 +49,8 @@ when the task branch is first pushed (In Progress), when its pull request opens 
 merges into the integration branch (Done, with its acceptance criteria and Definition of Done ticked).
 `lume-backlog`'s own workflow makes the change and commits it as `lume-bot`, one event at a time.
 
+A task branch is `lume-<n>/<what-it-does>`; its pull request's base is the integration branch, any
+base other than `main`, except in `lume-backlog`, where it is `main`.
 Agents never write to `lume-backlog` from a code repo. What a task changed in the documents goes in the
 "Docs to update" section of its pull request, and landing applies it. Squash commits take the pull
 request's title only. Anything reading the board pulls `lume-backlog` first.

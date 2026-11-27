@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-11-27T00:08:00Z'
+updated_date: '2026-11-27T01:10:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -19,7 +19,8 @@ in that repo. How work moves from a task to production is in the Development lif
 - commitlint enforces these rules, with a copy of the same configuration in each repo:
   - a header pattern for `LUME-<n>: <what it does>`, at most 72 characters;
   - `body-empty` and `footer-empty`, so no description and no trailers;
-  - locally, in a `commit-msg` hook (in `lume-api` the hook calls it through `pnpm dlx`);
+  - locally, in a `commit-msg` hook (in `lume-api` the hook calls it through `pnpm dlx`), from
+    `.githooks/`, turned on in each clone with `git config core.hooksPath .githooks`;
   - in CI, on every pull request's commits and on its title, since the title becomes the squashed
     commit.
 
@@ -27,11 +28,14 @@ in that repo. How work moves from a task to production is in the Development lif
 
 Every pull request runs build, format check, lint, type check, tests and commitlint, and nothing merges
 unless they all pass. `lume-tokens` pull requests also need a release label, `lume-api` pull requests
-also run oasdiff, and `lume-cli` pull requests also compare their command manifest.
+also run oasdiff, and `lume-cli` pull requests also compare their command manifest. While the
+`cantilevr` organisation is on GitHub's free plan, its private repositories can't protect a branch, so
+this is kept by hand: a pull request is merged only when CI passes.
 
 ## Dependencies
 
-- Renovate runs on every repo. Minor and patch updates come grouped in one weekly pull request.
+- Renovate runs on every repo. Minor and patch updates come grouped in one weekly pull request. Its
+  commits and titles start `LUME-0:`, through its `commitMessagePrefix`, so commitlint passes them.
 - New versions of `lume-tokens` and `lume-api-client` get their own pull request in each app.
 - Every Renovate pull request is merged by hand. A major upgrade gets fixed in the same pull request.
 

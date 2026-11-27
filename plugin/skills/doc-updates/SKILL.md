@@ -8,7 +8,8 @@ description: How lume's documents are updated after a milestone lands. Read when
 ## 1. Collect
 
 - The milestone's merged pull requests, in every repo it touched:
-  `gh pr list --base <integration branch> --state merged`.
+  `gh pr list --base <integration branch> --state merged`. In `lume-backlog`, whose task pull requests
+  merge into `main`, the merged pull requests whose title names one of the milestone's tasks.
 - The "Docs to update" section of each.
 
 ## 2. Apply
