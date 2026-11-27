@@ -1,10 +1,10 @@
 ---
 id: LUME-10
 title: The cluster and the database
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T10:48:00Z'
+updated_date: '2026-11-27T10:50:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -53,3 +53,14 @@ From docs/README.md (Layout, Secrets, The database, lume-api's configuration), l
 5. The README's "The database" gets the version and size.
 6. Checks: this pull request's plan shows everything to create. The rest is checked in production once `foundation/sign-in` reaches `main`; the commands are in the acceptance criteria below.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed in the session: Postgres 18 (DigitalOcean's default and newest; lume-api's Testcontainers follows it), `db-s-1vcpu-1gb`, and Kubernetes pinned to its minor. The newest minor is 1.37 (1.37.2-do.0, 13 November 2026), so the prefix is `1.37.`.
+- The cluster ignores changes to `version`: DigitalOcean's patch upgrades would otherwise show as a change in every plan. A minor upgrade is a pull request that changes the prefix, and is applied with `doctl` or the console's upgrade, since `version` is ignored. This is a choice to agree on review.
+- The Kubernetes provider is configured from the cluster resource. The plan shows it can plan the namespaces and Secrets while the cluster doesn't exist yet, so one apply creates everything, as the dropped one-time step 3 assumed.
+- The database sits in the cluster's VPC (`private_network_uuid`), and `lume-db-admin`'s `PGHOST` is its private host.
+- The passwords and the Secrets' data show only as `(sensitive value)` in the plan comment.
+- The lock file pins DigitalOcean 2.109.0 and Kubernetes 3.5.0 for `linux_amd64` and `darwin_arm64`.
+<!-- SECTION:NOTES:END -->
