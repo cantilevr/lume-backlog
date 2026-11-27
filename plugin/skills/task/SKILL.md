@@ -21,7 +21,14 @@ description: How a lume task is implemented in a code repo, from reading it to i
 - In `lume-backlog`, the task branch comes from `main` and its pull request goes back into `main`
   (doc-6, "lume-backlog's own tasks").
 
-## 3. Build
+## 3. Plan
+
+- Before implementing, open the task's pull request as a draft, with your plan in the template's "Plan"
+  section: how you will build the task, from what you read. A branch needs a commit to open one, so
+  start it with an empty commit (`git commit --allow-empty -m "LUME-<n>: <what it does>"`). Its CI
+  copies the plan onto the task and moves it to In Progress.
+
+## 4. Build
 
 - Build the task's one outcome and nothing else. Something else worth doing becomes a draft for the
   user, not part of this pull request.
@@ -33,23 +40,27 @@ description: How a lume task is implemented in a code repo, from reading it to i
   pull request describes.
 - A choice the documents do not settle, or a departure from what they say, is asked, never decided.
   Once agreed, it goes under "Docs to update".
+- Add to the "Implementation notes" section as you go: what you found and decided that the code and the
+  plan do not say. Keep the plan current when it changes.
 
-## 4. Commit
+## 5. Commit
 
 - `LUME-<n>: <what it does>`: a subject line only, no description, no trailers. Commit as often as is
   useful.
-- Once the pull request is open, each round of review fixes is a new commit, never an amend or a
-  force-push, so the user can review only what changed.
+- Once the pull request is ready for review, each round of review fixes is a new commit, never an
+  amend or a force-push, so the user can review only what changed.
 
-## 5. Pull request
+## 6. Pull request
 
 - Into the integration branch. Its title is `LUME-<n>: <what it does>`, and it becomes the squashed
   commit.
+- When the task is built, mark it ready for review; the task moves to In Review, and to Done when it
+  merges, with the plan and notes copied again each time.
 - Its description lists each acceptance criterion and the test or check that verifies it, and a "Docs to
   update" section: what this task changed in a document, or "none".
 - In `lume-tokens`, add the release label (doc-6).
 
-## 6. Never
+## 7. Never
 
 - Write to `lume-backlog`, except in a `lume-backlog` task. Task status follows the pull request.
 - Merge the pull request. The user does.

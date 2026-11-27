@@ -48,7 +48,7 @@ description: How lume's work is planned into milestones and tasks, and the rules
 | Labels | The product or app the outcome is for: `cellar`, `console`, `cli`. A new product's label is added to `backlog/config.yml` when it starts |
 | Acceptance criteria | One to five, written as behaviour someone can check, never as implementation. Each becomes a test or a check on staging |
 | Priority | Only on a `bug`. `High` takes the urgent-fix path in the Development lifecycle |
-| Status | `To Do`, `In Progress`, `In Review` (pull request open, waiting for the user), `Done` |
+| Status | `To Do`, `In Progress` (draft pull request open), `In Review` (pull request ready for review, waiting for the user), `Done`; it follows the pull request (doc-6) |
 
 Assignees and subtasks are not used. Anything not yet decided (an idea, a bug noticed in passing) is a
 draft until it is planned.
