@@ -4,6 +4,7 @@ title: CI and publishing
 status: To Do
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
+updated_date: '2026-11-27T04:04:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -25,7 +26,7 @@ Built from: doc-6 Versions, lume-tokens labels
 <!-- AC:BEGIN -->
 - [ ] #1 A PR without exactly one of major, minor, patch, no-release fails CI
 - [ ] #2 A merge into the integration branch publishes @cantilevr/lume-tokens to GitHub Packages at 0.1.0 first, then at the version the label calls for, tagged in git; a push to main never releases
-- [ ] #3 commitlint locally and in CI, a PR template with "Docs to update", Renovate's weekly group, with `LUME-0:` commits, passing `renovate-config-validator`, task status through LUME-4
+- [ ] #3 commitlint locally and in CI, a PR template with "Plan", "Implementation notes" and "Docs to update", Renovate's weekly group, with `LUME-0:` commits, passing `renovate-config-validator`, task status through LUME-4
 <!-- AC:END -->
 
 ## Definition of Done
