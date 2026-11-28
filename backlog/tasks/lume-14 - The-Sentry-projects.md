@@ -1,10 +1,10 @@
 ---
 id: LUME-14
 title: The Sentry projects
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-28T11:30:00Z'
+updated_date: '2026-11-28T11:38:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: doc-5 Errors, Monitoring configuration
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sentry projects for lume-api and lume-console, EU region, with their rate limit, are in Terraform
-- [ ] #2 Terraform writes the API's DSN into a Kubernetes Secret, and outputs Console's for its build
+- [x] #1 Sentry projects for lume-api and lume-console, EU region, with their rate limit, are in Terraform
+- [x] #2 Terraform writes the API's DSN into a Kubernetes Secret, and outputs Console's for its build
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ Checked by the plan in CI, and in production after the fast-forward (see Accepta
 - **The lock file** adds only `jianyuan/sentry` 0.17.0, hashed for Linux and macOS. `init -upgrade` had also moved the kubernetes provider to 3.6.0, which I reverted, so this pull request changes no other provider.
 - **What the plan can't show:** whether the token may create projects in the team, and whether the Developer plan allows per-key rate limits. Some of Sentry's docs say per-key rate limits need a paid plan. No project existed to check, so the user checks after the apply. If the apply on `main` fails on either point, the fix is another pull request. Resources that failed aren't saved in the state, so the next apply creates them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/14
+<!-- SECTION:FINAL_SUMMARY:END -->
