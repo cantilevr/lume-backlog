@@ -1,10 +1,10 @@
 ---
 id: LUME-7
 title: CI and publishing
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-27T04:04:00Z'
+updated_date: '2026-11-28T12:18:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -35,3 +35,17 @@ Built from: doc-6 Versions, lume-tokens labels
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Stacked on LUME-6 (#1) until it merges; then rebased onto `foundation/sign-in` before review.
+
+- **Labels.** Create `major`, `minor`, `patch` and `no-release` in the repo. `scripts/version.sh <labels> <latest tag>` prints the next version: it fails unless exactly one of the four is on the pull request; with no earlier release, `major`/`minor`/`patch` give 0.1.0; after that, the label's bump; `no-release` gives no release.
+- **version.yml**, on every pull request into a base other than `main` (opened, synchronize, reopened, labeled, unlabeled): runs the script, fails without exactly one label, and comments the version merging it releases, as `lume-api` does.
+- **release.yml**, on a pull request closed as merged into a base other than `main`: builds the merge commit, sets the computed version in `package.json` (never committed), publishes `@cantilevr/lume-tokens` to GitHub Packages, then creates the GitHub release `v<version>` on that commit, which makes the tag. Nothing runs on a push, so landing's fast-forward of `main` never releases.
+- **check.yml**, on every pull request and push to `main`: install, build, format check, lint, type check, tests (doc-7 CI). ESLint with typescript-eslint, and Prettier with a 100-character line, as lume-console and lume-cli's conventions have them.
+- **Commits.** `commitlint.config.mjs`, `.githooks/commit-msg` through `pnpm dlx` and `commitlint.yml`, copied from `lume-api`; the PR template; `renovate.json` with the weekly group and `LUME-0:` prefix, and `renovate-config.yml`. `report-task-status.yml` came in LUME-6.
+- Tests for `version.sh` in `node --test`; the repo docs gain a "Checks and releases" section.
+- This pull request's own label is `minor`: the first release adds every token, at 0.1.0, which LUME-8 installs.
+<!-- SECTION:PLAN:END -->
