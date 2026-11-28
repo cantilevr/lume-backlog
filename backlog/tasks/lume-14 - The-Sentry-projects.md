@@ -1,10 +1,10 @@
 ---
 id: LUME-14
 title: The Sentry projects
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-28T11:27:00Z'
+updated_date: '2026-11-28T11:30:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -47,7 +47,7 @@ Built from: doc-5 Errors, Monitoring configuration
    - An output, `console_sentry_dsn`, with Console's public DSN for its build (LUME-34).
 3. `kubernetes.tf`: add `SENTRY_DSN`, the API's public DSN, to `lume-api-terraform`.
 4. `terraform.yml`: pass `SENTRY_AUTH_TOKEN` to Terraform.
-5. README: a Sentry section with the projects, keys and limits.
+5. README: a Sentry section with the projects, keys and limits, in this pull request.
 
 Checked by the plan in CI, and in production after the fast-forward (see Acceptance criteria).
 <!-- SECTION:PLAN:END -->
@@ -56,5 +56,11 @@ Checked by the plan in CI, and in production after the fast-forward (see Accepta
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: the organisation's slug is `cantilevr`, and the limits are 120 a day for the API and 40 for Console.
-- The organisation is on Sentry's Developer plan. Some of Sentry's docs say per-key rate limits need a paid plan. No project existed to check, so the user checks after the apply.
+- **The organisation, read with the Sentry CLI:** `cantilevr`, on the Developer plan, with its region at `de.sentry.io`. It has one team, `cantilevr`, made with the organisation, and no projects yet.
+- **The team:** the projects use `cantilevr`, passed by its slug. Terraform doesn't manage it, since the CI token's scopes (`project:admin`, `org:read`) can't create a team.
+- **Keys:** `default_key = false`, so each project has only Terraform's key, the one with the limit.
+- **Alerts:** `default_rules` stays on. Sentry's default rule emails a new issue, which is doc-5's "A new error".
+- **Console's output** is `nonsensitive`: a browser DSN ships in Console's JavaScript. The API's DSN goes into the Secret as Sentry's public DSN, the form an SDK takes.
+- **The lock file** adds only `jianyuan/sentry` 0.17.0, hashed for Linux and macOS. `init -upgrade` had also moved the kubernetes provider to 3.6.0, which I reverted, so this pull request changes no other provider.
+- **What the plan can't show:** whether the token may create projects in the team, and whether the Developer plan allows per-key rate limits. Some of Sentry's docs say per-key rate limits need a paid plan. No project existed to check, so the user checks after the apply. If the apply on `main` fails on either point, the fix is another pull request. Resources that failed aren't saved in the state, so the next apply creates them.
 <!-- SECTION:NOTES:END -->
