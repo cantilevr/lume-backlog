@@ -1,10 +1,10 @@
 ---
 id: LUME-15
 title: The files bucket
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-28T11:54:00Z'
+updated_date: '2026-11-28T11:57:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,16 +24,16 @@ Built from: lume-infra docs/README.md Files; lume-api docs/patterns/files.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The R2 bucket `lume-files` is in Terraform, public at files.lumeserve.com, its custom domain
-- [ ] #2 Its CORS rule allows uploads from app.lumeserve.com; a lifecycle rule deletes what is under pending/ after a day
-- [ ] #3 Terraform writes its keys into `lume-api-terraform`; values.yaml gets the bucket, R2's S3 address and `lume.files.public-base-url`; R2's S3 address is a Terraform output
+- [x] #1 The R2 bucket `lume-files` is in Terraform, public at files.lumeserve.com, its custom domain
+- [x] #2 Its CORS rule allows uploads from app.lumeserve.com; a lifecycle rule deletes what is under pending/ after a day
+- [x] #3 Terraform writes its keys into `lume-api-terraform`; values.yaml gets the bucket, R2's S3 address and `lume.files.public-base-url`; R2's S3 address is a Terraform output
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ Elsewhere:
 - **The plan's one warning:** an R2 lifecycle resource can't be destroyed from Terraform. Removing it from the code would leave the rules in place until deleted in Cloudflare. Nothing here removes it.
 - **CORS:** `PUT` only, since a presigned upload is a `PUT`. `Content-Type` is the only header it sends that CORS doesn't already allow. Reads go through `files.lumeserve.com` as plain `GET`s, which need no CORS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/15
+<!-- SECTION:FINAL_SUMMARY:END -->
