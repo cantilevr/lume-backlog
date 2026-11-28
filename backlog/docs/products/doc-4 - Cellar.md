@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-26T23:31:00Z'
+updated_date: '2026-11-28T19:55:47Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -52,7 +52,7 @@ seller --> uc5
 | Vintage | Yes |
 | Alcohol | Yes |
 | Price per format | Yes, at least one format. A format is a bottle size or a case. |
-| Photo | No; may be fetched online |
+| Photo | No; the seller uploads it |
 | Tasting notes | No |
 | Technical sheet | No; a PDF the seller uploads |
 
@@ -71,6 +71,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 ## Not planned
 
 - Orders.
+- Fetching wine photos online.
 
 ## Open
 
