@@ -1,9 +1,10 @@
 ---
 id: LUME-25
 title: 'platform: actors and the dispatcher'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
+updated_date: '2026-11-28T20:29:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -35,3 +36,56 @@ Built from: lume-api docs/modules/platform/security/actors.md, command/dispatche
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `modules/platform/security/actors.md`, `modules/platform/command/dispatcher.md`, `modules/platform/web/openapi.md`, `patterns/permissions.md`, `patterns/commands.md`, `patterns/authentication.md`, `patterns/tenancy.md` ("Products"), `patterns/offline.md`, `modules/identity/security.md` and `modules/platform/testing/testing.md`.
+
+**Actors and the current call, in `platform.security`.**
+- `Actor`, a sealed interface with `own: Set<Permission>`: `AnonymousActor`, `PersonActor(person, session)`, `AdminActor`, `SystemActor`. Each `own` starts empty. The open, admin, system and person permissions are added by the modules that bring the use cases.
+- `SessionId`, a value class beside the actors (agreed: in `platform.security`, not `shared`).
+- `CurrentCall(actor, commandId, occurredAt, causedBy)`, held in a `ScopedValue`. `CommandId` goes in `platform.command`.
+- **Spring Security comes in now (agreed).** `spring-boot-starter-security` is added. `platform` declares a fallback `SecurityFilterChain` that lets every request through with no actor: no CSRF, no sessions, no login and no default headers. It's an auto-configured bean only while no module declares a chain, so identity's `SecurityConfig` replaces it. An actor reaches Spring Security's context as `ActorAuthentication(actor)`, which identity's filters will set.
+- `CallFilter` runs right after Spring Security's chain. It binds `CurrentCall` around the rest of the request:
+  - the actor from `ActorAuthentication`, or `AnonymousActor` when there's none;
+  - the command id from `Idempotency-Key`; a key that isn't a UUID answers 400 `request.idempotency_key.invalid`;
+  - `occurredAt` from `Lume-Occurred-At` (ISO-8601), or the clock's now. A value that can't be read, is in the future, or is more than 7 days old answers 400 `command.occurred_at.invalid` (agreed). That code joins `PlatformErrors` and errors.md's table.
+  - The filter writes the problem itself, through `Problems`, since `ProblemHandler` doesn't see filters.
+
+**Permissions and the gates.**
+- `Permission(module, resource, verb)` with `key` `<module>:<resource>:<verb>`. Its `init` refuses anything that isn't lowercase, with hyphens allowed in the verb.
+- `PermissionGate.allows(actor, account, permission)` and `granted(actor, account)`, and `ProductGate.hasProduct(account, product)`.
+- `DenyingPermissionGate` and `NoProductGate` are auto-configured with `@ConditionalOnMissingBean`, so a module's own gate replaces them. Registered in `AutoConfiguration.imports`, where `@ConditionalOnMissingBean` is reliable.
+
+**Use cases and the dispatcher, in `platform.command`.**
+- `Command<R>`, `Query<R>`, `ForAccount(account)`, and `UseCase<I, R>` with an abstract `val permission: Permission`, so the compiler refuses a use case without one. `CommandUseCase<C, R>` and `QueryUseCase<Q, R>`.
+- At startup, `Dispatcher` maps each command and query type to its use case, from the type argument read with `ResolvableType`. It refuses to start when a type has two use cases, or when a use case's type can't be resolved. A command type with no use case is refused when sent.
+- `send(command)` and `ask(query)` read `CurrentCall`, then check, in order:
+  1. the permission, through `PermissionGate`, for the command's account when it's `ForAccount`, or none; refused with 403 `access.denied`;
+  2. the product, when the permission's module is a product, through `ProductGate` for that account; refused with 403 `product.off`. A product use case without an account is refused the same way.
+  
+  Then it runs the use case.
+- Left to later tasks: the hash, claims, the result's storage and the missing-key refusal (LUME-27); the check that the account is open (retention); `undo`; and skipping a listener's command quietly when its product is off (events, LUME-39).
+
+**The spec.**
+- `@Sends(Command::class)` on a controller method names what it sends (agreed). A springdoc `OperationCustomizer` looks the type up in the dispatcher's map and writes `security: [{session: [<permission key>]}]`. A `session` security scheme (the `lume_session` cookie) goes into `components`.
+- An `OpenApiCustomizer` writes `Permission`, a string enum of every use case's permission key, sorted.
+- A test fails on a controller method that has no `@Sends`. Today the only controllers are test fixtures, so the committed `openapi.json` gains only the `session` scheme and an empty `Permission`.
+
+**Tests**, against `TestModule`:
+- `UseCaseTest`, in `platform.testing.fixtures`: `send(command, as)` and `ask(query, as)` bind `CurrentCall` as `CallFilter` would, and go through the real dispatcher. There's an `attempt` and `refusalCode` helper.
+- `TestModule` gains `TestCommand`, `TestQuery`, `TestUseCase`, `TestQueryUseCase`, and a product use case (under `Module.CELLAR`), with a `@TestComponent` permission gate and product gate that the tests set.
+- Dispatcher: a use case runs when allowed, and is refused with `access.denied` otherwise. With the defaults, everything is refused. A product use case is refused with `product.off` for an account without it, and runs with it. A query can't be sent, and a command type with two use cases stops startup.
+- The actor and moment: a use case sees each of the four actors and the moment in `CurrentCall`. Over HTTP, through a fixture controller and a test chain that sets `ActorAuthentication`:
+  - Anonymous with no credentials;
+  - Person and Admin when the chain sets them;
+  - the idempotency key and `Lume-Occurred-At` read, with each refusal tested.
+- Spec: an operation with `@Sends` carries its permission as its scope, and `Permission` lists every permission.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed before starting: Spring Security comes in now, with a permissive fallback chain; `SessionId` lives in `platform.security`; `Lume-Occurred-At` is refused with 400 `command.occurred_at.invalid`, both when it can't be read and when it's out of range; a controller method names its command with `@Sends`.
+<!-- SECTION:NOTES:END -->
