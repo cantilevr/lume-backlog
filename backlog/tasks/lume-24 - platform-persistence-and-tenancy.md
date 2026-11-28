@@ -1,10 +1,10 @@
 ---
 id: LUME-24
 title: 'platform: persistence and tenancy'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-28T14:39:00Z'
+updated_date: '2026-11-28T14:55:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -42,13 +42,13 @@ Built from: lume-api docs/patterns/tenancy.md; modules/platform/persistence/pers
 <!-- SECTION:PLAN:BEGIN -->
 Built from `patterns/tenancy.md`, `modules/platform/persistence/persistence.md`, `patterns/testing.md`, `modules/platform/testing/testing.md`, `patterns/metrics.md` and `modules/platform/command/command-log.md`.
 
-**Dependencies.** Spring Boot's JDBC, jOOQ and Flyway starters, the Postgres driver (with `flyway-database-postgresql`), and Testcontainers' Postgres module for tests. No jOOQ code generation yet: `platform` has no table of its own in this task, so generation comes with the first one (LUME-27's `command`).
+**Dependencies.** Spring Boot's jOOQ and AspectJ starters, Flyway's core (no Boot starter, since its single run would be turned off anyway), the Postgres driver (with `flyway-database-postgresql`), and Testcontainers' Postgres module and Boot's `RestTestClient` for tests. No jOOQ code generation yet: `platform` has no table of its own in this task, so generation comes with the first one (LUME-27's `command`).
 
 **Migrations, as `lume_owner`.**
 - `PlatformMigrations` runs one Flyway per schema, each with its own history table: first `platform`, then every `Module` entry whose migrations exist, from `com/lumeserve/api/<module>/internal/adapter/persistence/migration/`. It takes `spring.flyway.user`/`password`, and Boot's single Flyway run is turned off.
 - `platform`'s `V1` creates the `platform` schema and `platform.current_account()`. It raises one error outside any account and a different one when `app.account_id` was never set.
 - Each schema's `afterMigrate.sql` does two things:
-  - gives every table with `account_id` and no policy RLS (`ENABLE` and `FORCE`) and the standard policy, `account_id = platform.current_account()`;
+  - gives every table with `account_id` and no policy RLS (`ENABLE`, not `FORCE`, so `lume_owner` skips it as tenancy.md says) and the standard policy, `in_account`, `account_id = platform.current_account()`;
   - grants `lume_app` `USAGE` on the schema, `SELECT/INSERT/UPDATE/DELETE` on its tables, `USAGE` on its sequences, and `EXECUTE` on its functions.
 
 **Requests and jobs, as `lume_app`.** `spring.datasource.*` stays `lume_app`, so every request and job runs as it.
@@ -62,7 +62,7 @@ Built from `patterns/tenancy.md`, `modules/platform/persistence/persistence.md`,
 **Health.** `/health`'s public group adds `db`, so it answers `DOWN` (503) when the database can't be reached. Readiness is left to LUME-30.
 
 **Tests.**
-- `TestDatabase` starts one Postgres 18 container per run, shared through `@ServiceConnection`. An init script creates `lume_owner` and `lume_app` the way Terraform does in production. Migrations run once as `lume_owner`; tests connect as `lume_app`.
+- `TestDatabase` starts one Postgres 18 container per run and hands Spring a `JdbcConnectionDetails` as `lume_app` (not `@ServiceConnection`; see the notes). An init script creates `lume_owner` and `lume_app` the way Terraform does in production. Migrations run once as `lume_owner`; tests connect as `lume_app`.
 - `WebTest` is the base for HTTP tests. `HealthTest` moves onto it.
 - `TestModule`, in test sources only, has a `test_thing` table with `account_id`, migrated like a module's.
 - The tests:
@@ -79,4 +79,12 @@ Built from `patterns/tenancy.md`, `modules/platform/persistence/persistence.md`,
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before starting: this task builds the account part of the transaction hook (`@InAccount`, `@OutsideAccount`, the aspect, the transaction manager); LUME-27 adds the command id and claims. The test bases here are `TestDatabase`, `WebTest` and `TestModule`. The database checks from `tenancy.md` come in here. `lume_app` gets `USAGE`, DML on tables, `USAGE` on sequences and `EXECUTE` on functions, per schema.
+- `@ServiceConnection` can't be used: it connects as the container's own user, a superuser, which skips every policy. Agreed instead: `TestDatabase` gives Spring a `JdbcConnectionDetails` as `lume_app`, and Flyway's user and password as `lume_owner`. An init script creates both roles and grants `lume_owner` `CREATE` on the database, as Terraform and the grant Job do. `testing.md` is updated.
+- One setting, `app.account_id`, carries both cases: an account's id, or `outside` for `@OutsideAccount`. `current_account()` raises "read outside any account" for `outside`, and "read before any account was set" when it's empty or was never set. After a transaction-local setting ends, Postgres reads it back as an empty string, not null, so both count as never set.
+- `InAccountAspect` runs at the highest precedence, so it wraps Spring's transaction interceptor. It hands the account over through a `ScopedValue`, which `LumeTransactionManager` reads in `prepareTransactionalConnection`, after auto-commit is off. A Kotlin `AccountId` parameter reaches the aspect as its raw `UUID`, since value classes are unboxed in the JVM signature, so the aspect accepts either.
+- Each schema has its own Flyway run and keeps its history in its own `flyway_schema_history`. `lume_app`'s rights on it are revoked, and the tenancy checks skip it. `platform`'s migrations are under `com/lumeserve/api/platform/persistence/migration/`; a module's come from `<module>/internal/adapter/persistence/migration/`, only for `Module` entries where it exists. Today that's none.
+- Flyway connects with the JDBC address from `JdbcConnectionDetails`, not through the app's `DataSource`. That's what lets `HealthWithoutDatabaseTest` swap the `DataSource` for an unreachable one while migrations still run.
+- jOOQ code generation waits for the first table of `platform`'s own (LUME-27). `TestThings` writes plain SQL through `DSLContext`.
+- Every `@SpringBootTest` now needs the database, so `OpenApiTest`, `ProblemHandlerTest` and `ClockConfigTest` import `TestDatabase`. `HealthTest` moves onto `WebTest`. One container serves the whole run (checked: a single "Container postgres:18-alpine started" per `./gradlew test`).
+- Production already passes `SPRING_FLYWAY_USER`/`PASSWORD` and `SPRING_DATASOURCE_USERNAME`/`PASSWORD` from Terraform's Secret (`lume-infra` `terraform/kubernetes.tf`).
 <!-- SECTION:NOTES:END -->
