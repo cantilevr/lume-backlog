@@ -1,9 +1,10 @@
 ---
 id: LUME-8
 title: Take the tokens from the package
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
+updated_date: '2026-11-28T13:49:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -33,3 +34,13 @@ Built from: lume-designs README.md "What a design is"; lume-tokens docs/README.m
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add `.npmrc` with `@cantilevr:registry=https://npm.pkg.github.com` (no token; each clone's own `~/.npmrc` holds a `read:packages` one) and install `@cantilevr/lume-tokens` 0.1.0.
+- `src/index.css`: `@import "@cantilevr/lume-tokens/tokens.css";` before the theme; delete the copied token values from `:root` and the `[data-pointer="touch"]` control height, which tokens.css now sets. shadcn's chart colours and its `.dark` block aren't tokens and stay. Drop the theme's own `--font-sans`, so the token's stack applies.
+- The emails: delete `src/emails/tokens.ts` and import `color`, `font`, `radius` and `size` from `@cantilevr/lume-tokens`; the button's height becomes `size.controlTouch`, 44px.
+- README "What a design is" and "Setup": the values are imported from the package, and installing needs the token.
+- "Look the same": headless Chrome screenshots of every state, both languages, laptop and tablet, before and after, compared pixel for pixel.
+<!-- SECTION:PLAN:END -->
