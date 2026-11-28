@@ -1,10 +1,10 @@
 ---
 id: LUME-6
 title: Build the tokens
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-28T12:16:00Z'
+updated_date: '2026-11-28T12:17:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -48,3 +48,13 @@ Built from: lume-tokens docs/README.md
 - Tests with `node --test`, after the build: they read the tokens table from `docs/README.md` and check every token is in `tokens.css` under its variable and in the module under its camelCase name, and that `dist/` is git-ignored.
 - Also adds `.github/workflows/report-task-status.yml`, agreed with you, so this task's status follows this pull request; LUME-7 adds the rest of CI.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- "A TypeScript module" is published as `dist/index.js` with `dist/index.d.ts`, not a `.ts` file: Node won't strip types from a file under `node_modules`, and `lume-api/emails/` imports it at run time.
+- The values pass through Style Dictionary untransformed: the source already holds them as the outputs show them (hex, px, the font stack as a string), so the formats only lay them out.
+- `build.ts` and the tests are TypeScript run by Node's own type stripping; no compiler yet. LUME-7's CI adds the type check.
+- The touch height is a token of its own, `size.control-touch`, so the module can export `size.controlTouch`; in CSS it sets `--control-height` under `[data-pointer="touch"]`. `docs/README.md` "How it's built" now says so, and names the scripts.
+- `docs/README.md` counts 29 tokens; the test asserts that count, so a table it can't parse fails rather than passing empty.
+<!-- SECTION:NOTES:END -->
