@@ -1,10 +1,10 @@
 ---
 id: LUME-15
 title: The files bucket
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-28T11:52:00Z'
+updated_date: '2026-11-28T11:54:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -63,4 +63,9 @@ Elsewhere:
 - **Agreed with the user:**
   - Terraform makes the keys, so CI's Cloudflare token gets Account API Tokens: Edit. The user adds it.
   - The bucket is in R2's EU jurisdiction, so its S3 address has `.eu.`.
+- **The account's id** comes from the zone (`data.cloudflare_zone.lume.account.id`), not a literal. `values.yaml` has the endpoint written out, since a values file can't read an output; it's the plan's `r2_endpoint`.
+- **The token's scope** in the plan is `com.cloudflare.edge.r2.bucket.<account>_eu_lume-files`, with the permission group "Workers R2 Storage Bucket Item Write" (`2efd5506…`), found by name. It covers objects in this bucket only, not the account's other buckets or its settings.
+- **What the plan can't show:** whether CI's token may create account tokens. The plan reads the permission groups with the token as it is now. Creating one needs Account API Tokens: Edit, which only the apply checks. If the apply fails there, the bucket and its rules are already made, and re-running the apply after adding the permission finishes it.
+- **The plan's one warning:** an R2 lifecycle resource can't be destroyed from Terraform. Removing it from the code would leave the rules in place until deleted in Cloudflare. Nothing here removes it.
+- **CORS:** `PUT` only, since a presigned upload is a `PUT`. `Content-Type` is the only header it sends that CORS doesn't already allow. Reads go through `files.lumeserve.com` as plain `GET`s, which need no CORS.
 <!-- SECTION:NOTES:END -->
