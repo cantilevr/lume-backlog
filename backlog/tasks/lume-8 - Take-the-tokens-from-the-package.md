@@ -1,10 +1,10 @@
 ---
 id: LUME-8
 title: Take the tokens from the package
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-28T13:49:00Z'
+updated_date: '2026-11-28T13:54:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -44,3 +44,12 @@ Built from: lume-designs README.md "What a design is"; lume-tokens docs/README.m
 - README "What a design is" and "Setup": the values are imported from the package, and installing needs the token.
 - "Look the same": headless Chrome screenshots of every state, both languages, laptop and tablet, before and after, compared pixel for pixel.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `.npmrc` holds only the registry for `@cantilevr`; the `read:packages` token stays in each person's `~/.npmrc`. README "Setup" says so.
+- The theme's own `--font-sans: 'Geist Variable', sans-serif` is gone: tokens.css sets `--font-sans` on `:root`, unlayered, so it wins over Tailwind's default and the pages still show Geist.
+- The emails' font changes from the copied system stack to `font.sans`, `"Geist Variable", ui-sans-serif, system-ui, sans-serif`. Email clients don't load Geist (lume-tokens docs), so it falls to the system font as before; the previews render identically.
+- The old copy wrote the control height in rem (2.25rem, 2.75rem); the package's 36px and 44px are the same at the default root size.
+<!-- SECTION:NOTES:END -->
