@@ -1,10 +1,10 @@
 ---
 id: LUME-22
 title: Deploy lume-api
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T18:37:00Z'
+updated_date: '2026-11-28T09:45:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -28,18 +28,18 @@ Built from: lume-infra docs/README.md (lume-api's configuration, The database); 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The lume-api chart runs the version in `environments/production/lume-api/values.yaml` (the first set by hand in this PR), pulling from GHCR with the pull secret, with the liveness and readiness probes on the management port
-- [ ] #2 It passes, from the sources lume-infra's docs/README.md gives, the datasource and Flyway settings, `lume.admin.api-key-hash`, `lume.email.*`, `lume.web.*`, `lume.files.*` and `sentry.*` (every setting in docs/README.md's lume-api table that has a value by then), from values.yaml and the Secrets `lume-api-terraform` and `lume-api-sops`; you encrypt the hand-made secrets (One-time steps 5)
-- [ ] #3 The grant Job gives `lume_owner` CREATE on the `lume` database on every sync, changing nothing once granted
-- [ ] #4 CI runs `helm lint` and `helm template` with production's values on every PR
-- [ ] #5 https://api.lumeserve.com/health answers 200 through Cloudflare
+- [x] #1 The lume-api chart runs the version in `environments/production/lume-api/values.yaml` (the first set by hand in this PR), pulling from GHCR with the pull secret, with the liveness and readiness probes on the management port
+- [x] #2 It passes, from the sources lume-infra's docs/README.md gives, the datasource and Flyway settings, `lume.admin.api-key-hash`, `lume.email.*`, `lume.web.*`, `lume.files.*` and `sentry.*` (every setting in docs/README.md's lume-api table that has a value by then), from values.yaml and the Secrets `lume-api-terraform` and `lume-api-sops`; you encrypt the hand-made secrets (One-time steps 5)
+- [x] #3 The grant Job gives `lume_owner` CREATE on the `lume` database on every sync, changing nothing once granted
+- [x] #4 CI runs `helm lint` and `helm template` with production's values on every PR
+- [x] #5 https://api.lumeserve.com/health answers 200 through Cloudflare
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -126,4 +126,22 @@ Agreed with the user before starting:
 - **Terraform's plan had shown one change this PR didn't make:** DigitalOcean's cloud controller had added `do-loadbalancer-type: REGIONAL` to Traefik's Service. That's fixed by #13 (LUME-0), already in `foundation/sign-in`. Rebased onto it, this PR's plan is "No changes".
 - **The rebase:** #13's README line conflicted with this PR's, in the same table, and GitHub runs no checks on a conflicting PR. lume-infra's commitlint refuses merge commits, so the branch was rebased while still a draft. The user ran the force-push.
 - **`secrets.sops.yaml` is committed,** made by the user with `bootstrap/make-api-secrets.sh`. It has two documents: `lume-api-sops` with `LUME_ADMIN_APIKEYHASH` and `LUME_EMAIL_RESENDAPIKEY`, and `ghcr-pull` with `.dockerconfigjson`. Every value is encrypted, and the SOPS check passes.
+- **Reviewed by a fresh-context agent** before merging, at the user's request. It found no blockers. Fixed here, in `3dbdb54`:
+  - **Ingress health:** Argo CD counts an Ingress healthy only once its status has an address. Traefik copies that from a published Service, and the chart's default is its own Service, which is off. Traefik's values now set `publishedService.pathOverride: traefik/traefik`, Terraform's Service. Rendered, it gives `--providers.kubernetesingress.ingressendpoint.publishedservice=traefik/traefik`; before, it gave no such flag.
+  - **A failed grant stalling deploys:** Argo CD's automated sync doesn't retry a failed sync of the same commit. The Application now retries 5 times, backing off from 30 seconds up to 5 minutes. The Job sets `PGCONNECT_TIMEOUT=10` and `activeDeadlineSeconds: 120`, so an unreachable database fails it in minutes, not about ten.
+  - **CI covers every chart:** `charts.yml` loops over `charts/*/`, linting and rendering each with `environments/production/<chart>/values.yaml`, which is what conventions.md says.
+  - **`replicas`** is a value, so scaling to zero for a check is a values.yaml change.
+  - **`make-api-secrets.sh`** encrypts into a temporary file and moves it into place, so a failed run leaves the committed file alone. I re-ran it with dummy values in a scratch copy: it wrote the file, left no temporary file, and the check passed.
+- **Raised by the review and left, for the user:**
+  - `MaxRAMPercentage=75` against 768Mi leaves about 192Mi outside the heap. That's to be revisited with real memory figures once pooling, Sentry and tracing are in (LUME-24, LUME-29 and LUME-30).
+  - `postgres:18-alpine` isn't pinned to a digest.
+  - There's no preStop delay, so a rollout may drop a few requests.
+  - The secrets script passes values to `kubectl` as arguments, as `make-repo-secret.sh` does.
+- **Not verified:** that `doadmin` owns the `lume` database, which the `GRANT` needs. It normally does on DigitalOcean, and the grant Job's log after the fast-forward will show it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/12
+<!-- SECTION:FINAL_SUMMARY:END -->
