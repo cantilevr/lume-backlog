@@ -1,10 +1,10 @@
 ---
 id: LUME-8
 title: Take the tokens from the package
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:11:00Z'
-updated_date: '2026-11-28T13:54:00Z'
+updated_date: '2026-11-28T13:57:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: lume-designs README.md "What a design is"; lume-tokens docs/README.m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The page designs import @cantilevr/lume-tokens' tokens.css, and the email designs its TypeScript module, instead of their copied values, and look the same
-- [ ] #2 The email designs' buttons use `size.controlTouch`, 44px
+- [x] #1 The page designs import @cantilevr/lume-tokens' tokens.css, and the email designs its TypeScript module, instead of their copied values, and look the same
+- [x] #2 The email designs' buttons use `size.controlTouch`, 44px
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -52,4 +52,12 @@ Built from: lume-designs README.md "What a design is"; lume-tokens docs/README.m
 - The theme's own `--font-sans: 'Geist Variable', sans-serif` is gone: tokens.css sets `--font-sans` on `:root`, unlayered, so it wins over Tailwind's default and the pages still show Geist.
 - The emails' font changes from the copied system stack to `font.sans`, `"Geist Variable", ui-sans-serif, system-ui, sans-serif`. Email clients don't load Geist (lume-tokens docs), so it falls to the system font as before; the previews render identically.
 - The old copy wrote the control height in rem (2.25rem, 2.75rem); the package's 36px and 44px are the same at the default root size.
+
+- pnpm 12 wrote `pnpm-workspace.yaml` with `minimumReleaseAgeExclude: @cantilevr/lume-tokens@0.1.0`: the version was minutes old, younger than pnpm's release-age policy. It's our own package, so the exclusion stays; a later version past the age won't need one.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-designs/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
