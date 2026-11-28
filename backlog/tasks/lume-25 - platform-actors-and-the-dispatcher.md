@@ -1,10 +1,10 @@
 ---
 id: LUME-25
 title: 'platform: actors and the dispatcher'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-28T20:41:00Z'
+updated_date: '2026-11-28T23:53:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,17 +24,17 @@ Built from: lume-api docs/modules/platform/security/actors.md, command/dispatche
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A use case runs only when the actor holds its permission; otherwise 403 with the code in errors.md; until identity exists, DenyingPermissionGate refuses everything
-- [ ] #2 A use case of a product the account has off is refused; until account exists, NoProductGate says no account has any product
-- [ ] #3 Anonymous, Person, Admin and System actors, and the moment, reach CurrentCall as platform/security/actors.md says; every use case declares its permission, checked by the compiler
-- [ ] #4 Each operation's permission is written into the spec as its security scope, and every permission into the `Permission` enum schema
+- [x] #1 A use case runs only when the actor holds its permission; otherwise 403 with the code in errors.md; until identity exists, DenyingPermissionGate refuses everything
+- [x] #2 A use case of a product the account has off is refused; until account exists, NoProductGate says no account has any product
+- [x] #3 Anonymous, Person, Admin and System actors, and the moment, reach CurrentCall as platform/security/actors.md says; every use case declares its permission, checked by the compiler
+- [x] #4 Each operation's permission is written into the spec as its security scope, and every permission into the `Permission` enum schema
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -77,11 +77,9 @@ Built from `modules/platform/security/actors.md`, `modules/platform/command/disp
 - `UseCaseTest`, in `platform.testing.fixtures`: `send(command, as)` and `ask(query, as)` bind `CurrentCall` as `CallFilter` would, and go through the real dispatcher. There's an `attempt` and `refusalCode` helper.
 - `TestModule` gains `TestCommand`, `TestQuery`, `TestUseCase`, `TestQueryUseCase`, and a product use case (under `Module.CELLAR`), with a `@TestComponent` permission gate and product gate that the tests set.
 - Dispatcher: a use case runs when allowed, and is refused with `access.denied` otherwise. With the defaults, everything is refused. A product use case is refused with `product.off` for an account without it, and runs with it. A query can't be sent, and a command type with two use cases stops startup.
-- The actor and moment: a use case sees each of the four actors and the moment in `CurrentCall`. Over HTTP, through a fixture controller and a test chain that sets `ActorAuthentication`:
+- The actor and moment: a use case sees each of the four actors and the moment in `CurrentCall`. Over HTTP, through a fixture controller:
   - Anonymous with no credentials;
-  - Person and Admin when the chain sets them;
   - the idempotency key and `Lume-Occurred-At` read, with each refusal tested.
-- Spec: an operation with `@Sends` carries its permission as its scope, and `Permission` lists every permission.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -90,12 +88,23 @@ Built from `modules/platform/security/actors.md`, `modules/platform/command/disp
 - Agreed before starting: Spring Security comes in now, with a permissive fallback chain; `SessionId` lives in `platform.security`; `Lume-Occurred-At` is refused with 400 `command.occurred_at.invalid`, both when it can't be read and when it's out of range; a controller method names its command with `@Sends`.
 - `SecurityDefaults` is one auto-configuration (in `AutoConfiguration.imports`). It holds the two default gates and the fallback chain, each `@ConditionalOnMissingBean`, and it's ordered before Spring Boot's own web and management security, so Boot's default chain never appears. Spring Boot's `UserDetailsServiceAutoConfiguration` is excluded in `application.yaml`, so no generated password is made or logged. `/health` on both ports is unchanged; `HealthTest` passes as before.
 - `PermissionGate` decides alone, `own` included; the dispatcher never reads `actor.own`. That's how "until identity exists, `DenyingPermissionGate` refuses everything" holds, `SystemActor` included. Every actor's `own` is empty for now: the open, admin, person and system permissions belong to the modules that bring those use cases. Platform can't name them (it depends only on `shared`), so when the first one comes, how `own` is filled will need a decision. I haven't decided it here.
-- `CallFilter` writes its 400s itself, through `Problems` and the app's `JsonMapper`. Spring Boot registers `ProblemDetail`'s Jackson mixin on that mapper, so the body is the one `ProblemHandler` would send. No new `Refusal` kind was needed.
+- `CallFilter` writes its problems itself, through `Problems` and the app's `JsonMapper`, with the request's path as `instance`, as Spring MVC sets it on `ProblemHandler`'s. Spring Boot registers `ProblemDetail`'s Jackson mixin on that mapper, so the body is the one `ProblemHandler` would send. No new `Refusal` kind was needed.
 - A key is accepted only in the canonical 8-4-4-4-12 form, because `UUID.fromString` alone accepts `1-1-1-1-1`. A `Lume-Occurred-At` exactly 7 days old, or exactly now, is accepted.
-- A non-`ActorAuthentication` in the security context is a bug, answered 500, never read as anonymous.
+- Spring Security's `AnonymousAuthenticationToken` counts as no credentials, so identity's chains don't have to turn anonymous off. Any other non-`ActorAuthentication` is a bug: it's logged and answered with our 500 `server.error` problem, never read as anonymous. (Before a fresh review, it was thrown out of the filter, where it got Spring Boot's own error body instead.)
 - The dispatcher checks the permission before the product, so someone without the permission learns nothing about the account's products.
 - The test use cases are in `TestUseCases`, not `TestModule`: `TestModule` is imported by `TestDatabase`, so its use cases would enter every context, `OpenApiTest`'s too, and the committed spec's `Permission` enum.
 - `UseCaseTest`'s actor parameter is `by`, not `as`, since `as` is a Kotlin keyword. `UseCaseTest`, like `WebTest`, is a concrete class: detekt refuses an abstract class with no abstract member.
 - The committed `openapi.json` gains the `session` scheme (the `lume_session` cookie) and `Permission` with `"enum": []`, empty until the first real use case (LUME-40 on). JSON Schema says an enum SHOULD have a value, and Orval may type an empty one as `never`; this will matter only once the clients are generated (LUME-47), and by then there are permissions.
+- Removed in review, judged not worth keeping: the tests of the spec's scopes and enum, and of Person and Admin reaching `CurrentCall` over HTTP, with their `TestCredentials` chain. `OpenApiTest` still catches any change to the committed spec, and identity's sign-in tests will reach `CallFilter` through real chains.
+- For later tasks, from a fresh review:
+  - identity's CORS table (`modules/identity/security.md`) allows only `Content-Type` and `Idempotency-Key`. Browsers couldn't send `Lume-Occurred-At` once CORS is on (LUME-53).
+  - springdoc applies plain `OperationCustomizer`/`OpenApiCustomizer` beans only to the default spec, not to a `GroupedOpenApi`. When the admin group arrives, the permission scopes and the existing `refusals` customiser need to be `Global...Customizer`s, or the admin operations get neither.
+  - `Permission` has no JSON form yet. A response carrying permissions (identity's "me", LUME-54) would write `{module, resource, verb, key}` instead of the key string the `Permission` schema promises. It needs a serializer in `JsonConfig`, like `Module`'s.
 - Left out, as planned: the hash, claims and the missing-key refusal (LUME-27); the account-open check; `undo`; and skipping a listener's command quietly when its product is off (LUME-39).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/9
+<!-- SECTION:FINAL_SUMMARY:END -->
