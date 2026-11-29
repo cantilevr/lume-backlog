@@ -1,10 +1,10 @@
 ---
 id: LUME-26
 title: 'platform: jobs'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-29T12:16:00Z'
+updated_date: '2026-11-29T12:24:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -64,13 +64,18 @@ Built from `modules/platform/jobs/jobs.md`, `modules/platform/observability/metr
 - A fixture job (`TestJobs`, a `@TestComponent` with a `@SchedulerLock` method and no `@Scheduled`, so it never fires on its own) that counts its runs and records the `CurrentCall` its command saw.
 - Called twice, as the second pod would at the same time, it runs once; the lock row in `platform.shedlock` holds for at least a minute.
 - The command it sends through the dispatcher sees `SystemActor`, and the test clock's now, moved with `advance`.
-- `NoAccountDirectory` is the bean with no module's own, and lists no accounts.
+- `NoAccountDirectory` is the bean with no module's own, and lists no accounts (its own test class, `DefaultAccountDirectoryTest`, as `DefaultGatesTest` does the gates).
 - `lume.job.run` counts a done run and a failed one; `lume.job.last_success` exists from startup at the start time, moves on success and not on failure.
-- A unit test of `TestClock`'s `advance` and `set`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before starting: lock defaults of at most 10 minutes and at least 1 minute, from the database's clock; `lume.job.last_success` in epoch seconds, registered from each `@SchedulerLock` name at startup; `TestClock` frozen at the real now and `@Primary`.
+- ShedLock 7.11.0, the newest release more than two weeks old. Its JDBC provider makes its own transaction manager over the data source, so taking a lock never goes through `LumeTransactionManager` and never needs an account; `platform.shedlock` has no `account_id`, so no policy applies.
+- `jobs.run` checks that its name is a `@SchedulerLock` name the context declares, and fails otherwise, so a job's metrics never get a name its lock doesn't have.
+- `lume.job.last_success` has the base unit seconds, so Prometheus shows it as `lume_job_last_success_seconds`, as it shows the timers with `_seconds`.
+- Only the pod that takes the lock runs the body, so the other pod's `last_success` stays at its start time. "A job stopped running" therefore has to read the latest value across pods (`max by (job)`), for LUME-78.
+- A failed run is rethrown to the scheduler, which logs it. `Jobs`' own line, its `job` and `actor` log fields, and a trace per run are LUME-29's.
+- The tests that need Postgres couldn't run locally (Docker wasn't running); they ran in CI's `check`.
 <!-- SECTION:NOTES:END -->
