@@ -1,10 +1,10 @@
 ---
 id: LUME-33
 title: CI
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T23:15:00Z'
+updated_date: '2026-12-01T23:18:00Z'
 labels:
   - console
 milestone: m-0
@@ -49,3 +49,13 @@ Built from: lume-console docs/conventions.md CI, patterns/testing.md
 - **Task status**: `report-task-status.yml` is already on the integration branch (LUME-4's workflow); this pull request is the first whose status it reports.
 - **Docs**: the README's setup and scripts; testing.md's end-to-end row and conventions.md's CI section, for the smoke test and where it runs.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `@cantilevr/lume-tokens` installs in CI through `setup-node`'s registry and scope, with `NODE_AUTH_TOKEN` from `PACKAGES_READ_TOKEN`; the repo's `.npmrc` keeps only the registry.
+- The `check` job installs Chromium alone, for Vitest's `ui` project; the `e2e` job installs Chromium and WebKit.
+- `pnpm e2e` serves `dist/` with `vite preview` on port 4173 and doesn't build, so it's `pnpm build` first, locally and in CI; locally it reuses a preview already running.
+- `playwright.config.ts` and `e2e/` are in `tsconfig.node.json`, so the type check and typed lint cover them; Vitest's `include` (`test/**`) already leaves `e2e/` out.
+- commitlint, its config, the hook, the PR template and Renovate's config are copied unchanged from lume-tokens and lume-cli.
+<!-- SECTION:NOTES:END -->
