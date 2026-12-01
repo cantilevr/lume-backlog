@@ -1,10 +1,10 @@
 ---
 id: LUME-37
 title: CI and publishing
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T22:19:00Z'
+updated_date: '2026-12-01T22:23:00Z'
 labels:
   - cli
 milestone: m-0
@@ -56,3 +56,16 @@ Modelled on lume-tokens' CI (commitlint, release, version comment, Renovate) and
 - No unit tests for the version script (tooling); its rules are checked on this pull request and the next.
 - `docs/conventions.md` CI updated to match.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `oclif` is pinned to 6.0.15: pnpm's minimum release age refuses 6.0.17, published today, and an exception in `pnpm-workspace.yaml` wasn't worth it. Renovate moves it on.
+- The admin client is compared with the `package.json` stored on the latest release, not the pull request's base, so the pull request and the release compare against the same thing the manifest is. Each release attaches `package.json` next to `oclif.manifest.json`. It isn't a dependency yet, so it gives no bump until it is.
+- `.github/actions/version` builds, writes the manifest, downloads the latest release's two files and runs `scripts/version.ts`; `version.yml` and `release.yml` both use it. The release writes the manifest again after setting the version, so the published one carries it.
+- `scripts/version.ts` runs on Node 24 directly (type stripping) and is linted and type-checked with the rest (`tsconfig.json` includes `scripts`). It has no unit tests, as agreed: it's tooling.
+- ESLint's `allowDefaultProject` takes `*.mjs`, for `commitlint.config.mjs`.
+- `version.yml` doesn't run on pull requests into `main` (Renovate's): they release nothing.
+- `check` installs the packed tarball globally and runs `lume --help`, so the installed tool is tried on every pull request without the registry.
+- `README.md` has a Setup section: the hook, and the `.npmrc` token for installing.
+<!-- SECTION:NOTES:END -->
