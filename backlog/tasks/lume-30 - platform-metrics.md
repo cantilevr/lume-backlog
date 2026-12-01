@@ -1,10 +1,10 @@
 ---
 id: LUME-30
 title: 'platform: metrics'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T23:25:00Z'
+updated_date: '2026-12-01T23:43:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: lume-api docs/patterns/metrics.md, modules/platform/observability/me
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The management port's /actuator/prometheus exposes the request and lume.use_case meters in patterns/metrics.md; readiness is DOWN without the database
-- [ ] #2 A metric tag ending in `_id` stops the app at startup (MetricTagGuard)
+- [x] #1 The management port's /actuator/prometheus exposes the request and lume.use_case meters in patterns/metrics.md; readiness is DOWN without the database
+- [x] #2 A metric tag ending in `_id` stops the app at startup (MetricTagGuard)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,5 +59,16 @@ Agreed with the user before any code.
 - **The `error` filter** is a `MeterFilter` bean in `ObservabilityConfig`, matching `lume.use_case` by name. `http.server.requests` keeps Spring's own `error` and `exception` tags.
 - **Readiness check proven:** with the `readiness` group removed, `HealthTest` › readiness answers DOWN fails; with it, it passes.
 - **Fixture:** `FailingUseCase` (`FailingQuery`, `account:widgets:break`) throws a plain error, to give `lume.use_case` a `failed` outcome. Added to `TestUseCases` and to the testing doc's diagram.
+- **After a fresh-context review** (agreed with the user):
+  - **Id-like tags:** the guard now refuses keys ending in `_id`, `.id`, `-id` or `Id`, not only `_id`; a bare `id` (JVM meters use it) and words like `valid` pass.
+  - **A lazy trip, documented:** if a meter made on first use trips the guard, the call that made it fails: a use case answers 500 after its command committed, and its span is never ended, because the metrics handler throws before the tracing handler stops. Kept, since tests reach every use case; written in the module's `metrics.md`.
+  - **`patterns/metrics.md`'s Addresses row** said the management port shows Actuator's other endpoints; only `health` and `prometheus` are exposed, and the row now says so.
+  - **Lazy path tested**, and the given/when/then markers added to the new tests.
 - **Guard test:** `MetricTagGuardTest` starts a small context with Boot's metrics auto-configuration and the guard. Boot applies every `MeterFilter` bean to the registry, as in the app.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/15
+<!-- SECTION:FINAL_SUMMARY:END -->
