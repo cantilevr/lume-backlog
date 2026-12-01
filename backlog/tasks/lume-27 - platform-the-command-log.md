@@ -4,7 +4,7 @@ title: 'platform: the command log'
 status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T17:49:00Z'
+updated_date: '2026-12-01T19:25:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -82,16 +82,24 @@ Consciously skipped as low-impact edges:
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Settled in discussion before starting: the four decisions at the top of the plan. A system-wide sweep would hit row-level security on `command`. Since the claim is machinery with a TTL, and the log is the account's history, the claim moved out. Its result stays reachable only by its unguessable id, with the account and the hash checked as well.
-- Agreed while building: no `Refusal` answered 400, so a new kind, `Malformed`, answers `request.idempotency_key.missing` (errors.md gains it). The sweep deletes whole claims, not just their results, so `command_claim` stays small. A replay over a day old then runs again, unless the command wrote: then the log holds its id.
-- From that: `claim` runs in the command's account and won't claim an id already in the log, answering `Written` (409 `command.already_done`). Without this, a late retry of a command that wrote would run again and fail on its own log row.
-- `markWritten` and `logUnclaimed` became one `log`, called by `LumeTransactionManager` in the writing transaction for claimed and unclaimed commands alike, so the log holds only commands that wrote. It writes through the transaction's own connection: the connection isn't bound to the thread yet while the transaction opens. `LumeTransactionManager` gets `CommandLog` through an `ObjectProvider`, since jOOQ's beans need the transaction manager first.
-- Only a transaction that is in an account, isn't read-only, and runs inside a `RunningCommand` is logged and marked. A second writing transaction in one command fails on its log row, which keeps the "one writing transaction" rule loud.
-- Claim times use the database's clock (`now()`), as the takeover statement in command-log.md does, so tests age a claim by moving `claimed_at` back, not by moving `TestClock`.
-- A `Unit` result is stored as JSON `null`, and read back as `Unit`.
-- `UseCaseTest.send` now sends a fresh command id by default, as a client does, so existing tests of account commands keep running. Pass `commandId` to retry, or `null` to send without a key.
-- `afterMigrate.sql` skips `platform.command_claim` by name, and `TenancyRulesTest` checks that it has no policy at all and is the only table on that list.
-- The structural rule also refuses a class marked `@Transactional` as a whole, since `InAccountAspect` only sees method annotations. I checked it catches a violation by removing `@OutsideAccount` from a method, then restored it.
-- `caused_by` stays empty: events, which bring the causing command, are LUME-39. `command_change` and its trigger are LUME-28.
-- The tests ran locally against Postgres (Docker), and `./gradlew check` is green.
+- After review, the design also covers:
+  - listeners: an `eventId` in the header, and `already_done`, a stored refusal or `id_reused` count as delivered;
+  - `CurrentCall` is bound again with the id the command runs under;
+  - a read in a command must be `readOnly = true`;
+  - `finish` accepts a row purged with its account;
+  - `TryLater` and every other failure leave the row running, with nothing written on the failure path.
+- The claim is `insert ... on conflict (id) do nothing`, then a select. Under row-level security, a conflict on another account's row reads as no row, which is answered `id_reused` before anything runs.
+- `CommandWrites` is a `@Before` aspect at `LOWEST_PRECEDENCE`. `TransactionConfig` sets the transaction interceptor one before it (`@EnableTransactionManagement(order = LOWEST_PRECEDENCE - 1)`). Tests show the mark rolls back with a failed write, a read-only transaction is skipped, and a second writing transaction fails.
+- `LumeTransactionManager` is unchanged: it still only sets `app.account_id`.
+- `LogEntry.of` builds the row from `CurrentCall`. It logs `causedBy` when set (a listener's command), otherwise the actor.
+- `caused_by` (the command whose event caused this one) is in the table but not filled yet. It needs the event header from the listener work.
+- A stored answer is `{"result": ...}` or `{"refusal": {kind, code, params, errors, retryAfterMillis}}`. A result that no longer reads is answered `already_done`.
+- `send` fails at once inside a running command or an open transaction, because its claim would join that transaction and its write would mark the other command's row. Found by the code review; `CommandLogTest` covers both cases.
+- `CommandJsonTest` round-trips every refusal kind, a `Unit` result and an unreadable result.
+- Known and left as they are:
+  - A command that commits its write and only then refuses is stored `done` with a refusal, which undo would read as unchanged. This is for the undo task.
+  - The check constraint doesn't forbid a running row with no run.
+  - A computed property doesn't hash in strict alphabetical order, but the order is stable.
+  - The deletion job stops at an account that fails, and the next day's run continues.
+- `DeleteOldCommands` runs at 03:15 daily, account by account through `AccountDirectory`, which answers no accounts until `account` provides it.
 <!-- SECTION:NOTES:END -->
