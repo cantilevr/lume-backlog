@@ -1,10 +1,10 @@
 ---
 id: LUME-27
 title: 'platform: the command log'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T00:59:00Z'
+updated_date: '2026-12-01T01:15:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -43,7 +43,7 @@ Built from `modules/platform/command/command-log.md`, `modules/platform/command/
 
 Agreed before starting, each a departure from the docs as written, updated in this pull request:
 - **The claim is split out of the log.** `platform.command_claim` holds idempotency (the hash, state, claimed time and result); it belongs to no account and has no policy. `platform.command` is the log only, account-owned and permanent. A claim is reached only by the dispatcher, by its id and account.
-- **"Clear results" is one system-wide sweep, not a command.** It runs hourly, holding its lock inside `Jobs`. It deletes from `command_claim` the done claims over 24 hours old and the running claims over an hour old. It isn't claimed or logged.
+- **"Clear results" is one system-wide sweep, not a command.** It runs hourly, holding its lock inside `Jobs`. It deletes from `command_claim` the done or written claims over 24 hours old and the running claims over an hour old. It isn't claimed or logged.
 - **The dispatcher makes the id for System.** A command that names its account and has no id bound gets a UUIDv7 made by the dispatcher when the actor is `SystemActor` (a job's command). Any other actor gets a 400, `request.idempotency_key.missing`. A command that doesn't name its account always runs under a fresh id, ignoring the key, as commands.md says.
 - **`LockSpace` starts with `INVITE_EMAIL(1)` and `SIGN_IN_EMAIL(2)`**, as command-log.md draws it.
 
@@ -52,10 +52,10 @@ Agreed before starting, each a departure from the docs as written, updated in th
 - `platform.command_claim`: `id` PK, `account_id`, `request_hash`, `state` (`running`, `written`, `done`), `claimed_at`, `result` jsonb. It has an index on `(state, claimed_at)` for the sweep. `TenancyRulesTest` gets an explicit list of tables that carry `account_id` without a policy, on purpose, holding only this one.
 
 **`CommandLog`, with its jOOQ adapter `JooqCommandLog`**, in `platform.command`:
-- `claim(id, account, hash): Claim`: inserts a running claim in its own transaction, outside any account. If the id is taken, it reads the claim. Another account or another hash refuses with 422 `command.id_reused`. Otherwise it answers `Running`, `Written` or `Done(result)`. A running claim over a minute old is taken over in one `update ... where state = 'running' and claimed_at < now() - interval '1 minute'`, and answers `New` only if it changed the row.
+- `claim(account, id, hash): Claim`: inserts a running claim in its own transaction, in the command's account, unless that account's log already holds the id. If it doesn't insert, it reads the claim; with no claim (cleared, but logged) it answers `Written`. Another account or another hash refuses with 422 `command.id_reused`. Otherwise it answers `Running`, `Written` or `Done(result)`. A running claim over a minute old is taken over in one `update ... where state = 'running' and claimed_at < now() - interval '1 minute'`, and answers `New` only if it changed the row.
 - `log(entry)`: inserts the log row, and for a claimed command flips its claim to written, in the writing transaction. This replaces `markWritten` and `logUnclaimed`: the log only ever holds commands that wrote.
 - `finish(id, result)` stores the result as JSON, marked done. `release(id)` deletes a claim still running.
-- `clearResults()`: the sweep.
+- `clearResults()`: the sweep. It deletes whole claims, results included.
 
 **The dispatcher**, for a command:
 1. Checks as today.
@@ -93,4 +93,15 @@ Agreed before starting, each a departure from the docs as written, updated in th
 
 <!-- SECTION:NOTES:BEGIN -->
 - Settled in discussion before starting: the four decisions at the top of the plan. A system-wide sweep would hit row-level security on `command`. Since the claim is machinery with a TTL, and the log is the account's history, the claim moved out. Its result stays reachable only by its unguessable id, with the account and the hash checked as well.
+- Agreed while building: no `Refusal` answered 400, so a new kind, `Malformed`, answers `request.idempotency_key.missing` (errors.md gains it). The sweep deletes whole claims, not just their results, so `command_claim` stays small. A replay over a day old then runs again, unless the command wrote: then the log holds its id.
+- From that: `claim` runs in the command's account and won't claim an id already in the log, answering `Written` (409 `command.already_done`). Without this, a late retry of a command that wrote would run again and fail on its own log row.
+- `markWritten` and `logUnclaimed` became one `log`, called by `LumeTransactionManager` in the writing transaction for claimed and unclaimed commands alike, so the log holds only commands that wrote. It writes through the transaction's own connection: the connection isn't bound to the thread yet while the transaction opens. `LumeTransactionManager` gets `CommandLog` through an `ObjectProvider`, since jOOQ's beans need the transaction manager first.
+- Only a transaction that is in an account, isn't read-only, and runs inside a `RunningCommand` is logged and marked. A second writing transaction in one command fails on its log row, which keeps the "one writing transaction" rule loud.
+- Claim times use the database's clock (`now()`), as the takeover statement in command-log.md does, so tests age a claim by moving `claimed_at` back, not by moving `TestClock`.
+- A `Unit` result is stored as JSON `null`, and read back as `Unit`.
+- `UseCaseTest.send` now sends a fresh command id by default, as a client does, so existing tests of account commands keep running. Pass `commandId` to retry, or `null` to send without a key.
+- `afterMigrate.sql` skips `platform.command_claim` by name, and `TenancyRulesTest` checks that it has no policy at all and is the only table on that list.
+- The structural rule also refuses a class marked `@Transactional` as a whole, since `InAccountAspect` only sees method annotations. I checked it catches a violation by removing `@OutsideAccount` from a method, then restored it.
+- `caused_by` stays empty: events, which bring the causing command, are LUME-39. `command_change` and its trigger are LUME-28.
+- The tests ran locally against Postgres (Docker), and `./gradlew check` is green.
 <!-- SECTION:NOTES:END -->
