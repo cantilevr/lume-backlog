@@ -1,10 +1,10 @@
 ---
 id: LUME-37
 title: CI and publishing
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-11-27T04:04:00Z'
+updated_date: '2026-12-01T22:19:00Z'
 labels:
   - cli
 milestone: m-0
@@ -36,3 +36,23 @@ Built from: doc-6 Versions, First versions; lume-cli docs/conventions.md CI
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Modelled on lume-tokens' CI (commitlint, release, version comment, Renovate) and lume-api's (a file compared with the one stored on the latest release).
+
+- `check.yml`, on every pull request and on pushes to `main`: build, format check, lint, type check, tests; then `npm pack`, `npm i -g` the tarball and `lume --help`, so the packaged tool is tried on every pull request.
+- `commitlint.yml`, `commitlint.config.mjs` and `.githooks/commit-msg`, copied from lume-tokens: the pull request's commits and its title.
+- `oclif` as a dev dependency, so `oclif manifest` writes `oclif.manifest.json`.
+- `scripts/version.ts`, run by Node 24 directly, linted and type-checked with the rest. Given the new manifest and package.json, and the latest release's tag, manifest and package.json, it prints `version`, `bump` and `reason`:
+  - no release: 0.1.0;
+  - the manifest's bump: a command or flag removed, or a flag now required (including a new required flag) is major; a command or flag added is minor; otherwise patch;
+  - the admin client's bump: `@cantilevr/lume-api-admin-client` in package.json against the latest release tag's, major or minor by which part changed, none when unchanged or absent;
+  - the larger of the two, at least a patch.
+- `version.yml`, on pull requests whose base isn't `main`: build, write the manifest, download the latest release's manifest and package.json, run the script, and keep one comment on the pull request with the next version.
+- `release.yml`, on a pull request merged into a base other than `main`: the same version, then `npm pkg set version`, build, manifest, `pnpm publish` to GitHub Packages, and `gh release create v<version>` with `oclif.manifest.json` and `package.json` attached. A push to `main` runs no release.
+- `.github/pull_request_template.md` with "Plan", "Implementation notes", "Acceptance criteria" and "Docs to update"; `renovate.json` (weekly minor and patch group, `LUME-0:` prefix) and `renovate-config.yml` running `renovate-config-validator --strict`. `report-task-status.yml` is already here from LUME-36.
+- No unit tests for the version script (tooling); its rules are checked on this pull request and the next.
+- `docs/conventions.md` CI updated to match.
+<!-- SECTION:PLAN:END -->
