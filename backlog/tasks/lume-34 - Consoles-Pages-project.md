@@ -1,10 +1,10 @@
 ---
 id: LUME-34
 title: Console's Pages project
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T22:22:00Z'
+updated_date: '2026-12-01T23:06:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -27,15 +27,15 @@ Built from: lume-console docs/conventions.md Deploys; lume-infra docs/README.md 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A Cloudflare Pages project in Terraform builds lume-console with `main` as its production branch, served at app.lumeserve.com
-- [ ] #2 Its build gets VITE_API_URL=https://api.lumeserve.com, Console's Sentry DSN, UPLOAD_ORIGIN (R2's S3 address, a Terraform output), FILES_ORIGIN=https://files.lumeserve.com, the environment `production`, and a read:packages token
+- [x] #1 A Cloudflare Pages project in Terraform builds lume-console with `main` as its production branch, served at app.lumeserve.com
+- [x] #2 Its build gets VITE_API_URL=https://api.lumeserve.com, Console's Sentry DSN, UPLOAD_ORIGIN (R2's S3 address, a Terraform output), FILES_ORIGIN=https://files.lumeserve.com, the environment `production`, and a read:packages token
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ Built from: lume-console docs/conventions.md Deploys; lume-infra docs/README.md 
 - Console's `.npmrc` names only the registry. Its Pages build can install `@cantilevr` packages only once it also reads the token: `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}`. That is a `lume-console` change, not made here.
 - The plan also shows an in-place change to `cloudflare_r2_bucket_lifecycle.files`, which swaps the two rules' order. This task didn't cause it: the empty first commit's plan shows it too. It looks like R2 returns the rules in a different order than the config lists them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/16
+<!-- SECTION:FINAL_SUMMARY:END -->
