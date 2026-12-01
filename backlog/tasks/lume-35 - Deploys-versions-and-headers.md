@@ -1,10 +1,10 @@
 ---
 id: LUME-35
 title: Deploys, versions and headers
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T23:36:00Z'
+updated_date: '2026-12-01T23:39:00Z'
 labels:
   - console
 milestone: m-0
@@ -26,16 +26,16 @@ Built from: lume-console docs/conventions.md Deploys, Security headers; doc-6 Ve
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge into the integration branch gets a version, 0.1.0 first and then a patch each time, tagged, and is served at app.lumeserve.com; a push to main never releases
-- [ ] #2 `_headers` sends the Content-Security-Policy, Referrer-Policy, X-Content-Type-Options and Permissions-Policy in docs/conventions.md, with production's addresses, UPLOAD_ORIGIN and FILES_ORIGIN
-- [ ] #3 A thrown error reaches Sentry with the environment and the commit as release
+- [x] #1 A merge into the integration branch gets a version, 0.1.0 first and then a patch each time, tagged, and is served at app.lumeserve.com; a push to main never releases
+- [x] #2 `_headers` sends the Content-Security-Policy, Referrer-Policy, X-Content-Type-Options and Permissions-Policy in docs/conventions.md, with production's addresses, UPLOAD_ORIGIN and FILES_ORIGIN
+- [x] #3 A thrown error reaches Sentry with the environment and the commit as release
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Built from: lume-console docs/conventions.md Deploys, Security headers; doc-6 Ve
 - A build with a real-looking but fake DSN fails the end-to-end test, since Sentry then tries to reach it; CI builds without a DSN, as previews do.
 - No test for `scripts/version.sh`, as with lume-tokens' and lume-api's: the first release after merge checks it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
