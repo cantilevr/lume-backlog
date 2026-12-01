@@ -1,10 +1,10 @@
 ---
 id: LUME-28
 title: 'platform: the history trigger'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T20:08:00Z'
+updated_date: '2026-12-01T20:22:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -66,3 +66,17 @@ Consciously skipped as low-impact edges:
 - Large `before`/`after` JSON.
 - A structural test that every customer table has a single `id` primary key: suggested as a draft.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Unlogged migrations:** the trigger checks `current_user <> 'lume_app'`. Flyway connects as `lume_owner`, so its writes pass unlogged. Disabling triggers with `session_replication_role` needs a superuser, which the managed database doesn't give.
+- **Reading the row:** `record_change` reads `account_id` and `id` from the row as JSON (`to_jsonb(new)`, or `old` on a delete), so the same function serves every table. A table without a uuid `id` fails on its first write, by the `not null` on `row_id`.
+- **The policy:** `command_change` has `account_id`, so `afterMigrate.sql` gives it the `in_account` policy like any customer table. The trigger's insert is held to the transaction's account by it.
+- **`FixtureCommand` (test sources):** logs a fresh command that wasn't claimed, but only when no `RunningCommand` is bound. Inside a command, `CommandWrites` has already set `app.command_id`, and a second `written` would fail.
+  - `Widgets`' writing methods call it.
+  - So does `Recorder.writeAround`, which a `CommandLogTest` test uses to open a transaction outside any command.
+- **Rejected alternative:** setting `app.command_id` to a random id in the fixtures. The foreign key to `command` needs a real row.
+- **The claim:** it is now `insert ... on conflict do nothing`, with no conflict target, as agreed after CI failed. The new unique `(account_id, id)` let two claims racing in one account meet on that constraint instead of the primary key, which raised a `DuplicateKeyException` (`CommandLogTest` › two first sends racing on one id can't both claim it).
+- **Suggested as a draft for the backlog, not built here:** a structural test that every customer table has a single uuid `id` primary key. The fixture's `widget` table has `(account_id, id)`; it still names its row by `id`.
+<!-- SECTION:NOTES:END -->
