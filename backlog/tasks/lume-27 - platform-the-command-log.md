@@ -4,7 +4,7 @@ title: 'platform: the command log'
 status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T01:15:00Z'
+updated_date: '2026-12-01T17:49:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -39,54 +39,44 @@ Built from: lume-api docs/modules/platform/command/command-log.md, patterns/comm
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Built from `modules/platform/command/command-log.md`, `modules/platform/command/dispatcher.md`, `patterns/commands.md`, `modules/platform/jobs/jobs.md`, `modules/platform/persistence/persistence.md`, `patterns/tenancy.md`, `patterns/retention.md`, `modules/platform/security/actors.md` and `modules/platform/testing/testing.md`.
+This replaces #11, whose design was scrapped. The design was agreed first, and is written into the docs as this pull request's first commit, for review before any code.
 
-Agreed before starting, each a departure from the docs as written, updated in this pull request:
-- **The claim is split out of the log.** `platform.command_claim` holds idempotency (the hash, state, claimed time and result); it belongs to no account and has no policy. `platform.command` is the log only, account-owned and permanent. A claim is reached only by the dispatcher, by its id and account.
-- **"Clear results" is one system-wide sweep, not a command.** It runs hourly, holding its lock inside `Jobs`. It deletes from `command_claim` the done or written claims over 24 hours old and the running claims over an hour old. It isn't claimed or logged.
-- **The dispatcher makes the id for System.** A command that names its account and has no id bound gets a UUIDv7 made by the dispatcher when the actor is `SystemActor` (a job's command). Any other actor gets a 400, `request.idempotency_key.missing`. A command that doesn't name its account always runs under a fresh id, ignoring the key, as commands.md says.
-- **`LockSpace` starts with `INVITE_EMAIL(1)` and `SIGN_IN_EMAIL(2)`**, as command-log.md draws it.
+- **One table.** A command has one row in `platform.command`, under its account and the standard policy: no separate claim table and no tenancy exception. It is written in three steps, each committed on its own (`command/command-log.md`):
+  1. The claim: `running`, with the request's hash and a run token, before the use case runs.
+  2. The change: the writing transaction marks the row `written`.
+  3. The answer: `finish` stores the result, or the refusal, as `done`.
+- **Retries** are answered from the row:
+  - running: 409 `in_progress`;
+  - running for over a minute: taken over in one statement, under a new run;
+  - written: 409 `already_done`;
+  - done: the stored answer;
+  - another hash, or a row the policy hides (another account): 422 `id_reused`.
+- **Failures:**
+  - A refusal is stored and replayed.
+  - A crash leaves the row running, for a retry to take over.
+  - Nothing is ever deleted while in use.
+  - A stored result that no longer reads after a deploy answers `already_done`.
+- **Marking written:** `CommandWrites` is an aspect just inside the transaction interceptor. On a new, writing transaction in an account, with a `RunningCommand` bound, it:
+  - sets `app.command_id`;
+  - marks the row `written`, matching on the run, or, for an unclaimed command, inserts it.
+  The transaction manager only sets `app.account_id`. A second writing transaction in one command fails.
+- **Ids:**
+  - A command that names its account takes the `Idempotency-Key`.
+  - A System actor's command gets a fresh UUIDv7.
+  - Anyone else without a key gets 400 `request.idempotency_key.missing` (`Malformed`).
+  - Unclaimed commands (the invite) run under a fresh id.
+- **Retention:** rows are deleted whole after 90 days by Delete old commands, daily, account by account through `AccountDirectory`. 90 days is longer than the 7 days an offline command may wait.
+- **Rules:**
+  - Konsist: a `@Transactional` method has exactly one `@InAccount` parameter, unless `@OutsideAccount`; no class-level `@Transactional`; no `TransactionTemplate` outside `platform`.
+  - A test: no two `LockSpace` entries share a number.
+  - `TransactionLocks` takes `pg_advisory_xact_lock`.
+- **Tests:** Testcontainers tests for each answer, two claims racing on one id, a takeover, a crash after `written`, a stored refusal, the aspect's order, and the deletion job.
 
-**Tables** (platform migration `V3__create_command.sql`):
-- `platform.command`: `id` PK, `account_id`, `name`, `actor_kind`, `person_id`, `occurred_at`, `received_at`, `caused_by`. It gets `in_account` from `afterMigrate.sql`, and its index starts with `account_id`. `command_change` and the trigger are LUME-28's.
-- `platform.command_claim`: `id` PK, `account_id`, `request_hash`, `state` (`running`, `written`, `done`), `claimed_at`, `result` jsonb. It has an index on `(state, claimed_at)` for the sweep. `TenancyRulesTest` gets an explicit list of tables that carry `account_id` without a policy, on purpose, holding only this one.
-
-**`CommandLog`, with its jOOQ adapter `JooqCommandLog`**, in `platform.command`:
-- `claim(account, id, hash): Claim`: inserts a running claim in its own transaction, in the command's account, unless that account's log already holds the id. If it doesn't insert, it reads the claim; with no claim (cleared, but logged) it answers `Written`. Another account or another hash refuses with 422 `command.id_reused`. Otherwise it answers `Running`, `Written` or `Done(result)`. A running claim over a minute old is taken over in one `update ... where state = 'running' and claimed_at < now() - interval '1 minute'`, and answers `New` only if it changed the row.
-- `log(entry)`: inserts the log row, and for a claimed command flips its claim to written, in the writing transaction. This replaces `markWritten` and `logUnclaimed`: the log only ever holds commands that wrote.
-- `finish(id, result)` stores the result as JSON, marked done. `release(id)` deletes a claim still running.
-- `clearResults()`: the sweep. It deletes whole claims, results included.
-
-**The dispatcher**, for a command:
-1. Checks as today.
-2. Works out the id: the bound one, one it makes for System, or a fresh one for a command that doesn't name its account.
-3. If it names its account, hashes the command and claims it:
-   - the hash is SHA-256 over the use case's permission name and the command as JSON with alphabetical keys;
-   - `Done` answers the stored result, read back as the use case's result type;
-   - `Running` answers 409 `command.in_progress`, `Retry-After: 1`;
-   - `Written` answers 409 `command.already_done`.
-4. Binds a `RunningCommand` (id, name, account, claimed or not) around `execute`.
-5. Finishes or releases.
-
-**`LumeTransactionManager`**: as a writing transaction opens in an account, inside a `RunningCommand`, it sets `app.command_id` and calls `log`, with the actor (`causedBy` if set, else `actor`), the person, `occurredAt` and the clock's now as `received_at`. A read-only transaction is neither marked nor logged.
-
-**Locks**: `LockSpace` (an enum with `number`), and `TransactionLocks.lock(space, key)`. Its adapter `JooqTransactionLocks` is the only caller of `pg_advisory_xact_lock(space.number, hashtext(key))`.
-
-**Jobs**: `ClearResults`, in `platform.command`'s job adapter, with `@Scheduled(cron = "0 0 * * * *")` and `@SchedulerLock(name = "clear-results")`. It calls `CommandLog.clearResults()`.
-
-**Tests** (against the test module):
-- Idempotency: the same id sent twice runs once, and the second answer equals the first. The use case counts its runs and returns a fresh value.
-- Each claim answer: Running gives 409 with `Retry-After`, Written gives 409, Done gives the stored result.
-- The same id from another account, or with a different command, gives 422.
-- A failed use case releases its claim, so a retry runs.
-- A running claim over a minute old is taken over by one retry only, with two racing.
-- A request-actor command with no id gives 400.
-- A System command with no id gets one made.
-- A command that doesn't name its account runs again on retry.
-- The writing transaction writes the log row with its actor, `occurredAt`, and `app.command_id` set, and marks the claim written. A rolled-back transaction leaves the claim running and no log row.
-- Architecture: every `@Transactional` method in main code has exactly one `@InAccount` parameter unless it's `@OutsideAccount`; no two `LockSpace` entries share a number.
-- `TransactionLocks`: a second transaction waits for the first's lock.
-- `ClearResults`: clears done results over 24 hours old and running claims over an hour old, and leaves younger ones. It checks only its own rows.
+Consciously skipped as low-impact edges:
+- a retry more than 90 days later runs again;
+- a takeover while the first run still hangs may repeat its outside work;
+- a request hash that changes across a deploy gives `id_reused`;
+- a result that fails to serialize leaves the row `written`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
