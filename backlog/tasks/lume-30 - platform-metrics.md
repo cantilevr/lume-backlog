@@ -1,10 +1,10 @@
 ---
 id: LUME-30
 title: 'platform: metrics'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T23:16:00Z'
+updated_date: '2026-12-01T23:25:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -51,3 +51,13 @@ Agreed with the user before any code.
   - `HealthTest`: readiness is DOWN (503) without the database.
   - `MetricTagGuardTest`: a context with a meter tagged `account_id` fails to start.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Outcome without catching `Throwable`:** detekt refuses a generic catch, so `UseCaseObservations` wraps the work in `runCatching` and sets `outcome` from success, a `Refusal`, or anything else, as `Jobs` does. The observation is started by hand rather than with `observe()`, because `outcome` is only known once the work ends.
+- **The `error` filter** is a `MeterFilter` bean in `ObservabilityConfig`, matching `lume.use_case` by name. `http.server.requests` keeps Spring's own `error` and `exception` tags.
+- **Readiness check proven:** with the `readiness` group removed, `HealthTest` › readiness answers DOWN fails; with it, it passes.
+- **Fixture:** `FailingUseCase` (`FailingQuery`, `account:widgets:break`) throws a plain error, to give `lume.use_case` a `failed` outcome. Added to `TestUseCases` and to the testing doc's diagram.
+- **Guard test:** `MetricTagGuardTest` starts a small context with Boot's metrics auto-configuration and the guard. Boot applies every `MeterFilter` bean to the registry, as in the app.
+<!-- SECTION:NOTES:END -->
