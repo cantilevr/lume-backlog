@@ -1,10 +1,10 @@
 ---
 id: LUME-35
 title: Deploys, versions and headers
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T23:31:00Z'
+updated_date: '2026-12-01T23:36:00Z'
 labels:
   - console
 milestone: m-0
@@ -45,5 +45,14 @@ Built from: lume-console docs/conventions.md Deploys, Security headers; doc-6 Ve
 - **Production.** Agreed with the user: Console follows doc-6, Until staging exists. Pages' production branch stays `main` (LUME-34), so a version reaches app.lumeserve.com when `main` is fast-forwarded. conventions.md's Deploys table is corrected.
 - **`_headers`.** `build/headers.ts` exports `headersFor({ apiUrl, uploadOrigin, filesOrigin, sentryDsn })`, returning the file with the policy in conventions.md (Security headers). A Vite plugin in `vite.config.ts` emits it into `dist/`. Sentry's ingest origin comes from the DSN; the API's origin only when `VITE_API_URL` is absolute; unset values are left out. Tested with Vitest.
 - **Sentry.** `@sentry/react`, started by `startSentry()` in `src/platform/errors/sentry.ts`, called from `main.tsx`, only when `VITE_SENTRY_DSN` is set. Environment from `VITE_SENTRY_ENVIRONMENT`; release from Pages' `CF_PAGES_COMMIT_SHA`, passed into the build by `vite.config.ts`.
-- **Pages' install.** `.npmrc` reads the registry token from `NODE_AUTH_TOKEN`, so Pages' build can install `@cantilevr/lume-tokens` (found in LUME-34). README's setup says to export it.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The planned `.npmrc` line `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}` was dropped: pnpm 12 ignores env vars in a repository's `.npmrc` credentials ("environment variables are not expanded in repository-controlled registry credentials"). Pages' build still can't install `@cantilevr/lume-tokens`. pnpm's supported way is an env var, such as `pnpm_config__auth` = `{"https://npm.pkg.github.com":{"@cantilevr":{"authToken":"${NODE_AUTH_TOKEN}"}}}`, set on the Pages project: a lume-infra change, raised with the user, not made here.
+- `ImportMetaEnv` is augmented in `src/platform/errors/env.d.ts` as an interface, with the same lint exception `router.tsx` uses.
+- `build/` is type-checked by `tsconfig.node.json`; it sits outside `src/`, so the boundaries rules don't apply to it.
+- A build with a real-looking but fake DSN fails the end-to-end test, since Sentry then tries to reach it; CI builds without a DSN, as previews do.
+- No test for `scripts/version.sh`, as with lume-tokens' and lume-api's: the first release after merge checks it.
+<!-- SECTION:NOTES:END -->
