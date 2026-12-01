@@ -1,10 +1,10 @@
 ---
 id: LUME-33
 title: CI
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T23:18:00Z'
+updated_date: '2026-12-01T23:20:00Z'
 labels:
   - console
 milestone: m-0
@@ -26,15 +26,15 @@ Built from: lume-console docs/conventions.md CI, patterns/testing.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every PR runs format, lint, types, Vitest, commitlint and the build, and Playwright in Chromium and WebKit against the built app alone, until LUME-60 adds the API
-- [ ] #2 A PR template with "Plan", "Implementation notes" and "Docs to update"; Renovate's weekly group, with `LUME-0:` commits, passing `renovate-config-validator`; task status through LUME-4
+- [x] #1 Every PR runs format, lint, types, Vitest, commitlint and the build, and Playwright in Chromium and WebKit against the built app alone, until LUME-60 adds the API
+- [x] #2 A PR template with "Plan", "Implementation notes" and "Docs to update"; Renovate's weekly group, with `LUME-0:` commits, passing `renovate-config-validator`; task status through LUME-4
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ Built from: lume-console docs/conventions.md CI, patterns/testing.md
 - `playwright.config.ts` and `e2e/` are in `tsconfig.node.json`, so the type check and typed lint cover them; Vitest's `include` (`test/**`) already leaves `e2e/` out.
 - commitlint, its config, the hook, the PR template and Renovate's config are copied unchanged from lume-tokens and lume-cli.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/2
+<!-- SECTION:FINAL_SUMMARY:END -->
