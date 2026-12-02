@@ -1,10 +1,10 @@
 ---
 id: LUME-83
 title: Console's Pages build reads the packages token
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-01T23:42:31Z'
-updated_date: '2026-12-02T01:12:31Z'
+updated_date: '2026-12-02T01:14:00Z'
 labels:
   - console
 milestone: m-0
@@ -36,3 +36,11 @@ Terraform applies only from lume-infra's `main` (doc-6, Until staging exists), s
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `terraform/cloudflare.tf`, `local.console_env_vars` (production and preview): replace `NODE_AUTH_TOKEN` with `pnpm_config__auth`, a `secret_text` whose value is `jsonencode({ "https://npm.pkg.github.com" = { "@cantilevr" = { authToken = var.packages_read_token } } })`. Terraform writes the token itself, so nothing depends on pnpm expanding `${...}`.
+- `docs/README.md`, the Pages build variables table: the row follows.
+- `terraform fmt` and `validate` locally; CI's plan shows the change.
+<!-- SECTION:PLAN:END -->
