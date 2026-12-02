@@ -1,10 +1,10 @@
 ---
 id: LUME-85
 title: '`EventRetryTest` fails at random on CI'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-02T12:41:42Z'
-updated_date: '2026-12-02T14:13:00Z'
+updated_date: '2026-12-02T14:27:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -41,8 +41,18 @@ On LUME-40's pull request (lume-api #20, run 46880450780), CI's `check` failed t
 
 - `ClockConfig`'s clock ticks in whole microseconds: `Clock.tick(Clock.systemUTC(), 1 µs)`.
 - `TestClock` starts, and is set, on a whole microsecond.
-- A moment a client sends (`X-Sent-At`, read by `CallFilter`) is truncated to the microsecond as it's read.
+- A moment a client sends (`Lume-Occurred-At`, read by `CallFilter`) is truncated to the microsecond as it's read.
 - The hand-written truncations go: `JooqCommandLog.inPostgres` and `EventDeliveries.deleteDelivered`'s.
-- Tests: `ClockConfigTest` checks the clock is UTC and ticks in microseconds; `CallFilterTest` that a sent moment with nanoseconds is kept to the microsecond.
+- Tests: `ClockConfigTest` checks the clock is UTC and ticks in microseconds; `CallFilterTest` that a sent moment with nanoseconds is kept to the microsecond; the existing tests drop their own truncations.
 - Docs: `patterns/time.md`, `modules/platform/jobs/jobs.md`, `modules/platform/testing/testing.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **How it was found.** CI failed `EventRetryTest`'s three clock-moving tests together on LUME-40's pull request, two runs out of three, and passed on a rerun. Locally it passed until the class ran alone under CPU load, which failed it on this branch's base too, so it predates LUME-40. Spring Modulith takes the app's `Clock` bean (`ObjectProvider<Clock>`), so publications are stamped with `TestClock`, and its SQL (`markResubmitted`, `findFailedPublications`' `PUBLICATION_DATE < ?`) compares with that same clock: the clocks agreed, the precision didn't. Pinning `TestClock`'s start to `…999` ns failed the three tests on every run, in CI's pattern; `…001` ns passed them.
+- Production wasn't wrong, only a microsecond late: the job runs at the real time, never exactly on the boundary. Ticking the real clock in microseconds removes the mismatch for every moment the app makes, so `JooqCommandLog` and `EventDeliveries` no longer truncate by hand.
+- A client's `Lume-Occurred-At` can carry nanoseconds, so `CallFilter` truncates it as it reads it; that's the one place a moment comes in from outside.
+- `TestClock.set` truncates too; `advance` adds whole durations, so it keeps the microsecond.
+- Checked: `EventRetryTest` alone in a fresh JVM six times, all green; `./gradlew check`, 261 tests, none failing. LUME-40's branch, which adds `IdentityApiTest`, will run it again once it takes this change.
+<!-- SECTION:NOTES:END -->
