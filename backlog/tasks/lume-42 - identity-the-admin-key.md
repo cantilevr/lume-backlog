@@ -1,9 +1,10 @@
 ---
 id: LUME-42
 title: 'identity: the admin key'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
+updated_date: '2026-12-02T15:19:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -33,3 +34,29 @@ Built from: lume-api docs/patterns/authentication.md "The admin key", modules/id
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+`identity` declares its two Spring Security chains, in `identity/internal/adapter/security/`, as `modules/identity/security.md` lays out:
+
+- `ApiKeyHash`: `@ConfigurationProperties("lume.admin")`, bound from `lume.admin.api-key-hash`. It must be exactly 64 lowercase hex characters; missing or malformed, the API refuses to start.
+- `ApiKeyFilter`: on `/admin/...`, hashes `X-Api-Key` (SHA-256 of its UTF-8 bytes, as `lume-infra/bootstrap/make-api-secrets.sh` makes it), compares it with `ApiKeyHash` using `MessageDigest.isEqual`, and puts `ActorAuthentication(AdminActor)` in the security context. With no key, or a wrong one, it answers 401 `auth.required` through `Problems.answer`. It's built by `SecurityConfig`, not a `@Component`, so it isn't also registered as a servlet filter on every request.
+- `SecurityConfig`:
+  - The admin chain: `securityMatcher("/admin/**")`, ordered first, with `ApiKeyFilter`. A session cookie there is ignored.
+  - The everything-else chain: a request sending `X-Api-Key` is refused with 401 `auth.required`. Otherwise it's anonymous, with the fallback's settings (no CSRF, stateless, no login or logout). `SessionFilter` comes with LUME-52, and CORS and the security headers with LUME-53.
+- `platform`'s fallback chain, `SecurityDefaults.noCredentialsChain`, is removed: identity always declares its chains now. `NoProductGate` stays until `account` exists.
+- Tests set a fixed test key's hash in `src/test/resources/config/application.yaml`. Web tests use a test-only controller under `/admin/fixture/...`:
+  - the right key gives the admin actor;
+  - a wrong key, or no key, gives 401;
+  - the key on a non-admin path gives 401;
+  - a malformed hash setting stops the context from starting.
+- Out of scope: the admin OpenAPI group and its `X-Api-Key` security scheme, which come with the first admin endpoint (LUME-46).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed before building: the key outside `/admin/...` is refused with 401, not ignored; a missing or malformed `lume.admin.api-key-hash` stops the API from starting; the platform fallback chain is removed.
+- Not rate-limited: the key is 256 bits, so guessing it isn't a real risk.
+<!-- SECTION:NOTES:END -->
