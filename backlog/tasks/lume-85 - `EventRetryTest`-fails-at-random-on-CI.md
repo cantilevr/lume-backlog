@@ -1,12 +1,14 @@
 ---
-id: DRAFT-3
+id: LUME-85
 title: '`EventRetryTest` fails at random on CI'
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-02T12:41:42Z'
-updated_date: '2026-12-02T12:41:42Z'
+updated_date: '2026-12-02T13:37:01Z'
 labels: []
-dependencies: []
+milestone: m-0
+dependencies:
+  - LUME-84
 type: bug
 project: lume-api
 ---

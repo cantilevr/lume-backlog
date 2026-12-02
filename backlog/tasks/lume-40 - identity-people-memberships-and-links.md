@@ -4,11 +4,12 @@ title: 'identity: people, memberships and links'
 status: In Progress
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T12:05:00Z'
+updated_date: '2026-12-02T13:37:02Z'
 labels: []
 milestone: m-0
 dependencies:
   - LUME-84
+  - LUME-85
 type: feature
 project: lume-api
 ordinal: 40000
