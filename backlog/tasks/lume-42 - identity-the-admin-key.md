@@ -1,10 +1,10 @@
 ---
 id: LUME-42
 title: 'identity: the admin key'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T15:23:00Z'
+updated_date: '2026-12-02T15:57:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: lume-api docs/patterns/authentication.md "The admin key", modules/id
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 /admin/... accepts a request whose X-Api-Key's SHA-256, in lowercase hex, equals `lume.admin.api-key-hash`, and answers 401 auth.required otherwise
-- [ ] #2 The key is refused everywhere outside /admin/...
+- [x] #1 /admin/... accepts a request whose X-Api-Key's SHA-256, in lowercase hex, equals `lume.admin.api-key-hash`, and answers 401 auth.required otherwise
+- [x] #2 The key is refused everywhere outside /admin/...
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,5 +62,13 @@ Built from: lume-api docs/patterns/authentication.md "The admin key", modules/id
 - The non-admin filter is `StrayApiKeyFilter`, beside `ApiKeyFilter`, refusing any `X-Api-Key` whatever its value.
 - `ApiKeyHash` takes the setting as nullable, so a missing setting fails on the same check as a malformed one, with one message naming `lume.admin.api-key-hash`.
 - The fixed test key is `lume-test-admin-key` (`AdminKey` in `identity/testing`); `src/test/resources/config/application.yaml` holds its hash.
+- A request sending `X-Api-Key` twice is judged by the first value. Agreed in review to leave it: the caller needs the real key either way.
+- An async `/admin` endpoint would lose the actor on its redispatch, as `CallFilter` would; nothing is async yet. Worth settling with `SessionFilter` and live updates.
 - `SecurityDefaults` no longer needs to run before Spring Boot's security auto-configurations, since it declares no chain any more.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/23
+<!-- SECTION:FINAL_SUMMARY:END -->
