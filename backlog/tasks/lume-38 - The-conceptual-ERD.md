@@ -1,9 +1,10 @@
 ---
 id: LUME-38
 title: The conceptual ERD
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
+updated_date: '2026-12-02T00:45:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -35,3 +36,18 @@ This task closes the slice. Check, in production: api.lumeserve.com/health answe
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add `docs/domain-model.md`: one conceptual `erDiagram` of every entity in `account` (Account, AccountProduct) and `identity` (Person, Membership, MagicLink, Session), names only, with their links; columns stay in each module's `persistence.md`.
+- Account to Membership is zero or more: an account is opened before its owner is invited.
+- Below it, a table of each entity, its module and its persistence doc; notes that Membership's account is an id with no foreign key, and the logo is a file key on Account, not an entity.
+- Link it from `docs/README.md`'s table, and drop "The other docs are not written yet."
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Platform's own tables (the command log, events, files) are not domain entities of a module, so they are left out, as the acceptance criterion names only `account` and `identity`; `notification` has no persisted entity.
+<!-- SECTION:NOTES:END -->
