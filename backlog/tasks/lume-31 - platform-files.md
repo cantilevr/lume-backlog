@@ -1,10 +1,10 @@
 ---
 id: LUME-31
 title: 'platform: files'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-01T23:50:00Z'
+updated_date: '2026-12-02T00:05:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -41,28 +41,38 @@ Built from: lume-api docs/patterns/files.md, modules/platform/files/files.md
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-I agreed these choices with the user before writing code: AWS SDK v2, build `signDownload`, no size limit enforced at upload, and the refusal codes carried in `FileRules`.
+I agreed these choices with the user before writing code: AWS SDK v2, build `signDownload`, no size limit enforced at upload, the refusal codes carried in `FileRules`, and S3Mock in place of MinIO.
 
-- **Package:** `platform.files`, flat like the other `platform` packages. It holds `FileKey`, `FileStore`, `StoredFile`, `StoredFileInfo`, `FileType`, `FileRules`, `Upload`, `FileKeys`, `R2FileStore` and `FilesConfig`.
-- **Client:** AWS SDK v2 (`software.amazon.awssdk:s3`, with its BOM). `S3Client` and `S3Presigner` use `lume.files.endpoint`, region `auto`, path-style addressing, and the bucket's keys. Checksums are sent only when required, which R2 needs. The settings bind to a `@ConfigurationProperties` class (`lume.files.bucket`, `endpoint`, `access-key-id`, `secret-access-key`, `public-base-url`).
+- **Package:** `platform.files`, flat like the other `platform` packages. It holds `FileKey`, `FileStore`, `StoredFile`, `StoredFileInfo`, `FileType`, `FileRules`, `Upload`, `FileKeys`, `R2FileStore`, `FilesSettings` and `FilesConfig`.
+- **Client:** AWS SDK v2 (`software.amazon.awssdk:s3`, with its BOM, without the Netty client). `FilesConfig` makes the `S3Client` and the `S3Presigner` from `lume.files.*`: region `auto`, path-style addressing, and checksums only when required.
 - **`FileStore` (R2FileStore):**
-  - `signUpload(key, contentType, ttl)`: a presigned `PUT` that signs `Content-Type`, at R2's S3 address.
-  - `describe(key)`: a `HEAD` for the size, then a ranged `GET` for the first 16 bytes. It returns `null` when nothing is stored at the key.
-  - `copy(from, to)`: a server-side `CopyObject`.
-  - `delete(key)`: deletes one object.
-  - `list(prefix)`: pages through `ListObjectsV2` and returns key, size and modified time.
-  - `publicUrl(key)`: `public-base-url` + `/` + key.
-  - `signDownload(key, ttl)`: a presigned `GET`.
-- **`FileType`:** PNG, JPEG, WebP and PDF, recognised by their first bytes (magic numbers). Each type has its MIME type and extension.
-- **`FileRules(types, maxSize, wrongType, tooLarge)`:** `check(file)` returns the `FileType`. Otherwise it throws `InvalidValue(wrongType, allowed = the types)` or `InvalidValue(tooLarge, max = maxSize)`. The module wraps that into a field error for its own field.
-- **`FileKeys`:** `pending(account)` builds `pending/accounts/<accountId>/<uuid>`. `final(account, module, type)` builds `accounts/<accountId>/<module key>/<uuid>.<ext>`. Both use a random UUIDv4, so a public key can't be guessed.
-- **Size at upload:** not enforced. The command's `describe` + `FileRules` check catches a file that is too large. `patterns/files.md` will say so.
+  - `signUpload`: a presigned `PUT` that signs `Content-Type`.
+  - `describe`: a `HEAD`, then a ranged `GET` of the first 16 bytes. The `GET` is skipped for an empty file, and nothing at the key returns `null`.
+  - `copy`: R2's own copy.
+  - `delete`: removes one key.
+  - `list`: reads every page of the prefix.
+  - `publicUrl`: the base address + the key.
+  - `signDownload`: a presigned `GET`.
+- **`FileType`:** recognised by hex signatures, where `??` matches any byte. Each type has its media type and extension.
+- **`FileRules(types, maxSize, wrongType, tooLarge)`:** `check` throws `InvalidValue` with `allowed` or `max`. The module wraps it in a field error for its own field.
+- **`FileKeys`:** `pending` and `final` keys use a random UUIDv4. `pendingPrefix` and `prefix` give the two prefixes.
+- **`OutsideCalls`:** the docs say it comes with the first adapter, so it comes with this one. `record(OutsideCall)` writes the outside-call line and the `lume.outside.call` timer.
 - **Tests:**
-  - `R2FileStoreTest` runs against MinIO through Testcontainers (`testcontainers-minio`). It checks: an upload through the signed URL lands, and the URL has the right host and expires in 10 minutes; `describe` returns the size and first bytes, or null; `copy`; `delete`; `list` returns size and modified time; `publicUrl`; `signDownload` reads the file back.
-  - Domain tests: `FileTypeTest`, `FileRulesTest`, `FileKeysTest`.
-- **Test fixtures:** `FakeFileStore`, a `@Primary` `@TestComponent` in `platform.testing.fixtures`, imported by `UseCaseTest` and `WebTest`. The test task sets placeholder `lume.files.*` values, so the real `R2FileStore` can be created in every context. It makes no network call when it starts.
-- **Docs:**
-  - `modules/platform/files/files.md`: the classes as built, and `FileRules`' codes.
-  - `patterns/files.md`: the size isn't enforced at upload.
-  - `modules/platform/testing/testing.md`: `FakeFileStore`.
+  - Domain tests for `FileType`, `FileRules` and `FileKeys`.
+  - `R2FileStoreTest`, against S3Mock in a container.
+- **Fixtures:** `FakeFileStore`, imported by `UseCaseTest` and `WebTest`. The test task sets placeholder `lume.files.*` values.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **MinIO is gone:** its images can't be pulled any more (Docker Hub says the repository doesn't exist; quay.io answers 401). With the user's agreement, the adapter tests use S3Mock (`adobe/s3mock:5.2.3`) as a plain `GenericContainer`, with no extra dependency. The test makes the bucket itself.
+- **`OutsideCalls` takes one `OutsideCall` value:** six parameters is over detekt's limit.
+  - Its `outcome` is `done` or `failed`; the docs named the tag but not its values. A `HEAD` answered 404 counts as `done`, because "nothing there" is an answer.
+  - A `done` line is INFO and a `failed` one WARN. The failure is thrown on, and whoever runs the work writes the ERROR.
+- **URIs, not URLs:** the API returns `java.net.URI`. `java.net.URL`'s `equals` resolves DNS.
+- **`StoredFile` is a plain class**, since a data class with a `ByteArray` compares by reference.
+- **Ranged `GET` and empty files:** a range on an empty object is refused (416), so `describe` skips the `GET` when the size is 0.
+- **Not tested:** `list` across more than one page (1,000+ objects). The paging loop is plain `ListObjectsV2` continuation.
+- **Upload size:** not enforced at upload; `patterns/files.md` now says so. Signing `Content-Length` was the alternative; R2's behaviour couldn't be checked here.
+<!-- SECTION:NOTES:END -->
