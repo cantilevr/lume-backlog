@@ -1,10 +1,10 @@
 ---
 id: LUME-83
 title: Console's Pages build reads the packages token
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-01T23:42:31Z'
-updated_date: '2026-12-02T01:14:00Z'
+updated_date: '2026-12-02T01:20:00Z'
 labels:
   - console
 milestone: m-0
@@ -26,15 +26,15 @@ Terraform applies only from lume-infra's `main` (doc-6, Until staging exists), s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A Pages build of lume-console, production or preview, installs @cantilevr packages from GitHub Packages and succeeds
-- [ ] #2 The token is in Pages only as a secret variable, never in plain text or in the repo
+- [x] #1 A Pages build of lume-console, production or preview, installs @cantilevr packages from GitHub Packages and succeeds
+- [x] #2 The token is in Pages only as a secret variable, never in plain text or in the repo
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -52,3 +52,9 @@ Terraform applies only from lume-infra's `main` (doc-6, Until staging exists), s
 - A `${...}` inside `_auth` wasn't expanded in some releases (pnpm#12828); Terraform writing the literal token avoids depending on that fix.
 - `@cantilevr:registry=` in Console's `.npmrc` is a literal URL, so pnpm still honours it; Console needs no change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/17
+<!-- SECTION:FINAL_SUMMARY:END -->
