@@ -1,10 +1,10 @@
 ---
 id: LUME-84
 title: jOOQ code generation
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-02T11:05:03Z'
-updated_date: '2026-12-02T11:16:35Z'
+updated_date: '2026-12-02T11:18:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -38,3 +38,15 @@ Also agreed: the plain SQL written so far moves onto the generated classes, so t
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `jooq-codegen` and `jooq-meta` as test dependencies, at the version Spring Boot's BOM gives (3.21).
+- `JooqClassesTest`, built like `OpenApiTest`: it starts `TestPostgres`, migrates `platform`, every module `Schema.ofModules()` finds, then `test_module`, through `Migrations`, and runs jOOQ's `GenerationTool` with `KotlinGenerator` once per schema into a temporary directory. It compares that with the committed classes file by file, missing and extra files included. `./gradlew test -PwriteJooq` writes over the committed ones instead, as `-PwriteOpenApi` does for `openapi.json`.
+- Targets: `platform` into `src/main/kotlin/.../platform/persistence/jooq`, each module into its `internal/adapter/persistence/jooq`, `test_module` into `src/test/kotlin/.../platform/testing/fixtures/module/jooq`.
+- Tables and records only: no routines, no `flyway_schema_history`, no POJOs or DAOs. `timestamptz` as `Instant`. No generated date, so the output is stable.
+- The `jooq` packages are left out of ktlint (Spotless), detekt and Konsist's scope.
+- Move the plain SQL onto the generated classes: `JooqCommandLog`, `EventDeliveries`, and in the tests `CommandRows`, `EventRows`, `Widgets`, `NestedWidgets`, `Recorder`, `TestEvents`, `HistoryTriggerTest`, `RowLevelSecurityTest`, `JobLockTest`. Plain SQL stays for `set_config` and `current_setting`, the advisory locks and `TenancyRulesTest`'s catalog queries.
+- Docs: `patterns/modules.md`, `patterns/testing.md`, `modules/platform/persistence/persistence.md`, `modules/platform/testing/testing.md`, `conventions.md`.
+<!-- SECTION:PLAN:END -->
