@@ -1,10 +1,10 @@
 ---
 id: LUME-47
 title: Generate the clients
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-02T22:43:00Z'
+updated_date: '2026-12-02T23:27:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: lume-api docs/modules/platform/web/openapi.md "The clients"
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The build generates @cantilevr/lume-api-client and @cantilevr/lume-api-admin-client with Orval from their groups of the spec: the types, one function per operation id, and a Zod schema per request
-- [ ] #2 Each exports `Permission` and `permissionOf` by operation id, written by the script from the security scopes, and its refusal codes, with a test reading them
+- [x] #1 The build generates @cantilevr/lume-api-client and @cantilevr/lume-api-admin-client with Orval from their groups of the spec: the types, one function per operation id, and a Zod schema per request
+- [x] #2 Each exports `Permission` and `permissionOf` by operation id, written by the script from the security scopes, and its refusal codes, with a test reading them
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -46,7 +46,7 @@ Built from: lume-api docs/modules/platform/web/openapi.md "The clients"
   - `permissionOf`, each operation's security scope by operation id.
   - `refusalsOf`, each operation's codes from its `default` problem response.
   - `refusalCodes` (every code in the spec) and the `RefusalCode` type.
-- **Each package's `src/index.ts`** re-exports the generated code and the extras.
+- **Each package's `src/index.ts`** re-exports the generated code and the extras, with the Zod schemas under one namespace, `schemas` (agreed in chat after review).
 - **CI**: `check.yml` runs `pnpm --dir clients check`, which covers generate, typecheck, format check and test. Node setup follows the `emails` action's pattern.
 - **Tests** (vitest): for each client, the exports are read back against its spec file. They check `permissionOf` for every operation, `Permission` against the enum, `refusalsOf` and `refusalCodes`, a generated function per operation id, and a Zod schema per request that enforces the value types' rules.
 - **Docs**: `docs/modules/platform/web/openapi.md`, "The clients", gets the layout, react-query for the public client, and `refusalsOf` / `refusalCodes`.
@@ -56,9 +56,20 @@ Built from: lume-api docs/modules/platform/web/openapi.md "The clients"
 
 <!-- SECTION:NOTES:BEGIN -->
 - Orval already generates `Permission` from the spec's enum, so the script doesn't write it.
-- With no paths, Orval's `zod` mode writes every component schema (`Email`, `Language`, `Problem`…). These clash with the types' names when `index.ts` re-exports both. `openapi.json` has no operations until LUME-51, so `orval.config.ts` skips the zod target for a spec with no operations and the script writes an empty `api.zod.ts`.
+- Review fixes (a fresh-context review, agreed in chat):
+  - Orval's two modes name things differently. `<Op>Params` is the query's type in the client's output, but the path's schema in the zod output, so re-exporting both flat breaks `tsc` at the first operation with both path and query params. This was reproduced with a temporary spec. The Zod schemas are now exported as `schemas` (`schemas.InviteOwnerBody`). That also removes the first version's workaround for an empty spec, where Orval's zod mode writes every component schema under the types' names.
+  - The console's docs use names Orval doesn't generate. The console's docs follow Orval (agreed in chat), so it's listed under Docs to update.
+  - The `.gitignore` fix hadn't been staged in the second commit. It is now in the third.
+  - `testing.md`'s "Running" no longer says `./gradlew check` runs everything. The unused `jsx` option and the `react` peer dependency are gone (`@tanstack/react-query` brings `react` as its own peer).
 - Generated code isn't formatted. `.prettierignore` skips `src/generated/`, and the workspace takes `emails`' `.prettierrc` (`printWidth: 100`).
 - For now each package's `exports` points at `src/index.ts`. Building it to JavaScript for publishing is LUME-49's job, and the mutator (`httpClient` is plain `fetch` until then) is LUME-48's.
+- `clients/.gitignore` needs `**/src/generated/`: a pattern with a slash in the middle is anchored to the `.gitignore`'s own directory, so the first commit included the generated files by mistake. The second commit removes them.
 - `clients/` is added to `.dockerignore`. The image doesn't need it.
 - The tests use `describe.each` over both clients. Most checks are vacuous for the public client until it has operations, except `Permission`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/28
+<!-- SECTION:FINAL_SUMMARY:END -->
