@@ -1,10 +1,10 @@
 ---
 id: LUME-43
 title: 'account: the module'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T16:30:00Z'
+updated_date: '2026-12-02T20:04:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -63,6 +63,14 @@ Built from: lume-api docs/patterns/modules.md, patterns/tenancy.md, modules/shar
 - `account_product` rows take `id` from `uuidv7()` and `turned_on_at` from the account's `openedAt` on insert; turning a product on later (LUME-67) will need its own time.
 - `TenancyRulesTest`'s "every other policy is for select only" checked every table, not only those with `account_id` as its name and `tenancy.md` say; it now filters on `account_id`, so `account.account`'s write policies pass.
 - The policy's `CASE` relies on Postgres evaluating the `current_account()` sub-select lazily: on an empty table nothing is read, so an outside read of an empty table doesn't fail. The test creates a row first.
-- `PhoneNumber` takes E.164: `+`, a first digit 1–9, 8 to 15 digits in all. The docs only said "international form" (asked in the PR conversation).
+- `PhoneNumber` takes E.164: `+`, a first digit 1–9, 8 to 15 digits in all. The docs only said "international form"; E.164 was agreed.
+- Review (fresh-context reviewer), all seven findings fixed:
+  - An `@OutsideAccount` or unmarked method could join an `@EveryAccount` transaction and pick up `app.admin`; it's now refused, and the contradicting sentence in `command-log.md` is fixed.
+  - Tests for the account table's insert, delete and update-`WITH CHECK` policies; checked by loosening the insert policy, which the new test catches.
+  - A test that the context's `PermissionCatalogue` knows account's permissions.
+  - Tests that `app.admin` ends with its transaction, and that an every-account transaction is outside any account.
+  - A Konsist rule: an `@EveryAccount` method is read-only, with no `@InAccount` parameter and no `@OutsideAccount`.
+  - Doc drift: `LogoFiles.publicUrl` returns a `URI`; `account_product`'s key in the diagram; `openAccounts`'s order is tested.
+  - The history trigger falls back to `current_account()` only when the row has no `account_id` key, not when it's null.
 - The fixture's default id uses the system clock: a Kotlin default argument on a proxied bean is evaluated against the proxy, whose injected fields are null.
 <!-- SECTION:NOTES:END -->
