@@ -1,10 +1,10 @@
 ---
 id: LUME-46
 title: 'account: invite the owner'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-02T21:25:00Z'
+updated_date: '2026-12-02T21:37:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -48,5 +48,20 @@ Built from: lume-api docs/modules/account/use-cases/invite-owner.md, web.md
 - **The repository**: `update(account, now)` inserts the product rows that aren't stored yet, with `turned_on_at` = `now`, and deletes those turned off; it writes the account's row, raising its version, only when its own columns changed (agreed in chat). `AccountErrors` gains `PRODUCT_UNKNOWN` and `INVITE_IN_PROGRESS`.
 - **The admin spec** (agreed in chat): two springdoc groups, `public` (everything but `/admin/**`) committed as `openapi.json`, and `admin` (`/admin/**`) committed as `openapi-admin.json`. Admin operations name their permission under an `adminKey` scheme (`X-Api-Key` header), the others under `session`. `OpenApiTest` and `-PwriteOpenApi` cover both files; the release attaches both; `scripts/version.sh` runs oasdiff on each file and lume-api takes the larger bump, an admin file missing from the latest release counting as a change.
 - **Tests**: use case tests, as the `AdminActor`: a new email opens the account with its products, creates the person and their `OWNER` membership, and the invite email is sent; inviting again creates nothing, turns on new products, keeps the old ones, and cancels the earlier link; the history rows; the 409, by calling `AccountStore.invite(expectsNew = true)` once another invite has opened the email's account. Web tests with the admin key: the 201 body, and each refusal code. Repository tests for `update`. `Fields` tests in `platform`. A `version.sh` check by hand, described here.
-- **Docs**: `invite-owner.md` (email codes: `email.too_long` over 254, `email.required` when blank, agreed in chat; `account` optional), `web.md`, `application.md`, `persistence.md`, `platform/error/errors.md`, `platform/web/openapi.md` and `patterns/testing.md` follow the code.
+- **Docs**: `invite-owner.md` (`email.required` when blank, agreed in chat; `account` optional), `web.md`, `application.md`, `persistence.md`, `platform/error/errors.md`, `platform/web/openapi.md` and `patterns/testing.md` follow the code.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- This is lume-api's first controller. `Fields` is new, with `field` and `orThrow` only.
+- The request fields refer to their value types' schemas (`email`, `language`, `identity.person.name`, `account.name`), so LUME-47's Zod schemas get the rules. `AccountName` and the front door's `PersonName` didn't have a `ValueSchema` yet; each now has one, declared as a bean by its module (`AccountValueSchemas`, `IdentityValueSchemas`), and `ValueCodesTest` checks their codes. A dotted schema name needs the full `#/components/schemas/...` ref: swagger reads a bare `account.name` as a relative file.
+- `account` can't import `identity`'s internal `IdentityErrors`, so the front door's `PersonName` now carries `REQUIRED` and `TOO_LONG` for `@Refuses`.
+- The spec customisers are springdoc's global ones (`GlobalOperationCustomizer`, `GlobalOpenApiCustomizer`) so they run for both groups. The scheme comes from the handler's mapped path (`/admin/` → `adminKey`), and each spec declares only the schemes its operations use. So `openapi.json` loses its unused `session` scheme until the first public endpoint. oasdiff reads that as a non-breaking change.
+- The response declares `application/json`; springdoc's default was `*/*`.
+- On `foundation/sign-in`, `invite-owner.md` already said `email.too_long` over 254 (I had read the `main` copy when planning). The only change needed was to add `email.required` for a blank email.
+- `identity.magic_link` has no `account_id`, so a link's rows are recorded outside the account's history; the invite's history under the account is `account.account`, `account.account_product` and `identity.membership`.
+- The 409 is tested by calling `AccountStore.invite(expectsNew = true)` for an email whose account another invite already opened. The lock itself isn't raced in a test.
+- `update(account, now)` also writes the account's row when its details change (with a version check answering false), so LUME-71 doesn't have to add it; `AccountRepositoryTest` covers both paths.
+- `version.sh` now takes `<latest tag> <latest specs dir> <spec>...`. Checked by hand with oasdiff 1.41.0 against v0.2.15's release: this branch is a minor bump (2 changes: the new admin file, and `openapi.json`'s `Permission` enum and schemes); no release gives `first`; identical files give a patch; an admin spec with its endpoint removed gives a major.
+<!-- SECTION:NOTES:END -->
