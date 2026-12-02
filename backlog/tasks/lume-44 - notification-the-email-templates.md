@@ -1,10 +1,10 @@
 ---
 id: LUME-44
 title: 'notification: the email templates'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T18:26:00Z'
+updated_date: '2026-12-02T19:14:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -26,15 +26,15 @@ The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 React Email templates for the sign-in and the invite email, in Portuguese and English, match their designs in lume-designs and use @cantilevr/lume-tokens' values
-- [ ] #2 CI builds them in a Node step before `./gradlew check` and before the image, into the templates the API sends, as notification/emails.md says, and the Dockerfile copies them in; notification exists, so a test now fails when a module has no entry in Module or a base module's entry has no module
+- [x] #1 React Email templates for the sign-in and the invite email, in Portuguese and English, match their designs in lume-designs and use @cantilevr/lume-tokens' values
+- [x] #2 CI builds them in a Node step before `./gradlew check` and before the image, into the templates the API sends, as notification/emails.md says, and the Dockerfile copies them in; notification exists, so a test now fails when a module has no entry in Module or a base module's entry has no module
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,5 +59,15 @@ The emails are written in React Email in `emails/`, built into templates in `not
 - `MustacheEmailTemplates` compiles every template when it starts, so a missing file stops the API, naming the file and `pnpm --dir emails build`.
 - The Dockerfile's `COPY src/main src/main` already copies the built templates; `.dockerignore` now leaves out `emails/`, so its `node_modules` stay out of the build context. Checked by building the image locally: its jar holds all 12 files.
 - `ModulesTest` matches a module's package to its `Module` key without the hyphen (`restaurant-apps` is `restaurantapps`).
+- React Email 6's `Body` writes `lang="en"` on the body by default, so `Layout` passes the email's language to it as well as to `Html`; the test checks every `lang` in the HTML.
+- The plain text keeps the heading as written: html-to-text puts an `h1` in capitals by default.
+- `./gradlew check` now needs the emails built first, since `MustacheEmailTemplates` loads them when the API starts; `testing.md`, `conventions.md` and `emails.md` say so.
+- The emails keep `lume-tokens`' `font.sans`, as the design does, though `emails.md` said "the system font" (agreed in the PR conversation); email clients don't load Geist, so they fall back to it.
 - Detekt's "19 compiler errors found during analysis" was there before this task (it shows in LUME-43's CI too).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/25
+<!-- SECTION:FINAL_SUMMARY:END -->
