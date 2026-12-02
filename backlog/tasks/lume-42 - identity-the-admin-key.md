@@ -1,10 +1,10 @@
 ---
 id: LUME-42
 title: 'identity: the admin key'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T15:19:00Z'
+updated_date: '2026-12-02T15:23:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -59,4 +59,8 @@ Built from: lume-api docs/patterns/authentication.md "The admin key", modules/id
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before building: the key outside `/admin/...` is refused with 401, not ignored; a missing or malformed `lume.admin.api-key-hash` stops the API from starting; the platform fallback chain is removed.
 - Not rate-limited: the key is 256 bits, so guessing it isn't a real risk.
+- The non-admin filter is `StrayApiKeyFilter`, beside `ApiKeyFilter`, refusing any `X-Api-Key` whatever its value.
+- `ApiKeyHash` takes the setting as nullable, so a missing setting fails on the same check as a malformed one, with one message naming `lume.admin.api-key-hash`.
+- The fixed test key is `lume-test-admin-key` (`AdminKey` in `identity/testing`); `src/test/resources/config/application.yaml` holds its hash.
+- `SecurityDefaults` no longer needs to run before Spring Boot's security auto-configurations, since it declares no chain any more.
 <!-- SECTION:NOTES:END -->
