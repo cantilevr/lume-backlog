@@ -1,10 +1,10 @@
 ---
 id: LUME-41
 title: 'identity: permissions'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T14:47:00Z'
+updated_date: '2026-12-02T14:52:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -62,4 +62,10 @@ Slice 1, Invite an owner: `identity` becomes the `PermissionGate`. Built from `d
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before building: the catalogue, filled by each module's `DeclaredPermissions` bean, replaces `Actor.own`.
 - Venue roles aren't built: there are no venues yet, and `allows` takes no venue.
+- `DeclaredPermissions` defaults each set to empty, so a module overrides only the sets it has. `PermissionCatalogue` takes a `List<DeclaredPermissions>`: with no module declaring any yet, Spring injects an empty list and the gate allows nothing.
+- No `IdentityPermissions` yet: none of identity's use cases exist, and each brings its own permission.
+- A permission no module declares is never granted, even to an owner. `OWNER` grants every permission in the domain, and the gate first checks that the permission is in `catalogue.roles`.
+- A person gets only `person` permissions of their own, not `anonymous` ones, as `actors.md` and `authentication.md` have it.
+- `TestGates` is `@Primary`, since `identity`'s gate is now always a bean: the tests that import it still use it.
+- `PersonBuilder.makeOwner(account, person)` is new, so a test can add a membership after a refused check and see the next check read it. `DeclaredTestPermissions` declares the test module's permissions, imported only by the gate's tests.
 <!-- SECTION:NOTES:END -->
