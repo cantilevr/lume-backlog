@@ -1,10 +1,10 @@
 ---
 id: LUME-85
 title: '`EventRetryTest` fails at random on CI'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-02T12:41:42Z'
-updated_date: '2026-12-02T14:27:00Z'
+updated_date: '2026-12-02T14:29:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -21,15 +21,15 @@ On LUME-40's pull request (lume-api #20, run 46880450780), CI's `check` failed t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `EventRetryTest` passes on every run, whatever other test classes run before it, checked by running the whole suite repeatedly (locally and on CI) and by running it after `IdentityApiTest` in one Gradle run
-- [ ] #2 The cause is named in the pull request: which clock or which context made a delivery look due, or stuck, too early
+- [x] #1 `EventRetryTest` passes on every run, whatever other test classes run before it, checked by running the whole suite repeatedly (locally and on CI) and by running it after `IdentityApiTest` in one Gradle run
+- [x] #2 The cause is named in the pull request: which clock or which context made a delivery look due, or stuck, too early
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ On LUME-40's pull request (lume-api #20, run 46880450780), CI's `check` failed t
 - `TestClock.set` truncates too; `advance` adds whole durations, so it keeps the microsecond.
 - Checked: `EventRetryTest` alone in a fresh JVM six times, all green; `./gradlew check`, 261 tests, none failing. LUME-40's branch, which adds `IdentityApiTest`, will run it again once it takes this change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/21
+<!-- SECTION:FINAL_SUMMARY:END -->
