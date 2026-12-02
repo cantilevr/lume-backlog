@@ -1,9 +1,10 @@
 ---
 id: LUME-46
 title: 'account: invite the owner'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
+updated_date: '2026-12-02T21:25:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -34,3 +35,18 @@ Built from: lume-api docs/modules/account/use-cases/invite-owner.md, web.md
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+`POST /admin/invites` is lume-api's first controller and its first admin use case: `InviteOwner` finds or opens the account, turns the products on and has `identity` invite the owner, in one writing transaction. The admin endpoints move to a spec file of their own.
+
+- **The controller**: `AdminAccountController` in `account`'s `adapter/web/`, `@Sends(InviteOwner.Command::class)`, `@Refuses` with the codes in `use-cases/invite-owner.md`. `InviteRequest(person: InvitePerson, account: InviteAccount?)`: `account` is optional (agreed in chat), a missing one meaning no name and no products. `Fields` builds `Email`, `PersonName` and `AccountName` when sent and not blank, `Language` (`pt` when left out; any other value, blank included, through `Language.of`, refusing `language.invalid`), and each product key as `account.products[i]`, `account.product.unknown` with `product`. It answers 201 with `InvitedResponse(account, created, products)`.
+- **`Fields`**: in `platform/error/`, `field(name, build)` and `orThrow()`, turning each `InvalidValue` into a `FieldError`. `change` comes with the first `PATCH` (LUME-71).
+- **The use case**: `InviteOwner`, `CommandUseCase<Command, Invited>`, not `ForAccount`, so not claimed. It asks `AccountReader.accountOwnedBy(email)` (`@OutsideAccount`, through `IdentityApi`); with none and no account name it refuses `account.name.required` (field `account.name`). Then `AccountStore.invite(owned ?: AccountId.new, command, expectsNew = owned == null)`.
+- **The store**: `AccountStore.invite`, `@Transactional` with `@InAccount id`: locks `INVITE_EMAIL` on the email, asks `accountOwnedBy` again, and refuses `Conflict(account.invite.in_progress)` when it isn't what the run expected. A new account is `Account.open`ed, its products turned on and inserted; an existing one turns on the missing products and is saved with `update(account, now)`. Then `IdentityApi.inviteOwner(id, email, ownerName, language)` joins the transaction.
+- **The repository**: `update(account, now)` inserts the product rows that aren't stored yet, with `turned_on_at` = `now`, and deletes those turned off; it writes the account's row, raising its version, only when its own columns changed (agreed in chat). `AccountErrors` gains `PRODUCT_UNKNOWN` and `INVITE_IN_PROGRESS`.
+- **The admin spec** (agreed in chat): two springdoc groups, `public` (everything but `/admin/**`) committed as `openapi.json`, and `admin` (`/admin/**`) committed as `openapi-admin.json`. Admin operations name their permission under an `adminKey` scheme (`X-Api-Key` header), the others under `session`. `OpenApiTest` and `-PwriteOpenApi` cover both files; the release attaches both; `scripts/version.sh` runs oasdiff on each file and lume-api takes the larger bump, an admin file missing from the latest release counting as a change.
+- **Tests**: use case tests, as the `AdminActor`: a new email opens the account with its products, creates the person and their `OWNER` membership, and the invite email is sent; inviting again creates nothing, turns on new products, keeps the old ones, and cancels the earlier link; the history rows; the 409, by calling `AccountStore.invite(expectsNew = true)` once another invite has opened the email's account. Web tests with the admin key: the 201 body, and each refusal code. Repository tests for `update`. `Fields` tests in `platform`. A `version.sh` check by hand, described here.
+- **Docs**: `invite-owner.md` (email codes: `email.too_long` over 254, `email.required` when blank, agreed in chat; `account` optional), `web.md`, `application.md`, `persistence.md`, `platform/error/errors.md`, `platform/web/openapi.md` and `patterns/testing.md` follow the code.
+<!-- SECTION:PLAN:END -->
