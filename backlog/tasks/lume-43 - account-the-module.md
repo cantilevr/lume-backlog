@@ -1,7 +1,7 @@
 ---
 id: LUME-43
 title: 'account: the module'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
 updated_date: '2026-12-02T20:04:00Z'
@@ -24,16 +24,16 @@ Built from: lume-api docs/patterns/modules.md, patterns/tenancy.md, modules/shar
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The account module has its table with row-level security, and AccountPermissions declares every permission in account/application.md
-- [ ] #2 AccountApi.get returns name, logo URL, WhatsApp and products
-- [ ] #3 Its ProductGate and AccountDirectory replace NoProductGate and NoAccountDirectory
+- [x] #1 The account module has its table with row-level security, and AccountPermissions declares every permission in account/application.md
+- [x] #2 AccountApi.get returns name, logo URL, WhatsApp and products
+- [x] #3 Its ProductGate and AccountDirectory replace NoProductGate and NoAccountDirectory
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +74,9 @@ Built from: lume-api docs/patterns/modules.md, patterns/tenancy.md, modules/shar
   - The history trigger falls back to `current_account()` only when the row has no `account_id` key, not when it's null.
 - The fixture's default id uses the system clock: a Kotlin default argument on a proxied bean is evaluated against the proxy, whose injected fields are null.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/24
+<!-- SECTION:FINAL_SUMMARY:END -->
