@@ -1,10 +1,10 @@
 ---
 id: LUME-40
 title: 'identity: people, memberships and links'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T14:40:00Z'
+updated_date: '2026-12-02T14:42:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -25,16 +25,16 @@ Built from: lume-api docs/modules/identity/README.md, domain.md, application.md,
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 IdentityApi.accountOwnedBy(email) returns the account the email owns, or none
-- [ ] #2 IdentityApi.inviteOwner creates the person if new and their OWNER membership if missing, cancels any live link, creates a requested invite link and publishes SignInLinkRequested, in the caller's transaction
-- [ ] #3 IdentityApi.issueLink issues a link with a new token, storing only its hash, issues an unused one again with a new token, and returns none for a cancelled one; IdentityApi.person returns name, email and language
+- [x] #1 IdentityApi.accountOwnedBy(email) returns the account the email owns, or none
+- [x] #2 IdentityApi.inviteOwner creates the person if new and their OWNER membership if missing, cancels any live link, creates a requested invite link and publishes SignInLinkRequested, in the caller's transaction
+- [x] #3 IdentityApi.issueLink issues a link with a new token, storing only its hash, issues an unused one again with a new token, and returns none for a cancelled one; IdentityApi.person returns name, email and language
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,3 +79,9 @@ Slice 1, Invite an owner: the part of `identity` that inviting needs, reached th
   - Not changed: `TokenHash` wraps a `ByteArray`, so two equal hashes aren't `==`. Nothing compares hashes in memory yet (links are found by the database); sign-in (LUME-52) should compare by the database or `contentEquals`.
 - Built only what the criteria need; the rest the docs draw (sessions, `use`, `isLive`/`isDead`, `Role.grants`, `accountsOf`, `ownersOf`, the other error codes) comes with its task.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/20
+<!-- SECTION:FINAL_SUMMARY:END -->
