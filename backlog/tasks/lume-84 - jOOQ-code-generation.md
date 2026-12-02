@@ -1,10 +1,10 @@
 ---
 id: LUME-84
 title: jOOQ code generation
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-02T11:05:03Z'
-updated_date: '2026-12-02T11:18:00Z'
+updated_date: '2026-12-02T11:33:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -45,8 +45,22 @@ Also agreed: the plain SQL written so far moves onto the generated classes, so t
 - `jooq-codegen` and `jooq-meta` as test dependencies, at the version Spring Boot's BOM gives (3.21).
 - `JooqClassesTest`, built like `OpenApiTest`: it starts `TestPostgres`, migrates `platform`, every module `Schema.ofModules()` finds, then `test_module`, through `Migrations`, and runs jOOQ's `GenerationTool` with `KotlinGenerator` once per schema into a temporary directory. It compares that with the committed classes file by file, missing and extra files included. `./gradlew test -PwriteJooq` writes over the committed ones instead, as `-PwriteOpenApi` does for `openapi.json`.
 - Targets: `platform` into `src/main/kotlin/.../platform/persistence/jooq`, each module into its `internal/adapter/persistence/jooq`, `test_module` into `src/test/kotlin/.../platform/testing/fixtures/module/jooq`.
-- Tables and records only: no routines, no `flyway_schema_history`, no POJOs or DAOs. `timestamptz` as `Instant`. No generated date, so the output is stable.
-- The `jooq` packages are left out of ktlint (Spotless), detekt and Konsist's scope.
-- Move the plain SQL onto the generated classes: `JooqCommandLog`, `EventDeliveries`, and in the tests `CommandRows`, `EventRows`, `Widgets`, `NestedWidgets`, `Recorder`, `TestEvents`, `HistoryTriggerTest`, `RowLevelSecurityTest`, `JobLockTest`. Plain SQL stays for `set_config` and `current_setting`, the advisory locks and `TenancyRulesTest`'s catalog queries.
+- Tables, keys, indexes and records only: no routines, sequences, POJOs or DAOs, and not `flyway_schema_history`. `timestamptz` as `Instant`; a record's `NOT NULL` column non-null. No generated annotation or date, so the output is stable.
+- The `jooq` packages are left out of ktlint (Spotless) and detekt.
+- Move the plain SQL onto the generated classes: `JooqCommandLog`, `EventDeliveries`, and in the tests `CommandRows`, `EventRows`, `Widgets`, `NestedWidgets`, `Recorder`, `TestEvents`, `HistoryTriggerTest`, `RowLevelSecurityTest`, `JobLockTest`. Plain SQL stays for `set_config` and `current_setting`, the advisory locks, `show time zone` and `TenancyRulesTest`'s catalog queries.
 - Docs: `patterns/modules.md`, `patterns/testing.md`, `modules/platform/persistence/persistence.md`, `modules/platform/testing/testing.md`, `conventions.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- jOOQ writes below its target directory by package, so each schema is generated into its own root in the temporary directory, and the package's subtree is what's compared and copied.
+- The test task takes the committed `**/jooq/**` sources as inputs. Without that, an edit that doesn't change the compiled classes (a comment) left `:test` up to date, and the stale check never ran. Checked both ways: an edited generated file fails the test, and restoring it passes.
+- Konsist needed no exclusion: the generated classes break none of its rules, so they stay in its scope.
+- `kotlinNotNullRecordAttributes` is on, so a record's `NOT NULL` column reads as `T`, not `T?`. The table fields stay `T?`, as jOOQ makes them.
+- Instants are still truncated to microseconds before they're written, as before: Postgres would round them otherwise.
+- The database's own time stays the database's: `now()` became `currentInstant()`, and `interval '1 minute'` a `DayToSecond`.
+- `CommandRows.rewriteChanges` now takes a jOOQ statement instead of a string.
+- `TestModuleMigration.schema` is public, for the test.
+- Not done: Konsist's "no module uses another's jOOQ classes" only matches `<module>.internal.adapter.persistence.jooq`, so it doesn't stop a module importing `platform.persistence.jooq`. That's a separate rule to agree.
+<!-- SECTION:NOTES:END -->
