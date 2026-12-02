@@ -1,10 +1,10 @@
 ---
 id: LUME-38
 title: The conceptual ERD
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T00:46:00Z'
+updated_date: '2026-12-02T01:02:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -26,15 +26,15 @@ This task closes the slice. Check, in production: api.lumeserve.com/health answe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/domain-model.md holds one erDiagram of every entity in account and identity and how they link, matching their persistence docs
-- [ ] #2 docs/README.md's table links it, replacing "The other docs are not written yet" for it
+- [x] #1 docs/domain-model.md holds one erDiagram of every entity in account and identity and how they link, matching their persistence docs
+- [x] #2 docs/README.md's table links it, replacing "The other docs are not written yet" for it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -50,4 +50,11 @@ This task closes the slice. Check, in production: api.lumeserve.com/health answe
 
 <!-- SECTION:NOTES:BEGIN -->
 - Platform's own tables (the command log, events, files) are not domain entities of a module, so they are left out, as the acceptance criterion names only `account` and `identity`; `notification` has no persisted entity.
+- Slice 0 checks, 2026-12-02: `api.lumeserve.com/health` answers 200 through Cloudflare; `lume --help` runs from the installed package. `app.lumeserve.com` does not resolve (no DNS record), so Console's empty app is not served yet; the Pages build is blocked on its packages token (draft-3).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/17
+<!-- SECTION:FINAL_SUMMARY:END -->
