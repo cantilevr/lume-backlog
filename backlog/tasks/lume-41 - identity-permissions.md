@@ -1,9 +1,10 @@
 ---
 id: LUME-41
 title: 'identity: permissions'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
+updated_date: '2026-12-02T14:47:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -33,3 +34,32 @@ Built from: lume-api docs/modules/identity/application.md, modules/platform/secu
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Slice 1, Invite an owner: `identity` becomes the `PermissionGate`. Built from `docs/modules/identity/application.md` and `domain.md`, `docs/modules/platform/security/actors.md` and `docs/patterns/permissions.md`.
+
+- **The catalogue** (agreed before building): `platform.security.DeclaredPermissions`, an interface with `roles`, `anonymous`, `person`, `admin` and `system`, each a `Set<Permission>`. Each module's `<Module>Permissions` object implements it and is registered as a bean. `PermissionCatalogue`, a `platform.security` component, collects every bean and answers `roles`, the union of every module's role permissions, and `own(actor)`, the union for that actor's kind. At startup it refuses a role permission that is also an admin, system or person permission, since no role ever holds those.
+- **`Actor.own` goes**: the catalogue answers it instead, since `platform` can't hold the modules' lists.
+- **Domain**: `Role.grants(permission)`. `OWNER` grants every permission.
+- **Reading the role**: `MembershipRepository.find` already exists. `PersonReader.roleIn(person, account)` is `@OutsideAccount` and read-only, and answers the membership's role, or none.
+- **`IdentityApiImpl` implements `PermissionGate`**:
+  - `allows` is true when the permission is in `catalogue.own(actor)`. For a `PersonActor` with an account, it is also true when the permission is a role permission and the role read there, on every check, grants it.
+  - `granted` is the catalogue's role permissions that the actor's role in the account grants. It is empty for an actor who isn't a person, or a person with no membership there.
+- **Defaults**: `DenyingPermissionGate` and its bean are removed, since `identity` now always provides the gate. `NoProductGate` stays until `account`. `DefaultGatesTest` keeps only the product half. `TestGates` becomes `@Primary`, so the tests that import it still use it over the real gate.
+- **Tests** (Spring and Postgres, in `IdentityApiTest` or a new `PermissionGateTest`, with a test `DeclaredPermissions` bean built from `TestPermissions`):
+  - `allows`: each actor gets their own permissions; an owner gets a role permission in their account, but not in another account, and not with no account; a person with no membership gets nothing but their own; an owner never gets an admin or system permission; the role is read on every check (a membership added after a refusal is seen on the next check).
+  - `granted`: an owner gets every role permission and none of the others; other actors, and a non-member, get nothing.
+  - The dispatcher's gate is `IdentityApiImpl`: an owner's `TestCommand` runs.
+  - The catalogue refuses a permission declared both for roles and for admin.
+  - `Role.grants` gets a domain test.
+- **Docs**: `actors.md` (no `own`; the catalogue; no `DenyingPermissionGate`), `patterns/permissions.md` (how a module declares its permissions), and identity's `application.md` and `domain.md` where the code settles them.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed before building: the catalogue, filled by each module's `DeclaredPermissions` bean, replaces `Actor.own`.
+- Venue roles aren't built: there are no venues yet, and `allows` takes no venue.
+<!-- SECTION:NOTES:END -->
