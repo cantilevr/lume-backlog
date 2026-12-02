@@ -1,7 +1,7 @@
 ---
 id: LUME-83
 title: Console's Pages build reads the packages token
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-01T23:42:31Z'
 updated_date: '2026-12-02T01:14:00Z'
@@ -44,3 +44,11 @@ Terraform applies only from lume-infra's `main` (doc-6, Until staging exists), s
 - `docs/README.md`, the Pages build variables table: the row follows.
 - `terraform fmt` and `validate` locally; CI's plan shows the change.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- pnpm reads `_auth` only from the environment or global config (since 11.10), as `pnpm_config__auth`; its entries also route `@cantilevr/*` to that registry. Console pins pnpm 12.23.0.
+- A `${...}` inside `_auth` wasn't expanded in some releases (pnpm#12828); Terraform writing the literal token avoids depending on that fix.
+- `@cantilevr:registry=` in Console's `.npmrc` is a literal URL, so pnpm still honours it; Console needs no change.
+<!-- SECTION:NOTES:END -->
