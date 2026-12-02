@@ -1,15 +1,17 @@
 ---
-id: DRAFT-3
+id: LUME-84
 title: jOOQ code generation
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-02T11:05:03Z'
-updated_date: '2026-12-02T11:11:43Z'
+updated_date: '2026-12-02T11:16:35Z'
 labels: []
 milestone: m-0
-dependencies: []
+dependencies:
+  - LUME-39
 type: chore
 project: lume-api
+ordinal: 39500
 ---
 
 ## Description
