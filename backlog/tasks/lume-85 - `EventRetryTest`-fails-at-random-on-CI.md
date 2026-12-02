@@ -1,10 +1,10 @@
 ---
 id: LUME-85
 title: '`EventRetryTest` fails at random on CI'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-02T12:41:42Z'
-updated_date: '2026-12-02T13:37:01Z'
+updated_date: '2026-12-02T14:13:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -31,3 +31,18 @@ On LUME-40's pull request (lume-api #20, run 46880450780), CI's `check` failed t
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+**The cause.** `TestClock` starts at the real time, with nanoseconds. Spring Modulith stamps a publication with that clock, and Postgres keeps microseconds, rounding: about half the time the stored date is up to 1 µs later than the clock's. `EventRetryTest` then advances the clock by exactly a minute, and `EventRetryJob.isDue` finds the delivery 1 µs short of due, so it's never retried and the test times out. Whether it happens depends on the moment the Spring context started, so every clock-moving test in the context fails, or none does: CI's pattern. Pinning the clock's start to a time ending in 999 ns fails the three tests every time; ending in 1 ns, they pass.
+
+**The fix, agreed with the user:** every moment the app makes is one Postgres keeps exactly.
+
+- `ClockConfig`'s clock ticks in whole microseconds: `Clock.tick(Clock.systemUTC(), 1 µs)`.
+- `TestClock` starts, and is set, on a whole microsecond.
+- A moment a client sends (`X-Sent-At`, read by `CallFilter`) is truncated to the microsecond as it's read.
+- The hand-written truncations go: `JooqCommandLog.inPostgres` and `EventDeliveries.deleteDelivered`'s.
+- Tests: `ClockConfigTest` checks the clock is UTC and ticks in microseconds; `CallFilterTest` that a sent moment with nanoseconds is kept to the microsecond.
+- Docs: `patterns/time.md`, `modules/platform/jobs/jobs.md`, `modules/platform/testing/testing.md`.
+<!-- SECTION:PLAN:END -->
