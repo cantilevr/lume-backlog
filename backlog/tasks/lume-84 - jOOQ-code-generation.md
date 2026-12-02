@@ -1,10 +1,10 @@
 ---
 id: LUME-84
 title: jOOQ code generation
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-02T11:05:03Z'
-updated_date: '2026-12-02T11:33:00Z'
+updated_date: '2026-12-02T12:00:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -26,17 +26,17 @@ Also agreed: the plain SQL written so far moves onto the generated classes, so t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One Gradle command regenerates the jOOQ classes of every schema that has migrations: `platform`'s into `platform.persistence.jooq`, each module's into its `internal.adapter.persistence.jooq`, and the fixture module's into `platform`'s test sources
-- [ ] #2 `./gradlew check` fails when the committed generated classes differ from what the current migrations generate
-- [ ] #3 Every statement the API and its tests make against lume's own tables goes through the generated classes; plain SQL is left only for transaction settings, advisory locks and catalog queries
-- [ ] #4 Every existing test still passes unchanged in what it checks
+- [x] #1 One Gradle command regenerates the jOOQ classes of every schema that has migrations: `platform`'s into `platform.persistence.jooq`, each module's into its `internal.adapter.persistence.jooq`, and the fixture module's into `platform`'s test sources
+- [x] #2 `./gradlew check` fails when the committed generated classes differ from what the current migrations generate
+- [x] #3 Every statement the API and its tests make against lume's own tables goes through the generated classes; plain SQL is left only for transaction settings, advisory locks and catalog queries
+- [x] #4 Every existing test still passes unchanged in what it checks
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -48,6 +48,7 @@ Also agreed: the plain SQL written so far moves onto the generated classes, so t
 - Tables, keys, indexes and records only: no routines, sequences, POJOs or DAOs, and not `flyway_schema_history`. `timestamptz` as `Instant`; a record's `NOT NULL` column non-null. No generated annotation or date, so the output is stable.
 - The `jooq` packages are left out of ktlint (Spotless) and detekt.
 - Move the plain SQL onto the generated classes: `JooqCommandLog`, `EventDeliveries`, and in the tests `CommandRows`, `EventRows`, `Widgets`, `NestedWidgets`, `Recorder`, `TestEvents`, `HistoryTriggerTest`, `RowLevelSecurityTest`, `JobLockTest`. Plain SQL stays for `set_config` and `current_setting`, the advisory locks, `show time zone` and `TenancyRulesTest`'s catalog queries.
+- Konsist's jOOQ rule also keeps `platform.persistence.jooq` to `platform`.
 - Docs: `patterns/modules.md`, `patterns/testing.md`, `modules/platform/persistence/persistence.md`, `modules/platform/testing/testing.md`, `conventions.md`.
 <!-- SECTION:PLAN:END -->
 
@@ -62,5 +63,11 @@ Also agreed: the plain SQL written so far moves onto the generated classes, so t
 - The database's own time stays the database's: `now()` became `currentInstant()`, and `interval '1 minute'` a `DayToSecond`.
 - `CommandRows.rewriteChanges` now takes a jOOQ statement instead of a string.
 - `TestModuleMigration.schema` is public, for the test.
-- Not done: Konsist's "no module uses another's jOOQ classes" only matches `<module>.internal.adapter.persistence.jooq`, so it doesn't stop a module importing `platform.persistence.jooq`. That's a separate rule to agree.
+- Konsist's "no module uses another's jOOQ classes" only matched `<module>.internal.adapter.persistence.jooq`, so a module could import `platform.persistence.jooq`. Agreed with the user in review: the rule now covers `platform`'s classes too, renamed "no module uses another's jOOQ classes, or platform's". Checked with a file in `identity` importing `platform`'s `COMMAND`: the rule failed, and passed once it was removed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/19
+<!-- SECTION:FINAL_SUMMARY:END -->
