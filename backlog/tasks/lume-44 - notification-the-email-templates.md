@@ -1,10 +1,10 @@
 ---
 id: LUME-44
 title: 'notification: the email templates'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:12:00Z'
-updated_date: '2026-12-02T18:18:00Z'
+updated_date: '2026-12-02T18:26:00Z'
 labels: []
 milestone: m-0
 dependencies:
