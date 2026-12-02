@@ -1,10 +1,10 @@
 ---
 id: LUME-46
 title: 'account: invite the owner'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-02T21:37:00Z'
+updated_date: '2026-12-02T22:23:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,16 +24,16 @@ Built from: lume-api docs/modules/account/use-cases/invite-owner.md, web.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 POST /admin/invites with a name, the owner's email, name and language, and products, creates the account and the owner if new, turns on the products and emails the owner
-- [ ] #2 Inviting the same email again creates nothing new, turns on any products given, and sends a new link that invalidates the previous one
-- [ ] #3 Its refusals answer with the codes in use-cases/invite-owner.md
+- [x] #1 POST /admin/invites with a name, the owner's email, name and language, and products, creates the account and the owner if new, turns on the products and emails the owner
+- [x] #2 Inviting the same email again creates nothing new, turns on any products given, and sends a new link that invalidates the previous one
+- [x] #3 Its refusals answer with the codes in use-cases/invite-owner.md
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,4 +64,19 @@ Built from: lume-api docs/modules/account/use-cases/invite-owner.md, web.md
 - The 409 is tested by calling `AccountStore.invite(expectsNew = true)` for an email whose account another invite already opened. The lock itself isn't raced in a test.
 - `update(account, now)` also writes the account's row when its details change (with a version check answering false), so LUME-71 doesn't have to add it; `AccountRepositoryTest` covers both paths.
 - `version.sh` now takes `<latest tag> <latest specs dir> <spec>...`. Checked by hand with oasdiff 1.41.0 against v0.2.15's release: this branch is a minor bump (2 changes: the new admin file, and `openapi.json`'s `Permission` enum and schemes); no release gives `first`; identical files give a patch; an admin spec with its endpoint removed gives a major.
+- Review fixes (a fresh-context `/code-review`, agreed in chat):
+  - `Account` remembers the products turned on and off since it was loaded (`turnedOn`, `turnedOff`; `turnOff` is added for it), and `update` writes only those, so a product another writer turned on in between is kept. Every writer of an account's products loads it with `AccountRepository.lock` (`select ... for update`), so two of them wait for each other instead of inserting the same product twice.
+  - Each spec's `Permission` enum lists only its group's: the admin spec's, the `AdminActor`'s permissions; the public spec's, every other. `openapi.json`'s enum is back to v0.2.15's.
+  - `AdminCalls` in `platform/security/` holds the admin path and header, read by the spec groups, the scheme, and `identity`'s admin chain and key filter. The scheme is taken from the controller's and the method's mappings joined.
+  - `version.sh` refuses fewer than 3 arguments, printing its usage.
+  - `invite-owner.md` records the accepted case of a new email with neither name being refused one field at a time.
+  - The review's finding that a null product key gives a 500 was wrong: Jackson 3's Kotlin module has strict null checks on by default, so it's a 400 `request.malformed` with `account.products[1]` as `request.field.malformed`, as `errors.md` says. A test now holds it.
+  - `InviteOwnerTest` suppresses detekt's `LongParameterList`: its constructor takes 11 beans (agreed in chat).
+- `HealthTest`'s "health answers DOWN when the database can't be reached" failed once locally with a 403 and passed on rerun. It calls a random management port on localhost with a plain HTTP client, so another process on the machine most likely answered; nothing here touches health. Not fixed in this pull request.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/27
+<!-- SECTION:FINAL_SUMMARY:END -->
