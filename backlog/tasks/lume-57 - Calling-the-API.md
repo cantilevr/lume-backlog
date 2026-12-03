@@ -1,10 +1,10 @@
 ---
 id: LUME-57
 title: Calling the API
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T20:29:00Z'
+updated_date: '2026-12-03T20:36:00Z'
 labels:
   - console
 milestone: m-0
@@ -25,16 +25,16 @@ Built from: lume-console docs/patterns/data.md, errors.md, routing.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Calls go through @cantilevr/lume-api-client and one hook per use case in each feature's api/ folder; the dev server reaches the API through the /api proxy
-- [ ] #2 A 401 sends you to /sign-in?ended once GET /identity/me has answered in this tab, and to /sign-in before that
-- [ ] #3 Console opening, moving between pages and a running action show as patterns/data.md says, with its pendingMs and pendingMinMs; the opening state as designed (#opening)
+- [x] #1 Calls go through @cantilevr/lume-api-client and one hook per use case in each feature's api/ folder; the dev server reaches the API through the /api proxy
+- [x] #2 A 401 sends you to /sign-in?ended once GET /identity/me has answered in this tab, and to /sign-in before that
+- [x] #3 Console opening, moving between pages and a running action show as patterns/data.md says, with its pendingMs and pendingMinMs; the opening state as designed (#opening)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ Built from: lume-console docs/patterns/data.md, errors.md, routing.md
 - Fresh review: `Button asChild` handed Slot two children and threw (fixed, with a test); you are kept in the cache with `gcTime: Infinity` (`setQueryDefaults` in the query client), since nothing observes the me query and after 5 minutes "has answered" turned false; only 401 `auth.required` ends the session, so sign-in's own `identity.link.invalid` never will; ending the session clears Sentry's user.
 - `build/headers.ts` reads `process.env`, not `.env` files: harmless with the relative `/api`, which is `'self'`. A Pages preview without `VITE_API_URL` now calls `/api`, which Pages answers with `index.html`; previews can't sign in anyway.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/4
+<!-- SECTION:FINAL_SUMMARY:END -->
