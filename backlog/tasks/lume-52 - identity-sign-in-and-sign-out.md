@@ -1,10 +1,10 @@
 ---
 id: LUME-52
 title: 'identity: sign in and sign out'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T15:05:00Z'
+updated_date: '2026-12-03T16:07:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,17 +24,17 @@ Built from: lume-api docs/configuration.md; modules/identity/use-cases/sign-in.m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 POST /identity/sessions with a live link's token marks it used and sets the `lume_session` cookie on `lume.web.cookie-domain`, host-only when unset, for 30 days
-- [ ] #2 A sign-in link works for 15 minutes and an invite for 7 days; a used, cancelled or expired link answers identity.link.invalid
-- [ ] #3 DELETE /identity/sessions/current ends the session and clears the cookie
-- [ ] #4 A session in use is touched at most once an hour, refreshing its cookie, and one unused for 30 days has ended
+- [x] #1 POST /identity/sessions with a live link's token marks it used and sets the `lume_session` cookie on `lume.web.cookie-domain`, host-only when unset, for 30 days
+- [x] #2 A sign-in link works for 15 minutes and an invite for 7 days; a used, cancelled or expired link answers identity.link.invalid
+- [x] #3 DELETE /identity/sessions/current ends the session and clears the cookie
+- [x] #4 A session in use is touched at most once an hour, refreshing its cookie, and one unused for 30 days has ended
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,4 +65,16 @@ Built from: lume-api docs/configuration.md; modules/identity/use-cases/sign-in.m
 - A requested link has no token, so the "requested only" refusal can't be reached through the use case: it's `MagicLinkTest` "refuses a requested link". The use case test covers the old token of a link issued again instead.
 - A sign-in `token` that isn't a token's form (43 base64url characters) is refused as `identity.link.invalid` by the controller, like a token no link has.
 - `MagicLink.isDead` and `SessionRepository.deleteEnded` are left for LUME-75's sweeps.
+- From review, agreed: a 401 for a dead token sent as the cookie also clears the cookie. The cookie is `HttpOnly`, so Console can't remove it, and every request, signing in included, would be refused until it expired. Ways to get one: a slow request in another tab refreshing the cookie after sign-out cleared it, a lost sign-out answer, or a second `lume_session` cookie.
+- From review, agreed: signing in while signed in ends the session the browser held (`SignIn.Command.replacing`, from the `PersonActor`), in the same transaction, since nothing can reach it once its cookie is replaced.
+- From review: `Bearer` is matched in any case, as HTTP's auth schemes are; `User-Agent` is kept out of the spec, so the clients don't expose it.
+- From review: tests for a sign-out waiting on a touch (the session still ends), a touch waiting on a sign-out (it doesn't write the session back), and two touches (the second finds it isn't due). The missing `User-Agent` is tested over a plain socket, since the test clients always send one.
+- From review, agreed: sign-in and sign-out replace the `Set-Cookie` the filter added when the hourly touch falls on the same request (`setHeader`, not `addHeader`), so an answer never sets `lume_session` twice. `SignInWebTest` and `SignOutWebTest` "When the hourly touch is due" fail with `addHeader`.
+- A browser with a dead cookie that opens a link still gets one 401 `auth.required` on that first sign-in, which clears the cookie; the link isn't used, so opening it again works.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/34
+<!-- SECTION:FINAL_SUMMARY:END -->
