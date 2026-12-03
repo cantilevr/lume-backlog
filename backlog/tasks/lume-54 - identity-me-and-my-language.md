@@ -1,10 +1,10 @@
 ---
 id: LUME-54
 title: 'identity: me and my language'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T17:37:00Z'
+updated_date: '2026-12-03T17:49:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: lume-api docs/modules/identity/use-cases/get-me.md, change-my-langua
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 GET /identity/me returns the signed-in person; without a session, 401
-- [ ] #2 PATCH /identity/me changes their language, and their next email is in it
+- [x] #1 GET /identity/me returns the signed-in person; without a session, 401
+- [x] #2 PATCH /identity/me changes their language, and their next email is in it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,3 +73,9 @@ Built from `docs/modules/identity/use-cases/get-me.md` and `change-my-language.m
 - An empty `language` answers `language.required`, as `Language.of` already did; the use case's refusals table says so now.
 - Both `/identity/me` endpoints declare `produces = application/json`, as the admin invite does, so the spec doesn't say `*/*`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/36
+<!-- SECTION:FINAL_SUMMARY:END -->
