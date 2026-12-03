@@ -1,10 +1,10 @@
 ---
 id: LUME-54
 title: 'identity: me and my language'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T17:12:00Z'
+updated_date: '2026-12-03T17:37:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -65,5 +65,11 @@ Built from `docs/modules/identity/use-cases/get-me.md` and `change-my-language.m
 
 <!-- SECTION:NOTES:BEGIN -->
 - A command that carries a version uses optimistic locking only (409 `conflict.stale`). A command that states a fact locks the row it reads and writes, so concurrent calls wait for each other and the last one wins. The version check stays in every update as a safety net. Agreed with the user.
-- A `Change` field is nullable in the spec only when it can be cleared, because Orval turns a nullable field into `T | null` and `zod.null()`. Agreed with the user.
+- A `Change` field is nullable in the spec only when it can be cleared, because Orval turns a nullable field into `T | null` and `zod.null()`. Agreed with the user. `Clear` is a `Change<Nothing?>`, so a non-clearable `Change<Language>` can't hold one in the type system either. The generated client now has `language?: Language`.
+- `ChangeSchemas` uses swagger's own type factory, not springdoc's `ObjectMapperProvider`, because that bean only exists when the api-docs are on (the spec test only).
+- Spring's JSON converter already reads `application/*+json`, so merge-patch needed no configuration. `takes a merge patch` covers it.
+- The email test advances the shared test clock by the sign-in link's one-minute interval, because signing the person in already asked for a link. So it runs `@Isolated`.
+- `ChangeSerializer` writes a `Change` as `{"change": "keep" | "clear" | "set", "value"?}`. A claimed command is hashed from its JSON, and without a writer `Keep` and `Clear` would hash the same (or fail). No command in this PR is claimed; the user asked for it now so the first `PATCH` in an account doesn't hit it. `CommandJsonTest` covers it.
+- An empty `language` answers `language.required`, as `Language.of` already did; the use case's refusals table says so now.
+- Both `/identity/me` endpoints declare `produces = application/json`, as the admin invite does, so the spec doesn't say `*/*`.
 <!-- SECTION:NOTES:END -->
