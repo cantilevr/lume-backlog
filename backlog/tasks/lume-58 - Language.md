@@ -1,10 +1,10 @@
 ---
 id: LUME-58
 title: Language
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T21:41:00Z'
+updated_date: '2026-12-03T21:44:00Z'
 labels:
   - console
 milestone: m-0
@@ -25,15 +25,15 @@ Built from: lume-console docs/patterns/language.md, errors.md, pages/sign-in.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Text comes from i18next namespaces in Portuguese and English, and the language in effect follows patterns/language.md
-- [ ] #2 Every refusal code the app client exports at this version has text in both languages, taken from patterns/errors.md "Every code's sentence" and the page docs' Text tables (pages/sign-in.md for identity's), checked by a test
+- [x] #1 Text comes from i18next namespaces in Portuguese and English, and the language in effect follows patterns/language.md
+- [x] #2 Every refusal code the app client exports at this version has text in both languages, taken from patterns/errors.md "Every code's sentence" and the page docs' Text tables (pages/sign-in.md for identity's), checked by a test
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ Built from: lume-console docs/patterns/language.md, errors.md, pages/sign-in.md
 - Typed keys are declared in `app/i18n.ts`, since only `app/` may import every feature's locales.
 - The completeness test checked by hand: removing `product.off` from both files fails it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/5
+<!-- SECTION:FINAL_SUMMARY:END -->
