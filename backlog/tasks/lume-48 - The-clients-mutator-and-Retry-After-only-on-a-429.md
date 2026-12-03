@@ -1,10 +1,10 @@
 ---
 id: LUME-48
 title: The clients' mutator, and Retry-After only on a 429
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T01:17:00Z'
+updated_date: '2026-12-03T01:30:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -82,11 +82,27 @@ The mutator every generated call goes through, plus the API sending `Retry-After
   - `LeakingController.busy` and `TraceIdTest`'s 503 test go. The 500 test still covers a 5xx's trace id.
 - **The mutator** (`clients/mutator/`, TypeScript, Orval's `mutator` option in both targets, with `includeHttpResponseReturnType: false`):
   - `configure({ baseUrl, headers, retries, timeoutMs })`, module state, defaulting to the contract's values.
-  - `lumeFetch(url, init)`: `credentials: 'include'`. For any method but GET and HEAD, an `Idempotency-Key`, a UUIDv7 (the `uuid` package's `v7`), made once per call and kept across its retries. Each attempt gets `AbortSignal.any([caller's signal, AbortSignal.timeout(timeoutMs)])`.
+  - `lumeFetch(url, init)`: `credentials: 'include'`. For any method but GET and HEAD, an `Idempotency-Key`, a UUIDv7 (the `uuid` package's `v7`), made once per call and kept across its retries. Each attempt gets the caller's signal and its own timeout.
   - Retries no answer (a network error or the timeout), 502, 503, 504, 409 `command.in_progress` and 409 `account.invite.in_progress`, waiting `random(d/2, d)` for d in 250 ms, 1, 2, 4 s. `retry: false` in the call's options turns it off. The caller's own abort stops at once and is rethrown as it is.
   - `LumeApiError`: `status`, `code`, `params`, `fields` and `traceId` from a problem response and `Lume-Trace-Id`. `client.api.unreachable` (with `cause`, and the status for a 502, 503 or 504) once retries run out. `client.api.unexpected` for an answer that isn't `application/problem+json`.
   - `isRefusal(error, code)`, with `code` typed as the spec's `RefusalCode` or the client's own codes.
-  - `codeOf(issue, schema)`: `scripts/extras.ts` also writes `fieldsOf`, each request schema's field paths (array indices as `[]`) to their value type's schema name, from the spec's `$ref`s. `codeOf` maps the issue's check (`invalid_type` with no input, or `too_small` at 1: `required`; `too_big`: `too_long`; `too_small` above 1: `too_short`; `invalid_format`, `invalid_value`: `invalid`) onto that name, or answers `request.field.malformed`.
+  - `codeOf(issue, schema)`: `scripts/extras.ts` also writes `fieldsOf`, each request body's field paths (array indices as `[]`) to their value type's schema name, from the spec's `$ref`s.
   - Each package's `src/index.ts` exports `configure`, `LumeApiError`, `isRefusal` and `codeOf`.
-- **Tests** (vitest, the mutator against a stubbed `fetch` with fake timers): one `describe` per criterion. The API side is covered by updating `ProblemHandlerTest`, `CommandJsonTest`, `CommandLogTest` and the dispatcher's in-progress test.
+- **Tests** (vitest, the mutator against a stubbed `fetch` with fake timers), and the API side by updating `ProblemHandlerTest`, `CommandJsonTest` and `CommandLogTest`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The mutator is a private workspace package, `@cantilevr/lume-api-mutator` (`clients/mutator/`), holding the `uuid` dependency; both clients depend on it with `workspace:*`. Orval imports it by path. Bundling it into the published packages is LUME-49's.
+- `configure` replaces the settings with the defaults plus what it's given, so calling it twice doesn't keep the first call's values.
+- Each attempt's timeout is the mutator's own `setTimeout` and `AbortController`, combined with the caller's signal through `AbortSignal.any`, rather than `AbortSignal.timeout`, so fake timers drive it in the tests.
+- A 502, 503 or 504 is retried by its status, whatever its body; one with a problem body is treated the same, since the API never answers 503 itself now.
+- The trace id comes from `Lume-Trace-Id` first, then the body's `traceId`.
+- `codeOf` only finds an empty field from the issue's `input`, which Zod adds only with `reportInput: true`: without it, an empty email reads as `email.invalid`. `openapi.md` says an app parses with it. Without `input`, a missing field (`invalid_type`) still reads as `required`.
+- Zod reports a field whose value matches no option of a nullable union as `invalid_union`; `codeOf` reads the non-null option's issue, so a wrong type gives `request.field.malformed` and a too-long name its `too_long`.
+- `fieldsOf` covers request bodies only, `<Operation>Body`, as Orval names their schemas; path and query parameters have no value types yet.
+- Jittered waits are rounded to whole milliseconds.
+- `isRefusal` also throws at runtime on a code the client doesn't know, for callers without the types.
+- The specs drop `server.unavailable` from every operation's codes (`openapi-admin.json` rewritten with `-PwriteOpenApi`).
+<!-- SECTION:NOTES:END -->
