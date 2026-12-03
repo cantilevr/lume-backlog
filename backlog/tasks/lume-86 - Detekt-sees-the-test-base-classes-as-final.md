@@ -1,10 +1,10 @@
 ---
 id: LUME-86
 title: Detekt sees the test base classes as final
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-02T18:25:20Z'
-updated_date: '2026-12-03T13:01:00Z'
+updated_date: '2026-12-03T13:02:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -23,15 +23,15 @@ Found while building LUME-44; the errors show in CI too. To see them, set detekt
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `./gradlew detektTest` reports no compiler errors during analysis
-- [ ] #2 detekt still reports findings in the test classes that extend the test base classes
+- [x] #1 `./gradlew detektTest` reports no compiler errors during analysis
+- [x] #2 detekt still reports findings in the test classes that extend the test base classes
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -47,3 +47,9 @@ Declare `UseCaseTest` and `WebTest` `open`, so detekt's analysis, which doesn't 
 - The proper fix, detekt loading compiler plugins, isn't in any detekt release yet (detekt/detekt#7531, open; alpha.7 doesn't add it).
 - `testing.md`'s diagram had `WebTest` as `<<abstract>>`, which it wasn't; both are `<<open>>` now, with a line saying why.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/32
+<!-- SECTION:FINAL_SUMMARY:END -->
