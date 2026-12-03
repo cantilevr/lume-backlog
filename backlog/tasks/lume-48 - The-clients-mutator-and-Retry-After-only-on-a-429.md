@@ -1,10 +1,10 @@
 ---
 id: LUME-48
 title: The clients' mutator, and Retry-After only on a 429
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T01:15:52Z'
+updated_date: '2026-12-03T01:17:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -65,3 +65,28 @@ Docs to update in lume-console: docs/patterns/data.md (the client never retries 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The mutator every generated call goes through, plus the API sending `Retry-After` only with a 429. The design was agreed in chat and is written on LUME-48. The docs change first, then the code.
+
+- **Docs first**:
+  - `docs/modules/platform/web/openapi.md`, "The clients": `clients/mutator/`, `configure`, calls return the data itself, the retry table (no answer, 502, 503, 504, both 409s; 250 ms, 1, 2, 4 s, jittered; `Retry-After` ignored; 429 never retried), `client.api.unreachable` / `client.api.unexpected`, cancellation, `codeOf(issue, schema)`.
+  - `docs/modules/platform/error/errors.md`: the class diagram without `Conflict.retryAfter`; `TryLater` a 429 only; `server.unavailable` gone.
+  - `docs/patterns/requests.md`, `docs/patterns/commands.md`, `docs/modules/platform/command/dispatcher.md`, `docs/modules/platform/command/command-log.md`, `docs/modules/platform/testing/testing.md`.
+- **API**:
+  - `Conflict` loses `retryAfter`; `CommandClaims` throws `command.in_progress` without it.
+  - `CommandJson.StoredRefusal` loses `retryAfterMillis`.
+  - `TryLater` always answers 429; `isServerSide` and `SERVER_UNAVAILABLE` go, so the specs' code enums lose `server.unavailable`.
+  - `LeakingController.busy` and `TraceIdTest`'s 503 test go. The 500 test still covers a 5xx's trace id.
+- **The mutator** (`clients/mutator/`, TypeScript, Orval's `mutator` option in both targets, with `includeHttpResponseReturnType: false`):
+  - `configure({ baseUrl, headers, retries, timeoutMs })`, module state, defaulting to the contract's values.
+  - `lumeFetch(url, init)`: `credentials: 'include'`. For any method but GET and HEAD, an `Idempotency-Key`, a UUIDv7 (the `uuid` package's `v7`), made once per call and kept across its retries. Each attempt gets `AbortSignal.any([caller's signal, AbortSignal.timeout(timeoutMs)])`.
+  - Retries no answer (a network error or the timeout), 502, 503, 504, 409 `command.in_progress` and 409 `account.invite.in_progress`, waiting `random(d/2, d)` for d in 250 ms, 1, 2, 4 s. `retry: false` in the call's options turns it off. The caller's own abort stops at once and is rethrown as it is.
+  - `LumeApiError`: `status`, `code`, `params`, `fields` and `traceId` from a problem response and `Lume-Trace-Id`. `client.api.unreachable` (with `cause`, and the status for a 502, 503 or 504) once retries run out. `client.api.unexpected` for an answer that isn't `application/problem+json`.
+  - `isRefusal(error, code)`, with `code` typed as the spec's `RefusalCode` or the client's own codes.
+  - `codeOf(issue, schema)`: `scripts/extras.ts` also writes `fieldsOf`, each request schema's field paths (array indices as `[]`) to their value type's schema name, from the spec's `$ref`s. `codeOf` maps the issue's check (`invalid_type` with no input, or `too_small` at 1: `required`; `too_big`: `too_long`; `too_small` above 1: `too_short`; `invalid_format`, `invalid_value`: `invalid`) onto that name, or answers `request.field.malformed`.
+  - Each package's `src/index.ts` exports `configure`, `LumeApiError`, `isRefusal` and `codeOf`.
+- **Tests** (vitest, the mutator against a stubbed `fetch` with fake timers): one `describe` per criterion. The API side is covered by updating `ProblemHandlerTest`, `CommandJsonTest`, `CommandLogTest` and the dispatcher's in-progress test.
+<!-- SECTION:PLAN:END -->
