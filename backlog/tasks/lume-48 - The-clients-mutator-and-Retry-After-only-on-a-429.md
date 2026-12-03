@@ -1,10 +1,10 @@
 ---
 id: LUME-48
 title: The clients' mutator, and Retry-After only on a 429
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T01:30:00Z'
+updated_date: '2026-12-03T02:50:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -52,18 +52,18 @@ Docs to update in lume-console: docs/patterns/data.md (the client never retries 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every request is sent with `credentials: 'include'`, and every request that changes something sends an Idempotency-Key, a UUIDv7, reused on its retries
-- [ ] #2 No answer, 502, 503, 504, 409 command.in_progress and 409 account.invite.in_progress are retried, waiting 250 ms, 1, 2 then 4 seconds, each a random value between half and all of it; Retry-After is ignored; a 429 and any other answer are never retried; 30 seconds per attempt; `retry: false` turns it off
-- [ ] #3 A refusal throws LumeApiError with status, code, params, fields and traceId; no answer throws it with code client.api.unreachable and the cause; an answer that isn't a problem response throws it with code client.api.unexpected
-- [ ] #4 codeOf(issue, schema) turns a Zod failure into its lume code, and isRefusal(error, code) accepts only known codes
-- [ ] #5 The API sends Retry-After only with a 429, so a 409 command.in_progress comes without it; server.unavailable is gone, and TryLater is a 429 only
+- [x] #1 Every request is sent with `credentials: 'include'`, and every request that changes something sends an Idempotency-Key, a UUIDv7, reused on its retries
+- [x] #2 No answer, 502, 503, 504, 409 command.in_progress and 409 account.invite.in_progress are retried, waiting 250 ms, 1, 2 then 4 seconds, each a random value between half and all of it; Retry-After is ignored; a 429 and any other answer are never retried; 30 seconds per attempt; `retry: false` turns it off
+- [x] #3 A refusal throws LumeApiError with status, code, params, fields and traceId; no answer throws it with code client.api.unreachable and the cause; an answer that isn't a problem response throws it with code client.api.unexpected
+- [x] #4 codeOf(issue, schema) turns a Zod failure into its lume code, and isRefusal(error, code) accepts only known codes
+- [x] #5 The API sends Retry-After only with a 429, so a 409 command.in_progress comes without it; server.unavailable is gone, and TryLater is a 429 only
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -104,5 +104,20 @@ The mutator every generated call goes through, plus the API sending `Retry-After
 - `fieldsOf` covers request bodies only, `<Operation>Body`, as Orval names their schemas; path and query parameters have no value types yet.
 - Jittered waits are rounded to whole milliseconds.
 - `isRefusal` also throws at runtime on a code the client doesn't know, for callers without the types.
+- Review fixes (a fresh-context review; all agreed in chat):
+  - A body is read inside the attempt, under its timeout and the caller's signal: a cancellation while a refusal is read is rethrown, and a timeout then counts as no answer and is retried. Before, both became `client.api.unexpected`.
+  - A 2xx whose body isn't JSON throws `client.api.unexpected` with its status, without retrying. Before, it was retried as no answer, so a POST that had succeeded was sent again.
+  - `configure` ignores settings given as `undefined`. Before, `retries: undefined` retried forever and `timeoutMs: undefined` aborted every attempt at once.
+  - `isRefusal` narrows to `LumeApiError & { code }`, so the `else` branch stays a `LumeApiError` instead of `never`.
+  - A body the client doesn't read (a 502, 503, 504, or an answer that isn't a problem) is cancelled, so Node doesn't hold the connection.
+  - The mutator exports Orval's `ErrorType`, so the generated hooks type their errors as `LumeApiError` (checked against a scratch spec with a query).
+  - `openapi.md`: an app trims text before checking it, and `codeOf` doesn't read a nullable object's fields; a form never sends one.
+  - Each fix has a test, which fails on the code before it (the `isRefusal` one fails `tsc`).
 - The specs drop `server.unavailable` from every operation's codes (`openapi-admin.json` rewritten with `-PwriteOpenApi`).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/29
+<!-- SECTION:FINAL_SUMMARY:END -->
