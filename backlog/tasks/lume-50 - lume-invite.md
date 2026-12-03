@@ -4,7 +4,7 @@ title: lume invite
 status: To Do
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T11:47:57Z'
+updated_date: '2026-12-03T12:02:43Z'
 labels:
   - cli
 milestone: m-0
@@ -20,7 +20,7 @@ ordinal: 50000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Slice 1: Invite an owner.
 
-Built from: lume-cli docs/commands/invite.md, patterns/commands.md, patterns/output.md, patterns/calling-the-api.md, patterns/testing.md
+Built from: lume-cli docs/commands/invite.md, patterns/commands.md, patterns/output.md, patterns/calling-the-api.md, patterns/testing.md; and, in lume-api, the products' keys as the `account.product` schema (account docs/modules/account/web.md, platform/web/openapi.md), on a branch without the `lume-` prefix so it does not move this task.
 
 This task closes the slice. Check, in production: `lume invite` sends the invite email, naming the account, to a real inbox, in Portuguese and in English.
 <!-- SECTION:DESCRIPTION:END -->
