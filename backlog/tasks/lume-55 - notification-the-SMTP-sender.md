@@ -1,10 +1,10 @@
 ---
 id: LUME-55
 title: 'notification: the SMTP sender'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T17:53:00Z'
+updated_date: '2026-12-03T18:12:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -46,7 +46,7 @@ Built from `docs/modules/notification/adapters.md` and `docs/configuration.md`.
 - SMTP has no idempotency key; a retried delivery may arrive twice. It is only used in the end-to-end tests and locally, so this is noted in `adapters.md` and left.
 
 **Tests**
-- Adapter test against Mailpit (`axllent/mailpit`, pinned) from Testcontainers: the email arrives with its from, to, subject, text and HTML, read back through Mailpit's API, and writes a done line; with Mailpit stopped, it throws after a failed line.
+- Adapter test against Mailpit (`axllent/mailpit`, pinned) from Testcontainers: the email arrives with its from, to, subject, text and HTML, read back through Mailpit's API, and writes a done line; with no SMTP server at the address (`localhost:1`), it throws after a failed line.
 - A context test: with `smtp` the `EmailSender` is `SmtpEmailSender`, with `resend` it is `ResendEmailSender`.
 <!-- SECTION:PLAN:END -->
 
@@ -54,4 +54,8 @@ Built from `docs/modules/notification/adapters.md` and `docs/configuration.md`.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: Mailpit is the SMTP stand-in for the adapter test; `SmtpEmailSender` writes outside-call lines (`smtp` / `send_email`); a duplicate after a retry is accepted.
+- JavaMail waits forever by default, so `application.yaml` sets `spring.mail.properties` to wait 5 seconds to connect and 10 to read and write, as Resend's client does. They do nothing in production, where no `spring.mail.host` is set.
+- Spring Boot's mail health contributor comes with the `JavaMailSender`, so with `smtp` it is in the full health; the readiness and public groups name their contributors, so it doesn't change them.
+- The failure test points the sender at `localhost:1`, as `R2FileStoreTest` does, instead of stopping the shared Mailpit.
+- `EmailSenderChoiceTest` loads `application.yaml`, so it checks the SMTP timeouts the API really runs with.
 <!-- SECTION:NOTES:END -->
