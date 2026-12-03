@@ -1,10 +1,10 @@
 ---
 id: LUME-86
 title: Detekt sees the test base classes as final
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-02T18:25:20Z'
-updated_date: '2026-12-03T12:43:14Z'
+updated_date: '2026-12-03T12:54:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -33,3 +33,17 @@ Found while building LUME-44; the errors show in CI too. To see them, set detekt
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Declare `UseCaseTest` and `WebTest` `open`, so detekt's analysis, which doesn't load the Spring compiler plugin that opens them at compile time, stops seeing the 22 tests that extend them as extending a final class. Agreed with the user over `abstract`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `abstract` was tried first: it clears the compiler errors, but detekt then fails the build with `AbstractClassCanBeConcreteClass` on both (no abstract members), so it needs a suppression. The user chose `open`.
+- The proper fix, detekt loading compiler plugins, isn't in any detekt release yet (detekt/detekt#7531, open; alpha.7 doesn't add it).
+- `testing.md`'s diagram had `WebTest` as `<<abstract>>`, which it wasn't; both are `<<open>>` now, with a line saying why.
+<!-- SECTION:NOTES:END -->
