@@ -1,10 +1,10 @@
 ---
 id: LUME-55
 title: 'notification: the SMTP sender'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T18:12:00Z'
+updated_date: '2026-12-03T18:14:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,14 +24,14 @@ Built from: lume-api docs/modules/notification/adapters.md, docs/configuration.m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With `lume.email.sender` set to `smtp`, the same email goes to `spring.mail.host` and `spring.mail.port`; with `resend`, through Resend
+- [x] #1 With `lume.email.sender` set to `smtp`, the same email goes to `spring.mail.host` and `spring.mail.port`; with `resend`, through Resend
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ Built from `docs/modules/notification/adapters.md` and `docs/configuration.md`.
 - The failure test points the sender at `localhost:1`, as `R2FileStoreTest` does, instead of stopping the shared Mailpit.
 - `EmailSenderChoiceTest` loads `application.yaml`, so it checks the SMTP timeouts the API really runs with.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/37
+<!-- SECTION:FINAL_SUMMARY:END -->
