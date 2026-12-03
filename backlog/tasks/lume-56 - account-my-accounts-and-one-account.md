@@ -1,10 +1,10 @@
 ---
 id: LUME-56
 title: 'account: my accounts, and one account'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T19:08:00Z'
+updated_date: '2026-12-03T19:34:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: lume-api docs/modules/account/use-cases/list-my-accounts.md, get-acc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 GET /accounts lists the signed-in person's accounts (IdentityApi.accountsOf), paged with a cursor: the first paged endpoint
-- [ ] #2 GET /accounts/{accountId} returns the account with the caller's permissions there (PermissionGate.granted), and refuses anyone outside it
+- [x] #1 GET /accounts lists the signed-in person's accounts (IdentityApi.accountsOf), paged with a cursor: the first paged endpoint
+- [x] #2 GET /accounts/{accountId} returns the account with the caller's permissions there (PermissionGate.granted), and refuses anyone outside it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,6 +71,16 @@ Paging doesn't exist yet, so this task builds it in `platform/web`, along with b
 - **The paging codes and `@Refuses`.** They aren't in `PlatformErrors.all`. A paged endpoint names them in its `@Refuses`.
 - **Required nullable fields.** These are the first nullable response fields. "Required and nullable" is done with `@field:Schema(requiredMode = REQUIRED)` on `logoUrl`, `whatsapp`, `next` and `total`.
 - **The `whatsapp` schema.** `AccountResponse.whatsapp` doesn't refer to `account.whatsapp` yet. That schema isn't declared until change-details (LUME-71).
-- **`permissions` and the `Permission` enum.** `permissions` refer to the spec's `Permission` enum, as `openapi.md` says. That enum lists only permissions that have a use case, while an owner is also granted role permissions whose use cases come later, such as `account:details:change`. Until those land, a response can hold a permission the enum doesn't list yet.
-- **A missing account.** A person asking for an account that doesn't exist gets the 403, as `get-account.md` says. The 404 can't be reached by any actor yet.
+- **`permissions` and the `Permission` enum.** An owner is granted role permissions whose use cases don't exist yet, such as `account:details:change`, and those weren't in the enum. Agreed after review: the enum now lists every permission a module declares, from the new `PermissionCatalogue.declared`, and `UseCaseRoutes.permissions` is gone. The public enum gains the owner's other role permissions and the system ones. The admin spec's enum is every permission the admin holds.
+- **A missing account.** A person asking for an account that doesn't exist gets the 403, as `get-account.md` says.
+- **Refusals rows without a test.** Two rows of `get-account.md`'s table can't be reached yet, so neither has a test:
+  - "The person's role doesn't allow viewing it": `OWNER` is the only role, and it grants view.
+  - 404 `account.account.not_found`: only an actor that passes the check without a membership could reach it, and none exists yet.
+- **Operation ids.** The operation ids are `listMyAccounts` and `getAccount`, so the client's function names say what they do.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/38
+<!-- SECTION:FINAL_SUMMARY:END -->
