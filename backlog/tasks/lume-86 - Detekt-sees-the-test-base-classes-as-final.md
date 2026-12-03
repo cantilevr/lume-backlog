@@ -1,10 +1,10 @@
 ---
 id: LUME-86
 title: Detekt sees the test base classes as final
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-02T18:25:20Z'
-updated_date: '2026-12-03T12:54:00Z'
+updated_date: '2026-12-03T13:01:00Z'
 labels: []
 dependencies: []
 type: chore
