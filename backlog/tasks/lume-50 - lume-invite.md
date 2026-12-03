@@ -1,10 +1,10 @@
 ---
 id: LUME-50
 title: lume invite
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T12:48:00Z'
+updated_date: '2026-12-03T13:22:00Z'
 labels:
   - cli
 milestone: m-0
@@ -27,17 +27,17 @@ This task closes the slice. Check, in production: `lume invite` sends the invite
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `lume invite --email --owner-name --language --account-name --products` invites as LUME-46 does and prints the sentence in docs/commands/invite.md, such as "Invited ana@casa.pt. Account ... (new). Products on: cellar, menu. The sign-in link was emailed."; `--json` prints the API's response
-- [ ] #2 A refusal exits non-zero with the sentence for its code on stderr, saying what to do next; every code the admin client lists has the sentence patterns/output.md or the command doc gives, checked by a test; answers that work are faked with builders, as patterns/testing.md says
-- [ ] #3 Running it again is safe, and `--help` shows the doc's examples
-- [ ] #4 At a terminal and without `--json`, `lume invite` with no flags asks for each flag as docs/commands/invite.md says, and sends a blank name as none; when its input is not a terminal, or under `--json`, it never asks
+- [x] #1 `lume invite --email --owner-name --language --account-name --products` invites as LUME-46 does and prints the sentence in docs/commands/invite.md, such as "Invited ana@casa.pt. Account ... (new). Products on: cellar, menu. The sign-in link was emailed."; `--json` prints the API's response
+- [x] #2 A refusal exits non-zero with the sentence for its code on stderr, saying what to do next; every code the admin client lists has the sentence patterns/output.md or the command doc gives, checked by a test; answers that work are faked with builders, as patterns/testing.md says
+- [x] #3 Running it again is safe, and `--help` shows the doc's examples
+- [x] #4 At a terminal and without `--json`, `lume invite` with no flags asks for each flag as docs/commands/invite.md says, and sends a blank name as none; when its input is not a terminal, or under `--json`, it never asks
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,5 +64,18 @@ From docs/commands/invite.md and the patterns, as agreed with the user:
 - `mutator`'s `configure` resets every setting it isn't given, so the tests wrap it to turn retries off, rather than configuring once.
 - pnpm 12 wrote `pnpm-workspace.yaml` with `minimumReleaseAgeExclude: @cantilevr/lume-api-admin-client@1.0.0`: the version was minutes old. It's our own package, so the exclusion stays, as lume-designs' does for lume-tokens (LUME-8).
 - The workflows now read `@cantilevr` packages from GitHub Packages with `PACKAGES_READ_TOKEN` (the secret already existed), as lume-console's do: `check` (install, and installing the packed tool), `version` and `release`. `conventions.md` says so.
+- Review fixes (a fresh-context review, then agreed with the user):
+  - The questions go to stderr, not Inquirer's default stdout, and the command asks only when stdin and stderr are both terminals, so `lume invite > out.txt` keeps only the result.
+  - Ctrl-C while asking exits 130 and prints nothing; `output.md`'s exit codes gain the row. Inquirer's `ExitPromptError` is recognised by its name, as `@inquirer/prompts` doesn't export it.
+  - `--language ""` is sent as typed, so the API refuses it, rather than dropped.
+  - A field code the tool doesn't know gets the upgrade sentence, and the code is in backticks as `output.md` gives it; a field no flag sends keeps the API's name.
+  - Docs that had drifted: `testing.md` (`captureOutput`, and the output tests that now exist), `commands.md` (`this.api` made on first use, `catch`'s scope, `failure.ts`), `output.md`'s `--json` paragraph, `invite.md` (trimmed text, questions on stderr).
+  - Left as they are, by the user's choice: the sentence functions' unused parameters, and `AdminClient`'s `typeof inviteOwner`.
 - MSW 3 names the unhandled-request option `onUnhandledFrame`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
