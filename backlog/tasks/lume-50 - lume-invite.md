@@ -1,10 +1,10 @@
 ---
 id: LUME-50
 title: lume invite
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T12:04:00Z'
+updated_date: '2026-12-03T12:48:00Z'
 labels:
   - cli
 milestone: m-0
@@ -52,3 +52,17 @@ From docs/commands/invite.md and the patterns, as agreed with the user:
 - Tests: command tests with `@oclif/test` and MSW, builders for the answers that work and a handler per refusal; prompts faked; one test that every code the admin client lists has a sentence.
 - Dependencies: the admin client, `zod` (its peer), `@inquirer/prompts`; `msw` for the tests.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The prompts live in `src/invite/questions.ts` and the request, from flags or answers, in `src/invite/request.ts`; `LumeCommand.isAsking()` decides whether to ask. `commands.md`'s tree follows.
+- Flags are sent as typed, and every refusal is the API's (agreed with the user): `--language` and `--products` are asserted to the client's `Language` and `AccountProduct` types in `invite/request.ts`, and a missing `--email` is sent blank. Only the prompts check before sending: the email, and the names' length.
+- `account.product.required` is new (lume-api#31: a blank key, by the value-type rules), with the sentence "a product's key can't be blank".
+- `LumeApiError` doesn't keep the problem's `title` or its raw body, so a code the tool doesn't know prints "The API refused it with `<code>`, which this lume-cli doesn't know. Upgrade it", and `--json` writes `{"status", "code", "params", "errors"}`. `output.md` says so: to confirm with the user.
+- `calling-the-api.md` described retries before LUME-48 (3 attempts, retrying a 429); it now says the client's defaults: 5 attempts, never on a 429.
+- `mutator`'s `configure` resets every setting it isn't given, so the tests wrap it to turn retries off, rather than configuring once.
+- pnpm 12 wrote `pnpm-workspace.yaml` with `minimumReleaseAgeExclude: @cantilevr/lume-api-admin-client@1.0.0`: the version was minutes old. It's our own package, so the exclusion stays, as lume-designs' does for lume-tokens (LUME-8).
+- The workflows now read `@cantilevr` packages from GitHub Packages with `PACKAGES_READ_TOKEN` (the secret already existed), as lume-console's do: `check` (install, and installing the packed tool), `version` and `release`. `conventions.md` says so.
+- MSW 3 names the unhandled-request option `onUnhandledFrame`.
+<!-- SECTION:NOTES:END -->
