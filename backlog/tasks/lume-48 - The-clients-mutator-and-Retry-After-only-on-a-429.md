@@ -1,0 +1,67 @@
+---
+id: LUME-48
+title: The clients' mutator, and Retry-After only on a 429
+status: To Do
+assignee: []
+created_date: '2026-11-27T01:13:00Z'
+updated_date: '2026-12-03T01:15:52Z'
+labels: []
+milestone: m-0
+dependencies:
+  - LUME-47
+type: chore
+project: lume-api
+ordinal: 48000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Slice 1: Invite an owner.
+
+Built from: lume-api docs/modules/platform/web/openapi.md "The clients", docs/modules/platform/error/errors.md, docs/patterns/requests.md, docs/patterns/commands.md, docs/modules/platform/command/dispatcher.md
+
+Agreed in chat on 2026-12-03, and not yet in those docs: the pull request changes them first.
+
+- The mutator lives in `clients/mutator/`, and both packages export it with `LumeApiError`, `isRefusal` and `codeOf`. An app calls `configure({ baseUrl, headers, retries, timeoutMs })` once at startup: Console with `VITE_API_URL`, `lume-cli` with its address and its API key header.
+- The generated functions return the data itself (Orval's `includeHttpResponseReturnType: false`), since every answer but a 2xx throws. Failures are thrown, not returned as results, as TanStack Query expects.
+- The mutator alone decides when to retry. It retries no answer, 502, 503, 504, 409 `command.in_progress` and 409 `account.invite.in_progress`, with the same Idempotency-Key, waiting 250 ms, 1, 2 then 4 seconds (4 retries, 5 attempts in all), each wait a random value between half and all of it. It ignores `Retry-After`. Out of retries, no answer or a 502, 503 or 504 throws `client.api.unreachable`, with the status when there was one.
+- A 429 is never retried: it goes to the app, with `params.retryAfter`, so `retry: false` is only for unusual cases. 30 seconds per attempt, with no limit on the whole call. An answer that isn't a problem response throws `client.api.unexpected`, with its status. A call its caller cancels stops at once and rethrows the cancellation as it is. `lume-cli`'s admin client behaves the same.
+- `codeOf(issue, schema)`: `scripts/extras.ts` writes, for each request schema, each field's value type from the spec's `$ref`s, so `codeOf(issue, schemas.InviteOwnerBody)` gives `identity.person.name.too_long` for `person.name`. A field with no value type gives `request.field.malformed`.
+- The API sends `Retry-After` only with a 429. `Conflict` loses its `retryAfter`, and the command log's stored refusal loses `retryAfterMillis` (pre-prod: no stored rows to keep). `server.unavailable` and `isServerSide` go: `TryLater` is a 429 only, and the API never answers 503 itself. A Postgres failure stays a 500 `server.error`. A 503 for a service the API depends on comes back with LUME-73, for R2.
+
+```mermaid
+classDiagram
+  class Refusal {
+    <<sealed>>
+    +ErrorCode code
+    +Map params
+  }
+  class Conflict
+  class TryLater {
+    +Duration retryAfter
+  }
+  Refusal <|-- Conflict
+  Refusal <|-- TryLater
+  note for Conflict "409, no Retry-After"
+  note for TryLater "429, with Retry-After"
+```
+
+Docs to update in lume-console: docs/patterns/data.md (the client never retries a 429; calls return the data itself), docs/pages/sign-in.md (asking for a link no longer needs `retry: false`), docs/patterns/forms.md and docs/patterns/errors.md (`codeOf(issue, schema)`; `client.api.unexpected`; 502 and 504 count as no answer).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Every request is sent with `credentials: 'include'`, and every request that changes something sends an Idempotency-Key, a UUIDv7, reused on its retries
+- [ ] #2 No answer, 502, 503, 504, 409 command.in_progress and 409 account.invite.in_progress are retried, waiting 250 ms, 1, 2 then 4 seconds, each a random value between half and all of it; Retry-After is ignored; a 429 and any other answer are never retried; 30 seconds per attempt; `retry: false` turns it off
+- [ ] #3 A refusal throws LumeApiError with status, code, params, fields and traceId; no answer throws it with code client.api.unreachable and the cause; an answer that isn't a problem response throws it with code client.api.unexpected
+- [ ] #4 codeOf(issue, schema) turns a Zod failure into its lume code, and isRefusal(error, code) accepts only known codes
+- [ ] #5 The API sends Retry-After only with a 429, so a 409 command.in_progress comes without it; server.unavailable is gone, and TryLater is a 429 only
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->
