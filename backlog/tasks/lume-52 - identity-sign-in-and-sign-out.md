@@ -1,10 +1,10 @@
 ---
 id: LUME-52
 title: 'identity: sign in and sign out'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-03T14:40:00Z'
+updated_date: '2026-12-03T15:05:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -40,21 +40,29 @@ Built from: lume-api docs/configuration.md; modules/identity/use-cases/sign-in.m
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- Domain: `MagicLink.use(now)`, `isLive(now)`, `isDead(now)`, refusing a link that isn't live with `identity.link.invalid` (`IdentityErrors.LINK_INVALID`). `Session` with `open(person, tokenHash, userAgent, now)`, `touch(now)` (true at most once an hour), `end(now)` and `isActive(now)` (ended, or 30 days without use).
-- Persistence: `V4__create_session.sql` (`identity.session`, `token_hash` unique, index on `person_id`), added to `TenancyRulesTest`'s tables without `account_id`; the jOOQ classes regenerated. `MagicLinkRepository.findByTokenHash`; `SessionRepository` (`findByTokenHash`, `lock`, `insert`, `update`) and `JooqSessionRepository`.
+- Domain: `MagicLink.use(now)` and `isLive(now)`, refusing a link that isn't live with `identity.link.invalid` (`IdentityErrors.LINK_INVALID`). `Session` with `open(person, tokenHash, userAgent, now)`, `isTouchDue(now)`, `touch(now)` (true at most once an hour), `end(now)` and `isActive(now)` (ended, or 30 days without use). `Token.parse(raw)`.
+- Persistence: `V4__create_session.sql` (`identity.session`, `token_hash` unique), added to `TenancyRulesTest`'s tables without `account_id`; the jOOQ classes regenerated. `MagicLinkRepository.findByTokenHash`; `SessionRepository` (`findByTokenHash`, `lock`, `insert`, `update`) and `JooqSessionRepository`.
 - `SessionStore` (`@Transactional`, `@OutsideAccount`): `signIn(token, userAgent)` finds the link by the token's hash, `use`s it, saves it with the version check (a lost check is `identity.link.invalid`), opens a session with a new token and answers it with its expiry; `signOut(session)` and `touch(session)` lock the session row, decide again under the lock, then update. `SessionReader.active(tokenHash)`.
 - `SignIn` and `SignOut` command use cases, outside any account.
-- `SessionFilter`, in the everything-else chain after `StrayApiKeyFilter`: the `lume_session` cookie, or `Authorization: Bearer`; an active session becomes `PersonActor(person, session)`; anything else sent is a 401, `auth.required`. It touches through `SessionStore` at most hourly, and refreshes the cookie when it does, only if the token came as the cookie.
-- `IdentityController`: `POST /identity/sessions` (`SignInRequest`), 204 with `lume_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, 30 days, on `lume.web.cookie-domain`, host-only when unset); `DELETE /identity/sessions/current`, 204 clearing it. The user agent is read from the request: empty when missing, cut to 512 characters. The spec regenerated.
-- Fixtures: `signedIn(person)` signs in the real way and returns a `Consumer<HttpHeaders>` setting the cookie, used as `.headers(signedIn(owner))`.
-- Tests: use case tests for signing in (the link used, a session opened with the user agent), each refusal row (no link, requested, used, cancelled, expired; two simultaneous sign-ins), the 15-minute and 7-day lifetimes, signing out (other sessions stay), and the 30-day end (`TestClock`, `@Isolated`); filter tests for the cookie, Bearer, a bad token's 401, the hourly touch and the cookie's refresh; web tests for the cookie's attributes and its clearing.
+- `SessionFilter`, in the everything-else chain after `StrayApiKeyFilter`: the `lume_session` cookie, or `Authorization: Bearer`; an active session becomes `PersonActor(person, session)`; anything else sent is a 401, `auth.required`. When a touch is due it touches through `SessionStore`, and refreshes the cookie only if the token came as the cookie.
+- `IdentityController`: `POST /identity/sessions` (`SignInRequest`), 204 with `lume_session` (`HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/`, 30 days, on `lume.web.cookie-domain`, host-only when unset); `DELETE /identity/sessions/current`, 204 clearing it. The user agent is read from the request: empty when missing, cut to 512 characters. The spec regenerated.
+- platform: `Unauthenticated`, a refusal answered 401; `Admission` answers the anonymous actor without the permission with it, `auth.required`.
+- Fixtures: `SessionBuilder` (`signedIn(person)` as a `Consumer<HttpHeaders>`, `signIn`, `aLiveLink`, `issueAgain`, `sessionOf`, `withCookie`); `LinkRows.signingInHeld`.
+- Tests: `SessionCookieTest` for the configured domain and host-only; domain tests for `Session` and `MagicLink.use`; use case tests for signing in, each refusal row, two simultaneous sign-ins, the 15-minute and 7-day lifetimes (`TestClock`, `@Isolated`), and signing out; filter tests for the cookie, Bearer, a bad token's 401, admin ignoring a session, the hourly touch and cookie refresh, and the 30-day end; web tests for the cookie's attributes and its clearing.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Agreed before building: `signOut` and `touch` lock the session row (`SessionRepository.lock`) and decide again under it. Without the lock, two requests crossing the hour mark together both touch, and the loser's version check fails as a 500; and a touch without a version check could write back a signed-out session as active.
-- Agreed: the user agent is kept, an empty string when the header is missing and cut to 512 characters.
+- Agreed before building: `signOut` and `touch` lock the session row (`SessionRepository.lock`) and decide again under it. Without the lock, two requests crossing the hour mark together both touch, and the loser's version check fails as a 500; and a touch with no version check could write a signed-out session back as active.
+- Agreed: the user agent is kept, an empty string when the header is missing and cut to 512 characters (a check on the column too).
 - Agreed: the cookie is refreshed on a touch only when the token came as the cookie, not as `Authorization: Bearer`.
-- Agreed: `signedIn(person)` is a `Consumer<HttpHeaders>`, since web tests use `RestTestClient`, which has no `RequestPostProcessor`.
+- Agreed: the session fixture is a `Consumer<HttpHeaders>`, since web tests use `RestTestClient`, which has no `RequestPostProcessor`. Its class is `SessionBuilder`, not `SignedIn`: detekt refuses a member named after its class.
+- Agreed: no refusal answered 401, so platform gains `Unauthenticated` (`ProblemHandler` answers it 401 with its code; the command log stores it as `unauthenticated` for a replay). `MagicLink.use` throws it.
+- Agreed: `Admission` refuses the `AnonymousActor` without the permission with `Unauthenticated`, `auth.required`, as `errors.md` already says for no credentials; a signed-in actor still gets 403 `access.denied`. Sign-out's controller refuses the same way before building its command, since it needs the actor's session.
+- `SessionFilter` checks `isTouchDue` on the session it read before calling `SessionStore.touch`, so a request opens no write transaction and takes no lock unless an hour has passed.
+- `signIn` reads the link without a lock: two simultaneous sign-ins both pass `use`, and the second's version-checked update waits for the first's row, matches nothing, and is refused. `SignInTest` "when another sign-in with the token used the link first" holds the first open until the second waits on it.
+- A requested link has no token, so the "requested only" refusal can't be reached through the use case: it's `MagicLinkTest` "refuses a requested link". The use case test covers the old token of a link issued again instead.
+- A sign-in `token` that isn't a token's form (43 base64url characters) is refused as `identity.link.invalid` by the controller, like a token no link has.
+- `MagicLink.isDead` and `SessionRepository.deleteEnded` are left for LUME-75's sweeps.
 <!-- SECTION:NOTES:END -->
