@@ -1,10 +1,10 @@
 ---
 id: LUME-87
 title: 'platform: the permissions held outside any account'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-04T11:17:18Z'
-updated_date: '2026-12-04T12:51:00Z'
+updated_date: '2026-12-04T13:15:00Z'
 labels:
   - console
 milestone: m-0
@@ -40,15 +40,15 @@ classDiagram
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The spec's Permission schema lists, under x-held-outside-accounts, every permission a person holds outside any account (their own and anyone's, from PermissionCatalogue), and a test checks it against the catalogue
-- [ ] #2 The client exports them as ownPermissions, typed as Permission, and a new client version is published
+- [x] #1 The spec's Permission schema lists, under x-held-outside-accounts, every permission a person holds outside any account (their own and anyone's, from PermissionCatalogue), and a test checks it against the catalogue
+- [x] #2 The client exports them as ownPermissions, typed as Permission, and a new client version is published
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -91,3 +91,9 @@ classDiagram
 - Agreed to leave: nothing refuses a permission declared both as a person's and the admin's. The public enum would drop it while the list kept it, and the client's build would fail on `readonly Permission[]`: loud, and no module does it.
 - oasdiff sees only a patch; the api client still publishes, since `scripts/extras.ts` changed (`openapi.md`, Publishing).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/39
+<!-- SECTION:FINAL_SUMMARY:END -->
