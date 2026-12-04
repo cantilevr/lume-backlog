@@ -1,10 +1,10 @@
 ---
 id: LUME-87
 title: 'platform: the permissions held outside any account'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-04T11:17:18Z'
-updated_date: '2026-12-04T11:17:28Z'
+updated_date: '2026-12-04T11:52:00Z'
 labels:
   - console
 milestone: m-0
@@ -50,3 +50,35 @@ classDiagram
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `docs/modules/platform/web/openapi.md`.
+
+- `SpecGroups.permissions(...)` builds the `Permission` enum schema; the public spec's also gets `x-held-outside-accounts`: `catalogue.own(PersonActor)` (the person's own and anyone's), sorted (agreed, in place of a customiser in `PermissionsInSpec`). The admin spec carries none (agreed).
+- `clients/scripts/extras.ts` reads it and writes `export const ownPermissions: readonly Permission[]` for a spec that has it (agreed: typed as `Permission[]`, not `as const`, so `includes(permission)` type-checks).
+- `openapi.json` regenerated (`./gradlew test -PwriteOpenApi`).
+- Tests: a `SpecGroupsTest` (the public spec's list is the person's own, sorted; the admin spec has none); `clients.test.ts` (`ownPermissions` is the spec's list; the admin client has none).
+- `openapi.md`: the `Permission` paragraph, the extras list and the read-back test name the list.
+
+```mermaid
+classDiagram
+  class SpecGroups {
+    +publicSpec(catalogue) GroupedOpenApi
+    +adminSpec(catalogue) GroupedOpenApi
+    -permissions(permissions, heldOutsideAccounts) OpenApiCustomizer
+  }
+  class PermissionCatalogue {
+    +declared Set~Permission~
+    +own(actor) Set~Permission~
+  }
+  SpecGroups ..> PermissionCatalogue : own(PersonActor), own(AdminActor)
+```
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed: the list is written in `SpecGroups`, beside the enum it belongs to, not by a new customiser in `PermissionsInSpec` as the task's diagram drew.
+<!-- SECTION:NOTES:END -->
