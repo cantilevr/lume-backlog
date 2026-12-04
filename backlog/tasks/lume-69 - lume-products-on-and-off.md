@@ -1,10 +1,10 @@
 ---
 id: LUME-69
 title: lume products on and off
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T20:53:00Z'
+updated_date: '2026-12-04T21:04:00Z'
 labels:
   - cli
 milestone: m-0
@@ -25,14 +25,14 @@ Built from: lume-cli docs/commands/products.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `lume products on` and `off` with an account and products turn them on and off, safe to retry, with `--json`
+- [x] #1 `lume products on` and `off` with an account and products turn them on and off, safe to retry, with `--json`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,5 +61,13 @@ Built from lume-cli `docs/commands/products.md`, `docs/patterns/*`, and lume-api
 - The client moves from 1.0.0 to 1.5.0. 1.4.1 lacks the products functions. The completeness test then wanted a sentence for `account.account.not_found`. The `version` check reads the upgrade as a minor bump.
 - The API reports a bad product as `request.invalid` on the field `product`, which now maps to `--products`. With the checks before sending, only an API that has dropped a product the client knows can still answer that.
 - `package.json` gives oclif a `products` topic description; otherwise `lume products --help` showed `off`'s.
+- From the fresh review, agreed in chat: under `--json`, a flag oclif refuses (missing, unknown) used to write about 26 KB of its parse context, with local paths, to stdout. `LumeCommand.catch` now turns it into `{"code": "cli.flag.invalid", "title": "<oclif's message>"}` on stderr, exit 2; without `--json`, oclif's own output stays. This also fixes `lume invite --bogus --json`.
+- Also from the review: `off` is checked against `TurnProductOffParams`, not `on`'s schema. The example in `commands.md` matches the code. The tests no longer check idempotency keys, which are the client's (`testing.md`).
 - `test/api.ts` records each request's method and path. It reads bodies that may be empty, and it gains `noContent` for the 204 answers.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/4
+<!-- SECTION:FINAL_SUMMARY:END -->
