@@ -1,10 +1,10 @@
 ---
 id: LUME-66
 title: Home
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T17:56:00Z'
+updated_date: '2026-12-04T18:08:00Z'
 labels:
   - console
 milestone: m-0
@@ -74,3 +74,16 @@ flowchart TB
 - In one account only is the shell's, already tested in `account-switcher.test.tsx`.
 - End to end: signing in from the email's link lands on the home, its heading the account's name (agreed).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `PageHeader` and `DescriptionList` each come with a skeleton in `ui/` (`PageHeaderSkeleton`, `DescriptionListSkeleton`), as `ChoicePage` does, since pages pass no `className`; `HomeSkeleton` is made of them.
+- `DescriptionItem` takes `isPlaceholder`, which mutes "Not set" and "No products on yet" as the design does.
+- The tab's title reads the account's name from the cache, through `account`'s `accountName`, with the route's `match.context.queryClient`: `head`'s `matches` are typed to the home's own route only.
+- The route passes `accountId` to `HomePage`, as `$accountId.tsx` does to `AccountShell`.
+- Switching accounts with a slow API was tried before planning: the account route's `PageSpinner` replaces the shell, so the home's skeleton can't show there (agreed: wire it, test it alone; `data.md` says so).
+- Checked by hand in a dev server against a stub API: the owner and nothing-set states match #home and #home-nothing-set.
+- After a fresh-context review: `libphonenumber-js` pinned like every other dependency; `home.md`'s nothing-set row names `AccountLogo` as the owner of the initials, already tested in `account-logo.test.tsx`; the page's tests no longer check its parts' states.
+- Left as is: the design's home has no top padding while its skeleton and the details page do; `Page` follows the skeleton and details (`py-4`), so the home sits 16px lower than #home. `PageHeader`'s `h1` takes no focus yet; it will when the root route moves focus to the heading (`accessibility.md`).
+<!-- SECTION:NOTES:END -->
