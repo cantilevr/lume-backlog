@@ -1,10 +1,10 @@
 ---
 id: LUME-63
 title: Access
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T14:34:00Z'
+updated_date: '2026-12-04T15:49:00Z'
 labels:
   - console
 milestone: m-0
@@ -29,16 +29,16 @@ Permissions held outside any account come from the client's `ownPermissions` (LU
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Permissions reach the screen only through platform/access, from GET /accounts/{accountId}
-- [ ] #2 Actions go through useAction, whose permission takes only a value from permissionOf, and lint refuses anything else
-- [ ] #3 A 403 access.denied on a call reloads the account and checks the route again, with #toast-access; a page you may not open shows #no-access. Product-off (#product-off) waits for the first product module, Cellar
+- [x] #1 Permissions reach the screen only through platform/access, from GET /accounts/{accountId}
+- [x] #2 Actions go through useAction, whose permission takes only a value from permissionOf, and lint refuses anything else
+- [x] #3 A 403 access.denied on a call reloads the account and checks the route again, with #toast-access; a page you may not open shows #no-access. Product-off (#product-off) waits for the first product module, Cellar
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -87,3 +87,9 @@ flowchart LR
   - Left as is: a `useQuery` that keeps answering 403 reloads the accounts and shows the toast again on each window focus. No query does that today, and the toast's fixed id keeps it to one at a time.
 - Docs updated in this pull request: `access.md` (how it's built, the 403 flow), `features.md`, `forms.md`, `testing.md`, `data.md`, `errors.md`, `conventions.md`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/11
+<!-- SECTION:FINAL_SUMMARY:END -->
