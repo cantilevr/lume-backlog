@@ -1,10 +1,10 @@
 ---
 id: LUME-65
 title: The shell and its menus
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T16:21:00Z'
+updated_date: '2026-12-04T16:47:00Z'
 labels:
   - console
 milestone: m-0
@@ -66,3 +66,32 @@ flowchart TB
 - `PageError` gains page-failed (title, "Check your connection and try again.", Try again, the reference) and page-bug (Reload, reported to Sentry).
 - Docs: `access.md`'s "until LUME-65" notes go; `shell.md`, `errors.md` and others follow the code.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- shadcn's sidebar needs a `TooltipProvider` for its collapsed tooltips; `AppShell` holds one.
+- The sidebar is the `navigation` landmark (`axe` asked for its header and footer to be in one); the page and the top bar are in `main`, as shadcn's `SidebarInset` gives.
+- Whether the sidebar starts collapsed reads `data-pointer` on `<html>`, which `platform/document` already keeps, rather than its own media query; shadcn's cookie wins once you've chosen.
+- The SidebarTrigger and the rail carry `toggleSidebar`'s text, in place of shadcn's English "Toggle Sidebar".
+- `LogoAvatar` now takes the name and works out the initials itself, at 24, 32 or 40px, so the shell can show your initials as it does an account's; `initialsOf` moved there from `AccountLogo`.
+- The language and account choices are Radix radio items (`menuitemradio`), so the tick is `aria-checked`. The tick on the language follows i18next, so it moves at once, before the API answers.
+- The language toast has a fixed id, `language-failed`, so repeated failures show one.
+- The breadcrumb's place comes from each route's `staticData.place`, typed through TanStack Router's `StaticDataRouteOption`.
+- `useAccount` and `loadMyAccounts` are new in `features/account`; `useChangeMyLanguage` and `useSignOut` in `features/identity`.
+- A collapsed sidebar showed the first letter of "Settings" beside its icon: the 36px control height leaves room the label wasn't clipped from. Its label truncates now.
+- `PageError` reports a bug to Sentry from an effect; Sentry's default `Dedupe` integration drops the second report `StrictMode` makes.
+- Tests drive the menus with the keyboard: in jsdom a click on a Radix submenu's item closes the submenu before it selects.
+- Checked by hand against the designs in a built Console with a stubbed API: the account menu, your menu, the language toast, and the sidebar collapsed on the details page.
+- After a fresh-context review:
+  - On a phone the sidebar is a sheet, and it stayed open after you chose a link. `AppShell` takes `placeKey`, the address, and closes the sheet when it changes. Tested in `test/ui/app-shell.test.tsx`.
+  - Choosing the language you already have sends nothing.
+  - A 401 while saving your language now switches back too, so `lume.language` keeps the language you have.
+  - New tests: the 401 handler leaving `endsSession` alone (`session.test.ts`, `query-client.test.ts`), `reportBug` (`sentry.test.ts`), and a choice made while one is still saving.
+  - `data.md` and `errors.md` now say signing out is the exception to the 401 rule. `shell.md` says the sidebar cookie lasts seven days.
+  - Agreed: when signing out gets a 5xx or no answer you're still signed in, so you stay where you are with the toast "Couldn't sign you out. Try again." (`identity`'s `signOutFailed`). Before, `/sign-in` saw you signed in and sent you back to the account. Only a success or a 401 signs you out.
+  - Agreed: below 768px wide shadcn's sidebar is a sheet. The designs cover only a laptop and a landscape tablet, so the phone isn't designed; Console keeps shadcn's sheet, named "Menu" (`shell`'s `menu`) and marked as the navigation landmark, and `shell.md` says so.
+  - Left as is: a bug outside the shell (in the shell itself, or on `/accounts`) reaches the root and shows `PageError`'s page-bug without the shell, where before it showed the router's raw error.
+  - Left as is: the account menu keeps the API's order by name (`shell.md`). The design's sample data lists the current account first.
+- Docs updated in this pull request: `shell.md`, `errors.md`, `access.md`, `routing.md`, `features.md`, `language.md`, `testing.md`.
+<!-- SECTION:NOTES:END -->
