@@ -1,10 +1,10 @@
 ---
 id: LUME-63
 title: Access
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T14:15:00Z'
+updated_date: '2026-12-04T14:34:00Z'
 labels:
   - console
 milestone: m-0
@@ -77,5 +77,13 @@ flowchart LR
 - `useLumeForm` shows no alert on a 403 `access.denied` or `product.off`: the toast says it (`forms.md`).
 - Sonner's toaster reads `matchMedia`, which jsdom lacks: `test/setup-jsdom.ts` gives it one.
 - Lint rules checked by hand, with files dropped in and removed: in a feature, `m.mutateAsync()` is refused; `useAction(o)`, `useAction({ ...o })` and `permission: "account:details:change"` are all refused; `permissionOf.signIn` passes.
-- Docs updated in this pull request: `access.md` (how it's built, the 403 flow), `features.md`, `forms.md`, `testing.md`.
+- After a fresh-context review:
+  - A loader whose call kept answering 403 would have looped: reload, invalidate, 403 again. The handler now compares the accounts before and after reloading, and the route checks again only when one answered differently or now refuses you; the toast shows either way. Unit tests cover all three.
+  - `PageError` rethrew anything that wasn't `NoAccess`, and the root has no error page of its own, so a page's bug unmounted the app. It now shows the router's own error, as before this PR, until LUME-65 brings page-failed and page-bug.
+  - Lint holes closed, checked by hand the same way: `const { mutateAsync } = m`, `m["mutateAsync"]`, and `import { useAction as act }` are refused.
+  - The handler finds the account's queries by `meta: { isAccount: true }` on `accountQuery`, not by matching their key, which a future `/accounts/<something>` key would also have matched.
+  - New tests: a page turning into No access when a 403 elsewhere takes its permission away; the account now refusing you, with a 403 as well as a 404; a deep link to a page needing a permission in an account that refuses you shows the account's own failure, not No access. That last one already held; the test keeps it.
+  - Stale docs fixed: `data.md` (the account's own failure is "No access to this account", without the shell; every account reloads at once, not "marked stale"), `errors.md` (a 403 on another call shows the toast, not `product.off`'s sentence), `conventions.md` (how the `useAction` rule is enforced).
+  - Left as is: a `useQuery` that keeps answering 403 reloads the accounts and shows the toast again on each window focus. No query does that today, and the toast's fixed id keeps it to one at a time.
+- Docs updated in this pull request: `access.md` (how it's built, the 403 flow), `features.md`, `forms.md`, `testing.md`, `data.md`, `errors.md`, `conventions.md`.
 <!-- SECTION:NOTES:END -->
