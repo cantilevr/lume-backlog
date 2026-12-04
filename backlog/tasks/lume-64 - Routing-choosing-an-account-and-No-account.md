@@ -1,10 +1,10 @@
 ---
 id: LUME-64
 title: Routing, choosing an account, and No account
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T13:29:00Z'
+updated_date: '2026-12-04T13:47:00Z'
 labels:
   - console
 milestone: m-0
@@ -60,11 +60,36 @@ flowchart TB
 - `@cantilevr/lume-api-client` to 1.4.1 (agreed), for `getAccount`, `listMyAccounts` and the account's permissions.
 - `platform/access/account-query.ts`: `accountQuery(accountId)` (agreed: platform owns it, since `useAccess` reads it in LUME-63); `features/account/api/use-account.ts`'s `useAccount` reads it.
 - `features/account/api/use-my-accounts.ts`: `myAccountsQuery()` follows `next`, 200 at a time, into one list under Orval's key, in the API's order: the API sorts by name, so Console doesn't (agreed).
-- `_signedIn` loads only you; `/` and `/accounts` load your accounts in their loaders, and `/accounts` shows the accounts' skeleton as its pending component (agreed, so the skeleton can show). Failing to load them is still "Couldn't reach lume", from `_signedIn`'s error page.
+- `_signedIn` loads only you; `/` and `/accounts` load your accounts in their loaders, and `/accounts` shows the accounts' skeleton as its pending component (agreed, so the skeleton can show). Failing to load them is still "Couldn't reach lume", from each route's `UnreachableFailure`.
 - `/`: one account → its home; several → the last opened, if still yours, else `/accounts`; none → `NoAccountPage`. `/accounts`: one → its home, none → `/`.
 - `features/account/storage/last-account.ts` (agreed: a `storage/` folder for what a feature keeps in this browser): `lume.lastAccount` in `localStorage`, set by the account route once the account has loaded; `forgetLastAccount()` for LUME-65's sign-out, unit-tested now.
 - `app/routes/_signedIn/accounts/$accountId.tsx`: an id that isn't a UUID is refused before any call (`schemas.GetAccountParams`); 403, 404 and a bad id show "No access to this account", no answer or a 5xx "This account couldn't load" with "Try again" (reruns the loader) and the reference when there's one; both without the shell, neither sent to Sentry. `$accountId/index.tsx` draws nothing until LUME-66.
 - The bar outside the shell (lume and your email) on choose-account, No account and both account pages; Sign out comes with LUME-65 (agreed).
-- Builders: `anAccount()`, `aPageOf()`, `anOwner()`.
+- Builders: `anAccount()`, `aPageOf()`, `aPerson()`, `anOwner()`; `renderRoute`'s `as` becomes a `Person` (`{ me, accounts }`), answering you, your accounts and each account.
 - Tests: `/`'s routing per case, the last account kept and forgotten, the picker with two accounts, No account, the skeleton, both languages, the account route's failures, accessibility per page.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed: `_signedIn` loads only you; `/` and `/accounts` load your accounts, so `/accounts` can show its skeleton. The routes take `UnreachableFailure` (in `platform/errors/unreachable-page.tsx`) for "Couldn't reach lume" when your accounts can't load.
+- Agreed: Sign out isn't on the bar or on No account yet; LUME-65 adds both with sign-out, and calls `forgetLastAccount()` (exported from `features/account`).
+- Agreed: the API sorts your accounts by name (Portuguese collation), so Console keeps the order it's given.
+- Agreed: `features/account/storage/` for what a feature keeps in this browser.
+- `loadAccount` remembers the account once it has loaded, so an account you're not in is never remembered. It refuses an id that isn't a UUID itself (`NotAnAccountId`), before any call.
+- The account route's error page handles only its own failure, as `_signedIn`'s does; a 401 shows nothing while the session handler sends you to `/sign-in?ended`.
+- `/accounts/$accountId/` exists and draws nothing until LUME-66 builds the home.
+- Client 1.4.1 adds `paging.cursor.invalid` and `paging.limit.invalid`. Console sends only the API's own cursors, 200 at a time, so only a bug in Console can cause them: they join the codes that share `consoleBug` and go to Sentry, and `errors.md` lists them.
+- New `ui/` components, since pages hold no HTML or classes: `BarPage` (the bar outside the shell), `ChoicePage`, `ChoiceList`, `Choice`, `ChoicePageSkeleton`, `LogoAvatar`; `PageMessage` takes `isPageTitle`, for an `h1` inside the bar's `main`. `Choice` wraps each item in a `listitem`, since `ItemGroup` is a `list`.
+- `account` gains a namespace; `platform`'s gains `lume`, every product's name by its key, and the account pages' text from `errors.md`. "Your accounts", the tab's title, is `account`'s `yourAccounts`, added to `choose-account.md`.
+- `test/setup.ts` clears `localStorage` after each test.
+- The end-to-end sign-in test now lands on the owner's account, `/accounts/{id}`, since `/` sends a person in one account to its home.
+- After a fresh-context review:
+  - "Go to your accounts" could loop: with the last account remembered and still in the cached list, `/` sent you straight back to the account that refused you. `loadAccount` now forgets the last account and drops the cached list when the account refuses you, so `/` reads the list again. A test covers it, and fails without the fix.
+  - An account's initials were read out as part of each choice's link name; `LogoAvatar`'s fallback is `aria-hidden`, since the name is beside it.
+  - The bar's muted colour moved from the wrapper to the email, as the design has it, so LUME-65's Sign out isn't muted.
+  - New tests: `/` when your accounts can't load; a 401 as the account reloads goes to `/sign-in?ended`.
+  - `useAccount` and the `myAccountsQuery` export are gone until LUME-66 needs them.
+  - Left as is: a 401 on your accounts before `GET /identity/me` has answered shows nothing from `UnreachableFailure`, but `_signedIn`'s own load of you gets the same 401 and sends you to `/sign-in`. `LogoAvatar`'s image has square corners (`rounded-md`), where the design's image keeps `rounded-full` inside its square frame; I took that for a slip in the design.
+- Console's docs are updated in this pull request: `routing.md`, `errors.md`, `data.md`, `features.md`, `testing.md`, `shell.md`, `pages/choose-account.md`.
+<!-- SECTION:NOTES:END -->
