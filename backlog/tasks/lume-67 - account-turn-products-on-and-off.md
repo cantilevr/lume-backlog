@@ -1,10 +1,10 @@
 ---
 id: LUME-67
 title: 'account: turn products on and off'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T18:21:00Z'
+updated_date: '2026-12-04T18:26:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -42,7 +42,7 @@ Built from `docs/modules/account/use-cases/turn-product-on.md` and `turn-product
 
 - `TurnProductOn` and `TurnProductOff`, in `application/command/`: `CommandUseCase<Command, Unit>`, permissions `PRODUCTS_TURN_ON` / `PRODUCTS_TURN_OFF`; each `Command(account, product) : Command<Unit>, ForAccount`, with no version.
 - `AccountStore.turnOn(@InAccount id, product)` and `turnOff(@InAccount id, product)`: load with `lock` (agreed: persistence.md's rule, not the flows' `find`), refuse a missing account with `NotFound(account.account.not_found)`, change the account, and `update(account, now)` only when it changed. The invite's private `turnOn(id, products, now)` is renamed so the two don't clash.
-- `AdminAccountController`: `PUT` and `DELETE /admin/accounts/{accountId}/products/{product}`, 204, mapping the path's product with `Fields` and `Products.of` (field `product`, as `PageRequest` names `limit`), `@Refuses(ACCOUNT_NOT_FOUND, PRODUCT_REQUIRED?, PRODUCT_INVALID)`.
+- `AdminAccountController`: `PUT` and `DELETE /admin/accounts/{accountId}/products/{product}`, 204, mapping the path's product with `Fields` and `Products.of` (field `product`, as `PageRequest` names `limit`), `@Refuses(ACCOUNT_NOT_FOUND, PRODUCT_INVALID)`; the path parameter refers to the `account.product` schema.
 - `openapi-admin.json` regenerated.
 - Tests:
   - `TurnProductOnTest` / `TurnProductOffTest` (use case): turns it on/off, repeating changes nothing and writes no product row, missing account refused, logged as the command.
@@ -80,5 +80,9 @@ classDiagram
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Agreed: the store loads the account with `lock`, as persistence.md requires of every writer of its products; the use cases' flows said `find`.
+- Agreed: the store loads the account with `lock`, as persistence.md requires of every writer of its products; the use cases' flows said `find`, and now say `lock`.
+- These commands name their account, so they're claimed and need an `Idempotency-Key` (the invite doesn't, so its web test never sent one); the web test sends one.
+- The invite's private `AccountStore.turnOn(id, products, now)` is now `turnOnAll`, so it doesn't clash with the new `turnOn(id, product)`.
+- The path's `{product}` refers to `account.product` in the admin spec, so the client gets the products' keys as a type, as `account.products[i]` already does. A blank key can't reach the endpoint (an empty path segment doesn't route), so only `account.product.invalid` is declared.
+- AC #2 runs with the real gates: identity's `PermissionGate` (the owner holds the test module's `cellar:wines:add` through `DeclaredTestPermissions`) and account's `ProductGate`, not `TestGates`.
 <!-- SECTION:NOTES:END -->
