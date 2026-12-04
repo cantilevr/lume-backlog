@@ -1,10 +1,10 @@
 ---
 id: LUME-67
 title: 'account: turn products on and off'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T18:26:00Z'
+updated_date: '2026-12-04T19:45:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: lume-api docs/modules/account/use-cases/turn-product-on.md, turn-pro
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 PUT and DELETE /admin/accounts/{accountId}/products/{product} turn a product on and off, and repeating either changes nothing
-- [ ] #2 ProductGate refuses a product's use cases once it's off
+- [x] #1 PUT and DELETE /admin/accounts/{accountId}/products/{product} turn a product on and off, and repeating either changes nothing
+- [x] #2 ProductGate refuses a product's use cases once it's off
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -42,7 +42,7 @@ Built from `docs/modules/account/use-cases/turn-product-on.md` and `turn-product
 
 - `TurnProductOn` and `TurnProductOff`, in `application/command/`: `CommandUseCase<Command, Unit>`, permissions `PRODUCTS_TURN_ON` / `PRODUCTS_TURN_OFF`; each `Command(account, product) : Command<Unit>, ForAccount`, with no version.
 - `AccountStore.turnOn(@InAccount id, product)` and `turnOff(@InAccount id, product)`: load with `lock` (agreed: persistence.md's rule, not the flows' `find`), refuse a missing account with `NotFound(account.account.not_found)`, change the account, and `update(account, now)` only when it changed. The invite's private `turnOn(id, products, now)` is renamed so the two don't clash.
-- `AdminAccountController`: `PUT` and `DELETE /admin/accounts/{accountId}/products/{product}`, 204, mapping the path's product with `Fields` and `Products.of` (field `product`, as `PageRequest` names `limit`), `@Refuses(ACCOUNT_NOT_FOUND, PRODUCT_INVALID)`; the path parameter refers to the `account.product` schema.
+- `AdminAccountController`: `PUT` and `DELETE /admin/accounts/{accountId}/products/{product}`, 204, mapping the path's product with `Fields` and `Products.of` (field `product`, as `PageRequest` names `limit`), `@Refuses(ACCOUNT_NOT_FOUND, PRODUCT_REQUIRED, PRODUCT_INVALID)`; the path parameter refers to the `account.product` schema.
 - `openapi-admin.json` regenerated.
 - Tests:
   - `TurnProductOnTest` / `TurnProductOffTest` (use case): turns it on/off, repeating changes nothing and writes no product row, missing account refused, logged as the command.
@@ -83,6 +83,13 @@ classDiagram
 - Agreed: the store loads the account with `lock`, as persistence.md requires of every writer of its products; the use cases' flows said `find`, and now say `lock`.
 - These commands name their account, so they're claimed and need an `Idempotency-Key` (the invite doesn't, so its web test never sent one); the web test sends one.
 - The invite's private `AccountStore.turnOn(id, products, now)` is now `turnOnAll`, so it doesn't clash with the new `turnOn(id, product)`.
-- The path's `{product}` refers to `account.product` in the admin spec, so the client gets the products' keys as a type, as `account.products[i]` already does. A blank key can't reach the endpoint (an empty path segment doesn't route), so only `account.product.invalid` is declared.
+- The path's `{product}` refers to `account.product` in the admin spec, so the client gets the products' keys as a type, as `account.products[i]` already does. Agreed, after review: a whitespace key (`/products/%20`) does reach the endpoint, and `Products.of` refuses it with `account.product.required`, so both endpoints declare it and both use cases' Refusals tables list it. Kept for simplicity over mapping a blank key to `invalid` in the controller.
+- After a fresh-context review: the use-case tests are grouped into nested classes, each checks the command it sent is the one logged with its change, and the lock is tested. Two turn-ons of one product at once both succeed with one row (with `find`, the second fails on the unique constraint). A turn-off waits behind a writer holding the account (with `find`, it doesn't wait). Both were checked to fail with `find`. `AccountRows.queuedBehind` counts sessions waiting behind the holder, directly or through another waiter, since with `lock` the second turn-on queues behind the first.
 - AC #2 runs with the real gates: identity's `PermissionGate` (the owner holds the test module's `cellar:wines:add` through `DeclaredTestPermissions`) and account's `ProductGate`, not `TestGates`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/40
+<!-- SECTION:FINAL_SUMMARY:END -->
