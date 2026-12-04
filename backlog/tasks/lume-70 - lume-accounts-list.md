@@ -1,10 +1,10 @@
 ---
 id: LUME-70
 title: lume accounts list
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T22:52:00Z'
+updated_date: '2026-12-04T22:58:00Z'
 labels:
   - cli
 milestone: m-0
@@ -65,4 +65,18 @@ Built from lume-cli `docs/commands/accounts-list.md`, `docs/patterns/*`, and lum
   - OPENED is the UTC date.
   - `--json` prints only `items` and `next`. The API always sends `total: null`.
   - Several owners or products are joined with `, `, an empty list is a blank cell, and no accounts prints the header only.
+- The client moves from 1.5.0 to 1.6.0. 1.5.0 has no `listAccounts`. The `version` check reads the upgrade as a minor bump. `pnpm-workspace.yaml`'s release-age exemption now names 1.6.0 only.
+- The paging limits come from the client's `schemas` namespace (`listAccountsQueryLimitMin`/`Max`), not from top-level exports. So `--limit: from 1 to 200` follows the client.
+- The API's `paging.limit.invalid` sentence is built from its `min` and `max`. With the check before sending, only an API whose range differs from the client's can still answer it.
+- `More:` goes out through oclif's `this.logToStderr`, which stays silent under `--json`.
+- `--all` with `--limit` or `--after` uses oclif's `exclusive`, so oclif writes the message itself (exit 2), as for any flag oclif refuses.
+- `test/api.ts` gains `account()` and `accountsPage()` builders, records each request's query, and gains `pages()`. That helper answers a page per cursor and falls through for a cursor it doesn't have, so a test can fail a later page.
+- In tests, the client reports a 503 as `client.api.unreachable` once its retries run out. So the `--all` failure test fails its second page with a 403 instead. Retries are the client's (`testing.md`).
+- From the fresh review:
+  - OPENED converts `openedAt` to UTC rather than cutting the string, since the client's schema allows an offset; the test now crosses midnight with `-02:00`.
+  - The doc's sample table matches the real spacing.
+  - `commands.md` names `this.logToStderr` alongside `this.log`.
+  - The exclusive-flag tests check oclif's message as `cli.flag.invalid` under `--json`.
+  - `--limit` 1 and 200 are both sent.
+- Left as it is: `--help` draws the usage as `[--all | --limit <value> | --after <value>]`. That's oclif drawing `exclusive`, though `--limit` and `--after` can be used together.
 <!-- SECTION:NOTES:END -->
