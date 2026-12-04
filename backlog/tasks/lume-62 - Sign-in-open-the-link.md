@@ -1,10 +1,10 @@
 ---
 id: LUME-62
 title: 'Sign in: open the link'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T01:44:00Z'
+updated_date: '2026-12-04T02:44:00Z'
 labels:
   - console
 milestone: m-0
@@ -64,6 +64,16 @@ Built from `docs/pages/sign-in.md`, `patterns/testing.md`, `data.md`, `errors.md
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed: the token is held in `features/identity` and the route redirects without it, rather than stripping it in `main.tsx` or from the page.
 - Agreed: Signing has no header; the card is empty for 300 ms, then spinner and text together.
-- Agreed: `renderRoute` always uses `StrictMode`.
+- Agreed: `renderRoute` always uses `StrictMode`; every existing test passed under it unchanged.
 - Agreed: the end-to-end test opens the invite's link.
+- The holder lives in `api/use-sign-in.ts` with the hook (`holdSignInToken`, `heldSignInToken`, `releaseSignInToken`), so the feature's layout doesn't change. `holdSignInToken` keeps a held token when the fragment has none, since `beforeLoad` runs again after its own redirect.
+- The route returns the held token as its context (`signInToken`), and the page reads it with `useRouteContext`, so a link opened in a tab already on `/sign-in` reaches the mounted page. An effect sends each token once, behind a ref holding the last token sent, so StrictMode's double effect sends it once.
+- `useSignIn` clears the cache after the call answers rather than in `onSuccess`, so clearing doesn't remove its own mutation mid-flight.
+- `CardPage`'s header is optional, typed so it's all or nothing; `ui/` gains `SpinnerStatus`, since lint keeps HTML elements out of feature components. Its spinner is `aria-hidden`, so only "Signing you in…" is said.
+- `useFocusOnMount` moved from `CheckEmail` to `platform/document`, as Check, Dead and Failed all use it.
+- The token stays held until you're signed in, or until you ask for a new link from Dead or Failed. So changing the language on Signing, Dead or Failed reruns `beforeLoad` without the "signed in already" check, and an older session can't send you to `/` as yourself.
+- After review (a fresh-context reviewer): a link pasted into a tab already on `/sign-in` was never sent, and the language links could send a signed-in person from Dead or Failed to `/`; both fixed as above, each with a test. A "no reference" assertion that couldn't fail now matches the reference's label. `data.md` lists the held token, and `sign-in.md` says the reference shows when there's one.
+- I couldn't run the end-to-end tests locally (no `read:packages` token here); CI runs them.
+- Agreed: the end-to-end Console is served over https. Sign-in passed in Chromium but not WebKit: the API's `lume_session` cookie is `Secure`, and Playwright's WebKit drops a `Secure` cookie over `http://localhost`. `vite preview` now serves `https://localhost:4173` with a self-signed certificate (`@vitejs/plugin-basic-ssl`, on only when Playwright sets `E2E_HTTPS`), the browsers accept it (`ignoreHTTPSErrors`), and the API's sign-in link, its allowed origin and RustFS's CORS rule moved to https. Storage stays at `http://localhost:9000`; browsers treat localhost as trustworthy, but the logo tasks' end-to-end tests will be the first to load from it under https.
+- CI once failed LUME-61's "lets you send again after the minute": after 59 fake seconds the button still read 60, so the countdown's timer wasn't set yet. I couldn't reproduce it locally, even under load. My guess is that on a slow runner `findByRole` returns before React runs the countdown's effect, which StrictMode makes slower. `waitSeconds` now yields one turn inside `act` before moving fake time. The cause isn't proven; it passed on the next run.
 <!-- SECTION:NOTES:END -->
