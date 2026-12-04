@@ -1,10 +1,10 @@
 ---
 id: LUME-65
 title: The shell and its menus
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T16:47:00Z'
+updated_date: '2026-12-04T17:45:00Z'
 labels:
   - console
 milestone: m-0
@@ -27,15 +27,15 @@ The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The shell (sidebar and top bar, with the account menu) shows around every page in an account as designed; a page that fails to load shows #page-failed, and a bug in a page #page-bug, inside the shell
-- [ ] #2 The person menu signs you out, back to /sign-in, and changes your language through PATCH /identity/me, with the toast when it fails
+- [x] #1 The shell (sidebar and top bar, with the account menu) shows around every page in an account as designed; a page that fails to load shows #page-failed, and a bug in a page #page-bug, inside the shell
+- [x] #2 The person menu signs you out, back to /sign-in, and changes your language through PATCH /identity/me, with the toast when it fails
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -95,3 +95,9 @@ flowchart TB
   - Left as is: the account menu keeps the API's order by name (`shell.md`). The design's sample data lists the current account first.
 - Docs updated in this pull request: `shell.md`, `errors.md`, `access.md`, `routing.md`, `features.md`, `language.md`, `testing.md`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/12
+<!-- SECTION:FINAL_SUMMARY:END -->
