@@ -1,10 +1,10 @@
 ---
 id: LUME-59
 title: Where failures show
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T00:51:00Z'
+updated_date: '2026-12-04T00:52:00Z'
 labels:
   - console
 milestone: m-0
@@ -27,16 +27,16 @@ The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A refusal tied to a field shows under it; one that isn't, and an action with no answer or a 5xx, show in FormAlert, with the reference when the API gave one
-- [ ] #2 An address that isn't a page shows #page-not-found; no answer when Console opens shows #unreachable
-- [ ] #3 Each code's text comes through textFor, as patterns/errors.md says
+- [x] #1 A refusal tied to a field shows under it; one that isn't, and an action with no answer or a 5xx, show in FormAlert, with the reference when the API gave one
+- [x] #2 An address that isn't a page shows #page-not-found; no answer when Console opens shows #unreachable
+- [x] #3 Each code's text comes through textFor, as patterns/errors.md says
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -81,3 +81,9 @@ Built from `docs/patterns/errors.md` and `forms.md`; designs [page-not-found](ht
 - Not done here: the tab's title ("Page not found · lume") and focus moving to the heading after navigation (`accessibility.md`); no route sets `head` yet. Agreed: it goes to LUME-65 as an acceptance criterion; that's a change in `lume-backlog`, made outside this task.
 - Agreed: a form's action is any `{ run, pending }` shape; "Couldn't save" is the default a form may replace; Try again on #unreachable reloads the route; `ErrorPage` and `Reference` live in `platform/errors/`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/6
+<!-- SECTION:FINAL_SUMMARY:END -->
