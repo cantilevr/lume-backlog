@@ -1,10 +1,10 @@
 ---
 id: LUME-62
 title: 'Sign in: open the link'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T02:44:00Z'
+updated_date: '2026-12-04T02:52:00Z'
 labels:
   - console
 milestone: m-0
@@ -27,16 +27,16 @@ The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Opening /sign-in#token=... removes the token from the address before sending it, sends it once, clears the cache and goes to /, checked by a page test until LUME-64 builds /
-- [ ] #2 Signing you in (spinner after 300 ms), the link no longer works, and couldn't sign you in show as designed, in both languages, each covered by a page test
-- [ ] #3 An end-to-end test signs in from the email's link
+- [x] #1 Opening /sign-in#token=... removes the token from the address before sending it, sends it once, clears the cache and goes to /, checked by a page test until LUME-64 builds /
+- [x] #2 Signing you in (spinner after 300 ms), the link no longer works, and couldn't sign you in show as designed, in both languages, each covered by a page test
+- [x] #3 An end-to-end test signs in from the email's link
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -77,3 +77,9 @@ Built from `docs/pages/sign-in.md`, `patterns/testing.md`, `data.md`, `errors.md
 - Agreed: the end-to-end Console is served over https. Sign-in passed in Chromium but not WebKit: the API's `lume_session` cookie is `Secure`, and Playwright's WebKit drops a `Secure` cookie over `http://localhost`. `vite preview` now serves `https://localhost:4173` with a self-signed certificate (`@vitejs/plugin-basic-ssl`, on only when Playwright sets `E2E_HTTPS`), the browsers accept it (`ignoreHTTPSErrors`), and the API's sign-in link, its allowed origin and RustFS's CORS rule moved to https. Storage stays at `http://localhost:9000`; browsers treat localhost as trustworthy, but the logo tasks' end-to-end tests will be the first to load from it under https.
 - CI once failed LUME-61's "lets you send again after the minute": after 59 fake seconds the button still read 60, so the countdown's timer wasn't set yet. I couldn't reproduce it locally, even under load. My guess is that on a slow runner `findByRole` returns before React runs the countdown's effect, which StrictMode makes slower. `waitSeconds` now yields one turn inside `act` before moving fake time. The cause isn't proven; it passed on the next run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/9
+<!-- SECTION:FINAL_SUMMARY:END -->
