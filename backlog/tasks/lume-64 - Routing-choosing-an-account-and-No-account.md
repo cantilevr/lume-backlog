@@ -4,14 +4,15 @@ title: Routing, choosing an account, and No account
 status: To Do
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
+updated_date: '2026-12-04T11:17:28Z'
 labels:
   - console
 milestone: m-0
 dependencies:
-  - LUME-63
+  - LUME-87
 type: feature
 project: lume-console
-ordinal: 64000
+ordinal: 62600
 ---
 
 ## Description
@@ -22,6 +23,8 @@ Slice 2: Sign in, and land on your account.
 Built from: lume-console docs/patterns/routing.md, errors.md; pages/choose-account.md, no-account.md; designs #choose-account, #no-account, #skeleton-accounts, #account-no-access, #account-failed
 
 The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<state>.
+
+The account's query lives in `platform/access` (agreed), since `useAccess` (LUME-63) reads it too; `features/account`'s `useAccount` uses it.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

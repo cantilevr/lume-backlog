@@ -4,11 +4,12 @@ title: The shell and its menus
 status: To Do
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
+updated_date: '2026-12-04T11:17:28Z'
 labels:
   - console
 milestone: m-0
 dependencies:
-  - LUME-64
+  - LUME-63
 type: feature
 project: lume-console
 ordinal: 65000

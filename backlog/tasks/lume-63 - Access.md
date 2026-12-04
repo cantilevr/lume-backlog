@@ -4,11 +4,12 @@ title: Access
 status: To Do
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
+updated_date: '2026-12-04T11:17:28Z'
 labels:
   - console
 milestone: m-0
 dependencies:
-  - LUME-62
+  - LUME-64
 type: feature
 project: lume-console
 ordinal: 63000
@@ -19,9 +20,11 @@ ordinal: 63000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Slice 2: Sign in, and land on your account.
 
-Built from: lume-console docs/patterns/access.md, errors.md, conventions.md "Rules lint enforces"; designs #toast-access, #no-access
+Built from: lume-console docs/patterns/access.md, errors.md, conventions.md "Rules lint enforces"; the client's `ownPermissions` (LUME-87); designs #toast-access, #no-access
 
 The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<state>.
+
+Permissions held outside any account come from the client's `ownPermissions` (LUME-87). `hasModule` waits for Cellar, with product-off (agreed).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
