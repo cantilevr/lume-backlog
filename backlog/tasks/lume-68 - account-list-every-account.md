@@ -1,10 +1,10 @@
 ---
 id: LUME-68
 title: 'account: list every account'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T20:44:00Z'
+updated_date: '2026-12-04T20:46:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,14 +24,14 @@ Built from: lume-api docs/modules/account/use-cases/list-accounts.md, patterns/p
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 GET /admin/accounts lists every account with its owners' emails (IdentityApi.ownersOf) and products, paged with a cursor
+- [x] #1 GET /admin/accounts lists every account with its owners' emails (IdentityApi.ownersOf) and products, paged with a cursor
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -93,3 +93,9 @@ sequenceDiagram
 - After review, agreed: the ICU collation doesn't quite match `GET /accounts`' Java collator (ICU counts spaces and hyphens, word by word, and sorts `Ø`/`Đ` as `o`/`d`). Accepted, since they're different screens; `list-accounts.md` and `persistence.md` say so.
 - To check on staging: the V2 migration runs on DigitalOcean's managed Postgres (it needs ICU for `create collation`), and `GET /admin/accounts` answers.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/41
+<!-- SECTION:FINAL_SUMMARY:END -->
