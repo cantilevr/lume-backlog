@@ -1,10 +1,10 @@
 ---
 id: LUME-63
 title: Access
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T11:17:28Z'
+updated_date: '2026-12-04T14:15:00Z'
 labels:
   - console
 milestone: m-0
@@ -40,3 +40,42 @@ Permissions held outside any account come from the client's `ownPermissions` (LU
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `docs/patterns/access.md`, `errors.md`, `data.md`, `forms.md`; designs [no-access](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#no-access), [toast-access](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#toast-access).
+
+```mermaid
+flowchart LR
+  subgraph access["platform/access"]
+    held["isHeld: ownPermissions or the account's permissions"]
+    useAccess --> held
+    Can --> useAccess
+    needs["needs: a route's beforeLoad, throws NoAccess"] --> held
+    useAction["useAction: run, permission, pending, error"]
+    NoAccessPage
+  end
+  PageError["platform/errors PageError: the router's defaultErrorComponent"] -- NoAccess --> NoAccessPage
+  qc["query client onError"] -- "403 access.denied / product.off" --> reload["platform/api access-changed: reload every account"]
+  reload --> accessChanged["app/router accessChanged: router.invalidate + toast"]
+```
+
+- `useAccess().can`, `<Can action>`, `needs` all read through `isHeld`: the client's `ownPermissions` (LUME-87) or the route's account's `permissions` (agreed: option A). `hasModule` waits for Cellar (agreed).
+- `useAction` in `platform/access/use-action.ts`; lint lets only that folder call `mutate`/`mutateAsync`, and refuses a `permission` in `useAction({...})` that isn't `permissionOf.<x>` written in the call (agreed). The identity actions (sign in, request a link) move onto it.
+- No access (agreed): `needs` throws `NoAccess`; the router's `defaultErrorComponent`, `PageError`, shows `NoAccessPage` and rethrows anything else; LUME-65 adds page-failed and page-bug and puts it in the shell.
+- A 403 (agreed): `makeQueryClient({ onSessionEnded, onAccessChanged })`; `access-changed.ts` refetches every account in the cache, then `accessChanged` invalidates the router and shows the toast with the fixed id `access-changed`. Sonner's `<Toaster>` in `__root`, bottom-right, plain `toast()`.
+- The toast's text is `platform`'s own `accessChanged` (agreed), apart from `access.denied`'s sentence.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed: No access shows under the account route without the shell until LUME-65. No route needs a permission yet (LUME-72's details is the first), so its tests draw a page in a small route tree written in the test, `test/platform/access/in-account.tsx`, with a `main` standing in for the shell's.
+- The handler leaves a 403 on the account's own load alone: that's the account route's "No access to this account", and refetching it again would loop.
+- `loadAccount` refetches an account whose last load failed, rather than `ensureQueryData` answering the cached failure, so after a 403 elsewhere the account route sees what the account says now, and shows "No access to this account" when it refuses you.
+- `useLumeForm` shows no alert on a 403 `access.denied` or `product.off`: the toast says it (`forms.md`).
+- Sonner's toaster reads `matchMedia`, which jsdom lacks: `test/setup-jsdom.ts` gives it one.
+- Lint rules checked by hand, with files dropped in and removed: in a feature, `m.mutateAsync()` is refused; `useAction(o)`, `useAction({ ...o })` and `permission: "account:details:change"` are all refused; `permissionOf.signIn` passes.
+- Docs updated in this pull request: `access.md` (how it's built, the 403 flow), `features.md`, `forms.md`, `testing.md`.
+<!-- SECTION:NOTES:END -->
