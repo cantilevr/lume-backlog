@@ -1,10 +1,10 @@
 ---
 id: LUME-60
 title: The end-to-end setup
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T00:52:00Z'
+updated_date: '2026-12-04T00:53:00Z'
 labels:
   - console
 milestone: m-0
@@ -25,15 +25,15 @@ Built from: lume-console docs/patterns/testing.md; lume-api docs/configuration.m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `e2e/compose.yaml` runs, with MinIO's `lume-files` bucket and its CORS rule for the test's address, lume-api's image at the highest version tag in GHCR with Postgres, MinIO and Mailpit, with `e2e/postgres-init.sql` and the settings in patterns/testing.md (the SMTP sender, `lume.web.sign-in-url` at the test's Console address, MinIO, the test admin key, `lume.web.allowed-origin` at the test's address, no cookie domain), locally and in CI
-- [ ] #2 A test seeds an owner with lume-cli's invite against it and reads the link from Mailpit
+- [x] #1 `e2e/compose.yaml` runs, with MinIO's `lume-files` bucket and its CORS rule for the test's address, lume-api's image at the highest version tag in GHCR with Postgres, MinIO and Mailpit, with `e2e/postgres-init.sql` and the settings in patterns/testing.md (the SMTP sender, `lume.web.sign-in-url` at the test's Console address, MinIO, the test admin key, `lume.web.allowed-origin` at the test's address, no cookie domain), locally and in CI
+- [x] #2 A test seeds an owner with lume-cli's invite against it and reads the link from Mailpit
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ Built from: lume-console docs/patterns/testing.md; lume-api docs/configuration.m
 - The sign-in link has the form `<sign-in-url>#token=…`; `e2e/support/mailpit.ts` takes it from the email's text.
 - Adding `@cantilevr/lume-cli` made pnpm add it and the admin client to `minimumReleaseAgeExclude`, as it had for the API client.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/7
+<!-- SECTION:FINAL_SUMMARY:END -->
