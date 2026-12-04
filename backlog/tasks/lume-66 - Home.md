@@ -1,10 +1,10 @@
 ---
 id: LUME-66
 title: Home
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T18:08:00Z'
+updated_date: '2026-12-04T18:19:00Z'
 labels:
   - console
 milestone: m-0
@@ -29,15 +29,15 @@ This task closes the slice. Check, in production: the owner invited in slice 1 o
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 As an owner, without account:details:change, nothing set yet, and in one account only show as designed, in both languages, with the home's skeleton while loading
-- [ ] #2 The WhatsApp contact is formatted as +351 912 345 678; "Edit details" links to the details page's address, which LUME-72 builds
+- [x] #1 As an owner, without account:details:change, nothing set yet, and in one account only show as designed, in both languages, with the home's skeleton while loading
+- [x] #2 The WhatsApp contact is formatted as +351 912 345 678; "Edit details" links to the details page's address, which LUME-72 builds
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -87,3 +87,9 @@ flowchart TB
 - After a fresh-context review: `libphonenumber-js` pinned like every other dependency; `home.md`'s nothing-set row names `AccountLogo` as the owner of the initials, already tested in `account-logo.test.tsx`; the page's tests no longer check its parts' states.
 - Left as is: the design's home has no top padding while its skeleton and the details page do; `Page` follows the skeleton and details (`py-4`), so the home sits 16px lower than #home. `PageHeader`'s `h1` takes no focus yet; it will when the root route moves focus to the heading (`accessibility.md`).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/13
+<!-- SECTION:FINAL_SUMMARY:END -->
