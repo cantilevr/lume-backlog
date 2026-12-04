@@ -1,10 +1,10 @@
 ---
 id: LUME-64
 title: Routing, choosing an account, and No account
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T13:47:00Z'
+updated_date: '2026-12-04T13:51:00Z'
 labels:
   - console
 milestone: m-0
@@ -29,16 +29,16 @@ The account's query lives in `platform/access` (agreed), since `useAccess` (LUME
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 / sends you to your account's home when you're in one; when you're in several, to the last one you opened in this browser if you're still in it, otherwise /accounts; to No account when you're in none. The last account is kept in localStorage, and clearing it on sign-out is checked by a unit test until LUME-65 adds sign-out
-- [ ] #2 The choose-account page and No account show as designed, in both languages, with the accounts' skeleton while loading; a test covers the picker with two accounts
-- [ ] #3 The account's own load shows "No access to this account" on 403, 404 or a bad id, and "This account couldn't load" with "Try again" on no answer or a 5xx
+- [x] #1 / sends you to your account's home when you're in one; when you're in several, to the last one you opened in this browser if you're still in it, otherwise /accounts; to No account when you're in none. The last account is kept in localStorage, and clearing it on sign-out is checked by a unit test until LUME-65 adds sign-out
+- [x] #2 The choose-account page and No account show as designed, in both languages, with the accounts' skeleton while loading; a test covers the picker with two accounts
+- [x] #3 The account's own load shows "No access to this account" on 403, 404 or a bad id, and "This account couldn't load" with "Try again" on no answer or a 5xx
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -93,3 +93,9 @@ flowchart TB
   - Left as is: a 401 on your accounts before `GET /identity/me` has answered shows nothing from `UnreachableFailure`, but `_signedIn`'s own load of you gets the same 401 and sends you to `/sign-in`. `LogoAvatar`'s image has square corners (`rounded-md`), where the design's image keeps `rounded-full` inside its square frame; I took that for a slip in the design.
 - Console's docs are updated in this pull request: `routing.md`, `errors.md`, `data.md`, `features.md`, `testing.md`, `shell.md`, `pages/choose-account.md`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/10
+<!-- SECTION:FINAL_SUMMARY:END -->
