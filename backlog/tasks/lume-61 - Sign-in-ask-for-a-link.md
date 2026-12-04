@@ -1,10 +1,10 @@
 ---
 id: LUME-61
 title: 'Sign in: ask for a link'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T01:38:00Z'
+updated_date: '2026-12-04T01:39:00Z'
 labels:
   - console
 milestone: m-0
@@ -27,16 +27,16 @@ The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Ask, unknown email, invalid email, session ended (/sign-in?ended), check your email, check after the minute, too soon and couldn't send show as designed, in both languages
-- [ ] #2 "Send again" counts down from 60 seconds or Retry-After; "Use a different email" goes back with the address kept
-- [ ] #3 Signed in already, /sign-in sends you to /, checked by a page test until LUME-64 builds /
+- [x] #1 Ask, unknown email, invalid email, session ended (/sign-in?ended), check your email, check after the minute, too soon and couldn't send show as designed, in both languages
+- [x] #2 "Send again" counts down from 60 seconds or Retry-After; "Use a different email" goes back with the address kept
+- [x] #3 Signed in already, /sign-in sends you to /, checked by a page test until LUME-64 builds /
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -77,3 +77,9 @@ Built from `docs/pages/sign-in.md`, `patterns/forms.md`, `errors.md`, `language.
 - `AskForLink`, `CheckEmail` and `LanguageLinks` are tested through the page, since the page doc names the page as the owner of every one of their states; `CardPage`, `ChoiceLinks` and `Announcement` have their own tests in `test/ui/`.
 - The page test advances fake time one second at a time, since each tick of the countdown is set from the one before.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/8
+<!-- SECTION:FINAL_SUMMARY:END -->
