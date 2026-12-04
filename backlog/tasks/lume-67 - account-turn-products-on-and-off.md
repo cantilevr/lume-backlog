@@ -1,9 +1,10 @@
 ---
 id: LUME-67
 title: 'account: turn products on and off'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
+updated_date: '2026-12-04T18:21:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -33,3 +34,51 @@ Built from: lume-api docs/modules/account/use-cases/turn-product-on.md, turn-pro
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `docs/modules/account/use-cases/turn-product-on.md` and `turn-product-off.md`, with `account/application.md`, `persistence.md` and `web.md`. The domain (`Account.turnOn/turnOff`, `turnedOn/turnedOff`), the repository's product writes, `Products.of`, the permissions and `ProductGate` already exist.
+
+- `TurnProductOn` and `TurnProductOff`, in `application/command/`: `CommandUseCase<Command, Unit>`, permissions `PRODUCTS_TURN_ON` / `PRODUCTS_TURN_OFF`; each `Command(account, product) : Command<Unit>, ForAccount`, with no version.
+- `AccountStore.turnOn(@InAccount id, product)` and `turnOff(@InAccount id, product)`: load with `lock` (agreed: persistence.md's rule, not the flows' `find`), refuse a missing account with `NotFound(account.account.not_found)`, change the account, and `update(account, now)` only when it changed. The invite's private `turnOn(id, products, now)` is renamed so the two don't clash.
+- `AdminAccountController`: `PUT` and `DELETE /admin/accounts/{accountId}/products/{product}`, 204, mapping the path's product with `Fields` and `Products.of` (field `product`, as `PageRequest` names `limit`), `@Refuses(ACCOUNT_NOT_FOUND, PRODUCT_REQUIRED?, PRODUCT_INVALID)`.
+- `openapi-admin.json` regenerated.
+- Tests:
+  - `TurnProductOnTest` / `TurnProductOffTest` (use case): turns it on/off, repeating changes nothing and writes no product row, missing account refused, logged as the command.
+  - AC #2, end to end with the real gates: an owner's product use case (the test module's `wines:add`, a `cellar` permission) runs while `cellar` is on, is refused with `product.off` once turned off, and runs again once turned back on.
+  - `TurnProductWebTest`: 204 for both, repeated 204, 404 for no account, 422 `account.product.invalid` naming the key for `billing` and for a base module, 401 without the admin key.
+- Docs: both use cases' flows say `lock` in place of `find`.
+
+```mermaid
+classDiagram
+  class TurnProductOn {
+    <<CommandUseCase>>
+    +permission PRODUCTS_TURN_ON
+    +execute(Command) Unit
+  }
+  class TurnProductOff {
+    <<CommandUseCase>>
+    +permission PRODUCTS_TURN_OFF
+    +execute(Command) Unit
+  }
+  class AccountStore {
+    +turnOn(@InAccount id, product)
+    +turnOff(@InAccount id, product)
+  }
+  class AccountRepository {
+    +lock(id) Account?
+    +update(account, now) Boolean
+  }
+  AdminAccountController ..> Dispatcher : send
+  TurnProductOn --> AccountStore
+  TurnProductOff --> AccountStore
+  AccountStore --> AccountRepository
+```
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed: the store loads the account with `lock`, as persistence.md requires of every writer of its products; the use cases' flows said `find`.
+<!-- SECTION:NOTES:END -->
