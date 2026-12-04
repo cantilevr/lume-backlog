@@ -1,7 +1,7 @@
 ---
 id: LUME-60
 title: The end-to-end setup
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
 updated_date: '2026-12-04T00:52:00Z'
