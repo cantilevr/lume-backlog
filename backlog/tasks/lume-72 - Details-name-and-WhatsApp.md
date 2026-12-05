@@ -1,10 +1,10 @@
 ---
 id: LUME-72
 title: 'Details: name and WhatsApp'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-05T02:27:00Z'
+updated_date: '2026-12-05T02:39:00Z'
 labels:
   - console
 milestone: m-0
@@ -29,16 +29,16 @@ This task closes the slice. Check, in production: a name and WhatsApp edit in Co
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Saving the name and WhatsApp shows them on the home
-- [ ] #2 A refusal shows on its field; leaving with unsaved changes asks first
-- [ ] #3 The details page's states for these fields show as designed, in both languages, and an end-to-end test changes the details
+- [x] #1 Saving the name and WhatsApp shows them on the home
+- [x] #2 A refusal shows on its field; leaving with unsaved changes asks first
+- [x] #3 The details page's states for these fields show as designed, in both languages, and an end-to-end test changes the details
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -91,3 +91,9 @@ flowchart TB
 - A fresh-context review found: "Saved" coming back after Discard and not restarting on a second save; a 401 caught by the leave dialog; "Load the latest" with no pending state; the tab title keeping the old name; a refusal on `version` showing nowhere; a missing `axe` check on the read-only state; thin Portuguese coverage. All fixed and tested. It also found focus falling to `<body>` after Discard and after "Load the latest", since the pressed button goes away: both now move focus to the form's first field (agreed), once the reset has rendered.
 - The details page's leave tests move through `router.navigate` rather than clicking the sidebar's Home: hovering it can open its Radix tooltip, which needs a `ResizeObserver` jsdom lacks, and made the test flaky. The blocker catches both the same way.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/14
+<!-- SECTION:FINAL_SUMMARY:END -->
