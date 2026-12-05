@@ -1,10 +1,10 @@
 ---
 id: LUME-70
 title: lume accounts list
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-04T22:58:00Z'
+updated_date: '2026-12-05T01:00:00Z'
 labels:
   - cli
 milestone: m-0
@@ -27,16 +27,16 @@ This task closes the slice. Check, in production: the home shows the products `l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `lume accounts list` prints one page of accounts, sorted by name, with owners, products and when each opened, as docs/commands/accounts-list.md shows; 50 a page, or `--limit` up to 200
-- [ ] #2 When there's another page, a `More: --after <cursor>` line goes to stderr; `--after` continues from it
-- [ ] #3 `--all` follows the cursors to the end, 200 a page, and can't be used with `--limit` or `--after`; `--json` prints the page as the API sends it, or every item with `next` null under `--all`
+- [x] #1 `lume accounts list` prints one page of accounts, sorted by name, with owners, products and when each opened, as docs/commands/accounts-list.md shows; 50 a page, or `--limit` up to 200
+- [x] #2 When there's another page, a `More: --after <cursor>` line goes to stderr; `--after` continues from it
+- [x] #3 `--all` follows the cursors to the end, 200 a page, and can't be used with `--limit` or `--after`; `--json` prints the page as the API sends it, or every item with `next` null under `--all`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,3 +80,9 @@ Built from lume-cli `docs/commands/accounts-list.md`, `docs/patterns/*`, and lum
   - `--limit` 1 and 200 are both sent.
 - Left as it is: `--help` draws the usage as `[--all | --limit <value> | --after <value>]`. That's oclif drawing `exclusive`, though `--limit` and `--after` can be used together.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/5
+<!-- SECTION:FINAL_SUMMARY:END -->
