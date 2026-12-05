@@ -1,10 +1,10 @@
 ---
 id: LUME-73
 title: 'account: the logo'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-05T08:38:00Z'
+updated_date: '2026-12-05T08:55:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,17 +24,17 @@ Built from: lume-api docs/modules/account/use-cases/prepare-logo-upload.md, chan
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 POST /accounts/{accountId}/logo/upload returns an upload; PUT /accounts/{accountId}/logo accepts it; DELETE removes the logo
-- [ ] #2 A file that isn't PNG, JPEG or WebP, or is over 2 MB, is refused on its field; a key from another account counts as not uploaded
-- [ ] #3 GET /accounts/{accountId} returns the logo's URL on files.lumeserve.com
-- [ ] #4 When R2 times out or answers 5xx, the request answers 503 server.unavailable, without Retry-After, through a new Unavailable refusal
+- [x] #1 POST /accounts/{accountId}/logo/upload returns an upload; PUT /accounts/{accountId}/logo accepts it; DELETE removes the logo
+- [x] #2 A file that isn't PNG, JPEG or WebP, or is over 2 MB, is refused on its field; a key from another account counts as not uploaded
+- [x] #3 GET /accounts/{accountId} returns the logo's URL on files.lumeserve.com
+- [x] #4 When R2 times out or answers 5xx, the request answers 503 server.unavailable, without Retry-After, through a new Unavailable refusal
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -49,7 +49,7 @@ Built from `docs/modules/account/use-cases/prepare-logo-upload.md`, `change-logo
 - **`LogoFiles`**: the logo's `FileRules` (PNG, JPEG, WebP; 2 MB). `prepareUpload` checks the declared type and size, signs a pending key for 10 minutes with the canonical media type, and answers the `Upload`. `accept` refuses a key that isn't exactly `pending/accounts/<this account>/<uuid>` *(agreed)*, describes it, checks it with the rules, and copies that version to `accounts/<id>/account/<uuid>.<ext>`. A missing, replaced or foreign file is `account.logo.not_uploaded`.
 - **Store**: `AccountStore.changeLogo(id, version, key)` and `removeLogo(id, version)`, through `findAt` as `changeDetails` does; removing when there's no logo writes nothing.
 - **Use cases**: `PrepareLogoUpload` (query), `ChangeLogo` and `RemoveLogo` (commands), each answering as their doc says.
-- **Web**: `POST /accounts/{accountId}/logo/upload`, `PUT /accounts/{accountId}/logo`, `DELETE /accounts/{accountId}/logo?version=`, with `PrepareLogoUploadRequest`, `ChangeLogoRequest` and `UploadResponse`. Refusals sit on the fields `contentType`, `size` and `key`. No value schemas for the logo's fields (see the notes).
+- **Web**: `POST /accounts/{accountId}/logo/upload`, `PUT /accounts/{accountId}/logo`, `DELETE /accounts/{accountId}/logo?version=`, with `PrepareLogoUploadRequest`, `ChangeLogoRequest` and `UploadResponse`. Refusals sit on the fields `contentType`, `size` and `key`. `contentType` and `size` refer to value schemas that name their own codes (see the notes).
 - **Tests**: use-case tests with `FakeFileStore`; web tests per endpoint; `R2FileStore` against WireMock answering 503 and answering too late; `CommandClaims` releasing the claim on `Unavailable`; `GetAccount` answering the logo's URL from `lume.files.public-base-url`.
 - **Docs**: the account module's layer and use-case files, `files.md`, `errors.md`, `command-log.md` and `dispatcher.md` updated to match.
 <!-- SECTION:PLAN:END -->
@@ -57,7 +57,8 @@ Built from `docs/modules/account/use-cases/prepare-logo-upload.md`, `change-logo
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- **No spec schemas for the logo's fields.** The plan proposed `account.logo.content_type` and `account.logo.size` value schemas. They were dropped: a value schema's codes must follow its name and the rule broken (`<schema>.invalid`, `.too_long`; `platform/web/openapi.md`, checked by a test), and the logo's codes are `account.logo.wrong_type` and `too_large`. So the generated client doesn't check type or size before sending, and Console checks them from the refusal.
+- **The logo's value schemas name their own codes** *(agreed after the first round)*. A value schema's codes follow its name and the rule broken (`<schema>.invalid`, `.too_long`), but the logo's are `account.logo.wrong_type` and `too_large`, the same codes that refuse the file itself on `key`. So `ValueSchema` gained `codes`, by rule name (`ValueRules`), written into the spec as `x-codes`; `extras.ts` exports them as `codesOf`, and `codeOf` uses a schema's code before the rule's. `ValueSchema` also gained numbers (`integer`, `int64`, `maximum`), and the convention a number's `maximum` → `<schema>.too_large`. `account.logo.content_type` (enum, `required` and `invalid` → `wrong_type`) and `account.logo.size` (`maximum` 2097152, `too_large`) are built from `LogoFiles.RULES`; `ValueCodesTest` checks them against the codes those rules throw. Like every value schema, both show in the admin spec too.
+- Considered and left: when storing or releasing a command's answer fails, that failure replaces the refusal. Keeping the refusal would hide a database failure behind a 4xx, and a run taken over has already lost its client.
 - `Unavailable` keeps the SDK's failure as its cause; `OutsideCalls` already logs and times the call as `failed`.
 - `CommandClaims.runAndFinish` now settles a failure in `settle(...)`: `TryLater` leaves the row, `Unavailable` calls the new `CommandLog.release`, any other refusal is stored. It's a helper because detekt's `ThrowsCount` and `InstanceOfCheckForException` refused both the extra catch block and an `if` inside one.
 - `JooqCommandLog.release` deletes only `where id = ? and run = ? and state = 'running'`: a row taken over by another run, or already written, is left alone.
@@ -69,6 +70,11 @@ Built from `docs/modules/account/use-cases/prepare-logo-upload.md`, `change-logo
 - A fresh review found that `DELETE /accounts/{id}/logo` without `?version=`, the API's first required query value, answered 500. `ProblemHandler` now answers a missing required query value as 400 `request.malformed`, on that parameter.
 - An `IOException` while reading the ranged `GET`'s 16 bytes is `Unavailable` too, since that read is outside the SDK call.
 - An R2 outage counts as `refused` in `lume.use_case`, not `failed`, being a refusal; `lume.outside.call` shows it as `failed`. Written in `errors.md`.
-- Not changed: if storing or releasing the claim itself fails (the database down), that failure replaces the refusal; `finish` already behaved so.
 - The fixture `Recorder.write` builds its failure, then throws once, for detekt's `ThrowsCount`, with a new `Ending.UNAVAILABLE`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/43
+<!-- SECTION:FINAL_SUMMARY:END -->
