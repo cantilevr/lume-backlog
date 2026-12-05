@@ -1,10 +1,10 @@
 ---
 id: LUME-72
 title: 'Details: name and WhatsApp'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-05T01:50:00Z'
+updated_date: '2026-12-05T02:27:00Z'
 labels:
   - console
 milestone: m-0
@@ -75,3 +75,19 @@ flowchart TB
 - A reload in the background leaves the form alone, as `data.md` says (agreed, the edge of an untouched form showing older values skipped).
 - **Tests**: the page's (read-only or the form; what Save sends; the name refused before sending, the WhatsApp by the API; the new values on the home; `axe`; Portuguese); `platform/forms` with a small form of its own (changed, Discard, patch and version, Saved, stale and Load the latest, Couldn't save, leaving); the hook's; the new `ui/` parts; end to end, changing the details and seeing them on the home.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Client bumped to 1.7.0. `useChangeAccountDetails` wraps the generated mutation in `useAction`; on success it sets the account in the cache, invalidates your accounts (the shell's switcher shows the name) and invalidates the router, so the tab's title follows a new name. `useReloadAccount` refetches the account past `staleTime`, for "Load the latest".
+- `useLumeForm` takes `edits: { valuesOf, loadLatest }`. Changed means a trimmed value differs from the starting one, `""` and `null` being the same. An emptied field whose request schema accepts `null` is checked and sent as `null`. `version` is never a field: it rides in `defaults`, is excluded from changes and from the fields a refusal can land on, and is sent with every save.
+- While saving the fields are **read-only, not disabled** (forms.md said disabled; agreed): disabling the input you pressed Enter in drops focus to `<body>`, against "focus stays where it was". forms.md now says so.
+- "Saved" is held as the time of the latest save, so a second save restarts its 3 seconds, and it goes on any change, Discard and typing back included.
+- `conflict.stale` is a `Failure` with `loadLatest`; `FormAlert` draws it as `NoticeAlert`. While the latest loads, its button spins and Save is held. If the latest can't load, the alert says "Check your connection and try again." (`checkConnection`), since "Couldn't save" would be wrong there (agreed).
+- Leaving: `LeaveGuard` (in `LumeForm`, only for editing forms) uses `useBlocker` with the browser's own warning; it also registers with `platform/forms/leaving.ts` while the form is changed, and `confirmLeaving()` opens the same dialog for an action that calls the API before it moves. Signing out awaits it, then navigates with `ignoreBlocker`. A session ending (`endSession`) also navigates with `ignoreBlocker`, so a 401 never shows the dialog.
+- `ui/`: `NoticeAlert`, `FieldActions` (with a polite status region), `ConfirmDialog`, `FormSkeleton`; `PageHeaderSkeleton` takes `hasDescription`.
+- The end-to-end seed invites owners with `--language en`: `lume invite` defaults to Portuguese, and the tests are in English (testing.md). The sign-in spec only checked the account's name, which reads the same in both.
+- Checked by hand against a stub API in the dev server: idle, changed, refused, stale, couldn't save, saving, saved and leaving match the designs (the logo and its separator come with LUME-74).
+- A fresh-context review found: "Saved" coming back after Discard and not restarting on a second save; a 401 caught by the leave dialog; "Load the latest" with no pending state; the tab title keeping the old name; a refusal on `version` showing nowhere; a missing `axe` check on the read-only state; thin Portuguese coverage. All fixed and tested. It also found focus falling to `<body>` after Discard and after "Load the latest", since the pressed button goes away: both now move focus to the form's first field (agreed), once the reset has rendered.
+- The details page's leave tests move through `router.navigate` rather than clicking the sidebar's Home: hovering it can open its Radix tooltip, which needs a `ResizeObserver` jsdom lacks, and made the test flaky. The blocker catches both the same way.
+<!-- SECTION:NOTES:END -->
