@@ -1,10 +1,10 @@
 ---
 id: LUME-71
 title: 'account: change the details'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-05T01:22:00Z'
+updated_date: '2026-12-05T01:28:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,16 +24,16 @@ Built from: lume-api docs/modules/account/use-cases/change-account-details.md, m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 PATCH /accounts/{accountId} changes the name and the WhatsApp contact for an owner; `whatsapp: null` removes it
-- [ ] #2 It carries the version the client read; a stale one answers 409 conflict.stale
-- [ ] #3 An invalid value is refused on its field with the codes in use-cases/change-account-details.md
+- [x] #1 PATCH /accounts/{accountId} changes the name and the WhatsApp contact for an owner; `whatsapp: null` removes it
+- [x] #2 It carries the version the client read; a stale one answers 409 conflict.stale
+- [x] #3 An invalid value is refused on its field with the codes in use-cases/change-account-details.md
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Built from `docs/modules/account/use-cases/change-account-details.md`, `platform
 - `ChangeAccountDetailsRequest.whatsapp` is `Change<String?>` (the web doc's diagram said `Change<String>`), so the spec marks it nullable and `Fields.change` lets `null` through as a clear; `name` stays `Change<String>`, so `null` is refused as `account.name.required`.
 - `PhoneNumber.SPEC_PATTERN` (`^ *\+ *[1-9]( *[0-9]){7,14} *$`) is the domain rule with spaces allowed anywhere, since `PhoneNumber.of` removes every space. The new `account.whatsapp` schema shows in both specs, as every value schema does.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/42
+<!-- SECTION:FINAL_SUMMARY:END -->
