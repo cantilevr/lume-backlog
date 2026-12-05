@@ -1,10 +1,10 @@
 ---
 id: LUME-71
 title: 'account: change the details'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-05T01:04:00Z'
+updated_date: '2026-12-05T01:22:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -51,3 +51,15 @@ Built from `docs/modules/account/use-cases/change-account-details.md`, `platform
   - `ChangeAccountDetailsWebTest`: 200 with the account view for an owner; `whatsapp: null` clears it; stale → 409 `conflict.stale`; each invalid value refused on its field (`name` too long, `null`, blank; `whatsapp` not international).
 - **Docs**: the account module's layer files and the use case's file updated wherever the code differs from them (e.g. the request's `Change<String?>` for WhatsApp).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `Account.name` and `whatsapp` are now `var` with private setters, changed only through `changeDetails`.
+- The store's find-and-check-version is a private `findAt(id, version)`, kept apart because detekt's `ThrowsCount` caps a function at two throws; the logo commands will use it too.
+- A fresh review found that `JooqAccountRepository.update` skipped the version check when the stored row already held the same details. So a patch that lost the race to an identical change answered 200 at the newer version. `update` now answers false whenever the stored version isn't the account's, whether or not the row changed. `AccountRepositoryTest` covers it.
+- The idempotency hash of the new command, the first to carry a `Change` of value classes, is pinned by a web test: the same key with another WhatsApp is `command.id_reused`.
+- After an update the store reads the account again, so the view answers the raised version.
+- `ChangeAccountDetailsRequest.whatsapp` is `Change<String?>` (the web doc's diagram said `Change<String>`), so the spec marks it nullable and `Fields.change` lets `null` through as a clear; `name` stays `Change<String>`, so `null` is refused as `account.name.required`.
+- `PhoneNumber.SPEC_PATTERN` (`^ *\+ *[1-9]( *[0-9]){7,14} *$`) is the domain rule with spaces allowed anywhere, since `PhoneNumber.of` removes every space. The new `account.whatsapp` schema shows in both specs, as every value schema does.
+<!-- SECTION:NOTES:END -->
