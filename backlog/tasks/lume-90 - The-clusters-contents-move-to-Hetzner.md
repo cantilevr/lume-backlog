@@ -1,10 +1,10 @@
 ---
 id: LUME-90
 title: The cluster's contents move to Hetzner
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T02:06:57Z'
-updated_date: '2026-12-06T17:50:02Z'
+updated_date: '2026-12-06T18:02:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -43,12 +43,21 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Terraform's Kubernetes side and Argo CD move to the Oracle cluster from LUME-89. Traefik, its Service, the origin certificate and lume-api's Ingress go, because cloudflared will route straight to Services (LUME-92).
+Terraform's Kubernetes side and Argo CD move to the Hetzner cluster from LUME-98. Traefik, its Service, the origin certificate and lume-api's Ingress go, because cloudflared will route straight to Services (LUME-92).
 
-- `terraform/kubernetes.tf`: the provider takes the host and CA from `oci_containerengine_cluster.lume` (its public endpoint and the cluster's kubeconfig, read with `oci_containerengine_cluster_kube_config`), and its token from an `exec` block running `oci ce cluster generate-token --cluster-id <id> --region eu-frankfurt-1`. The CLI gets the tenancy, user, fingerprint and region as `OCI_CLI_*` env vars, and the key from a file, so there's no config file and no kubeconfig.
-- `.github/workflows/terraform.yml`: both jobs install a pinned `oci-cli` and write `OCI_PRIVATE_KEY` to a file in `$RUNNER_TEMP` (mode 600), named by `OCI_CLI_KEY_FILE`.
-- Removed: the `traefik` namespace, `kubernetes_service_v1.traefik`, `kubernetes_secret_v1.origin_cert`, `cloudflare_origin_ca_certificate.lume`, the `tls_private_key`/`tls_cert_request` for it, `data.cloudflare_ip_ranges`, and the `tls` provider if nothing else uses it. The `api` record keeps pointing at DigitalOcean's load balancer until LUME-92. Terraform's copies on DigitalOcean's cluster are left behind and go with it in LUME-94.
+- `terraform/kubernetes.tf`: the provider reaches `https://<lume-server's IPv4>:6443`, checks it against k3s's `server-ca`, and authenticates with the admin client certificate Terraform signed in LUME-98, so CI holds no kubeconfig and installs nothing new.
+- Removed: the `traefik` namespace, `kubernetes_service_v1.traefik`, `kubernetes_secret_v1.origin_cert`, `cloudflare_origin_ca_certificate.lume`, its `tls_private_key` and `tls_cert_request`, and `data.cloudflare_ip_ranges`. The `api` record keeps pointing at DigitalOcean's load balancer until LUME-92. Terraform's copies on DigitalOcean's cluster are left behind and go with it in LUME-94.
 - Removed: `apps/templates/traefik.yaml`, `environments/production/traefik/`, Traefik in `apps/values.yaml`, the Traefik step in the `charts` workflow, and `charts/lume-api/templates/ingress.yaml` (agreed: the API is down from this task's fast-forward until the tunnel, since DigitalOcean's Argo CD also prunes the Ingress).
-- The secrets Terraform writes still name DigitalOcean's database until LUME-91, so lume-api on Oracle syncs but can't start before then.
-- `docs/README.md`: the layout, the platform pieces, the Secrets and namespaces tables, Credentials (`OCI_PRIVATE_KEY` gives the cluster's token; no kubeconfig), the zone (no origin certificate yet), lume-api's Ingress, and the one-time step: get a kubeconfig for the Oracle cluster with your own API key (`oci ce cluster create-kubeconfig`) and run `bootstrap/apply.sh`. `docs/conventions.md`: drop `tls` from the providers if it goes.
+- The Secrets Terraform writes still name DigitalOcean's database until LUME-91, and `lume-api`'s PreSync grant Job can't reach it from Hetzner, so `lume-api`'s sync fails at that hook until LUME-91 (agreed: AC #2 reworded on the task rather than taking the grant Job's removal from LUME-91).
+- `charts/lume-api/values.yaml`: `host`, which only the Ingress read, goes.
+- `docs/README.md`: the flowchart (both Argo CDs follow `main` until DigitalOcean goes), the platform pieces, the Secrets and namespaces tables, Credentials (no kubeconfig: Terraform's client certificate), the one-time step (`bootstrap/apply.sh` with `KUBECONFIG` at the Hetzner cluster), the Hetzner section, lume-api's Service, and the zone.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The branch first held an Oracle version (the provider took its token from `oci ce cluster generate-token`). After the switch to Hetzner, it took in `foundation/sign-in` and was rebuilt: the Traefik and Ingress removal is unchanged; the `oci` CLI step in CI is gone.
+- When the provider moves, Terraform refreshes `lume`, `monitoring` and their Secrets against the Hetzner cluster, finds them missing and creates them there; destroying the Traefik Service and the origin certificate's Secret finds nothing on Hetzner and only drops them from state. The originals stay on DigitalOcean's cluster.
+- The `tls` provider stays: LUME-98's k3s certificates use it.
+- Destroying the origin certificate revokes it, while DigitalOcean's Traefik still serves it; Cloudflare's Full (strict) then answers 526 for `api`, which is already down once DigitalOcean's Argo CD prunes the Ingress. No other proxied hostname goes to DigitalOcean.
+<!-- SECTION:NOTES:END -->
