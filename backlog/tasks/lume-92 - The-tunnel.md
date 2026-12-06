@@ -1,10 +1,10 @@
 ---
 id: LUME-92
 title: The tunnel
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-05T02:07:02Z'
-updated_date: '2026-12-06T16:50:47Z'
+updated_date: '2026-12-06T23:18:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -39,3 +39,15 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+A Cloudflare Tunnel replaces DigitalOcean's load balancer: cloudflared, in the Hetzner cluster, connects out to Cloudflare, and `api.lumeserve.com` reaches `lume-api` through it. Agreed in chat on 2026-12-06, on top of the task's design.
+
+- **Terraform, `cloudflare.tf`:** `cloudflare_zero_trust_tunnel_cloudflared` `lume-tunnel`, configured from Cloudflare (`config_src = "cloudflare"`); its configuration routes `api.lumeserve.com` to `http://lume-api.lume.svc.cluster.local:8080`, and anything else to `http_status:404`; the `api` record becomes a proxied CNAME to `<tunnel id>.cfargotunnel.com` (the type change replaces the record: a few seconds' gap, while the API is down anyway).
+- **Terraform, `kubernetes.tf`:** the namespace `cloudflared`, and the Secret `cloudflared-token` holding the tunnel's token (the data source `cloudflare_zero_trust_tunnel_cloudflared_token`).
+- **A chart, `charts/cloudflared`,** and an application, `cloudflared`: Cloudflare's own `cloudflare-tunnel-remote` chart only takes the token as a Helm value. Two replicas of `cloudflare/cloudflared:2026.12.0` (repository and tag in production's values, for Renovate), running `tunnel --no-autoupdate --metrics 0.0.0.0:2000 run` with `TUNNEL_TOKEN` from the Secret; readiness and liveness on `/ready`, port 2000; 20m CPU and 64 Mi requested, 128 Mi limit; non-root, read-only root filesystem, no capabilities.
+- DigitalOcean's load balancer has no reader after this, and stays in Terraform until LUME-94. The zone stays Full (strict), for `app` and `files`.
+- **Docs:** README's Hetzner section, platform pieces, Secrets and namespaces tables, the zone, and lume-api's configuration.
+<!-- SECTION:PLAN:END -->
