@@ -4,10 +4,11 @@ title: Images for arm64 only
 status: To Do
 assignee: []
 created_date: '2026-12-06T14:14:58Z'
-updated_date: '2026-12-06T14:15:06Z'
+updated_date: '2026-12-06T14:15:13Z'
 labels: []
 milestone: m-0
 dependencies:
+  - LUME-94
   - LUME-95
 type: chore
 project: lume-api
