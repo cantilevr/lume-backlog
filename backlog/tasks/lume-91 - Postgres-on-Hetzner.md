@@ -1,10 +1,10 @@
 ---
 id: LUME-91
 title: Postgres on Hetzner
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-05T02:06:59Z'
-updated_date: '2026-12-06T23:01:00Z'
+updated_date: '2026-12-06T23:04:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -29,16 +29,16 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-api on the Hetzner cluster runs its migrations as lume_owner, V2's ICU collation included, and reports ready
-- [ ] #2 lume_app cannot create objects, and no Secret holds a superuser credential
-- [ ] #3 The grant Job and lume-db-admin are gone
+- [x] #1 lume-api on the Hetzner cluster runs its migrations as lume_owner, V2's ICU collation included, and reports ready
+- [x] #2 lume_app cannot create objects, and no Secret holds a superuser credential
+- [x] #3 The grant Job and lume-db-admin are gone
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +68,9 @@ DigitalOcean's managed Postgres is replaced by Postgres in the Hetzner cluster, 
 - The README's Alloy rows still say the database's metrics come from DigitalOcean; Alloy isn't deployed yet, and LUME-77, which deploys it, reads them from CloudNativePG.
 - From the fresh review: the production values hold the image's `repository` as well as its `tag`, since Renovate's Helm values manager only finds an image with both in one map. `apps/values.yaml`'s chart versions (Argo CD's, and now CloudNativePG's) are still tracked by no Renovate manager, as before this PR.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/23
+<!-- SECTION:FINAL_SUMMARY:END -->
