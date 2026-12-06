@@ -1,10 +1,10 @@
 ---
 id: LUME-97
 title: Oracle removed
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-06T16:50:15Z'
-updated_date: '2026-12-06T16:54:33Z'
+updated_date: '2026-12-06T16:55:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -37,3 +37,14 @@ Built from: lume-infra docs/README.md and docs/conventions.md
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Oracle is dropped for Hetzner (LUME-98): the tenancy never left Free Tier, whose limits refuse the OKE cluster, the NAT gateway and the service gateway, so every apply on `main` fails. This task destroys what LUME-89's apply did create.
+
+- `terraform/oracle.tf` keeps only the `oci` provider block and the tenancy, user, fingerprint and region it needs: Terraform needs the provider's configuration, and so `OCI_PRIVATE_KEY`, to destroy the resources still in state. Every resource, data source and local goes. LUME-98 removes the provider, its variable and the secret once this apply has run.
+- The apply on `main` destroys what's in state: the budget and its alert rule, the compartment `lume`, the VCN, the internet gateway, both security lists, the public route table and the endpoint subnet (the NAT and service gateways, the private route table, the node subnet, the cluster and the node pool were never created).
+- `ALERT_EMAIL` and the `alert_email` variable stay: LUME-78 emails alerts to it.
+- `docs/README.md`: the Oracle Cloud section becomes a note that only the provider remains, until LUME-98; the layout, the flowchart and the credentials say so. `docs/conventions.md` keeps Oracle among the providers until LUME-98.
+<!-- SECTION:PLAN:END -->
