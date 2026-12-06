@@ -1,10 +1,10 @@
 ---
 id: LUME-92
 title: The tunnel
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T02:07:02Z'
-updated_date: '2026-12-06T23:18:00Z'
+updated_date: '2026-12-06T23:24:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -51,3 +51,14 @@ A Cloudflare Tunnel replaces DigitalOcean's load balancer: cloudflared, in the H
 - DigitalOcean's load balancer has no reader after this, and stays in Terraform until LUME-94. The zone stays Full (strict), for `app` and `files`.
 - **Docs:** README's Hetzner section, platform pieces, Secrets and namespaces tables, the zone, and lume-api's configuration.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- In v5 of the Cloudflare provider, `config_src` defaults to `local`, so it's set to `cloudflare` explicitly; `tunnel_secret` is left out, so Cloudflare generates it. The plan warns that the tunnel's configuration can't be destroyed from Terraform: deleting the tunnel removes it.
+- The `api` record is destroyed before it's recreated as a CNAME (Cloudflare can't hold an A and a CNAME on one name). Until cloudflared connects, `api` answers Cloudflare's error 1033; it's already down.
+- Argo CD and the apply start independently on the push to `main`. If `cloudflared` syncs before Terraform has made its namespace, it retries for about 12 minutes; should it give up, a manual sync of `cloudflared` fixes it.
+- DigitalOcean's Argo CD can't sync `cloudflared` (no namespace, no token there), so no second connector joins the tunnel. Said in the README.
+- lume-api needs no change behind the tunnel: cloudflared passes `Host` and `Origin` through, so CORS for `app.lumeserve.com` and the `.lumeserve.com` cookie work as before, and nothing in lume-api reads client IPs or `X-Forwarded-*`.
+- From the fresh review: the README no longer says Cloudflare spreads requests over the replicas (it sends them over any healthy connection; what #2 needs is that each replica holds its own); the zone's Full (strict) is said to cover only `app` and `files`; cloudflared mounts no service account token.
+<!-- SECTION:NOTES:END -->
