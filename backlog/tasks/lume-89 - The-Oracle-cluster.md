@@ -1,10 +1,10 @@
 ---
 id: LUME-89
 title: The Oracle cluster
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-05T02:06:47Z'
-updated_date: '2026-12-06T15:56:00Z'
+updated_date: '2026-12-06T16:01:00Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -27,16 +27,16 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A basic OKE cluster in eu-frankfurt-1 has one Ready arm64 node with 2 OCPUs and 12 GB, which nothing on the internet can reach
-- [ ] #2 A budget emails ALERT_EMAIL as soon as the tenancy's monthly cost goes above 1 euro
-- [ ] #3 The plan changes no DigitalOcean resource
+- [x] #1 A basic OKE cluster in eu-frankfurt-1 has one Ready arm64 node with 2 OCPUs and 12 GB, which nothing on the internet can reach
+- [x] #2 A budget emails ALERT_EMAIL as soon as the tenancy's monthly cost goes above 1 euro
+- [x] #3 The plan changes no DigitalOcean resource
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,3 +67,9 @@ A new `terraform/oracle.tf`, next to DigitalOcean's resources, which stay untouc
 - From the fresh review: the node subnet also admits ICMP 3/4 from anywhere (Oracle's OKE rules, for path MTU discovery through the NAT gateway; it opens no connection); the node pool has a precondition that names the missing image if OKE stops offering it; the README says the budget's email comes hours after the cost and that the first apply may need a re-run while Oracle's IAM catches up with the new compartment.
 - The tenancy bills in euros (confirmed by the user), so the budget's amount is 1.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/18
+<!-- SECTION:FINAL_SUMMARY:END -->
