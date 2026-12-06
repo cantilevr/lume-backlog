@@ -1,10 +1,10 @@
 ---
 id: LUME-91
 title: Postgres on Hetzner
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T02:06:59Z'
-updated_date: '2026-12-06T22:53:00Z'
+updated_date: '2026-12-06T23:01:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -48,7 +48,7 @@ DigitalOcean's managed Postgres is replaced by Postgres in the Hetzner cluster, 
 
 - **The operator:** an Argo CD application, `cloudnative-pg`, from the upstream chart `cloudnative-pg` 0.29.2 (operator 1.30.2), in `cnpg-system` (created by Argo CD), with server-side apply for its CRDs. Its values in `environments/production/cloudnative-pg/values.yaml`; the `charts` workflow renders it like Argo CD's.
 - **The database:** a chart, `charts/lume-db`, and an application, `lume-db`, in `lume`, with `SkipDryRunOnMissingResource` so its first sync waits for the CRDs. One `Cluster`, `lume-db`:
-  - one instance, `ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie` (arm64, with ICU for V2's collation), its `repository` and `tag` in `environments/production/lume-db/values.yaml`, where Renovate's Helm values manager finds them;
+  - one instance, `ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie` (arm64; PGDG's Postgres, built with ICU, which V2's collation needs; `standard` adds every glibc locale), its `repository` and `tag` in `environments/production/lume-db/values.yaml`, where Renovate's Helm values manager finds them;
   - 20 Gi on k3s's `local-path`; 1 Gi of memory requested and limited, 250m CPU; `shared_buffers` 256 MB;
   - `enableSuperuserAccess: false`; `enablePDB: false`, since one instance's PodDisruptionBudget would block draining the node;
   - `initdb` creates `lume`, owned by `lume_owner`, from the Secret `lume-db-owner`; a managed role, `lume_app`, can log in, from `lume-db-lume-app` (not `lume-db-app`, the name CloudNativePG gives its own generated owner Secret).
@@ -56,3 +56,15 @@ DigitalOcean's managed Postgres is replaced by Postgres in the Hetzner cluster, 
 - **lume-api:** `spring.datasource.url` is `jdbc:postgresql://lume-db-rw:5432/lume?sslmode=require`; the grant Job goes from the chart.
 - **Docs:** README's platform pieces, Secrets and namespaces tables, The database, lume-api's configuration and the Hetzner section.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- CloudNativePG generates `<cluster>-app` only when `bootstrap.initdb.secret` isn't given, so no `lume-db-app` appears; the managed role's Secret is `lume-db-lume-app` anyway, to keep the names apart.
+- With `enableSuperuserAccess: false`, the operator makes no `lume-db-superuser` Secret and `postgres` has no password; it is reachable only by local peer authentication inside the Postgres pod, which is how #2 is checked.
+- On Postgres 15 and later, `public` belongs to the database's owner, `lume_owner`, and PUBLIC can't create in it, so `lume_app` can create nothing but temporary tables, which `lume-api`'s `patterns/tenancy.md` keeps.
+- DigitalOcean's Argo CD also follows `main`: it installs the operator there, but its `lume-db` never starts (no `local-path`, no Secrets) and its `lume-api` can't reach a database. The public API is already down until the tunnel, so nothing changes for anyone; it all goes with DigitalOcean (LUME-94). Said in the README.
+- `lume-api` may start before the database is up and restart until it is; it converges without help.
+- The README's Alloy rows still say the database's metrics come from DigitalOcean; Alloy isn't deployed yet, and LUME-77, which deploys it, reads them from CloudNativePG.
+- From the fresh review: the production values hold the image's `repository` as well as its `tag`, since Renovate's Helm values manager only finds an image with both in one map. `apps/values.yaml`'s chart versions (Argo CD's, and now CloudNativePG's) are still tracked by no Renovate manager, as before this PR.
+<!-- SECTION:NOTES:END -->
