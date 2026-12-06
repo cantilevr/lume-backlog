@@ -1,10 +1,10 @@
 ---
 id: LUME-97
 title: Oracle removed
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-06T16:50:15Z'
-updated_date: '2026-12-06T16:58:00Z'
+updated_date: '2026-12-06T17:01:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -28,14 +28,14 @@ Built from: lume-infra docs/README.md and docs/conventions.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No Oracle resource is left in Terraform or in the tenancy, and the apply on main succeeds
+- [x] #1 No Oracle resource is left in Terraform or in the tenancy, and the apply on main succeeds
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Oracle is dropped for Hetzner (LUME-98): the tenancy never left Free Tier, whose
 - Oracle deletes a compartment asynchronously and refuses while it still counts resources it has just terminated; if the apply on `main` fails only at `oci_identity_compartment.lume`, re-run the workflow.
 - `alert_email` has no reader until LUME-78 now that the budget's alert rule is gone; it stays, as agreed on the task.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/20
+<!-- SECTION:FINAL_SUMMARY:END -->
