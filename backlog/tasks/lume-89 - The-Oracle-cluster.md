@@ -1,10 +1,10 @@
 ---
 id: LUME-89
 title: The Oracle cluster
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T02:06:47Z'
-updated_date: '2026-12-06T14:24:00Z'
+updated_date: '2026-12-06T15:56:00Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -51,8 +51,19 @@ A new `terraform/oracle.tf`, next to DigitalOcean's resources, which stay untouc
   - a node subnet, private (10.0.10.0/24), with no public IPs, whose security list lets in only traffic from inside the VCN;
   - a NAT gateway and a service gateway (all Oracle services in Frankfurt) for the node's outbound traffic; no internet gateway route from the node subnet.
 - A basic OKE cluster, `lume-cluster`, Kubernetes 1.37.1 pinned, flannel overlay, public API endpoint.
-- One node pool, `lume-pool`: one `VM.Standard.A1.Flex` node, 2 OCPUs, 12 GB, 50 GB boot volume, no SSH key, placeable in any of Frankfurt's three availability domains, its OKE aarch64 image pinned by name next to the version and looked up by a data source.
-- A budget on the tenancy, EUR 1 a month, with one rule on actual spend at 100%, emailing `ALERT_EMAIL` (`TF_VAR_alert_email`, from the GitHub Actions variable).
+- One node pool, `lume-pool`: one `VM.Standard.A1.Flex` node, 2 OCPUs, 12 GB, 50 GB boot volume, no SSH key, placeable in any of Frankfurt's three availability domains, its OKE aarch64 image, `Oracle-Linux-9.8-aarch64-2026.10.16-0-OKE-1.37.1-2067`, pinned by name next to the version and looked up by a data source.
+- A budget on the tenancy, EUR 1 a month, with one rule on actual spend at 100%, emailing `ALERT_EMAIL` (`TF_VAR_alert_email`, sensitive, from the GitHub Actions secret `ALERT_EMAIL`).
 - If Oracle has no A1 capacity, the apply fails and the workflow is re-run by hand.
 - lume-infra's README (Layout, Credentials, a section on Oracle) and conventions.md (Providers) updated.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- OKE offers v1.37.1, and for it Oracle Linux 8.10 and 9.8 aarch64 images, read from `oci_containerengine_node_pool_option` in this PR's plan; the newest 9.8 image is pinned. The data source reads from the tenancy, since the `lume` compartment doesn't exist until apply.
+- The endpoint subnet routes through an internet gateway, which the public API endpoint needs; the node subnet has no route to it.
+- The plan also updates `cloudflare_r2_bucket_lifecycle.files` in place: Cloudflare returns its two rules in the other order. That drift was there before this branch; applying it changes nothing.
+- This repo is public. The first plans printed `ALERT_EMAIL` in the plan comment and in the runs' `env` blocks, since it was a variable. Agreed with the user: `alert_email` is sensitive, `ALERT_EMAIL` is now a repo secret (masked in logs), and the earlier runs' logs and the old plan comment were deleted. The `ALERT_EMAIL` variable can go.
+- From the fresh review: the node subnet also admits ICMP 3/4 from anywhere (Oracle's OKE rules, for path MTU discovery through the NAT gateway; it opens no connection); the node pool has a precondition that names the missing image if OKE stops offering it; the README says the budget's email comes hours after the cost and that the first apply may need a re-run while Oracle's IAM catches up with the new compartment.
+- The tenancy bills in euros (confirmed by the user), so the budget's amount is 1.
+<!-- SECTION:NOTES:END -->
