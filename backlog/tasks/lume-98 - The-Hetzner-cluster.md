@@ -1,0 +1,40 @@
+---
+id: LUME-98
+title: The Hetzner cluster
+status: To Do
+assignee: []
+created_date: '2026-12-06T16:50:24Z'
+labels: []
+milestone: m-0
+dependencies:
+  - LUME-97
+type: chore
+project: lume-infra
+ordinal: 76250
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Slice 6: Cleanups and watching. The server lume moves to, created next to DigitalOcean's, so nothing running changes yet.
+
+Decided with the user on 2026-12-06: Oracle Cloud is dropped, because its Pay As You Go upgrade declined every card and a Free Tier tenancy allows no OKE cluster, NAT or service gateway (LUME-89's apply failed on those limits). While lume is in development it runs on one Hetzner Cloud CAX21 server (4 Arm vCPUs, 8 GB, 80 GB disk, about 11 euros a month) with k3s, instead of DigitalOcean (about $50 a month). Terraform uses the hcloud provider with the lume-infra secret HCLOUD_TOKEN, a read/write token of the Hetzner project `lume`, which the user makes by hand.
+
+Agreed design: one CAX21 in fsn1, or nbg1 if fsn1 has no Arm capacity; Ubuntu 24.04; no Hetzner backups (the cluster is rebuilt from git and the data comes back from the R2 backups, LUME-93). A Hetzner firewall lets in only TCP 6443, the Kubernetes API, which CI reaches from GitHub's runners; SSH stays closed, though the user's public key is on the server, so opening 22 is a pull request. cloud-init installs k3s from its install script at a pinned release tag, with Traefik and servicelb disabled and local-path storage kept for Postgres; Terraform ignores later changes to the user data, so it never replaces the server. Terraform generates k3s's certificate authorities with the tls provider and hands them to k3s through cloud-init, and keeps an admin client certificate signed by them in its state, so CI reaches the cluster with no kubeconfig among its secrets; the authorities' keys are therefore readable by whoever holds HCLOUD_TOKEN. k3s upgrades (system-upgrade-controller with a pinned Plan) are a later draft; until then the version stays pinned.
+
+Built from: lume-infra docs/README.md; doc-5 System overview, which this move makes stale (Docs to update)
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 One Ready arm64 k3s node runs on a CAX21, without Traefik or servicelb
+- [ ] #2 From the internet only TCP 6443 reaches the server, and it refuses a client without a certificate Terraform made
+- [ ] #3 The plan changes no DigitalOcean resource
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->

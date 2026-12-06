@@ -1,14 +1,14 @@
 ---
 id: LUME-90
-title: The cluster's contents move to Oracle
+title: The cluster's contents move to Hetzner
 status: In Progress
 assignee: []
 created_date: '2026-12-05T02:06:57Z'
-updated_date: '2026-12-06T16:11:00Z'
+updated_date: '2026-12-06T16:50:51Z'
 labels: []
 milestone: m-0
 dependencies:
-  - LUME-89
+  - LUME-98
 type: chore
 project: lume-infra
 ordinal: 76300
@@ -17,19 +17,19 @@ ordinal: 76300
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Slice 6: Cleanups and watching. Terraform's Kubernetes side (namespaces and Secrets) and Argo CD move to the Oracle cluster.
+Slice 6: Cleanups and watching. Terraform's Kubernetes side (namespaces and Secrets) and Argo CD move to the Hetzner cluster (LUME-98).
 
-Decided with the user on 2026-12-05: while lume is in development it runs on Oracle Cloud's Always Free allowance instead of DigitalOcean (about $50 a month). The tenancy is Pay As You Go, home region eu-frankfurt-1; Hetzner with k3s is the fallback if Oracle fails. Terraform authenticates as the Default identity domain's user `terraform` (group `terraform`, a tenancy-wide manage policy); its private key is the lume-infra secret `OCI_PRIVATE_KEY`. Not secret, so in code: tenancy ocid1.tenancy.oc1..aaaaaaaaybgz52l6znsorkdflr7xa22d3vnkvpal26bbctgutivnr2r7rfla, user ocid1.user.oc1..aaaaaaaakvzhczzafpym2s2arxgyc43t45qjapux76m274rvybylvhaygi5q, fingerprint 8c:d8:78:e2:77:8e:be:59:91:7a:85:5b:3a:ce:7c:1e.
+Decided with the user on 2026-12-06: Oracle Cloud is dropped, because its Pay As You Go upgrade declined every card and a Free Tier tenancy allows no OKE cluster, NAT or service gateway (LUME-89's apply failed on those limits). While lume is in development it runs on one Hetzner Cloud CAX21 server (4 Arm vCPUs, 8 GB, 80 GB disk, about 11 euros a month) with k3s, instead of DigitalOcean (about $50 a month). Terraform uses the hcloud provider with the lume-infra secret HCLOUD_TOKEN, a read/write token of the Hetzner project `lume`, which the user makes by hand.
 
-Agreed design: the Kubernetes provider gets its token from `oci ce cluster generate-token`, so CI installs the oci CLI and writes OCI_PRIVATE_KEY to a file. The user runs bootstrap/apply.sh once on the new cluster, with their own API key. Traefik, its Service, the origin certificate and the Cloudflare IP allowlist are removed, because cloudflared will route each hostname straight to its Service (the tunnel task); so no Oracle load balancer is ever created. The api record keeps pointing at DigitalOcean's load balancer until the tunnel task; the public API is expected to be down between the Postgres task's fast-forward and the tunnel task's, since there are no users yet.
+Agreed design: the Kubernetes provider authenticates with the admin client certificate Terraform made in LUME-98, so CI holds no kubeconfig. The user runs bootstrap/apply.sh once on the new cluster, with a kubeconfig built from Terraform's outputs. Traefik, its Service, the origin certificate, the Cloudflare IP allowlist and lume-api's Ingress are removed, because cloudflared will route each hostname straight to its Service (the tunnel task); so no load balancer is ever created. Agreed on 2026-12-06: since DigitalOcean's Argo CD also follows main, removing the Ingress takes the public API down from this task's fast-forward until the tunnel task's; there are no users yet.
 
 Built from: lume-infra docs/README.md; doc-5 System overview, which this move makes stale (Docs to update)
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 CI plans and applies against the Oracle cluster with no kubeconfig among its secrets
-- [ ] #2 Argo CD on the Oracle cluster syncs every application from main, and no load balancer exists in the tenancy
+- [ ] #1 CI plans and applies against the Hetzner cluster with no kubeconfig among its secrets
+- [ ] #2 Argo CD on the Hetzner cluster syncs every application from main, and no load balancer exists in the Hetzner project
 - [ ] #3 Traefik, its Service and the origin certificate are gone from the repo and from Terraform
 <!-- AC:END -->
 
