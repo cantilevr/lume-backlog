@@ -1,10 +1,10 @@
 ---
 id: LUME-88
 title: Images for amd64 and arm64
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T02:06:45Z'
-updated_date: '2026-12-06T13:50:00Z'
+updated_date: '2026-12-06T14:06:00Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -42,3 +42,11 @@ Built from: lume-api's Dockerfile and release workflow
 - `check.yml`'s image job: build both platforms on every pull request, then load the arm64 image and start it under QEMU against a Postgres container (roles from `src/test/resources/database/roles.sql`) with placeholder settings, and wait for `/actuator/health/readiness` on 8081 to say `UP` (the database reached and migrated).
 - `docs/conventions.md`, the Image row: the image is built for amd64 and arm64, the jar once on the build platform.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Under QEMU on a GitHub runner, the arm64 image takes about 2–2.5 minutes to get to readiness `UP`. The check waits up to 5 minutes, and prints the database's and the API's logs if it gives up.
+- The check's settings are placeholders: nothing reaches mail or files at startup, so only Postgres is needed.
+- `build-push-action` adds provenance attestations by default, so `imagetools inspect` also lists `unknown/unknown` entries next to the two platforms.
+<!-- SECTION:NOTES:END -->
