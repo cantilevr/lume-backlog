@@ -1,9 +1,10 @@
 ---
 id: LUME-88
 title: Images for amd64 and arm64
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-05T02:06:45Z'
+updated_date: '2026-12-06T13:50:00Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -32,3 +33,12 @@ Built from: lume-api's Dockerfile and release workflow
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `Dockerfile`: the build stage runs on the build platform (`FROM --platform=$BUILDPLATFORM`), so Gradle builds the jar once, natively; only the runtime stage (`eclipse-temurin:25-jre`, the user, the jar copied in) is built per architecture. Its one `RUN` (`useradd`) runs under QEMU for arm64, so no ARM runner is needed.
+- `release.yml`: set up QEMU and build `linux/amd64,linux/arm64`, so each pushed tag (the version and the commit) is one manifest list holding both.
+- `check.yml`'s image job: build both platforms on every pull request, then load the arm64 image and start it under QEMU against a Postgres container (roles from `src/test/resources/database/roles.sql`) with placeholder settings, and wait for `/actuator/health/readiness` on 8081 to say `UP` (the database reached and migrated).
+- `docs/conventions.md`, the Image row: the image is built for amd64 and arm64, the jar once on the build platform.
+<!-- SECTION:PLAN:END -->
