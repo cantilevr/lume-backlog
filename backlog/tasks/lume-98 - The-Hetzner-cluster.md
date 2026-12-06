@@ -1,10 +1,10 @@
 ---
 id: LUME-98
 title: The Hetzner cluster
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-06T16:50:24Z'
-updated_date: '2026-12-06T17:35:00Z'
+updated_date: '2026-12-06T17:36:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -28,17 +28,17 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One Ready arm64 k3s node runs on a CAX21, without Traefik or servicelb
-- [ ] #2 From the internet only TCP 6443 reaches the server, and it refuses a client without a certificate Terraform made
-- [ ] #3 The plan changes no DigitalOcean resource
-- [ ] #4 Terraform has no Oracle provider, and CI no longer reads OCI_PRIVATE_KEY
+- [x] #1 One Ready arm64 k3s node runs on a CAX21, without Traefik or servicelb
+- [x] #2 From the internet only TCP 6443 reaches the server, and it refuses a client without a certificate Terraform made
+- [x] #3 The plan changes no DigitalOcean resource
+- [x] #4 Terraform has no Oracle provider, and CI no longer reads OCI_PRIVATE_KEY
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +66,9 @@ A new `terraform/hetzner.tf`, next to DigitalOcean's resources, which stay untou
 - Delete and rebuild protection are on, so neither a Terraform change nor the console removes the server without turning them off first.
 - The lock file only adds hcloud 1.71.0 and drops oci; no other provider moved.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/21
+<!-- SECTION:FINAL_SUMMARY:END -->
