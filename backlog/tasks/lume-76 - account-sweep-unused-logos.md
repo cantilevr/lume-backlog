@@ -1,10 +1,10 @@
 ---
 id: LUME-76
 title: 'account: sweep unused logos'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-06T18:01:13Z'
+updated_date: '2026-12-06T18:02:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,14 +24,14 @@ Built from: lume-api docs/modules/account/use-cases/sweep-unused-logos.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Daily, each account's logo files that aren't its current logo and were written a day or more ago are deleted
+- [x] #1 Daily, each account's logo files that aren't its current logo and were written a day or more ago are deleted
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -58,3 +58,9 @@ Agreed with the user before building: a file is old enough to sweep when it was 
 - Left as they are: a run stops at the first failing account, as `DeleteOldCommands` does, so on a bad day the accounts after it (the newest, ids being UUIDv7) wait a day; and an R2 error other than `Unavailable` (a 403) leaves that account's claim `running`, as it would for any command. Scheduled jobs firing during tests (04:15 UTC here) is DRAFT-9.
 - Pending files are under `pending/`, outside the listed prefix, so the sweep never sees them; the test keeps an old one to show it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/46
+<!-- SECTION:FINAL_SUMMARY:END -->
