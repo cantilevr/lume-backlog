@@ -1,9 +1,10 @@
 ---
 id: LUME-89
 title: The Oracle cluster
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-05T02:06:47Z'
+updated_date: '2026-12-06T14:24:00Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -37,3 +38,21 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+A new `terraform/oracle.tf`, next to DigitalOcean's resources, which stay untouched.
+
+- The `oracle/oci` provider, with the tenancy, user, fingerprint and region (`eu-frankfurt-1`) in code; the private key from `TF_VAR_oci_private_key`, which CI fills from the `OCI_PRIVATE_KEY` secret.
+- A compartment, `lume`, for every Oracle resource.
+- One VCN, `lume-vcn` (10.0.0.0/16), with:
+  - an API endpoint subnet, public (10.0.0.0/28), whose security list lets 6443 in from anywhere, and the nodes' traffic on 6443 and 12250;
+  - a node subnet, private (10.0.10.0/24), with no public IPs, whose security list lets in only traffic from inside the VCN;
+  - a NAT gateway and a service gateway (all Oracle services in Frankfurt) for the node's outbound traffic; no internet gateway route from the node subnet.
+- A basic OKE cluster, `lume-cluster`, Kubernetes 1.37.1 pinned, flannel overlay, public API endpoint.
+- One node pool, `lume-pool`: one `VM.Standard.A1.Flex` node, 2 OCPUs, 12 GB, 50 GB boot volume, no SSH key, placeable in any of Frankfurt's three availability domains, its OKE aarch64 image pinned by name next to the version and looked up by a data source.
+- A budget on the tenancy, EUR 1 a month, with one rule on actual spend at 100%, emailing `ALERT_EMAIL` (`TF_VAR_alert_email`, from the GitHub Actions variable).
+- If Oracle has no A1 capacity, the apply fails and the workflow is re-run by hand.
+- lume-infra's README (Layout, Credentials, a section on Oracle) and conventions.md (Providers) updated.
+<!-- SECTION:PLAN:END -->
