@@ -1,10 +1,10 @@
 ---
 id: LUME-98
 title: The Hetzner cluster
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-06T16:50:24Z'
-updated_date: '2026-12-06T17:26:00Z'
+updated_date: '2026-12-06T17:35:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -49,10 +49,20 @@ A new `terraform/hetzner.tf`, next to DigitalOcean's resources, which stay untou
 - The `hetznercloud/hcloud` provider (~> 1.71), reading `HCLOUD_TOKEN` from CI's env.
 - `hcloud_ssh_key` `lume-admin`: your public key, so Hetzner emails no root password; port 22 stays closed.
 - `hcloud_firewall` `lume-firewall`: inbound only TCP 6443 from anywhere (IPv4 and IPv6); outbound unrestricted (Hetzner's default when no outbound rule is set).
-- `hcloud_server` `lume-server`: `cax21`, `ubuntu-24.04`, `fsn1`, public IPv4 and IPv6, the firewall and the SSH key, delete and rebuild protection on, no Hetzner backups. `user_data` and `image` are ignored after creation, so nothing replaces the server.
+- `hcloud_server` `lume-server`: `cax21`, `ubuntu-24.04`, `fsn1`, public IPv4 and IPv6, the firewall and the SSH key, delete and rebuild protection on, no Hetzner backups. `user_data`, `image` and `ssh_keys` are ignored after creation, so nothing replaces the server.
 - k3s's certificate authorities, made by the `tls` provider: the five CAs k3s requires (`server-ca`, `client-ca`, `request-header-ca`, `etcd/peer-ca`, `etcd/server-ca`, ECDSA P-256, self-signed, 10 years) and `service.key` (RSA 2048). k3s's docs require all of them in `/var/lib/rancher/k3s/server/tls/` before its first start, or it generates its own.
-- cloud-init writes them there (mode 600), then runs k3s's install script from its tag, `v1.37.3+k3s1` (the stable channel today), as `server --disable traefik --disable servicelb`. local-path storage and metrics-server stay.
-- An admin client certificate, ECDSA, `O=system:masters`, signed by `client-ca`, valid a year and renewed by Terraform in its last 30 days; with `server-ca`, it is what the Kubernetes provider will use (LUME-90). A sensitive output, `kubeconfig`, builds a kubeconfig from them for you to run `kubectl` and, in LUME-90, `bootstrap/apply.sh`.
+- The CAs and `service.key` have `prevent_destroy`: a replaced one would never reach the server, whose user data is ignored, and Terraform would lock itself out.
+- cloud-init writes them there (certificates 0644, keys 0600), installs `nftables` and enables `lume-metadata-block`, a unit loading an nftables table that drops forwarded traffic to `169.254.169.254`, so no pod can read the user data and its keys from Hetzner's metadata service. Then, stopping at the first failure, it downloads k3s's install script from its tag, `v1.37.3+k3s1` (the stable channel today), retrying, and runs it as `server --disable traefik --disable servicelb`. local-path storage and metrics-server stay.
+- An admin client certificate, ECDSA, `O=system:masters`, signed by `client-ca`, valid 5 years and renewed by the first apply on `main` in its last year; with `server-ca`, it is what the Kubernetes provider will use (LUME-90). A sensitive output, `kubeconfig`, builds a kubeconfig from them for you to run `kubectl` and, in LUME-90, `bootstrap/apply.sh`.
 - Oracle: `oracle.tf`, the `oci` provider and its lock entry, the `oci_private_key` variable and `TF_VAR_oci_private_key` in CI go. After this reaches `main`, you delete `OCI_PRIVATE_KEY` and close the Oracle account.
 - `docs/README.md`: Layout, Credentials (`HCLOUD_TOKEN`, no `OCI_PRIVATE_KEY`), One-time steps (the Hetzner project and token), the flowchart, and a Hetzner section replacing Oracle's. `docs/conventions.md`: Providers.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- From the fresh review, agreed with you: Hetzner's metadata service serves the user data, CA keys included, at `169.254.169.254` for the server's life, and pods could reach it; the nftables block closes that (you chose it over a NetworkPolicy per namespace). The admin certificate is valid 5 years, renewed in its last year, rather than a year with a scheduled apply, since CI applies only on pushes to `main`.
+- Also from the review: the CAs got `prevent_destroy`; the install stops at the first failure and retries its download, since `curl | sh` without `pipefail` would have failed silently at first boot, with no way to re-run it.
+- Delete and rebuild protection are on, so neither a Terraform change nor the console removes the server without turning them off first.
+- The lock file only adds hcloud 1.71.0 and drops oci; no other provider moved.
+<!-- SECTION:NOTES:END -->
