@@ -1,10 +1,10 @@
 ---
 id: LUME-74
 title: 'Details: the logo'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-06T16:08:00Z'
+updated_date: '2026-12-06T16:11:00Z'
 labels:
   - console
 milestone: m-0
@@ -29,15 +29,15 @@ This task closes the slice. Check, in production: a logo uploaded in Console is 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner picks a logo, sees its preview, saves it and removes it, and the home shows it
-- [ ] #2 The logo's states on the details page show as designed, in both languages, and an end-to-end test changes the logo
+- [x] #1 An owner picks a logo, sees its preview, saves it and removes it, and the home shows it
+- [x] #2 The logo's states on the details page show as designed, in both languages, and an end-to-end test changes the logo
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -99,3 +99,9 @@ flowchart LR
   - Tests for the drop rules, stale on Remove, the Console-bug sentence, no "Saved" after removing, the waiting dialog's spinner, focus after Cancel and failure, and the latest failing to load; docs for each.
 - Not run locally: the end-to-end tests need a `read:packages` token; CI runs them, green in Chromium and WebKit.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/15
+<!-- SECTION:FINAL_SUMMARY:END -->
