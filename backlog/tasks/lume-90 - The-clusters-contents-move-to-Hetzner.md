@@ -1,7 +1,7 @@
 ---
 id: LUME-90
 title: The cluster's contents move to Hetzner
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-05T02:06:57Z'
 updated_date: '2026-12-06T18:02:00Z'
@@ -28,16 +28,16 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 CI plans and applies against the Hetzner cluster with no kubeconfig among its secrets
-- [ ] #2 Argo CD on the Hetzner cluster syncs lume-root and argo-cd from main, lume-api's sync stops only at its database grant hook until LUME-91, and no load balancer exists in the Hetzner project
-- [ ] #3 Traefik, its Service and the origin certificate are gone from the repo and from Terraform
+- [x] #1 CI plans and applies against the Hetzner cluster with no kubeconfig among its secrets
+- [x] #2 Argo CD on the Hetzner cluster syncs lume-root and argo-cd from main, lume-api's sync stops only at its database grant hook until LUME-91, and no load balancer exists in the Hetzner project
+- [x] #3 Traefik, its Service and the origin certificate are gone from the repo and from Terraform
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ Terraform's Kubernetes side and Argo CD move to the Hetzner cluster from LUME-98
 - The `tls` provider stays: LUME-98's k3s certificates use it.
 - Destroying the origin certificate revokes it, while DigitalOcean's Traefik still serves it; Cloudflare's Full (strict) then answers 526 for `api`, which is already down once DigitalOcean's Argo CD prunes the Ingress. No other proxied hostname goes to DigitalOcean.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/19
+<!-- SECTION:FINAL_SUMMARY:END -->
