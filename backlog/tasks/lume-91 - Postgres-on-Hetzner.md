@@ -1,10 +1,10 @@
 ---
 id: LUME-91
 title: Postgres on Hetzner
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-05T02:06:59Z'
-updated_date: '2026-12-06T16:50:51Z'
+updated_date: '2026-12-06T22:53:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -40,3 +40,19 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+DigitalOcean's managed Postgres is replaced by Postgres in the Hetzner cluster, run by CloudNativePG; nothing in the old database is kept. Agreed in chat on 2026-12-06, on top of the task's design.
+
+- **The operator:** an Argo CD application, `cloudnative-pg`, from the upstream chart `cloudnative-pg` 0.29.2 (operator 1.30.2), in `cnpg-system` (created by Argo CD), with server-side apply for its CRDs. Its values in `environments/production/cloudnative-pg/values.yaml`; the `charts` workflow renders it like Argo CD's.
+- **The database:** a chart, `charts/lume-db`, and an application, `lume-db`, in `lume`, with `SkipDryRunOnMissingResource` so its first sync waits for the CRDs. One `Cluster`, `lume-db`:
+  - one instance, `ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie` (arm64, with ICU for V2's collation), its `repository` and `tag` in `environments/production/lume-db/values.yaml`, where Renovate's Helm values manager finds them;
+  - 20 Gi on k3s's `local-path`; 1 Gi of memory requested and limited, 250m CPU; `shared_buffers` 256 MB;
+  - `enableSuperuserAccess: false`; `enablePDB: false`, since one instance's PodDisruptionBudget would block draining the node;
+  - `initdb` creates `lume`, owned by `lume_owner`, from the Secret `lume-db-owner`; a managed role, `lume_app`, can log in, from `lume-db-lume-app` (not `lume-db-app`, the name CloudNativePG gives its own generated owner Secret).
+- **Terraform:** the `random` provider; `random_password` for both users; `lume-db-owner` and `lume-db-lume-app` as `kubernetes.io/basic-auth` Secrets labelled `cnpg.io/reload`; `lume-api-terraform` takes the same users and passwords. `lume-db-admin` goes. DigitalOcean's database and users stay, unused, until LUME-94.
+- **lume-api:** `spring.datasource.url` is `jdbc:postgresql://lume-db-rw:5432/lume?sslmode=require`; the grant Job goes from the chart.
+- **Docs:** README's platform pieces, Secrets and namespaces tables, The database, lume-api's configuration and the Hetzner section.
+<!-- SECTION:PLAN:END -->
