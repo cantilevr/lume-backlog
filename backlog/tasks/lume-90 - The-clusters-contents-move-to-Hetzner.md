@@ -4,7 +4,7 @@ title: The cluster's contents move to Hetzner
 status: In Progress
 assignee: []
 created_date: '2026-12-05T02:06:57Z'
-updated_date: '2026-12-06T16:50:51Z'
+updated_date: '2026-12-06T17:50:02Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -29,7 +29,7 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 CI plans and applies against the Hetzner cluster with no kubeconfig among its secrets
-- [ ] #2 Argo CD on the Hetzner cluster syncs every application from main, and no load balancer exists in the Hetzner project
+- [ ] #2 Argo CD on the Hetzner cluster syncs lume-root and argo-cd from main, lume-api's sync stops only at its database grant hook until LUME-91, and no load balancer exists in the Hetzner project
 - [ ] #3 Traefik, its Service and the origin certificate are gone from the repo and from Terraform
 <!-- AC:END -->
 
