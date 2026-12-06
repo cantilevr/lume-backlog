@@ -4,7 +4,7 @@ title: 'account: sweep unused logos'
 status: In Review
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-06T17:59:00Z'
+updated_date: '2026-12-06T18:01:13Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,7 +24,7 @@ Built from: lume-api docs/modules/account/use-cases/sweep-unused-logos.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Daily, logo files no account has pointed to for over a day are deleted
+- [ ] #1 Daily, each account's logo files that aren't its current logo and were written a day or more ago are deleted
 <!-- AC:END -->
 
 ## Definition of Done
