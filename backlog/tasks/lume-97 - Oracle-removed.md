@@ -1,10 +1,10 @@
 ---
 id: LUME-97
 title: Oracle removed
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-06T16:50:15Z'
-updated_date: '2026-12-06T16:55:00Z'
+updated_date: '2026-12-06T16:58:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -48,3 +48,11 @@ Oracle is dropped for Hetzner (LUME-98): the tenancy never left Free Tier, whose
 - `ALERT_EMAIL` and the `alert_email` variable stay: LUME-78 emails alerts to it.
 - `docs/README.md`: the Oracle Cloud section becomes a note that only the provider remains, until LUME-98; the layout, the flowchart and the credentials say so. `docs/conventions.md` keeps Oracle among the providers until LUME-98.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- LUME-89's apply created only what's in state: the NAT gateway, service gateway and cluster were refused at once, and the private route table, node subnet and node pool were never attempted, so nothing outside state can keep the compartment from being deleted.
+- Oracle deletes a compartment asynchronously and refuses while it still counts resources it has just terminated; if the apply on `main` fails only at `oci_identity_compartment.lume`, re-run the workflow.
+- `alert_email` has no reader until LUME-78 now that the budget's alert rule is gone; it stays, as agreed on the task.
+<!-- SECTION:NOTES:END -->
