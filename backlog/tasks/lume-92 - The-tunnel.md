@@ -1,7 +1,7 @@
 ---
 id: LUME-92
 title: The tunnel
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-05T02:07:02Z'
 updated_date: '2026-12-06T23:24:00Z'
@@ -28,16 +28,16 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 https://api.lumeserve.com answers from the Hetzner cluster, and Console signs in through it
-- [ ] #2 With one cloudflared pod deleted, the API keeps answering
-- [ ] #3 The server has no inbound port open to the internet except the Kubernetes API
+- [x] #1 https://api.lumeserve.com answers from the Hetzner cluster, and Console signs in through it
+- [x] #2 With one cloudflared pod deleted, the API keeps answering
+- [x] #3 The server has no inbound port open to the internet except the Kubernetes API
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +62,9 @@ A Cloudflare Tunnel replaces DigitalOcean's load balancer: cloudflared, in the H
 - lume-api needs no change behind the tunnel: cloudflared passes `Host` and `Origin` through, so CORS for `app.lumeserve.com` and the `.lumeserve.com` cookie work as before, and nothing in lume-api reads client IPs or `X-Forwarded-*`.
 - From the fresh review: the README no longer says Cloudflare spreads requests over the replicas (it sends them over any healthy connection; what #2 needs is that each replica holds its own); the zone's Full (strict) is said to cover only `app` and `files`; cloudflared mounts no service account token.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/24
+<!-- SECTION:FINAL_SUMMARY:END -->
