@@ -1,10 +1,10 @@
 ---
 id: LUME-74
 title: 'Details: the logo'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:13:00Z'
-updated_date: '2026-12-06T14:02:00Z'
+updated_date: '2026-12-06T16:08:00Z'
 labels:
   - console
 milestone: m-0
@@ -72,3 +72,30 @@ flowchart LR
 - **Dropping (agreed):** a file dropped on the square counts only with the upload and change permissions, and not while one is uploading.
 - **Tests:** `LogoField`'s states; the three hooks; the page (which buttons for which permissions, the form keeping its edits and taking the version); `ImageFrame` and `FileButton` in browser mode; end to end, uploading a PNG and seeing it on the home from storage.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Client bumped to 1.8.0. `usePrepareLogoUpload`, `useChangeLogo` and `useRemoveLogo` go through `useAction`; the change and the removal put the account in the cache and invalidate your accounts. The storage `PUT` is `api/upload-to-storage.ts`, a plain `fetch`; a refusal or no answer from storage throws a `LumeApiError` with `status: null` and `client.api.unreachable`, so it reads as no answer, with no reference.
+- Components may not import the client, so the check before sending is `checkedLogo(file)`, beside `usePrepareLogoUpload`: it parses the request's own schema and names the code with `codeOf`, so Console writes no rule of its own. An empty type is refused as the wrong type; exactly 2,097,152 bytes is accepted.
+- `account.logo.too_large`'s `{{size}}` comes from the picked file, through i18next's number format with one decimal (3.4 MB, 3,4 MB). The API's own `wrong_type`/`too_large` on `key` is shown with the same sentence and the file's size, since the API's params don't carry it. `account.logo.not_uploaded` has `logoFailed`'s sentence, as the page doc says.
+- `useLumeForm` gains `takeVersion(sent, answered)`, as agreed: it moves the form's starting version only when `sent` is the form's own, and leaves what was typed. "Saved"'s timer moved out of `use-lume-form.ts` into `platform/forms/use-saved-for.ts`, which `LogoField` uses too.
+- `ui/`: `ImageFrame` (initials from `ui/initials.ts`, now shared with `LogoAvatar`), `ImageField` (legend, frame, actions, hint with a polite status, or error with a footer), `FileButton` (the hidden `<input type=file>`, since pages and features may use no HTML elements; it clears its value so the same file can be picked again). The spinner over the frame is hidden from screen readers; the buttons carry `aria-busy`.
+- `ConfirmDialog` now keeps itself open after confirming, for its owner to close, and its confirm takes `isPending`/`showsSpinner`: the logo's Remove waits in the dialog. Before, confirming also fired `onCancel` through Radix's close; the leave dialog closes itself either way, and its tests pass unchanged.
+- After removing, focus goes to "Upload a logo", since the Remove button it would return to is gone. "Saved" shows after an upload only, as the designs show.
+- The page shows `LogoField` in both branches: someone with the logo's permissions but not `account:details:change` gets the logo's buttons beside the values.
+- jsdom lacks `URL.createObjectURL`: `test/setup-jsdom.ts` gives it one.
+- The end-to-end logo test failed in WebKit only: WebKit blocks the upload from `https://localhost:4173` to `http://localhost:9000` as mixed content, `localhost` included (checked with a probe; Chromium allows it). As agreed, e2e storage is now served over https: `e2e/files-tls.sh` (the `files-tls` service) writes a self-signed certificate and a PKCS12 truststore into a `tls` volume; RustFS serves with it (`RUSTFS_TLS_PATH`), the AWS CLI trusts it with `AWS_CA_BUNDLE`, the API's JVM with `JAVA_TOOL_OPTIONS`, the browsers with `ignoreHTTPSErrors`. Production is https on both sides and unaffected.
+- A fresh-context review found, and this pull request fixes:
+  - **A real bug:** `onChanged?.(sent, await change.run(...))` skips its arguments when `onChanged` is undefined, so for someone who may change the logo but not the details (no form, so no `onChanged`), the change and the removal were never sent. Each call now runs before its answer is handed on; a test uploads as that person.
+  - A file dropped where the logo takes none (no permission, or busy) opened in the tab: `ImageFrame` now always keeps a drop from the browser.
+  - Focus fell to `<body>` after Cancel or a failed removal, since `ConfirmDialog` has no trigger for Radix to return to: it now gives focus back to what had it when it opened. After a removal with remove-only permission, focus goes to the logo's group (agreed).
+  - Escape or Cancel while removing closed the dialog though the logo was still removed: the dialog now waits (agreed).
+  - The storage `PUT` had no timeout: 60 seconds, then no answer (agreed).
+  - "Saved" from an upload stayed through a removal: a removal hides it.
+  - A file just over 2 MB read "2.0 MB": the size rounds up (agreed).
+  - The upload's spinner shows at once, as designed, written into `data.md` as the exception (agreed). "Load the latest" failing shows under the logo, now in `details.md` (agreed).
+  - The e2e certificate is made once per volume, for a year, and the API's truststore is a copy of the JVM's `cacerts` with it added, so public endpoints still work.
+  - Tests for the drop rules, stale on Remove, the Console-bug sentence, no "Saved" after removing, the waiting dialog's spinner, focus after Cancel and failure, and the latest failing to load; docs for each.
+- Not run locally: the end-to-end tests need a `read:packages` token; CI runs them, green in Chromium and WebKit.
+<!-- SECTION:NOTES:END -->
