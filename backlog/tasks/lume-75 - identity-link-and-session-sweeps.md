@@ -1,10 +1,10 @@
 ---
 id: LUME-75
 title: 'identity: link and session sweeps'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-06T17:30:00Z'
+updated_date: '2026-12-06T17:31:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,14 +24,14 @@ Built from: lume-api docs/modules/identity/use-cases/delete-dead-links.md, delet
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Daily, links a day past being used, cancelled or expired, and sessions 30 days past ending, are deleted, and nothing else
+- [x] #1 Daily, links a day past being used, cancelled or expired, and sessions 30 days past ending, are deleted, and nothing else
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Agreed with the user before building: never-issued links are swept too (the doma
 - Follow-ups drafted: DRAFT-9 (scheduled jobs fire during tests at 03:15–04:00 UTC, and a job's test landing in its lock's minute gets `null`); DRAFT-5 already covers tests not running in parallel, which makes `@Isolated` a no-op for now.
 - The delete removes rows from the table outright; these tables have no history trigger and the commands aren't logged, so there are no change rows to clean up.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/45
+<!-- SECTION:FINAL_SUMMARY:END -->
