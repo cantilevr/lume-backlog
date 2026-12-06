@@ -1,10 +1,10 @@
 ---
 id: LUME-98
 title: The Hetzner cluster
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-06T16:50:24Z'
-updated_date: '2026-12-06T16:54:33Z'
+updated_date: '2026-12-06T17:26:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -40,3 +40,19 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+A new `terraform/hetzner.tf`, next to DigitalOcean's resources, which stay untouched; and Oracle's provider goes, now that LUME-97 destroyed its resources.
+
+- The `hetznercloud/hcloud` provider (~> 1.71), reading `HCLOUD_TOKEN` from CI's env.
+- `hcloud_ssh_key` `lume-admin`: your public key, so Hetzner emails no root password; port 22 stays closed.
+- `hcloud_firewall` `lume-firewall`: inbound only TCP 6443 from anywhere (IPv4 and IPv6); outbound unrestricted (Hetzner's default when no outbound rule is set).
+- `hcloud_server` `lume-server`: `cax21`, `ubuntu-24.04`, `fsn1`, public IPv4 and IPv6, the firewall and the SSH key, delete and rebuild protection on, no Hetzner backups. `user_data` and `image` are ignored after creation, so nothing replaces the server.
+- k3s's certificate authorities, made by the `tls` provider: the five CAs k3s requires (`server-ca`, `client-ca`, `request-header-ca`, `etcd/peer-ca`, `etcd/server-ca`, ECDSA P-256, self-signed, 10 years) and `service.key` (RSA 2048). k3s's docs require all of them in `/var/lib/rancher/k3s/server/tls/` before its first start, or it generates its own.
+- cloud-init writes them there (mode 600), then runs k3s's install script from its tag, `v1.37.3+k3s1` (the stable channel today), as `server --disable traefik --disable servicelb`. local-path storage and metrics-server stay.
+- An admin client certificate, ECDSA, `O=system:masters`, signed by `client-ca`, valid a year and renewed by Terraform in its last 30 days; with `server-ca`, it is what the Kubernetes provider will use (LUME-90). A sensitive output, `kubeconfig`, builds a kubeconfig from them for you to run `kubectl` and, in LUME-90, `bootstrap/apply.sh`.
+- Oracle: `oracle.tf`, the `oci` provider and its lock entry, the `oci_private_key` variable and `TF_VAR_oci_private_key` in CI go. After this reaches `main`, you delete `OCI_PRIVATE_KEY` and close the Oracle account.
+- `docs/README.md`: Layout, Credentials (`HCLOUD_TOKEN`, no `OCI_PRIVATE_KEY`), One-time steps (the Hetzner project and token), the flowchart, and a Hetzner section replacing Oracle's. `docs/conventions.md`: Providers.
+<!-- SECTION:PLAN:END -->
