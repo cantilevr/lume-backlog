@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-07T12:54:12Z'
+updated_date: '2026-12-07T12:59:37Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -129,21 +129,21 @@ integration branch. Nothing is written back into the repo.
 | Repo | How the bump is decided |
 |---|---|
 | `lume-api` | oasdiff: a breaking contract change is major, additions are minor, anything else is a patch |
-| `lume-api-client`, `lume-api-admin-client` | Take `lume-api`'s version; each is published only when a major or minor bump changes its part of the spec |
+| `lume-api-client`, `lume-api-admin-client` | Take `lume-api`'s version. Each is compared with its own latest published version, and published when a major or minor bump changes its part of the spec, when its own code changes (the mutator, the generator, the build), or when GitHub Packages has none yet |
 | `lume-console`, `lume-cellar` | A patch on every merge |
 | `lume-cli` | The larger of two bumps, and at least a patch: the admin client's, when the pull request upgrades it (its `--json` output is the API's responses), and the command manifest's (a command or flag removed, renamed or made required is major; one added is minor) |
 | `lume-tokens` | A label on the pull request, required by CI (see below) |
 
-Each release stores the file its next release is compared with (the spec for `lume-api`, the manifest for
-`lume-cli`) as an asset on its GitHub release, and CI shows the computed version on the pull request
-before it merges. Images and deploys carry the version and the commit SHA.
+Each release stores the files its next release is compared with (`openapi.json` and
+`openapi-admin.json` for `lume-api`, one per client; the manifest for `lume-cli`) as assets on its GitHub
+release, and CI shows the computed version on the pull request before it merges. Tags and releases are
+`v<version>` (`v0.1.0`); images are tagged with the version and the commit SHA, and deploys carry both.
 
 ### First versions
 
 A repo's first version is 0.1.0. With no earlier release there is nothing to compare, so the first
-release only stores the file the next one is compared with. `lume-api-client` and
-`lume-api-admin-client` are published at their first version whatever the bump; after that, only when a
-major or minor bump changes their part of the spec.
+release only stores the file the next one is compared with. A client's first version is `lume-api`'s
+version at the merge that first publishes it.
 
 ### lume-tokens labels
 

@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-07T12:51:15Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -35,8 +35,8 @@ terms and policies themselves get a legal review before launch.
 
 | Service | Receives | Where |
 |---|---|---|
-| DigitalOcean | Everything lume stores | Frankfurt |
-| Cloudflare | Traffic to Console, DNS | Global |
+| Hetzner | Everything lume stores, on its server | Germany (Nuremberg) |
+| Cloudflare | Traffic to Console and the API, DNS; files (logos, photos) and the database's backups, in R2 | Global; R2 in its EU jurisdiction |
 | Resend | Email addresses, email content | United States, under the EU Standard Contractual Clauses and the EU-US Data Privacy Framework |
 | Twilio | Phone numbers, message content | SMS: Ireland (Twilio's IE1 region). WhatsApp: United States. Transfers under Twilio's Binding Corporate Rules, with the Standard Contractual Clauses as fallback |
 | Grafana Cloud | Logs, metrics and alert history, with whatever personal data reaches a log line | EU |
@@ -100,6 +100,7 @@ review.
 
 ## Open
 
+- **Hetzner's data processing agreement**, accepted in its console: does it need recording?
 - **The company:** the legal entity that sells lume, set up after the first demo.
 - **Tracking what guests do in `lume-guest`** (dishes opened, filters used) for Analytics needs their
   consent; whether anonymous, aggregated measures need it too is open.
