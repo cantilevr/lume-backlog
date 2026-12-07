@@ -1,9 +1,10 @@
 ---
 id: LUME-99
 title: 'platform: each job''s interval'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-07T10:27:11Z'
+updated_date: '2026-12-07T10:29:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -73,3 +74,18 @@ sequenceDiagram
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- **`JobInterval`** (`platform/jobs`): works out a job's interval from its `@Scheduled` annotations, as a `Duration`.
+  - A cron: the longest gap between its runs over the next 8 days, from the clock's now, in its `zone` (the JVM's zone when none is set, as Spring does). Several `@Scheduled` on one method are merged into one list of runs first.
+  - `fixedRate` and `fixedDelay` (and their `...String` forms, in `timeUnit` or ISO-8601): their duration.
+  - Placeholders (`${...}`) are resolved from the `Environment` first, so `retry-events` reads `lume.events.retry-cron`.
+  - A schedule that is off (`"-"`) gives no interval.
+- **`Jobs`** registers a gauge `lume.job.interval`, base unit seconds, tagged `job`, for each locked method that has a schedule, beside `lume.job.last_success`. Prometheus shows it as `lume_job_interval_seconds`. A job that is off, or a lock with no `@Scheduled`, has none, so no alert can read it as stopped.
+- **Docs**, same PR: `patterns/metrics.md` (the table of our metrics, and "What each alert reads" for "A job stopped running"), `modules/platform/observability/metrics.md` (diagram and the gauge), `modules/platform/jobs/jobs.md` (diagram).
+- **Tests**:
+  - `MetricsTest`: the scrape shows `lume_job_interval_seconds` at 86400 for each daily job.
+  - `JobIntervalTest` (unit): a placeholder cron resolved to every minute is 60 s; a weekday-only cron is 3 days; two crons on one method merge; `fixedRate`/`fixedDelay` give their duration; `"-"` gives none.
+<!-- SECTION:PLAN:END -->
