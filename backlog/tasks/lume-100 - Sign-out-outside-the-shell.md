@@ -1,9 +1,10 @@
 ---
 id: LUME-100
 title: Sign out outside the shell
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-07T13:41:13Z'
+updated_date: '2026-12-07T13:49:00Z'
 labels:
   - console
 dependencies: []
@@ -38,3 +39,17 @@ High: it takes the urgent-fix path (doc-6), on an integration branch of its own 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+On the urgent-fix branch `fix/sign-out-and-details` (doc-6, Urgent fixes). Agreed in chat:
+
+1. One sign-out flow: `useSignOutAndLeave` in `features/account` (which owns `forgetLastAccount()`): confirm leaving, identity's `useSignOut`, forget the last account, go to `/sign-in`. The bar, No account and the person menu all use it; the person menu's inline flow moves into it.
+2. `BarPage` gets an `action` slot after the muted email; `OutsideShellPage` fills it with a ghost Sign out with the `LogOut` icon, so choosing an account, No account, no access and an account that couldn't load all have it.
+3. No account: an outline Sign out with the icon, as `PageMessage`'s action.
+4. The clicked button shows its spinner after the delay and is disabled; two clicks on No account's two buttons is a skipped edge case (the second 401 already counts as signed out).
+5. A failure shows identity's "Couldn't sign you out" toast and stays.
+6. Tests: signing out from choosing an account ends the session, forgets the last account and lands on sign-in; No account has both buttons, in both languages; a failure toasts and stays; the person menu's tests keep passing.
+7. Docs: choose-account.md and no-account.md (the call and the failure), shell.md (the shared hook), features.md (`BarPage`'s `action`).
+<!-- SECTION:PLAN:END -->
