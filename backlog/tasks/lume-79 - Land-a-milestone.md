@@ -1,10 +1,10 @@
 ---
 id: LUME-79
 title: Land a milestone
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T12:20:00Z'
+updated_date: '2026-12-07T12:27:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -42,12 +42,22 @@ A "land milestone" workflow in lume-backlog, `workflow_dispatch` only, with two 
 
 1. The integration branch comes from the title: lower case, `: ` becomes `/`, spaces become `-` (`foundation/sign-in`).
 2. A lume-bot token for the whole org lists every `lume-*` repo the app reaches, except lume-backlog.
-3. Every repo is checked before anything moves, with `compare/main...<branch>`. If the branch is missing, the repo is not in the milestone and is skipped. `identical` or `behind` means it was already fast-forwarded and is skipped. `ahead` means it will move. `diverged` stops the run and names the repo, before any repo moves.
+3. Every repo is checked before anything moves, with `compare/<main sha>...<branch sha>`. If the branch is missing, the repo is not in the milestone and is skipped. `identical` or `behind` means `main` already has the branch, so it is skipped. `ahead` means it will move. `diverged` stops the run and names the repo, before any repo moves.
 4. A dry run writes that plan to the job summary and stops.
-5. Otherwise each repo's `main` moves through `PATCH git/refs/heads/main` with `force=false`, so GitHub refuses anything that isn't a fast-forward. Repos move one at a time, lume-infra last. A refusal stops the run and names the repo. A rerun skips the repos already moved.
+5. Otherwise each repo's `main` moves through `PATCH git/refs/heads/main` with `force=false`, so GitHub refuses anything that isn't a fast-forward. Repos move one at a time, lume-infra last. A refusal stops the run and names the repo with GitHub's reason. A rerun skips the repos already moved.
 6. A `concurrency` group keeps two landings from running at once.
 
 Out of scope: checking that the milestone's tasks are Done (the landing skill already has the user check that), promotion (there's no staging yet), and doc updates (LUME-80).
 
-The landing skill's "Land" step gets the workflow's inputs and the dry run.
+The landing skill's "Land" step says how to run the workflow (dry run first) and what it does today.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **The bot:** the app is `cantilevr-lume-bot`. Its installation covers every repo, with `contents: write` and `workflows: write`. The second matters: lume-api's move brings `.github/workflows` changes, which a ref update without it would refuse. Every code repo's "main and integration branches" ruleset lists the app as an always-bypass actor, so it can move `main` without a pull request or checks.
+- **No clone:** `main` moves through the refs API, and GitHub itself enforces the fast-forward (a non-fast-forward `PATCH` returns `422 Update is not a fast forward`).
+- **Exact match:** the branch is looked up with `matching-refs` and then filtered to the exact ref, so `foundation/sign-in-2` can't match `foundation/sign-in`.
+- **Failures:** any API failure stops the run with a "Stopped" line in the job summary. GitHub's own error is in the log.
+- **A mistyped title** skips every repo and exits green. The dry run's table shows that, which is why the dry run comes first.
+<!-- SECTION:NOTES:END -->
