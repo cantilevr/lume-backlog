@@ -30,13 +30,7 @@ rank() {
   esac
 }
 
-# The body of a level-two section, without the template's HTML comments; empty when there is none.
-section() {
-  perl -0777 -ne '
-    s/\r//g; s/<!--.*?-->//gs;
-    if (/^##[ \t]+\Q'"$1"'\E[ \t]*\n(.*?)(?=^##[ \t]|\z)/ms) { $s = $1; $s =~ s/^\s+|\s+$//g; print $s }
-  ' "$description"
-}
+section() { "$(dirname "$0")/section.sh" "$1" "$description"; }
 
 json=$(backlog task view "$task" --json) || { echo "no task $task" >&2; exit 1; }
 current=$(jq -r .task.status <<<"$json")

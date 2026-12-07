@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-11-27T10:14:00Z'
+updated_date: '2026-12-07T12:54:12Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -37,6 +37,7 @@ flowchart LR
    milestone is tried as it will reach production.
 5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's `main` to its
    integration branch, then copies staging's versions into `environments/production/`. Argo CD deploys them.
+   It marks the deliverable Delivered, with the date, in its release document.
 
 Production runs exactly the images staging ran: the same commits, the same SHAs, nothing rebuilt.
 Configuration and data differ between the two; configuration differences are a diff between the two
@@ -81,30 +82,44 @@ run the version they change.
 
 A task branch is `lume-<n>/<what-it-does>`; its pull request's base is the integration branch, any
 base other than `main`, except in `lume-backlog`, where it is `main`.
-Agents never write to `lume-backlog` from a code repo. What a task changed in the documents goes in the
-"Docs to update" section of its pull request, and landing applies it. Squash commits take the pull
+A task updates its own repo's docs in its pull request. Agents never write to `lume-backlog` from a code
+repo: what a task changes in `lume-backlog`'s documents goes in the "Docs to update" section of its pull
+request, and is applied when it merges (see Doc updates). Squash commits take the pull
 request's title only. Anything reading the board pulls `lume-backlog` first.
 
 ## lume-backlog's own tasks
 
 A task in `lume-backlog` (its workflows, scripts and skills) has no integration branch: its branch
 comes from `main` and its pull request goes back into `main`, since GitHub runs its workflows only from
-there. Its documents still change only through the doc updates at landing, or a `LUME-0` commit agreed
-with the user.
+there. It changes the documents it makes stale in its own pull request; any other change to a document is
+a `LUME-0` commit agreed with the user.
 
-## Doc updates at landing
+## Doc updates
 
-After promotion, the "land milestone" workflow updates the documents:
+When a code repo's task pull request merges into its integration branch, `lume-backlog`'s task status
+workflow applies its "Docs to update":
 
-1. It marks the deliverable Delivered, with the date, in its release document.
-2. It collects the "Docs to update" sections of the milestone's merged pull requests.
-3. An agent (Claude Code's GitHub Action, on the user's subscription token) applies them, following
+```mermaid
+flowchart LR
+  merged[Task pull request merged] --> docs{Docs to update}
+  docs -->|none| stop[Nothing]
+  docs -->|items| agent[Agent applies them]
+  agent --> pr[Pull request in lume-backlog]
+  pr -->|the user merges| main[lume-backlog main]
+```
+
+1. It reads the section; "none" ends here.
+2. An agent (Claude Code's GitHub Action, on the user's subscription token) applies it, following
    `plugin/skills/doc-updates/SKILL.md`.
-4. The result is a pull request in `lume-backlog`.
+3. The result is a pull request in `lume-backlog`, `LUME-<n>: apply the docs of <repo>#<pr>`, from the
+   branch `docs/<repo>-<pr>`. Its description lists what was applied, and asks about any item it could
+   not settle, or that concerns another code repo's docs. If the agent fails, a draft pull request on
+   the same branch lists the items to apply by hand.
 
-Landing is finished when the user merges that pull request, and the next milestone starts only after
-it, so agents always read current documents. When CI cannot run the agent, the landing skill applies the
-same items in a local session with the user.
+The documents describe `main` plus the running milestone, as staging does. The "land milestone"
+workflow refuses to land while a doc pull request is open, or while a task status run is still going,
+so the next milestone starts on current documents. When CI cannot run the agent, the doc-updates skill applies the same items in a local
+session with the user.
 
 ## Versions
 

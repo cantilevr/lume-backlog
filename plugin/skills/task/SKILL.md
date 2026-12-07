@@ -32,6 +32,7 @@ description: How a lume task is implemented in a code repo, from reading it to i
 
 - Build the task's one outcome and nothing else. Something else worth doing becomes a draft for the
   user, not part of this pull request.
+- This repo's own docs (its README and `docs/`) are updated to match the code, in the same pull request.
 - In `lume-api`, the module's docs (its layer files, and each use case's file) are updated to match the
   code, in the same pull request; the reviewer checks they match.
 - In an app, its patterns and page docs are updated to match the code, in the same pull request; the
@@ -57,7 +58,9 @@ description: How a lume task is implemented in a code repo, from reading it to i
 - When the task is built, mark it ready for review; the task moves to In Review, and to Done when it
   merges, with the plan and notes copied again each time.
 - Its description lists each acceptance criterion and the test or check that verifies it, and a "Docs to
-  update" section: what this task changed in a document, or "none".
+  update" section: what this task changed in a `lume-backlog` document, each item naming the document
+  and the section, or "none". It is applied in a `lume-backlog` pull request when this one merges
+  (doc-6, Doc updates). In `lume-backlog`, the documents change in the task's own pull request instead.
 - In `lume-tokens`, add the release label (doc-6).
 
 ## 7. Never

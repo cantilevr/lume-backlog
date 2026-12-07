@@ -33,7 +33,7 @@ description: How lume's work is planned into milestones and tasks, and the rules
 - A task that creates or changes structure in `lume-api` carries a mermaid `classDiagram` of it, and
   the `sequenceDiagram` of each flow it changes inside the server, signed off with the task.
 - What a guest or staff member goes through (the user-facing flows) is settled in the task's acceptance
-  criteria; when the milestone lands, those flows move into the product document through "Docs to
+  criteria; when the task merges, those flows move into the product document through "Docs to
   update".
 - A task is done when its acceptance criteria are verified, CI is green, and "Docs to update" is noted
   if it changed what a document says. Backlog adds these as its Definition of Done.
