@@ -1,10 +1,10 @@
 ---
 id: LUME-80
 title: Doc updates per task
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T12:45:00Z'
+updated_date: '2026-12-07T12:49:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -48,3 +48,14 @@ Documents are updated when each task merges, not when its milestone lands (agree
 - `scripts/mark-delivered.sh` marks the milestone's deliverable `Delivered <date>` in its release document; the land milestone workflow runs it after the fast-forwards, and commits it to `main` as lume-bot.
 - In this pull request, since its docs are in this repo: doc-6 (Task status, lume-backlog's own tasks, Doc updates), doc-33 (Sign-in's Brings), the doc-updates, landing, task and planning skills, and the pull request template's comment.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The agent gets `--add-dir` on the runner's temp folder, where it reads the description and writes the pull request's body; the job commits everything it changed in the checkout, so the body stays out of the commit.
+- If the agent applies nothing (every item was another repo's), the pull request still opens, empty, so its questions reach the user.
+- A `docs/<repo>-<pr>` branch that already has a pull request, open or closed, is skipped, so a repeated `merged` event opens nothing new.
+- The Delivered commit retries its push like the task status job, since both push to `main`.
+- The workspace `CLAUDE.md` (outside every repo) now describes the doc-updates skill as applying a merged task's "Docs to update".
+- The other repos' pull request templates still say "What this task changed in a document"; their wording is left to each repo.
+<!-- SECTION:NOTES:END -->
