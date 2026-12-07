@@ -1,9 +1,10 @@
 ---
 id: LUME-95
 title: Console's e2e on arm64
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-06T14:14:56Z'
+updated_date: '2026-12-07T00:59:00Z'
 labels:
   - console
 milestone: m-0
@@ -33,3 +34,12 @@ Built from: lume-console's check workflow and e2e/compose.yaml
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Console's end-to-end tests move to GitHub's arm64 runner (`ubuntu-24.04-arm`, free for public repos; lume-console is public), so they run against lume-api's arm64 image, the one production runs on Hetzner, and lume-api can drop amd64 in LUME-96.
+
+- `check.yml`'s `e2e` job: `runs-on: ubuntu-24.04-arm`. Docker pulls each image's arm64 variant; every image in `e2e/compose.yaml` has one (postgres:18-alpine, mailpit v1.34.1, eclipse-temurin:25-jre, rustfs 1.0.7, aws-cli 2.43.2, and lume-api since LUME-88). Playwright's Chromium and WebKit support Ubuntu 24.04 on arm64.
+- `docs/conventions.md`, CI: the `e2e` job runs on arm64.
+<!-- SECTION:PLAN:END -->
