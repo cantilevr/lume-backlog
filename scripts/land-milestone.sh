@@ -30,15 +30,6 @@ repos=$(gh api --paginate "orgs/$owner/repos" \
   -q '.[] | select(.archived | not) | .name | select(startswith("lume-") and . != "lume-backlog")' |
   sort | awk '$0 == "lume-infra" { last = $0; next } { print } END { if (last) print last }')
 
-if $dry_run; then
-  echo "## Land $milestone (\`$branch\`): dry run, nothing changes"
-else
-  echo "## Land $milestone (\`$branch\`)"
-fi
-echo
-echo "| Repo | main | Action |"
-echo "|---|---|---|"
-
 open_docs=$(gh pr list -R "$owner/lume-backlog" --state open --limit 200 --json number,headRefName,url \
   -q '.[] | select(.headRefName | startswith("docs/")) | "- \(.url)"')
 if [[ -n $open_docs ]]; then
@@ -47,6 +38,15 @@ if [[ -n $open_docs ]]; then
   echo "$open_docs"
   stop "doc pull requests are open"
 fi
+
+if $dry_run; then
+  echo "## Land $milestone (\`$branch\`): dry run, nothing changes"
+else
+  echo "## Land $milestone (\`$branch\`)"
+fi
+echo
+echo "| Repo | main | Action |"
+echo "|---|---|---|"
 
 moves=()
 for repo in $repos; do
