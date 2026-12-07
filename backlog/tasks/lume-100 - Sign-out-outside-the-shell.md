@@ -4,9 +4,10 @@ title: Sign out outside the shell
 status: In Review
 assignee: []
 created_date: '2026-12-07T13:41:13Z'
-updated_date: '2026-12-07T13:51:00Z'
+updated_date: '2026-12-07T14:01:11Z'
 labels:
   - console
+milestone: m-0
 dependencies: []
 priority: high
 type: bug
@@ -23,7 +24,7 @@ Built from: lume-console docs/pages/choose-account.md, no-account.md; docs/patte
 
 The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<state>.
 
-High: it takes the urgent-fix path (doc-6), on an integration branch of its own from main.
+A gap in Foundation: Sign-in (LUME-65 left it out), so it is in that milestone and lands with it again (doc-6, Urgent fixes).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

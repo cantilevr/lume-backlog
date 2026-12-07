@@ -4,9 +4,10 @@ title: 'Read-only Details: one line under the logo'
 status: Done
 assignee: []
 created_date: '2026-12-07T13:41:21Z'
-updated_date: '2026-12-07T13:47:00Z'
+updated_date: '2026-12-07T14:01:11Z'
 labels:
   - console
+milestone: m-0
 dependencies: []
 priority: high
 type: bug
@@ -23,7 +24,7 @@ Built from: lume-console docs/pages/details.md (Without permission to change); d
 
 The designs: https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs, each state at #<state>.
 
-High, with LUME-100: on the same urgent-fix integration branch.
+A gap in Foundation: Sign-in, with LUME-100, so it is in that milestone and lands with it again (doc-6, Urgent fixes).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
