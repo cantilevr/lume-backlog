@@ -1,10 +1,10 @@
 ---
 id: LUME-101
 title: 'Read-only Details: one line under the logo'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-07T13:41:21Z'
-updated_date: '2026-12-07T13:42:00Z'
+updated_date: '2026-12-07T13:43:00Z'
 labels:
   - console
 dependencies: []
@@ -48,3 +48,9 @@ On the urgent-fix integration branch `fix/sign-out-and-details`, from `main` (do
 - Tests: `test/ui/description-list.test.tsx` checks the line is drawn only with `hasDivider` (computed top border, in browser mode); the Details test for read-only values checks the list draws no line of its own.
 - `docs/patterns/features.md`'s `DescriptionList` row says when it draws the line.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The Details test runs in jsdom, without the CSS, so the line is checked in `DescriptionList`'s browser-mode test: Details uses the list without `hasDivider`, Home with it.
+<!-- SECTION:NOTES:END -->
