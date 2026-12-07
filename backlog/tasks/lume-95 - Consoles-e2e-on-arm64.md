@@ -1,7 +1,7 @@
 ---
 id: LUME-95
 title: Console's e2e on arm64
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-06T14:14:56Z'
 updated_date: '2026-12-07T01:07:00Z'
@@ -25,14 +25,14 @@ Built from: lume-console's check workflow and e2e/compose.yaml
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Console's end-to-end tests run on an arm64 runner, against lume-api's arm64 image, and pass
+- [x] #1 Console's end-to-end tests run on an arm64 runner, against lume-api's arm64 image, and pass
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -49,3 +49,9 @@ Console's end-to-end tests move to GitHub's arm64 runner (`ubuntu-24.04-arm`, fr
 <!-- SECTION:NOTES:BEGIN -->
 - On an arm64 host Docker pulls each image's arm64 variant, and an image without one would log a platform mismatch; this run's pulls logged none, and `lume-e2e-api-1` came up healthy.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/16
+<!-- SECTION:FINAL_SUMMARY:END -->
