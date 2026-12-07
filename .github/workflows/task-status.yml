@@ -67,3 +67,83 @@ jobs:
           TASK: ${{ github.event.client_payload.task }}
           STAGE: ${{ github.event.client_payload.stage }}
           URL: ${{ steps.pr.outputs.url }}
+  # A merged task pull request's "Docs to update", applied by an agent in a lume-backlog pull request for
+  # the user to review (doc-6, Doc updates). lume-backlog's own tasks change their docs in their own pull
+  # request.
+  docs:
+    if: github.event.client_payload.stage == 'merged' && github.event.client_payload.repo != 'lume-backlog'
+    runs-on: ubuntu-latest
+    concurrency: docs-${{ github.event.client_payload.repo }}-${{ github.event.client_payload.pr }}
+    steps:
+      - id: token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.LUME_BOT_APP_ID }}
+          private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.token.outputs.token }}
+      - name: Read the docs to update
+        id: pr
+        run: |
+          [[ $REPO =~ ^lume-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ && $TASK =~ ^LUME-[1-9][0-9]*$ ]] || { echo "bad event: $TASK $REPO #$PR" >&2; exit 1; }
+          branch="docs/$REPO-$PR"
+          echo "branch=$branch" >>"$GITHUB_OUTPUT"
+          if [ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[]')" ]; then
+            echo "$branch already has a pull request"
+            exit 0
+          fi
+          gh api "repos/$OWNER/$REPO/pulls/$PR" >"$RUNNER_TEMP/pr.json"
+          jq -r '.body // ""' "$RUNNER_TEMP/pr.json" >"$RUNNER_TEMP/description.md"
+          scripts/section.sh "Docs to update" "$RUNNER_TEMP/description.md" >"$RUNNER_TEMP/docs.md"
+          if [ ! -s "$RUNNER_TEMP/docs.md" ] || grep -qi '^none\b' "$RUNNER_TEMP/docs.md"; then
+            echo "$REPO#$PR has no docs to update"
+            exit 0
+          fi
+          echo "url=$(jq -r .html_url "$RUNNER_TEMP/pr.json")" >>"$GITHUB_OUTPUT"
+          echo "apply=true" >>"$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          OWNER: ${{ github.repository_owner }}
+          TASK: ${{ github.event.client_payload.task }}
+          REPO: ${{ github.event.client_payload.repo }}
+          PR: ${{ github.event.client_payload.pr }}
+      - if: steps.pr.outputs.apply == 'true'
+        run: npm install --global backlog.md@1.55.3
+      # The agent only edits files and writes the description; the next step commits, pushes and opens.
+      - if: steps.pr.outputs.apply == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ steps.token.outputs.token }}
+          prompt: |
+            ${{ github.event.client_payload.task }}'s pull request ${{ steps.pr.outputs.url }} merged. Apply its
+            "Docs to update" to this repository, following plugin/skills/doc-updates/SKILL.md, which points
+            you to the other skills to read. Its description is in ${{ runner.temp }}/description.md, and its
+            "Docs to update" section alone in ${{ runner.temp }}/docs.md. Read the task with
+            `backlog task view ${{ github.event.client_payload.task }} --plain`.
+
+            Do not commit, push or open a pull request. Write the pull request's description to
+            ${{ runner.temp }}/body.md, as the doc-updates skill says.
+          claude_args: >-
+            --add-dir ${{ runner.temp }}
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(backlog doc:*),Bash(backlog task view:*),Bash(backlog task list:*),Bash(backlog search:*),Bash(git diff:*),Bash(git status:*)"
+      - name: Open the pull request
+        if: steps.pr.outputs.apply == 'true'
+        run: |
+          [ -s "$RUNNER_TEMP/body.md" ] || { echo "the agent wrote no description" >&2; exit 1; }
+          id=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+          git switch --quiet -c "$BRANCH"
+          git add --all
+          git commit --quiet --no-verify --allow-empty -m "$TITLE"
+          git push --quiet origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SLUG: ${{ steps.token.outputs.app-slug }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
+          TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"

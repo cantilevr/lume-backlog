@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fast-forwards the main of every lume repo with the milestone's integration branch, except lume-backlog,
-# to that branch (doc-6, Land and promote). Every repo is checked before any moves.
+# to that branch (doc-6, Land and promote). Every repo is checked before any moves, and nothing moves
+# while a doc pull request is open in lume-backlog (doc-6, Doc updates).
 # Usage: land-milestone.sh "<Release>: <Deliverable>" true|false
 # Needs OWNER, and GH_TOKEN for a token that may push to each main. Prints a markdown report.
 set -euo pipefail
@@ -37,6 +38,15 @@ fi
 echo
 echo "| Repo | main | Action |"
 echo "|---|---|---|"
+
+open_docs=$(gh pr list -R "$owner/lume-backlog" --state open --limit 200 --json number,headRefName,url \
+  -q '.[] | select(.headRefName | startswith("docs/")) | "- \(.url)"')
+if [[ -n $open_docs ]]; then
+  echo "Doc pull requests still open in lume-backlog; merge or close them first:"
+  echo
+  echo "$open_docs"
+  stop "doc pull requests are open"
+fi
 
 moves=()
 for repo in $repos; do

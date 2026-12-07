@@ -29,8 +29,8 @@ jobs:
           owner: ${{ github.repository_owner }}
       - uses: actions/checkout@v4
         with:
+          ref: main
           token: ${{ steps.token.outputs.token }}
-          sparse-checkout: scripts
       - name: Fast-forward each main
         run: scripts/land-milestone.sh "$MILESTONE" "$DRY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
         env:
@@ -38,3 +38,33 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           MILESTONE: ${{ inputs.milestone }}
           DRY_RUN: ${{ inputs.dry-run }}
+      - if: ${{ !inputs.dry-run }}
+        run: npm install --global backlog.md@1.55.3
+      - name: Mark the deliverable Delivered
+        if: ${{ !inputs.dry-run }}
+        run: |
+          id=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            subject=$(scripts/mark-delivered.sh "$MILESTONE" "$(date -u +%F)")
+            if [ -z "$subject" ]; then
+              echo "- $MILESTONE was already Delivered" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git add backlog
+            git commit --quiet --no-verify -m "$subject"
+            if git push --quiet origin HEAD:main; then
+              echo "- $MILESTONE marked Delivered in its release document" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "gave up pushing the release document after 5 attempts" >&2
+          exit 1
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SLUG: ${{ steps.token.outputs.app-slug }}
+          MILESTONE: ${{ inputs.milestone }}
