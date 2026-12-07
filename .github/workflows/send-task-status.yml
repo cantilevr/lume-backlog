@@ -23,7 +23,7 @@ jobs:
           owner: ${{ github.repository_owner }}
           repositories: lume-backlog
       # lume-backlog's own pull requests run the script they change; every other repo runs main's.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/lume-backlog
           ref: ${{ github.event.repository.name == 'lume-backlog' && github.sha || 'main' }}
