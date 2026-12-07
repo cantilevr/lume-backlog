@@ -1,10 +1,10 @@
 ---
 id: LUME-99
 title: 'platform: each job''s interval'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-07T10:27:11Z'
-updated_date: '2026-12-07T10:53:00Z'
+updated_date: '2026-12-07T10:59:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -64,15 +64,15 @@ sequenceDiagram
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 /actuator/prometheus shows lume_job_interval_seconds for every job: 86400 for each daily job, and 60 for retry-events, whose cron comes from lume.events.retry-cron
-- [ ] #2 A schedule with uneven gaps shows its longest gap: a weekday-only cron shows 3 days
+- [x] #1 /actuator/prometheus shows lume_job_interval_seconds for every job: 86400 for each daily job, and 60 for retry-events, whose cron comes from lume.events.retry-cron
+- [x] #2 A schedule with uneven gaps shows its longest gap: a weekday-only cron shows 3 days
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -101,3 +101,9 @@ sequenceDiagram
 - Tests turn `retry-events` off (`lume.events.retry-cron: "-"`), so the test context has no interval for it; the setting's path is covered by `JobIntervalTest`, and production by the check below.
 - For LUME-78: only the pod holding the lock moves `last_success`, so the rule takes the newest success per job: `min by (job) (timestamp(lume_job_last_success_seconds) - lume_job_last_success_seconds) > 2 * max by (job) (lume_job_interval_seconds)`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/48
+<!-- SECTION:FINAL_SUMMARY:END -->
