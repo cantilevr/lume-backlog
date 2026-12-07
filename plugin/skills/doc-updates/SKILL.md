@@ -1,33 +1,31 @@
 ---
 name: doc-updates
-description: How lume's documents are updated after a milestone lands. Read when applying a landed milestone's "Docs to update", whether from the land milestone workflow or by hand.
+description: How a merged task's "Docs to update" is applied to lume's documents. Read when applying one, whether from the task status workflow or by hand.
 ---
 
-# Updating the documents after a landing
+# Applying a task's "Docs to update"
 
-## 1. Collect
+A code repo's task pull request lists, under "Docs to update", what it changed in `lume-backlog`'s
+documents. When it merges into its integration branch, the task status workflow runs this skill
+(doc-6, Doc updates).
 
-- The milestone's merged pull requests, in every repo it touched:
-  `gh pr list --base <integration branch> --state merged`. In `lume-backlog`, whose task pull requests
-  merge into `main`, the merged pull requests whose title names one of the milestone's tasks.
-- The "Docs to update" section of each.
+## 1. Read
+
+- The task (`backlog task view LUME-<n> --plain`), its pull request's description, and its "Docs to
+  update" section.
+- The docs skill (`plugin/skills/docs/SKILL.md`): it says where each thing belongs and how it is written.
 
 ## 2. Apply
 
-- Apply each item following the docs skill: the right document, the Glossary's terms, ASCII, and
-  whatever else the change makes stale.
-- Mark the deliverable Delivered, with today's date, in its release document.
-- Delete from `lume-designs` the designs of the pages the milestone built, and from each app's page
-  docs the links to them: one pull request in `lume-designs`, and one in each app.
+- Apply each item that names a `lume-backlog` document, following the docs skill: the right document,
+  the Glossary's terms, ASCII, and whatever else the change makes stale, the skills under
+  `plugin/skills/` included.
+- An item about the pull request's own repo's docs was done in that pull request: leave it.
+- An item about another code repo's docs is not applied here: ask whether it becomes a draft.
 
-## 3. Check the skills
+## 3. Hand it to the user
 
-Read every skill in `lume-backlog/plugin/skills/` against the documents it points to, and list anything
-that no longer matches.
-
-## 4. Hand it to the user
-
-- In CI, the pull request is the draft: open it in `lume-backlog` with every change. Its description
-  lists what was applied from which pull request, the skills that no longer match, and any item you
-  could not settle, as a question. Never guess.
+- In CI, write the pull request's description; the workflow opens the pull request with every change.
+  It lists what was applied, in which document, and any item you could not settle, as a question.
+  Never guess.
 - Locally, show the same in chat and commit after the user signs off.

@@ -8,6 +8,8 @@ description: How a lume milestone is landed. Read before landing a milestone, an
 ## 1. Before landing
 
 - Every task in the milestone is Done.
+- Every doc pull request in `lume-backlog` (branch `docs/...`) is merged or closed; the workflow refuses
+  to land while one is open.
 - The user has reviewed the milestone on staging, or, until staging exists, in production once its
   integration branches reached `main` (doc-6), and says to land it.
 
@@ -24,13 +26,13 @@ already has the branch, so running it again is safe. If a repo's `main` and inte
 diverged, it stops and names the repo: tell the user, since the milestone needs rebasing first (doc-6,
 urgent fixes). If a move is refused, its summary gives GitHub's reason; tell the user.
 
-It does not yet promote staging's versions to production (until staging exists, `main` is production)
-or run the doc updates.
+Then it marks the deliverable Delivered, with the date, in its release document, as a commit to
+`lume-backlog`'s `main`.
 
-## 3. The docs pull request
+It does not yet promote staging's versions to production (until staging exists, `main` is production).
 
-Review it with the user, following the docs skill, and answer the questions its description raises.
-Landing is finished when the user merges it; the next milestone starts only after that.
+## 3. The designs
 
-If the workflow could not run its agent, or does not run the doc updates yet, follow the doc-updates
-skill here, with the user.
+Delete from `lume-designs` the designs of the pages the milestone built, and from each app's page docs
+the links to them: one pull request in `lume-designs`, and one in each app. Agree the list of pages with
+the user first.
