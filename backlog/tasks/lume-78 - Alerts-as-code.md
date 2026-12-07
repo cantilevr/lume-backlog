@@ -1,10 +1,10 @@
 ---
 id: LUME-78
 title: Alerts as code
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T11:03:00Z'
+updated_date: '2026-12-07T11:14:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -60,7 +60,23 @@ All in Terraform; nothing is set by hand except your phone's own notification ru
 - **Contact points**: `lume-email` to `ALERT_EMAIL`; `lume-urgent` to Grafana IRM.
 - **IRM**: an integration `lume-urgent` (Grafana Alerting), an escalation chain `lume-urgent` whose one step notifies you with your important notification rule, and the integration's default route to it.
 - **Notification policy**: every alert by email; `level=urgent` also to IRM.
-- **Alert rules**, in a folder `lume`, evaluated every minute, in two groups, `urgent` and `email`, as agreed on LUME-78 (doc-5's table, plus "Telemetry stopped"). Rules treat no data as OK, except where noted.
+- **Alert rules**, in a folder `lume-alerts`, evaluated every minute, in two groups, `lume-urgent` and `lume-email`, as agreed on LUME-78 (doc-5's table, plus "Telemetry stopped"). Rules treat no data as OK, except where noted.
 - **Sentry**: provider 0.17 to 0.18 for `sentry_alert`. Sentry's two default alerts (`1549899`, `1549900`) are imported and trigger on a new issue (`first_seen_event`), emailing as before.
 - **Docs**: the README's Monitoring, Sentry, Credentials and One-time steps.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Contact points** use `grafana_apps_notifications_receiver_v1beta1`: `grafana_contact_point` is deprecated (the legacy provisioning API, due to go in Grafana 14).
+- **No data sources on `grafana.stack`**: its token and synthetic monitoring's are made in the same apply, so the plan can't read anything through it. The probe ids (Frankfurt 22, London 21), your IRM user (`U33DV7P8XPVA8`) and the data source uids (`grafanacloud-prom`, `grafanacloud-usage`) were read from the stack in Chrome and are fixed in `locals`.
+- **"Database getting full or busy"** is two rules, "Database getting full" and "Database busy", since one fires at once and the other after 30 minutes.
+- **"A job failed"** also catches a job's first failure since the API started: its `failed` series is new then, which `increase()` can't see. Each series is either new in the last 10 minutes or has increased, joined per series before summing by job, so the new series isn't hidden once `increase()` returns 0 for it (found by the fresh review).
+- **Credentials to check before landing** (found by the fresh review; the plan only reads, so CI can't prove them): `GRAFANA_CLOUD_TOKEN` needs `stack-service-accounts:write` and access policy write, and `SENTRY_AUTH_TOKEN` needs `alerts:write` to update Sentry's alerts. The README's Credentials table now says so.
+- A query error on an urgent rule raises its `DatasourceError` with the rule's labels, so it pages too; the README says so.
+- The `import` blocks in `sentry.tf` do nothing once the alerts are in state; they can go in a later change.
+- **"A job stopped running"** takes the newest success per job across pods (only the lock holder's moves), measured by the sample's own timestamp so the scrape's delay doesn't count, against twice LUME-99's `lume_job_interval_seconds`.
+- **Sentry**: the imports matched `1549899` to `lume-api` and `1549900` to `lume-console`. Each alert moves from the project's issue stream monitor to its error monitor, as doc-5 speaks of errors; the high-priority triggers go, and `first_seen_event` comes in.
+- **The stack is on a Pro trial** that ends soon; nothing here needs more than the free tier (IRM, synthetic monitoring and alerting are all in it).
+- The plan also shows LUME-77's Alloy resources and Secret, not yet applied, and the files bucket's lifecycle rule order, which drifts on every plan.
+<!-- SECTION:NOTES:END -->
