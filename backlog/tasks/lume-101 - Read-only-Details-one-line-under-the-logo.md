@@ -1,10 +1,10 @@
 ---
 id: LUME-101
 title: 'Read-only Details: one line under the logo'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-07T13:41:21Z'
-updated_date: '2026-12-07T13:43:00Z'
+updated_date: '2026-12-07T13:47:00Z'
 labels:
   - console
 dependencies: []
@@ -28,14 +28,14 @@ High, with LUME-100: on the same urgent-fix integration branch.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Without permission to change the details, one line separates the logo from the name and WhatsApp, as designed; Home's description list keeps its top border
+- [x] #1 Without permission to change the details, one line separates the logo from the name and WhatsApp, as designed; Home's description list keeps its top border
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -45,7 +45,7 @@ On the urgent-fix integration branch `fix/sign-out-and-details`, from `main` (do
 
 - `DescriptionList` draws its top line only when asked, `hasDivider`; `AccountSummary` (Home) asks, as the design's Home has it. Read-only Details' `DetailsValues` doesn't, so the `Separator` under the logo is the one line, as `#details-read-only` has it.
 - `DescriptionListSkeleton` keeps its line: only Home uses it.
-- Tests: `test/ui/description-list.test.tsx` checks the line is drawn only with `hasDivider` (computed top border, in browser mode); the Details test for read-only values checks the list draws no line of its own.
+- Test: `test/ui/description-list.test.tsx` checks the line is drawn only with `hasDivider` (computed top border, in browser mode).
 - `docs/patterns/features.md`'s `DescriptionList` row says when it draws the line.
 <!-- SECTION:PLAN:END -->
 
@@ -54,3 +54,9 @@ On the urgent-fix integration branch `fix/sign-out-and-details`, from `main` (do
 <!-- SECTION:NOTES:BEGIN -->
 - The Details test runs in jsdom, without the CSS, so the line is checked in `DescriptionList`'s browser-mode test: Details uses the list without `hasDivider`, Home with it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/17
+<!-- SECTION:FINAL_SUMMARY:END -->
