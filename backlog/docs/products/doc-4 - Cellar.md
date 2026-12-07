@@ -3,11 +3,11 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-12-07T18:57:38Z'
+updated_date: '2026-12-07T22:20:33Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
-link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
-orders. The catalogue is in Portuguese and English.
+link. Buyers browse it, and send the seller their cart, or anything they want to ask, on WhatsApp.
+Cellar keeps no orders. The catalogue is in Portuguese and English.
 
 ## Who uses it
 
@@ -20,18 +20,21 @@ actor online("People online")
 systemBoundary cellar["Cellar"]
   uc1("1 Keep the catalogue")
   uc2("2 Browse the shared link, contact the seller")
-  uc3("3 Read the trade price list")
-  uc4("4 Import wines")
-  uc5("5 Type in stock")
+  uc3("3 Send a cart on WhatsApp")
+  uc4("4 Read the trade price list")
+  uc5("5 Import wines")
+  uc6("6 Type in stock")
 end
 seller --> uc1
 seller --> uc2
 trade --> uc2
 online --> uc2
-seller --> uc3
 trade --> uc3
+online --> uc3
 seller --> uc4
+trade --> uc4
 seller --> uc5
+seller --> uc6
 ```
 
 ## Where it's used
@@ -39,7 +42,7 @@ seller --> uc5
 | Where | What happens there |
 |---|---|
 | Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import |
-| `lume-cellar`, at `cellar.lumeserve.com/<seller>` | Buyers browse the shared catalogue and contact the seller, on phones and desktops |
+| `lume-cellar`, at `cellar.lumeserve.com/<seller>` | Buyers browse the shared catalogue, add wines to a cart, and send it to the seller on WhatsApp, on phones and desktops |
 
 ## What a wine holds
 
@@ -67,13 +70,14 @@ In order of priority. How the order is set is in the README, under "How work is 
 |---|---|---|---|---|
 | 1 | The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets | High | High | Console 1 |
 | 2 | The shared link: browse and filter by producer, region and grape, a page per wine, contact on WhatsApp | High | Medium | 1, Console 2 |
-| 3 | Trade price list: a list for trade buyers (see Open) | Medium | Low | 1 |
-| 4 | Import: an agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews | High | Medium | 1 |
-| 5 | Stock, typed in by the seller | Low | Low | 1 |
+| 3 | The cart: buyers add wines in their formats to a cart and send it to the seller as a WhatsApp message listing what they want | High | Low | 2 |
+| 4 | Trade price list: a list for trade buyers (see Open) | Medium | Low | 1 |
+| 5 | Import: an agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews | High | Medium | 1 |
+| 6 | Stock, typed in by the seller | Low | Low | 1 |
 
 ## Not planned
 
-- Orders.
+- Orders: a cart reaches the seller as a WhatsApp message; lume keeps no orders.
 - Fetching wine photos online.
 
 ## Open
