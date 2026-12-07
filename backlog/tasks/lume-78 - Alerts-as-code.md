@@ -1,10 +1,10 @@
 ---
 id: LUME-78
 title: Alerts as code
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T11:14:00Z'
+updated_date: '2026-12-07T11:18:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -39,15 +39,15 @@ Agreed in chat (2026-12-07):
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every alert in doc-5's alert table, the uptime check on api.lumeserve.com and the contact points (Grafana IRM for urgent, ALERT_EMAIL for the rest) are in Terraform
-- [ ] #2 Scaling the API to zero through a PR fires "API unreachable" to the phone, and scaling it back clears it
+- [x] #1 Every alert in doc-5's alert table, the uptime check on api.lumeserve.com and the contact points (Grafana IRM for urgent, ALERT_EMAIL for the rest) are in Terraform
+- [x] #2 Scaling the API to zero through a PR fires "API unreachable" to the phone, and scaling it back clears it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,3 +80,9 @@ All in Terraform; nothing is set by hand except your phone's own notification ru
 - **The stack is on a Pro trial** that ends soon; nothing here needs more than the free tier (IRM, synthetic monitoring and alerting are all in it).
 - The plan also shows LUME-77's Alloy resources and Secret, not yet applied, and the files bucket's lifecycle rule order, which drifts on every plan.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/29
+<!-- SECTION:FINAL_SUMMARY:END -->
