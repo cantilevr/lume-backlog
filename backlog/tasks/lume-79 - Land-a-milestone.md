@@ -4,7 +4,7 @@ title: Land a milestone
 status: Done
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T12:34:00Z'
+updated_date: '2026-12-07T12:35:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -50,5 +50,5 @@ The `milestone` input's description was a plain YAML value containing `: ` (`"Fo
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-https://github.com/cantilevr/lume-backlog/pull/9
+https://github.com/cantilevr/lume-backlog/pull/10
 <!-- SECTION:FINAL_SUMMARY:END -->
