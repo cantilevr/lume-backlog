@@ -1,10 +1,10 @@
 ---
 id: LUME-78
 title: Alerts as code
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T10:27:25Z'
+updated_date: '2026-12-07T11:03:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -49,3 +49,18 @@ Agreed in chat (2026-12-07):
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+All in Terraform; nothing is set by hand except your phone's own notification rules in the IRM app.
+
+- **Grafana access** (`grafana.tf`): a stack service account `lume-terraform` (Admin, as the provider's docs use for alerting and IRM together) and its token, made through the cloud provider with `GRAFANA_CLOUD_TOKEN`; a second provider, `grafana.stack`, uses them. Synthetic monitoring: an access policy `lume-synthetic-monitoring` (metrics, logs and traces write, stacks read) and its token, a `grafana_synthetic_monitoring_installation`, and its access token on `grafana.stack`.
+- **Uptime check**: an HTTP check `lume-api-health` on `https://api.lumeserve.com/health`, every minute, from Frankfurt (probe 22) and London (21).
+- **Contact points**: `lume-email` to `ALERT_EMAIL`; `lume-urgent` to Grafana IRM.
+- **IRM**: an integration `lume-urgent` (Grafana Alerting), an escalation chain `lume-urgent` whose one step notifies you with your important notification rule, and the integration's default route to it.
+- **Notification policy**: every alert by email; `level=urgent` also to IRM.
+- **Alert rules**, in a folder `lume`, evaluated every minute, in two groups, `urgent` and `email`, as agreed on LUME-78 (doc-5's table, plus "Telemetry stopped"). Rules treat no data as OK, except where noted.
+- **Sentry**: provider 0.17 to 0.18 for `sentry_alert`. Sentry's two default alerts (`1549899`, `1549900`) are imported and trigger on a new issue (`first_seen_event`), emailing as before.
+- **Docs**: the README's Monitoring, Sentry, Credentials and One-time steps.
+<!-- SECTION:PLAN:END -->
