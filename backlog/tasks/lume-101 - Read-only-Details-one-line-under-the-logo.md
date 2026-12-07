@@ -1,9 +1,10 @@
 ---
 id: LUME-101
 title: 'Read-only Details: one line under the logo'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-07T13:41:21Z'
+updated_date: '2026-12-07T13:42:00Z'
 labels:
   - console
 dependencies: []
@@ -36,3 +37,14 @@ High, with LUME-100: on the same urgent-fix integration branch.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+On the urgent-fix integration branch `fix/sign-out-and-details`, from `main` (doc-6, Urgent fixes), which LUME-100 shares.
+
+- `DescriptionList` draws its top line only when asked, `hasDivider`; `AccountSummary` (Home) asks, as the design's Home has it. Read-only Details' `DetailsValues` doesn't, so the `Separator` under the logo is the one line, as `#details-read-only` has it.
+- `DescriptionListSkeleton` keeps its line: only Home uses it.
+- Tests: `test/ui/description-list.test.tsx` checks the line is drawn only with `hasDivider` (computed top border, in browser mode); the Details test for read-only values checks the list draws no line of its own.
+- `docs/patterns/features.md`'s `DescriptionList` row says when it draws the line.
+<!-- SECTION:PLAN:END -->
