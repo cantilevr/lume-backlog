@@ -1,10 +1,10 @@
 ---
 id: LUME-99
 title: 'platform: each job''s interval'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-07T10:27:11Z'
-updated_date: '2026-12-07T10:29:00Z'
+updated_date: '2026-12-07T10:53:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -79,13 +79,25 @@ sequenceDiagram
 
 <!-- SECTION:PLAN:BEGIN -->
 - **`JobInterval`** (`platform/jobs`): works out a job's interval from its `@Scheduled` annotations, as a `Duration`.
-  - A cron: the longest gap between its runs over the next 8 days, from the clock's now, in its `zone` (the JVM's zone when none is set, as Spring does). Several `@Scheduled` on one method are merged into one list of runs first.
-  - `fixedRate` and `fixedDelay` (and their `...String` forms, in `timeUnit` or ISO-8601): their duration.
+  - Crons: the longest gap between their runs from the clock's now until each has run past 8 days ahead, in each one's `zone` (the JVM's when none is set, as Spring does). Several `@Scheduled` on one method, or one lock name on several methods, are merged into one list of runs first, cut where the first of them passes the 8 days, so a fast cron ending early never shows a false gap.
+  - `fixedRate` and `fixedDelay`, read with Spring's own parser (`5m`, `PT5M`, or a number in `timeUnit`): their duration. Beside other schedules, the shortest fixed one wins, since no gap can be longer.
   - Placeholders (`${...}`) are resolved from the `Environment` first, so `retry-events` reads `lume.events.retry-cron`.
   - A schedule that is off (`"-"`) gives no interval.
 - **`Jobs`** registers a gauge `lume.job.interval`, base unit seconds, tagged `job`, for each locked method that has a schedule, beside `lume.job.last_success`. Prometheus shows it as `lume_job_interval_seconds`. A job that is off, or a lock with no `@Scheduled`, has none, so no alert can read it as stopped.
 - **Docs**, same PR: `patterns/metrics.md` (the table of our metrics, and "What each alert reads" for "A job stopped running"), `modules/platform/observability/metrics.md` (diagram and the gauge), `modules/platform/jobs/jobs.md` (diagram).
 - **Tests**:
-  - `MetricsTest`: the scrape shows `lume_job_interval_seconds` at 86400 for each daily job.
-  - `JobIntervalTest` (unit): a placeholder cron resolved to every minute is 60 s; a weekday-only cron is 3 days; two crons on one method merge; `fixedRate`/`fixedDelay` give their duration; `"-"` gives none.
+  - `MetricsTest`: every job with a `last_success` gauge, other than `retry-events` (off in tests), shows 86400, and they're exactly the five daily jobs.
+  - `JobsIntervalTest`: the real `EventRetryJob` shows 60 from its setting's default, and 300 when the setting says every 5 minutes; a weekday-only cron is 3 days; crons of the same or different frequencies merge; fixed rates and delays (including `2h` and 500 ms) give their duration; a fixed rate beside a cron wins; `"-"` and a lock with no schedule give none.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `Jobs` now takes the `Environment` and builds `JobInterval` from it; `JobInterval` isn't a bean of its own, since only `Jobs` uses it.
+- The run after the 8 days is included, so a cron rarer than the window (a monthly one) still shows its real gap.
+- A fresh-context review found that `delete-old-commands` and `delete-delivered-events` had no `zone`, so in the tests' Europe/Lisbon JVM a clock change within 8 days showed 23 or 25 hours, failing `MetricsTest` two weeks a year. Both now set `zone = "UTC"`, like the other daily jobs; production's JVM already runs in UTC, so their run time doesn't change.
+- It also found that merging crons of different frequencies cut each at its own 8 days, showing a false gap at the end, and that `fixedDelayString = "5m"`, which Spring accepts, stopped the API starting. Both are fixed and tested.
+- `#{...}` (SpEL) in a cron isn't read, only `${...}`; no job uses it.
+- Tests turn `retry-events` off (`lume.events.retry-cron: "-"`), so the test context has no interval for it; the setting's path is covered by `JobIntervalTest`, and production by the check below.
+- For LUME-78: only the pod holding the lock moves `last_success`, so the rule takes the newest success per job: `min by (job) (timestamp(lume_job_last_success_seconds) - lume_job_last_success_seconds) > 2 * max by (job) (lume_job_interval_seconds)`.
+<!-- SECTION:NOTES:END -->
