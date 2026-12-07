@@ -1,10 +1,10 @@
 ---
 id: LUME-96
 title: Images for arm64 only
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-06T14:14:58Z'
-updated_date: '2026-12-07T01:25:00Z'
+updated_date: '2026-12-07T01:26:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -27,14 +27,14 @@ Built from: lume-api's Dockerfile and release workflow
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every released lume-api image holds only linux/arm64
+- [x] #1 Every released lume-api image holds only linux/arm64
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -53,3 +53,9 @@ Nothing runs lume-api's amd64 image any more (DigitalOcean is gone, LUME-94; Con
 <!-- SECTION:NOTES:BEGIN -->
 - The oasdiff action hard-coded `linux_amd64`; on the arm64 release runner it would have failed, and with it the release. It now picks `amd64` or `arm64` from `RUNNER_ARCH`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/47
+<!-- SECTION:FINAL_SUMMARY:END -->
