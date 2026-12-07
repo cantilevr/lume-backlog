@@ -1,10 +1,10 @@
 ---
 id: LUME-100
 title: Sign out outside the shell
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-07T13:41:13Z'
-updated_date: '2026-12-07T14:01:11Z'
+updated_date: '2026-12-07T14:01:00Z'
 labels:
   - console
 milestone: m-0
@@ -29,16 +29,16 @@ A gap in Foundation: Sign-in (LUME-65 left it out), so it is in that milestone a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The bar outside the shell (choosing an account, No account, no access to an account, an account that couldn't load) has a ghost Sign out button with its icon, after your email, as designed, in both languages
-- [ ] #2 No account has an outline Sign out button under its text, as designed
-- [ ] #3 Signing out from either ends the session, forgets the last account opened, and leads to sign-in, as the person menu's Sign out does; a failure shows the same toast
+- [x] #1 The bar outside the shell (choosing an account, No account, no access to an account, an account that couldn't load) has a ghost Sign out button with its icon, after your email, as designed, in both languages
+- [x] #2 No account has an outline Sign out button under its text, as designed
+- [x] #3 Signing out from either ends the session, forgets the last account opened, and leads to sign-in, as the person menu's Sign out does; a failure shows the same toast
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,5 +60,13 @@ On the urgent-fix branch `fix/sign-out-and-details` (doc-6, Urgent fixes). Agree
 <!-- SECTION:NOTES:BEGIN -->
 - `SignOutButton` (`features/account/components`) is the one button, ghost on the bar and outline on No account, with `LogOut` and the delayed spinner; each button has its own `useSignOutAndLeave`.
 - `account` gets its own `signOut` text, which `no-account.md` and `choose-account.md` already listed; the shell keeps its own for the person menu.
+- Agreed after the fresh review: while signing out, the spinner replaces the `LogOut` icon, so the button keeps one icon.
+- Skipped, as in the shell: the rest of the page stays live while signing out, so opening an account or "Try again" mid-sign-out could race the DELETE (a "Your session ended" on the way to sign-in, or the last account remembered again).
 - In the tests, `GET /identity/me` is refused only after the page has loaded, as the person menu's tests do; otherwise sign-in's check would send you back.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/18
+<!-- SECTION:FINAL_SUMMARY:END -->
