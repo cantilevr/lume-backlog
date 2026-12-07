@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-07T14:02:04Z'
+updated_date: '2026-12-07T21:42:38Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -31,7 +31,7 @@ flowchart LR
 3. **Version.** Each task merge versions and builds the repo it changed (see Versions). Packages are
    published. A deployable's version is committed to `environments/staging/` in `lume-infra`, and Argo
    CD deploys it to staging. Console's staging is the Cloudflare Pages preview of its
-   integration branch, served at `app.staging.lumeserve.com` so the session cookie reaches
+   integration branch, served at `console.staging.lumeserve.com` so the session cookie reaches
    `api.staging.lumeserve.com`.
 4. **Review on staging.** Staging is always `main` plus the running milestone and nothing else, so the
    milestone is tried as it will reach production.
