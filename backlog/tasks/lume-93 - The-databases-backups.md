@@ -1,10 +1,10 @@
 ---
 id: LUME-93
 title: The database's backups
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-05T02:07:04Z'
-updated_date: '2026-12-07T00:20:00Z'
+updated_date: '2026-12-07T00:24:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -28,15 +28,15 @@ Built from: doc-20 Legal and compliance; lume-infra docs/README.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 WAL and a nightly base backup reach lume-db-backups, and nothing older than 7 days is kept
-- [ ] #2 A temporary cluster restored from the backups holds the same rows as lume-db, and is deleted afterwards
+- [x] #1 WAL and a nightly base backup reach lume-db-backups, and nothing older than 7 days is kept
+- [x] #2 A temporary cluster restored from the backups holds the same rows as lume-db, and is deleted afterwards
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ Built from: doc-20 Legal and compliance; lume-infra docs/README.md
 - cert-manager's three pods and the Barman sidecar have no resource requests (upstream defaults); together they're about 0.3 to 0.5 GB on the 8 GB node.
 - The README describes restoring into a new Cluster only: recovering `lume-db` in place would need the chart's bootstrap changed, and a new `serverName` so two histories don't mix in the bucket.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/25
+<!-- SECTION:FINAL_SUMMARY:END -->
