@@ -1,10 +1,10 @@
 ---
 id: LUME-77
 title: Telemetry to Grafana Cloud
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T09:38:00Z'
+updated_date: '2026-12-07T09:40:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -25,15 +25,15 @@ Built from: doc-5 Monitoring; lume-infra docs/README.md
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Grafana Alloy, from Grafana's Kubernetes monitoring chart, ships the node's and the API's logs, metrics and traces, and the database's metrics from CloudNativePG's exporter, to Grafana Cloud's EU region, with a memory limit
-- [ ] #2 Terraform writes Alloy's Grafana tokens into `grafana-cloud`; values.yaml sets the API's `management.otlp.tracing.endpoint` to Alloy, and its traces reach Grafana
+- [x] #1 Grafana Alloy, from Grafana's Kubernetes monitoring chart, ships the node's and the API's logs, metrics and traces, and the database's metrics from CloudNativePG's exporter, to Grafana Cloud's EU region, with a memory limit
+- [x] #2 Terraform writes Alloy's Grafana tokens into `grafana-cloud`; values.yaml sets the API's `management.otlp.tracing.endpoint` to Alloy, and its traces reach Grafana
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +66,9 @@ Built from: doc-5 Monitoring; lume-infra docs/README.md
 - Nothing watches Alloy itself yet. LUME-78 should alert on absent data, so a stopped collector shows.
 - The plan's in-place update to `cloudflare_r2_bucket_lifecycle.files` predates this PR. The provider keeps swapping the order of the two rules, and earlier PRs show the same diff.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/28
+<!-- SECTION:FINAL_SUMMARY:END -->
