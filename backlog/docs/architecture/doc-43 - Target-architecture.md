@@ -3,7 +3,7 @@ id: doc-43
 title: Target architecture
 type: other
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-11-26T23:30:00Z'
+updated_date: '2026-12-07T12:51:15Z'
 ---
 The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
 and who belongs to which account and signs in where. What is deployed today is in the System overview
@@ -62,7 +62,7 @@ C4Container
     Container(restapps, "Restaurant apps", "React Native", "One app per restaurant")
     Container(cli, "lume-cli", "TypeScript, oclif", "Admin commands")
     Container(api, "lume-api", "Kotlin, Spring Boot", "Every product's business rules and data")
-    ContainerDb(db, "Postgres", "DigitalOcean", "Everything lume stores")
+    ContainerDb(db, "Postgres", "CloudNativePG, lume-db, in the cluster", "Everything lume stores")
     ContainerDb(files, "R2", "Cloudflare", "Photos, PDFs")
   }
   System_Ext(outside, "Outside services", "Stripe, Twilio, Resend, AT and SAFE, TheFork, Google, delivery platforms, Apple, AI model")

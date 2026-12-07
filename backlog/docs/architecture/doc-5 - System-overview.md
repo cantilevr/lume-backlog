@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-11-27T00:08:00Z'
+updated_date: '2026-12-07T12:59:44Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -52,25 +52,25 @@ flowchart LR
 | Package | Repo | What it holds |
 |---|---|---|
 | `@cantilevr/lume-api-client` | `lume-api` | The typed client for the apps, generated from the OpenAPI spec springdoc produces from the API's controllers |
-| `@cantilevr/lume-api-admin-client` | `lume-api` | The typed client for the admin endpoints, from their own group in the spec, for `lume-cli` only |
+| `@cantilevr/lume-api-admin-client` | `lume-api` | The typed client for the admin endpoints, from their own group in the spec, `openapi-admin.json`, for `lume-cli` only |
 | `@cantilevr/lume-tokens` | `lume-tokens` | The design tokens, built with Style Dictionary: CSS variables for the web apps, TypeScript values for the emails. Each app owns its components |
 
 ## Infrastructure
 
 | Piece | Where |
 |---|---|
-| Cluster | DigitalOcean managed Kubernetes, Frankfurt: one 4 GB node and a load balancer |
-| Database | DigitalOcean managed Postgres, one node |
+| Cluster | Hetzner Cloud, Nuremberg: one `cax21` server (4 Arm vCPUs, 8 GB) running k3s, with no load balancer |
+| Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`lume-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
 | Files | Cloudflare R2: one public bucket, `lume-files`, served at `files.lumeserve.com` |
 | Console hosting | Cloudflare Pages |
-| DNS | Cloudflare, for `lumeserve.com` |
-| Edge | Cloudflare proxies `api` and `files` and terminates TLS; the cluster serves Cloudflare's origin certificate |
-| Ingress | Traefik, behind DigitalOcean's load balancer |
+| DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
+| Edge | Cloudflare proxies `api` and `files` and terminates TLS |
+| Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API; nothing in the cluster is reachable from outside except the Kubernetes API |
 | Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
 | Payments | Stripe, each restaurant with its own connected account |
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
-| Infrastructure as code | `lume-infra`: Terraform for DigitalOcean (cluster, database), Cloudflare (DNS, Pages, R2), Grafana Cloud and Sentry, with its state in R2; a Helm chart per app |
+| Infrastructure as code | `lume-infra`: Terraform for Hetzner Cloud (the server and its firewall), Cloudflare (DNS, Pages, R2, the tunnel), Grafana Cloud and Sentry, with its state in R2; a Helm chart per app |
 | Secrets | SOPS with age in `lume-infra`, decrypted by Argo CD with ksops; what Terraform generates, it writes into the cluster itself |
 | Deploys | Argo CD syncs the cluster from `lume-infra` |
 | Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
@@ -78,14 +78,13 @@ flowchart LR
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
 | Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry projects with their rate limit, as Terraform |
 
-There is one environment, production. Budget: at most EUR 62 a month including VAT. There is no
-redundancy: one node, one database node.
+There is one environment, production. There is no redundancy: one server, one database instance.
 
 ## Observability
 
 Apps write their logs to standard output as JSON and expose their metrics at an address; they don't
 know where either goes. The API also sends its traces to Alloy. Alloy collects the logs and metrics
-of every pod, the node's figures, and the database's from DigitalOcean's metrics address, and sends
+of every pod, the node's figures, and the database's from CloudNativePG's exporter, and sends
 them to Grafana Cloud with the traces. Each app sends its errors straight to Sentry, with a cap on
 how often it reports.
 
@@ -119,10 +118,12 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 | API keeps restarting | The API's pod restarts 3 times in 15 minutes | Urgent |
 | Node out of memory | Above 90% for 10 minutes | Urgent |
 | Node out of disk | Above 90% | Urgent |
-| A new error | Sentry sees an error it hasn't grouped before | Email |
+| A new error | A Sentry project's error monitor sees a new issue | Email |
 | Errors rising | More than 1% of the API's requests answer 5xx for 15 minutes | Email |
 | An event can't be delivered | Its delivery has failed 10 times | Email |
 | A job failed | A scheduled job ends in an error | Email |
 | A job stopped running | A job hasn't succeeded in twice its interval | Email |
-| Database getting full or busy | Disk above 80%, or CPU above 80% for 30 minutes | Email |
-| A free tier running out | Grafana's use passes 80% of the month's allowance; Sentry sends its own quota emails | Email |
+| Database getting full | The server's disk, which holds the database, above 80% | Email |
+| Database busy | Postgres uses more than 80% of the server's CPUs for 30 minutes | Email |
+| A free tier running out | Grafana's metrics, logs or traces pass 80% of the free tier; synthetic monitoring is left out, its use being fixed at about 89%. Sentry sends its own quota emails | Email |
+| Telemetry stopped | No node metrics for 10 minutes, so Alloy may have stopped | Email |
