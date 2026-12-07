@@ -1,10 +1,10 @@
 ---
 id: LUME-80
 title: Doc updates per task
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T12:49:00Z'
+updated_date: '2026-12-07T12:58:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,17 +24,17 @@ Built from: doc-6 Doc updates; plugin/skills/doc-updates/SKILL.md; agreed in cha
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 When a code repo's task pull request merges with a "Docs to update" other than "none", Claude Code's GitHub Action applies it, following the doc-updates skill, in a lume-backlog pull request titled `LUME-<n>: apply the docs of <repo>#<pr>`; "none" opens nothing
-- [ ] #2 doc-6 and the skills say a task changes its own repo's docs in its pull request, and its "Docs to update" names only lume-backlog's
-- [ ] #3 The land milestone workflow refuses to land while a doc pull request is open in lume-backlog
-- [ ] #4 Landing marks the deliverable Delivered, with the date, in its release document; the landing skill deletes the landed pages' designs by hand
+- [x] #1 When a code repo's task pull request merges with a "Docs to update" other than "none", Claude Code's GitHub Action applies it, following the doc-updates skill, in a lume-backlog pull request titled `LUME-<n>: apply the docs of <repo>#<pr>`; "none" opens nothing
+- [x] #2 doc-6 and the skills say a task changes its own repo's docs in its pull request, and its "Docs to update" names only lume-backlog's
+- [x] #3 The land milestone workflow refuses to land while a doc pull request is open in lume-backlog
+- [x] #4 Landing marks the deliverable Delivered, with the date, in its release document; the landing skill deletes the landed pages' designs by hand
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,6 +56,20 @@ Documents are updated when each task merges, not when its milestone lands (agree
 - If the agent applies nothing (every item was another repo's), the pull request still opens, empty, so its questions reach the user.
 - A `docs/<repo>-<pr>` branch that already has a pull request, open or closed, is skipped, so a repeated `merged` event opens nothing new.
 - The Delivered commit retries its push like the task status job, since both push to `main`.
+- After the fresh review:
+  - The agent saves a document through `scripts/save-doc.sh doc-<n> <file>`, which passes the file's content to `backlog doc update`, so it needs neither a shell heredoc nor a direct edit of `backlog/docs/`. It may also run `backlog instructions`.
+  - The doc-updates skill says the items were agreed in the task's pull request and the doc pull request's review is the sign-off, so the agent in CI applies them instead of waiting for a user; the docs skill says a task's doc changes use its own id, not `LUME-0`.
+  - When the job fails after deciding there are docs to apply, it opens a draft pull request on `docs/<repo>-<pr>` with the items to apply by hand, so landing still waits for them.
+  - Landing also refuses while a task status run is queued or in progress, so a docs job still running isn't missed.
+  - The Delivered step runs only when some repo had the milestone's branch (`found` from `land-milestone.sh`).
+  - The pull request push is `--force`, so a run that pushed but failed to open the pull request can be retried; a fresh app token is made after the agent, which has 30 minutes.
+  - Only the section's first line is checked for "none".
 - The workspace `CLAUDE.md` (outside every repo) now describes the doc-updates skill as applying a merged task's "Docs to update".
 - The other repos' pull request templates still say "What this task changed in a document"; their wording is left to each repo.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/11
+<!-- SECTION:FINAL_SUMMARY:END -->
