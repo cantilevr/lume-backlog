@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-07T12:59:44Z'
+updated_date: '2026-12-07T18:57:38Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -47,7 +47,8 @@ terms and policies themselves get a legal review before launch.
 | Apple, Google | Guests' sign-in; notifications sent to their phones | Global |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
-| The AI model behind import and translation | Uploaded menus and catalogues; translated text | Not chosen yet |
+| OpenRouter, and the provider of the model it routes to | The files a seller imports: price lists, PDFs, photos of labels | United States (OpenRouter, Inc.); the model provider's own. Import uses a free model while Cellar is tested: free providers may keep and train on what's sent, and OpenRouter signs a data processing agreement only with enterprise customers |
+| The AI model behind translation | Translated text | Not chosen yet |
 
 ## How long data is kept
 
@@ -58,6 +59,7 @@ Where lume is a processor, the restaurant decides; these are lume's defaults and
 | Customer accounts and business details | While the account is open; deleted 30 days after it closes | lume's choice |
 | Sign-in sessions, with the browser each was started from | 30 days after the session ends | lume's choice |
 | Sign-in links | A day after being used, cancelled or expired | lume's choice |
+| Cellar's imports | 30 days after they finish; the uploaded files until the first daily sweep after the import finishes, once they're a day old | lume's choice |
 | lume's invoices to its customers | 10 years | IRC Code, article 123(4) |
 | Staff accounts, roles, shifts | Until the person leaves the team | lume's choice |
 | PINs | Deleted when the person leaves the team | lume's choice |
@@ -100,6 +102,8 @@ review.
 
 ## Open
 
+- **The import model once Cellar is paid for:** keep a free model, or move to a paid one whose terms
+  rule out keeping and training on what's sent?
 - **The company:** the legal entity that sells lume, set up after the first demo.
 - **Tracking what guests do in `lume-guest`** (dishes opened, filters used) for Analytics needs their
   consent; whether anonymous, aggregated measures need it too is open.

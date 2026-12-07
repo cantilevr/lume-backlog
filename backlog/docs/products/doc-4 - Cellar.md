@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-11-28T19:55:47Z'
+updated_date: '2026-12-07T18:57:38Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and anything they want to ask goes to the seller on WhatsApp. Cellar takes no
@@ -43,18 +43,21 @@ seller --> uc5
 
 ## What a wine holds
 
-| Field | Required |
+| Field | Required to publish |
 |---|---|
 | Producer | Yes |
 | Name | Yes |
-| Region | Yes |
-| Grape | Yes |
-| Vintage | Yes |
+| Region | No; a table wine or a blend across regions has none |
+| Grape | No; old-vine field blends and many producers don't list them |
+| Vintage | No; Tawny and Ruby Ports and most sparkling wines carry none |
 | Alcohol | Yes |
 | Price per format | Yes, at least one format. A format is a bottle size or a case. |
 | Photo | No; the seller uploads it |
 | Tasting notes | No |
 | Technical sheet | No; a PDF the seller uploads |
+
+A wine the seller is still filling in is a draft, and may lack any of them; only published wines are
+on the shared link.
 
 ## Capabilities
 
