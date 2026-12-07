@@ -1,10 +1,10 @@
 ---
 id: LUME-94
 title: DigitalOcean removed
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-05T02:07:07Z'
-updated_date: '2026-12-06T16:50:47Z'
+updated_date: '2026-12-07T00:44:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -37,3 +37,12 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+DigitalOcean goes in two pull requests under this task (agreed in chat on 2026-12-07): Terraform can only destroy DigitalOcean's resources while it still has the provider and `DIGITALOCEAN_TOKEN`.
+
+1. **This pull request:** deletes `terraform/digitalocean.tf`. Merging it into `foundation/sign-in` changes nothing; your fast-forward of `main` is the go-ahead, and its apply destroys DigitalOcean's cluster (with its Argo CD and everything in it), its managed database with its database, users and firewall, and the load balancer. The provider stays, with nothing to manage. The docs stop describing DigitalOcean as running.
+2. **A second pull request, after that apply:** removes the `digitalocean` provider from `versions.tf` and the lock file, and `DIGITALOCEAN_TOKEN` from `terraform.yml`, and from the docs (Providers, the CI secrets table). Its plan must show no change. Then you delete the `DIGITALOCEAN_TOKEN` secret and close the DigitalOcean account.
+<!-- SECTION:PLAN:END -->
