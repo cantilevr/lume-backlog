@@ -1,0 +1,40 @@
+name: land milestone
+on:
+  workflow_dispatch:
+    inputs:
+      milestone:
+        description: The milestone's title, such as "Foundation: Sign-in"
+        required: true
+        type: string
+      dry-run:
+        description: List what it would do, without changing anything
+        required: true
+        default: true
+        type: boolean
+concurrency: land-milestone
+permissions: {}
+jobs:
+  fast-forward:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # owner, so the token reaches every lume repo, not only this one.
+      - id: token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.LUME_BOT_APP_ID }}
+          private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.token.outputs.token }}
+          sparse-checkout: scripts
+      - name: Fast-forward each main
+        run: scripts/land-milestone.sh "$MILESTONE" "$DRY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          OWNER: ${{ github.repository_owner }}
+          MILESTONE: ${{ inputs.milestone }}
+          DRY_RUN: ${{ inputs.dry-run }}
