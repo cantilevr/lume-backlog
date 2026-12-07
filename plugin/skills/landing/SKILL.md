@@ -8,8 +8,8 @@ description: How a lume milestone is landed. Read before landing a milestone, an
 ## 1. Before landing
 
 - Every task in the milestone is Done.
-- Every doc pull request in `lume-backlog` (branch `docs/...`) is merged or closed; the workflow refuses
-  to land while one is open.
+- Every doc pull request in `lume-backlog` (branch `docs/...`) is merged or closed, drafts included;
+  the workflow refuses to land while one is open, or while a task status run is still going.
 - The user has reviewed the milestone on staging, or, until staging exists, in production once its
   integration branches reached `main` (doc-6), and says to land it.
 
@@ -26,8 +26,8 @@ already has the branch, so running it again is safe. If a repo's `main` and inte
 diverged, it stops and names the repo: tell the user, since the milestone needs rebasing first (doc-6,
 urgent fixes). If a move is refused, its summary gives GitHub's reason; tell the user.
 
-Then it marks the deliverable Delivered, with the date, in its release document, as a commit to
-`lume-backlog`'s `main`.
+Then, when some repo had the milestone's branch, it marks the deliverable Delivered, with the date, in
+its release document, as a commit to `lume-backlog`'s `main`.
 
 It does not yet promote staging's versions to production (until staging exists, `main` is production).
 

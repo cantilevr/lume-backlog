@@ -56,5 +56,7 @@ repo's docs, not here.
 - A new document gets a row in the README's "Where to start" table.
 - Fix whatever the change made stale in other documents, the README, CLAUDE.md and the skills under
   `lume-backlog/plugin/skills/`, in the same commit.
-- Commit as `LUME-0: <what it does>`: a subject line only, no description, no trailers. A fix to the
+- Commit as `LUME-0: <what it does>`: a subject line only, no description, no trailers. A task's
+  changes use its own id instead: in its pull request, or applied from its "Docs to update" (the
+  doc-updates skill). A fix to the
   latest commit is amended into it.

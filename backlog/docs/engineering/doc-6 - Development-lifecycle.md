@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-07T12:47:13Z'
+updated_date: '2026-12-07T12:54:12Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -113,11 +113,12 @@ flowchart LR
    `plugin/skills/doc-updates/SKILL.md`.
 3. The result is a pull request in `lume-backlog`, `LUME-<n>: apply the docs of <repo>#<pr>`, from the
    branch `docs/<repo>-<pr>`. Its description lists what was applied, and asks about any item it could
-   not settle, or that concerns another code repo's docs.
+   not settle, or that concerns another code repo's docs. If the agent fails, a draft pull request on
+   the same branch lists the items to apply by hand.
 
 The documents describe `main` plus the running milestone, as staging does. The "land milestone"
-workflow refuses to land while a doc pull request is open, so the next milestone starts on current
-documents. When CI cannot run the agent, the doc-updates skill applies the same items in a local
+workflow refuses to land while a doc pull request is open, or while a task status run is still going,
+so the next milestone starts on current documents. When CI cannot run the agent, the doc-updates skill applies the same items in a local
 session with the user.
 
 ## Versions

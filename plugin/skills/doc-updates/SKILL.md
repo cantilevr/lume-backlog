@@ -19,13 +19,16 @@ documents. When it merges into its integration branch, the task status workflow 
 
 - Apply each item that names a `lume-backlog` document, following the docs skill: the right document,
   the Glossary's terms, ASCII, and whatever else the change makes stale, the skills under
-  `plugin/skills/` included.
+  `plugin/skills/` included. The items were agreed in the task's pull request, so apply them without
+  asking first; the user's review of the doc pull request is the sign-off.
+- In CI, save a document with `scripts/save-doc.sh doc-<n> <file>`, the file holding its whole new
+  content.
 - An item about the pull request's own repo's docs was done in that pull request: leave it.
 - An item about another code repo's docs is not applied here: ask whether it becomes a draft.
 
 ## 3. Hand it to the user
 
-- In CI, write the pull request's description; the workflow opens the pull request with every change.
-  It lists what was applied, in which document, and any item you could not settle, as a question.
-  Never guess.
-- Locally, show the same in chat and commit after the user signs off.
+- In CI, write the pull request's description; the workflow opens the pull request,
+  `LUME-<n>: apply the docs of <repo>#<pr>`, with every change. It lists what was applied, in which
+  document, and any item you could not settle, as a question. Never guess.
+- Locally, show the same in chat and commit after the user signs off, with the same subject.

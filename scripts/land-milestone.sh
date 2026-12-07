@@ -38,6 +38,15 @@ if [[ -n $open_docs ]]; then
   echo "$open_docs"
   stop "doc pull requests are open"
 fi
+running=$(for status in queued in_progress; do
+  gh run list -R "$owner/lume-backlog" --workflow task-status.yml --status "$status" --json url -q '.[] | "- \(.url)"'
+done)
+if [[ -n $running ]]; then
+  echo "Task status runs, which open the doc pull requests, are still running; wait for them:"
+  echo
+  echo "$running"
+  stop "task status runs are still running"
+fi
 
 if $dry_run; then
   echo "## Land $milestone (\`$branch\`): dry run, nothing changes"
@@ -49,12 +58,14 @@ echo "| Repo | main | Action |"
 echo "|---|---|---|"
 
 moves=()
+found=0
 for repo in $repos; do
   to=$(gh api "repos/$owner/$repo/git/matching-refs/heads/$branch" -q ".[] | select(.ref == \"refs/heads/$branch\") | .object.sha")
   if [[ -z $to ]]; then
     echo "| $repo | | skip: no \`$branch\` |"
     continue
   fi
+  found=$((found + 1))
   from=$(gh api "repos/$owner/$repo/git/ref/heads/main" -q .object.sha)
   comparison=$(gh api "repos/$owner/$repo/compare/$from...$to" -q '"\(.status) \(.ahead_by)"')
   read -r status ahead <<<"$comparison"
@@ -69,6 +80,9 @@ for repo in $repos; do
     *) stop "$repo: unexpected comparison $status" ;;
   esac
 done
+
+# The workflow marks the deliverable Delivered only when some repo has the milestone's branch.
+[[ -z ${GITHUB_OUTPUT:-} ]] || echo "found=$found" >>"$GITHUB_OUTPUT"
 
 if $dry_run; then
   echo
