@@ -1,10 +1,10 @@
 ---
 id: LUME-100
 title: Sign out outside the shell
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-07T13:41:13Z'
-updated_date: '2026-12-07T13:49:00Z'
+updated_date: '2026-12-07T13:51:00Z'
 labels:
   - console
 dependencies: []
@@ -53,3 +53,11 @@ On the urgent-fix branch `fix/sign-out-and-details` (doc-6, Urgent fixes). Agree
 6. Tests: signing out from choosing an account ends the session, forgets the last account and lands on sign-in; No account has both buttons, in both languages; a failure toasts and stays; the person menu's tests keep passing.
 7. Docs: choose-account.md and no-account.md (the call and the failure), shell.md (the shared hook), features.md (`BarPage`'s `action`).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `SignOutButton` (`features/account/components`) is the one button, ghost on the bar and outline on No account, with `LogOut` and the delayed spinner; each button has its own `useSignOutAndLeave`.
+- `account` gets its own `signOut` text, which `no-account.md` and `choose-account.md` already listed; the shell keeps its own for the person menu.
+- In the tests, `GET /identity/me` is refused only after the page has loaded, as the person menu's tests do; otherwise sign-in's check would send you back.
+<!-- SECTION:NOTES:END -->
