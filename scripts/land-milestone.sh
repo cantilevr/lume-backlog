@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Fast-forwards the main of every lume repo with the milestone's integration branch, except lume-backlog,
+# to that branch (doc-6, Land and promote). Every repo is checked before any moves.
+# Usage: land-milestone.sh "<Release>: <Deliverable>" true|false
+# Needs OWNER, and GH_TOKEN for a token that may push to each main. Prints a markdown report.
+set -euo pipefail
+
+milestone=${1:?milestone title}
+dry_run=${2:?dry run: true or false}
+owner=${OWNER:?OWNER}
+
+[[ $dry_run == true || $dry_run == false ]] || { echo "dry run is true or false, not $dry_run" >&2; exit 1; }
+
+branch=$(tr '[:upper:]' '[:lower:]' <<<"$milestone" | sed 's|: |/|; s| |-|g')
+[[ $branch =~ ^[a-z0-9-]+/[a-z0-9-]+$ ]] || { echo "not a milestone title: $milestone" >&2; exit 1; }
+
+stop() {
+  echo
+  echo "**Stopped:** $1"
+  echo "stopped: $1" >&2
+  exit 1
+}
+
+short() { echo "${1:0:7}"; }
+
+repos=$(gh api --paginate "orgs/$owner/repos" \
+  -q '.[] | select(.archived | not) | .name | select(startswith("lume-") and . != "lume-backlog")' |
+  sort | awk '$0 == "lume-infra" { last = $0; next } { print } END { if (last) print last }')
+
+if $dry_run; then
+  echo "## Land $milestone (\`$branch\`): dry run, nothing changes"
+else
+  echo "## Land $milestone (\`$branch\`)"
+fi
+echo
+echo "| Repo | main | Action |"
+echo "|---|---|---|"
+
+moves=()
+for repo in $repos; do
+  to=$(gh api "repos/$owner/$repo/git/matching-refs/heads/$branch" -q ".[] | select(.ref == \"refs/heads/$branch\") | .object.sha")
+  if [[ -z $to ]]; then
+    echo "| $repo | | skip: no \`$branch\` |"
+    continue
+  fi
+  from=$(gh api "repos/$owner/$repo/git/ref/heads/main" -q .object.sha)
+  read -r status ahead < <(gh api "repos/$owner/$repo/compare/$from...$to" -q '"\(.status) \(.ahead_by)"')
+  case $status in
+    identical | behind) echo "| $repo | $(short "$from") | skip: already fast-forwarded |" ;;
+    ahead)
+      (( ahead == 1 )) && commits="1 commit" || commits="$ahead commits"
+      echo "| $repo | $(short "$from") → $(short "$to") | fast-forward, $commits |"
+      moves+=("$repo $from $to")
+      ;;
+    diverged) stop "$repo: main and \`$branch\` have diverged; rebase the milestone onto main first" ;;
+    *) stop "$repo: unexpected comparison $status" ;;
+  esac
+done
+
+if $dry_run || (( ${#moves[@]} == 0 )); then
+  echo
+  echo "Nothing moved."
+  exit 0
+fi
+
+echo
+for move in "${moves[@]}"; do
+  read -r repo from to <<<"$move"
+  gh api --method PATCH "repos/$owner/$repo/git/refs/heads/main" -f "sha=$to" -F force=false --silent ||
+    stop "$repo: main did not fast-forward to $(short "$to"); it may have moved since the check"
+  echo "- $repo: main moved to $(short "$to")"
+done

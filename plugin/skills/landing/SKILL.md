@@ -13,10 +13,14 @@ description: How a lume milestone is landed. Read before landing a milestone, an
 
 ## 2. Land
 
-Trigger the "land milestone" workflow for the milestone. It fast-forwards every repo's `main` to its
+Trigger the "land milestone" workflow in `lume-backlog` with the milestone's title
+(`gh workflow run land-milestone.yml -R cantilevr/lume-backlog -f "milestone=Foundation: Sign-in"`).
+It runs as a dry run by default: its job summary lists what each repo's `main` would do. Show it to the
+user, then run it again with `-f dry-run=false`. It fast-forwards every repo's `main` to its
 integration branch, promotes staging's versions to production, and runs the doc updates (doc-6). A
-fast-forward with nothing left to move is not a failure. If a fast-forward fails because `main` moved,
-stop and tell the user: the milestone needs rebasing first (doc-6, urgent fixes).
+repo already fast-forwarded is skipped, so running it again is safe. If a fast-forward fails because
+`main` moved, the workflow stops and names the repo; it checks every repo before moving any. Stop and
+tell the user: the milestone needs rebasing first (doc-6, urgent fixes).
 
 ## 3. The docs pull request
 
