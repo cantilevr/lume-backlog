@@ -1,10 +1,10 @@
 ---
 id: LUME-93
 title: The database's backups
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T02:07:04Z'
-updated_date: '2026-12-07T00:11:00Z'
+updated_date: '2026-12-07T00:20:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -51,3 +51,13 @@ Built from: doc-20 Legal and compliance; lume-infra docs/README.md
 - **The restore check (#2), by hand:** a manifest in this PR's description for a temporary Cluster, `lume-db-restore-check`, recovered from the backups; you apply it, I compare rows with `lume-db`, you delete it. It never goes on `main`.
 - **Docs:** README's platform pieces, namespaces and Secrets tables, The database (backups and restoring), and Files (the second bucket).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Merging restarts `lume-db`'s one instance once, since the plugin adds a sidecar to its pod: the API loses its database for some tens of seconds.
+- Argo CD has no ordering between `cert-manager`, `plugin-barman-cloud` and `lume-db`; `SkipDryRunOnMissingResource` and 5 retries (about 12 minutes) cover cert-manager's CRDs and webhook coming up. Should one give up, a manual sync of it fixes it.
+- Not settled from here: whether R2 lets the bucket-scoped token (object read and write) answer Barman's HeadBucket, which every WAL upload starts with. If not, `ContinuousArchiving` turns False with a 403 in the sidecar's log, and the token needs a bucket-level permission: that would be a change to agree.
+- cert-manager's three pods and the Barman sidecar have no resource requests (upstream defaults); together they're about 0.3 to 0.5 GB on the 8 GB node.
+- The README describes restoring into a new Cluster only: recovering `lume-db` in place would need the chart's bootstrap changed, and a new `serverName` so two histories don't mix in the bucket.
+<!-- SECTION:NOTES:END -->
