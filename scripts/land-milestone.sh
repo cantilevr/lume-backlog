@@ -23,6 +23,8 @@ stop() {
 
 short() { echo "${1:0:7}"; }
 
+trap 'echo; echo "**Stopped:** a GitHub API call failed; the log has its error"' ERR
+
 repos=$(gh api --paginate "orgs/$owner/repos" \
   -q '.[] | select(.archived | not) | .name | select(startswith("lume-") and . != "lume-backlog")' |
   sort | awk '$0 == "lume-infra" { last = $0; next } { print } END { if (last) print last }')
@@ -44,9 +46,10 @@ for repo in $repos; do
     continue
   fi
   from=$(gh api "repos/$owner/$repo/git/ref/heads/main" -q .object.sha)
-  read -r status ahead < <(gh api "repos/$owner/$repo/compare/$from...$to" -q '"\(.status) \(.ahead_by)"')
+  comparison=$(gh api "repos/$owner/$repo/compare/$from...$to" -q '"\(.status) \(.ahead_by)"')
+  read -r status ahead <<<"$comparison"
   case $status in
-    identical | behind) echo "| $repo | $(short "$from") | skip: already fast-forwarded |" ;;
+    identical | behind) echo "| $repo | $(short "$from") | skip: main already has \`$branch\` |" ;;
     ahead)
       (( ahead == 1 )) && commits="1 commit" || commits="$ahead commits"
       echo "| $repo | $(short "$from") → $(short "$to") | fast-forward, $commits |"
@@ -57,16 +60,22 @@ for repo in $repos; do
   esac
 done
 
-if $dry_run || (( ${#moves[@]} == 0 )); then
+if $dry_run; then
   echo
-  echo "Nothing moved."
+  echo "Dry run: nothing moved."
+  exit 0
+fi
+if (( ${#moves[@]} == 0 )); then
+  echo
+  echo "Nothing to move."
   exit 0
 fi
 
 echo
 for move in "${moves[@]}"; do
   read -r repo from to <<<"$move"
-  gh api --method PATCH "repos/$owner/$repo/git/refs/heads/main" -f "sha=$to" -F force=false --silent ||
-    stop "$repo: main did not fast-forward to $(short "$to"); it may have moved since the check"
+  if ! refusal=$(gh api --method PATCH "repos/$owner/$repo/git/refs/heads/main" -f "sha=$to" -F force=false --silent 2>&1); then
+    stop "$repo: main did not fast-forward to $(short "$to"): $refusal"
+  fi
   echo "- $repo: main moved to $(short "$to")"
 done
