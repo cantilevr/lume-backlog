@@ -4,7 +4,7 @@ title: DigitalOcean removed
 status: Done
 assignee: []
 created_date: '2026-12-05T02:07:07Z'
-updated_date: '2026-12-07T00:54:00Z'
+updated_date: '2026-12-07T00:57:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -59,5 +59,5 @@ Its plan must have no DigitalOcean change. Then you delete the `DIGITALOCEAN_TOK
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-https://github.com/cantilevr/lume-infra/pull/26
+https://github.com/cantilevr/lume-infra/pull/27
 <!-- SECTION:FINAL_SUMMARY:END -->
