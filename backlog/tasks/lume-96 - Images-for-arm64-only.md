@@ -1,10 +1,10 @@
 ---
 id: LUME-96
 title: Images for arm64 only
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-06T14:14:58Z'
-updated_date: '2026-12-07T01:09:00Z'
+updated_date: '2026-12-07T01:25:00Z'
 labels: []
 milestone: m-0
 dependencies:
