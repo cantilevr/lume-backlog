@@ -13,6 +13,9 @@ description: How a lume milestone is landed. Read before landing a milestone, an
 - The user has reviewed the milestone on staging, or, until staging exists, in production once its
   integration branches reached `main` (doc-6), and says to land it.
 
+A milestone already landed is landed again the same way when a fix joins it (doc-6, Until staging
+exists): the run fast-forwards only what changed, and leaves Delivered as it is.
+
 ## 2. Land
 
 Trigger the "land milestone" workflow in `lume-backlog` with the milestone's title

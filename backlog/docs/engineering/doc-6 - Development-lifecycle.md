@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-07T12:59:37Z'
+updated_date: '2026-12-07T14:02:04Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -169,7 +169,8 @@ code, the fix is the next version; nothing is withdrawn.
 
 ## Urgent fixes
 
-A fix that cannot wait for the running milestone:
+A fix that cannot wait for the running milestone (until staging exists, see Until staging exists
+instead):
 
 1. The fix gets an integration branch of its own, from `main`.
 2. Staging runs `main` plus the fix only; the running milestone comes off staging.
@@ -187,5 +188,6 @@ production branch is `lume-console`'s `main`, and Terraform applies only from `l
 - While a milestone runs, you fast-forward each repo's `main` to its integration branch whenever enough
   of the milestone is worth seeing in production. Work goes on in the integration branch, and landing
   fast-forwards what is left.
-- An urgent fix is a branch from `main`, and its pull request goes into `main`; the running milestone
-  then rebases onto it.
+- A fix is a task in the running milestone or, when none is running, in the last one landed. It is
+  built in that milestone's integration branch like any other task, and lands with the "land milestone"
+  workflow; landing a milestone again fast-forwards only what changed since.
