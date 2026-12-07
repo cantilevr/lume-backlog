@@ -1,10 +1,10 @@
 ---
 id: LUME-94
 title: DigitalOcean removed
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-05T02:07:07Z'
-updated_date: '2026-12-07T00:48:00Z'
+updated_date: '2026-12-07T00:51:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -27,15 +27,15 @@ Built from: lume-infra docs/README.md; doc-5 System overview, which this move ma
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No DigitalOcean resource or provider is left in Terraform, and the plan destroys only DigitalOcean's cluster, database, its users and firewall, and the load balancer
-- [ ] #2 CI no longer reads DIGITALOCEAN_TOKEN
+- [x] #1 No DigitalOcean resource or provider is left in Terraform, and the plan destroys only DigitalOcean's cluster, database, its users and firewall, and the load balancer
+- [x] #2 CI no longer reads DIGITALOCEAN_TOKEN
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -58,3 +58,9 @@ DigitalOcean goes in two pull requests under this task (agreed in chat on 2026-1
 - **After the apply, you check DigitalOcean's console** (or `doctl`): no Kubernetes cluster, database, load balancer or volume left. DigitalOcean won't close an account that still has resources. No volumes are expected: DigitalOcean's `lume-db` asked for `local-path`, so its claim never bound.
 - The plan also changes `cloudflare_r2_bucket_lifecycle.files`: the known drift where Cloudflare returns its two rules in another order (DRAFT-8's neighbour, in every plan since #23); harmless.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/26
+<!-- SECTION:FINAL_SUMMARY:END -->
