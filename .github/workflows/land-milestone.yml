@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       milestone:
-        description: The milestone's title, such as "Foundation: Sign-in"
+        description: 'The milestone''s title, such as "Foundation: Sign-in"'
         required: true
         type: string
       dry-run:
