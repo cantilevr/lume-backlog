@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-07T12:51:15Z'
+updated_date: '2026-12-07T12:59:44Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -78,8 +78,7 @@ flowchart LR
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
 | Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry projects with their rate limit, as Terraform |
 
-There is one environment, production. Budget: at most EUR 62 a month including VAT. There is no
-redundancy: one server, one database instance.
+There is one environment, production. There is no redundancy: one server, one database instance.
 
 ## Observability
 
