@@ -1,10 +1,10 @@
 ---
 id: LUME-79
 title: Land a milestone
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T01:14:00Z'
-updated_date: '2026-12-07T12:27:00Z'
+updated_date: '2026-12-07T12:29:00Z'
 labels: []
 milestone: m-0
 dependencies:
@@ -24,15 +24,15 @@ Built from: doc-6 From task to production, Until staging exists; plugin/skills/l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The workflow fast-forwards the main of every repo with the milestone's integration branch, except lume-backlog, to its integration branch, as lume-bot; a repo already fast-forwarded is skipped, and it stops naming the repo when a fast-forward fails
-- [ ] #2 A dry run lists what it would do without changing anything
+- [x] #1 The workflow fast-forwards the main of every repo with the milestone's integration branch, except lume-backlog, to its integration branch, as lume-bot; a repo already fast-forwarded is skipped, and it stops naming the repo when a fast-forward fails
+- [x] #2 A dry run lists what it would do without changing anything
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ The landing skill's "Land" step says how to run the workflow (dry run first) and
 - **Failures:** any API failure stops the run with a "Stopped" line in the job summary. GitHub's own error is in the log.
 - **A mistyped title** skips every repo and exits green. The dry run's table shows that, which is why the dry run comes first.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/9
+<!-- SECTION:FINAL_SUMMARY:END -->
