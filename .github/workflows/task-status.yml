@@ -11,7 +11,7 @@ jobs:
     steps:
       # owner, so the token reaches the pull requests of every lume repo, not only this one.
       - id: token
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.LUME_BOT_APP_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
@@ -76,7 +76,7 @@ jobs:
     concurrency: docs-${{ github.event.client_payload.repo }}-${{ github.event.client_payload.pr }}
     steps:
       - id: token
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.LUME_BOT_APP_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
@@ -138,7 +138,7 @@ jobs:
       # A fresh token: the agent may have outlived the first one.
       - id: late-token
         if: always() && steps.pr.outputs.apply == 'true'
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.LUME_BOT_APP_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
