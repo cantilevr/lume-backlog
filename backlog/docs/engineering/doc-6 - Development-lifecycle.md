@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-08T21:47:58Z'
+updated_date: '2026-12-08T21:56:07Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -38,7 +38,8 @@ flowchart LR
    is tried as it will reach production.
 5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's `main` to its
    integration branch, then copies staging's versions into `environments/production/`. Argo CD deploys them.
-   For a milestone, it marks the deliverable Delivered, with the date, in its release document.
+   It refuses a branch whose head is not released (see Tasks with no milestone). For a milestone, it
+   marks the deliverable Delivered, with the date, in its release document.
 
 Production runs exactly the images staging ran: the same commits, the same SHAs, nothing rebuilt.
 Configuration and data differ between the two; configuration differences are a diff between the two
@@ -57,6 +58,12 @@ While it is reviewed, staging runs `main` plus that branch only, and the running
 staging. Once it lands, the running milestone rebases onto the new `main`, its versions are rebuilt, and
 staging deploys it again. Either kind of integration branch rebases onto `main` before it lands whenever
 `main` has moved under it.
+
+A rebase leaves the branch's latest release built from the code before it. Its versions are rebuilt by
+running, by hand, the release workflow of each repo it rebased in (see Versions, Rebuilds). The "land
+milestone" workflow refuses, naming each repo, a branch whose head is not released in a repo with a
+release workflow: the head carries no `v*` tag, and not every commit back to its nearest tagged ancestor
+merged with the `no-release` label.
 
 ## Task status
 

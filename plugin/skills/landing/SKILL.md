@@ -30,6 +30,20 @@ already has the branch, so running it again is safe. If a repo's `main` and inte
 diverged, it stops and names the repo: tell the user, since the branch needs rebasing first (doc-6,
 Tasks with no milestone). If a move is refused, its summary gives GitHub's reason; tell the user.
 
+It also refuses, in a dry run too, a branch whose head is not released in a repo with a release
+workflow: its summary marks each such repo `refuse` and names them. This happens after a rebase, when
+the latest release was built from the code before it (doc-6, Tasks with no milestone). Rebuild the
+branch in each repo it names, wait for each run to finish, and land again:
+
+```sh
+gh workflow run release.yml -R cantilevr/<repo> -f branch=<integration branch>
+```
+
+- `lume-tokens` also needs `-f bump=patch|minor|major`, which it requires: the label its changes since
+  its latest release would carry (doc-6, lume-tokens labels). Ask the user which.
+- In `lume-api` and `lume-cli`, a run that computes a major version is refused unless `-f major=true`
+  confirms it. Show the user its log, and run it again with that only once they agree.
+
 Then, for a milestone, when some repo had its branch, it marks the deliverable Delivered, with the date, in
 its release document, as a commit to `lume-backlog`'s `main`.
 
