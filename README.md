@@ -108,8 +108,8 @@ where it matters.
 
 A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a project (the one repo it changes),
 one to five acceptance criteria, and labels naming the product or app it is for (`cellar`, `console`,
-`cli`). A feature belongs to a milestone; other types may not. Only a bug has a priority, and `High`
-means it takes the urgent-fix path. Anything not yet decided is a draft. `scripts/check-tasks.sh` checks
+`cli`). A feature belongs to a milestone; other types may not, and then, in a code repo, name an
+integration branch of their own. Anything not yet decided is a draft. `scripts/check-tasks.sh` checks
 these rules on every commit and in CI.
 
 What changed, task by task, is in Backlog's milestones and tasks and in the `LUME-<n>` commits between

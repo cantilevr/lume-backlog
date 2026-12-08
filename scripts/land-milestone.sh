@@ -1,19 +1,31 @@
 #!/usr/bin/env bash
-# Fast-forwards the main of every lume repo with the milestone's integration branch, except lume-backlog,
-# to that branch (doc-6, Land and promote). Every repo is checked before any moves, and nothing moves
-# while a doc pull request is open in lume-backlog (doc-6, Doc updates).
-# Usage: land-milestone.sh "<Release>: <Deliverable>" true|false
+# Fast-forwards the main of every lume repo with the integration branch, except lume-backlog, to that
+# branch: a milestone's, or a task's own (doc-6, Land and promote; Tasks with no milestone). Every repo is
+# checked before any moves, and nothing moves while a doc pull request is open in lume-backlog (doc-6, Doc
+# updates).
+# Usage: land-milestone.sh milestone "<Release>: <Deliverable>" true|false
+#        land-milestone.sh branch <type>/<what-it-does> true|false
 # Needs OWNER, and GH_TOKEN for a token that may push to each main. Prints a markdown report.
 set -euo pipefail
 
-milestone=${1:?milestone title}
-dry_run=${2:?dry run: true or false}
+kind=${1:?milestone or branch}
+target=${2:?milestone title or branch}
+dry_run=${3:?dry run: true or false}
 owner=${OWNER:?OWNER}
 
 [[ $dry_run == true || $dry_run == false ]] || { echo "dry run is true or false, not $dry_run" >&2; exit 1; }
 
-branch=$(tr '[:upper:]' '[:lower:]' <<<"$milestone" | sed 's|: |/|; s| |-|g')
-[[ $branch =~ ^[a-z0-9-]+/[a-z0-9-]+$ ]] || { echo "not a milestone title: $milestone" >&2; exit 1; }
+case $kind in
+  branch)
+    [[ $target =~ ^(chore|bug|docs|spike)/[a-z0-9-]+$ ]] || { echo "not a <type>/<what-it-does> branch: $target" >&2; exit 1; }
+    branch=$target
+    ;;
+  milestone)
+    branch=$(tr '[:upper:]' '[:lower:]' <<<"$target" | sed 's|: |/|; s| |-|g')
+    [[ $branch =~ ^[a-z0-9-]+/[a-z0-9-]+$ && $target == *": "* ]] || { echo "not a milestone title: $target" >&2; exit 1; }
+    ;;
+  *) echo "milestone or branch, not $kind" >&2; exit 1 ;;
+esac
 
 stop() {
   echo
@@ -49,9 +61,9 @@ if [[ -n $running ]]; then
 fi
 
 if $dry_run; then
-  echo "## Land $milestone (\`$branch\`): dry run, nothing changes"
+  echo "## Land $target (\`$branch\`): dry run, nothing changes"
 else
-  echo "## Land $milestone (\`$branch\`)"
+  echo "## Land $target (\`$branch\`)"
 fi
 echo
 echo "| Repo | main | Action |"
@@ -76,12 +88,12 @@ for repo in $repos; do
       echo "| $repo | $(short "$from") → $(short "$to") | fast-forward, $commits |"
       moves+=("$repo $from $to")
       ;;
-    diverged) stop "$repo: main and \`$branch\` have diverged; rebase the milestone onto main first" ;;
+    diverged) stop "$repo: main and \`$branch\` have diverged; rebase it onto main first" ;;
     *) stop "$repo: unexpected comparison $status" ;;
   esac
 done
 
-# The workflow marks the deliverable Delivered only when some repo has the milestone's branch.
+# The workflow marks a milestone's deliverable Delivered only when some repo has its branch.
 [[ -z ${GITHUB_OUTPUT:-} ]] || echo "found=$found" >>"$GITHUB_OUTPUT"
 
 if $dry_run; then

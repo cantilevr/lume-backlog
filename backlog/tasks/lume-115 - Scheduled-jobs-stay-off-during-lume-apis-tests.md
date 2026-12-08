@@ -4,6 +4,7 @@ title: Scheduled jobs stay off during lume-api's tests
 status: To Do
 assignee: []
 created_date: '2026-12-06T17:28:14Z'
+updated_date: '2026-12-08T17:27:03Z'
 labels: []
 dependencies: []
 type: chore
@@ -18,6 +19,8 @@ Scheduling is on in lume-api's test context (`JobsConfig` has `@EnableScheduling
 `EventRetryJob` already avoids this: its cron is the property `lume.events.retry-cron`, which `src/test/resources/config/application.yaml` sets to `"-"`, Spring's disabled cron. The daily jobs could take theirs the same way, defaulting to today's times, with each set to `"-"` in the test config; `Jobs` only requires the lock name to be plain, not the cron. Found in the fresh review of LUME-75 (lume-api PR #45).
 
 Built from: lume-api docs/modules/platform/jobs/jobs.md; docs/patterns/testing.md
+
+Integration branch: chore/jobs-off-in-tests
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
