@@ -3,10 +3,10 @@ id: LUME-110
 title: >-
   lume-designs' Renovate opens a pull request for each new version of our own
   packages
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:12:18Z'
-updated_date: '2026-12-08T16:39:51Z'
+updated_date: '2026-12-08T16:45:00Z'
 labels: []
 dependencies:
   - LUME-107
@@ -25,15 +25,15 @@ Built from: lume-designs renovate.json; doc-7 (lume-tokens)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A new lume-tokens version opens its own Renovate pull request in lume-designs, outside the weekly group
-- [ ] #2 Mend's job log for lume-designs shows no lookup failure for an @cantilevr package
+- [x] #1 A new lume-tokens version opens its own Renovate pull request in lume-designs, outside the weekly group
+- [x] #2 Mend's job log for lume-designs shows no lookup failure for an @cantilevr package
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -58,3 +58,9 @@ Agreed in chat before building, as for lume-console's LUME-108: the token is a M
 - lume-tokens has no newer version to show the grouping with, so a second dry run, on a scratch copy of this branch whose `package.json` also asks for `@cantilevr/lume-api-client@1.8.0`: its 1.8.6 got `renovate/cantilevr-lume-api-client-1.x`, a branch of its own, while the other minor and patch updates went to `renovate/all-minor-patch`.
 - This repo has no `docs/`; its README's Setup was the only place naming GitHub Packages, and nothing described Renovate, so the README gets a paragraph on it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-designs/pull/7
+<!-- SECTION:FINAL_SUMMARY:END -->
