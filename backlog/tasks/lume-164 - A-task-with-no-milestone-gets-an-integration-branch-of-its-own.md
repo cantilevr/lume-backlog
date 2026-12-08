@@ -1,10 +1,10 @@
 ---
 id: LUME-164
 title: A task with no milestone gets an integration branch of its own
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T16:32:03Z'
-updated_date: '2026-12-08T17:35:38Z'
+updated_date: '2026-12-08T17:38:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -38,12 +38,30 @@ Built from: scripts/check-tasks.sh, scripts/land-milestone.sh, .github/workflows
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Agreed in chat: the check lives on the sending side, in `scripts/task-event.sh`.
+Agreed in chat. The first plan, counting pull requests into `main` for tasks with no milestone, was dropped: `main` is production, and merges into it would make a running milestone diverge, so landing would stop. Instead, a task with no milestone gets an integration branch of its own, and it goes through the same steps as a milestone, with no exceptions.
 
-- `scripts/task-event.sh`: a code repo's pull request into `main` counts when its task has no milestone. The script reads the `milestone:` line in the front matter of `backlog/tasks/lume-<n> - *.md`. A task that has a milestone still counts only into a base other than `main`. A task with no file sends nothing, as a branch that isn't a task's does now. lume-backlog's own rule, into `main` only, stays.
-- `.github/workflows/send-task-status.yml`: the sparse checkout of lume-backlog `main` takes `backlog/tasks` as well as `scripts`. The payload and `task-status.yml` don't change.
-- doc-6: "Task status" (the `merged` row, and the line on a pull request's base) and "Doc updates" (its first sentence) say a task with no milestone goes into `main`.
-- `plugin/skills/task/SKILL.md`: §2 Branch and §6 Pull request say the same.
-- Checks: run the script locally for each case (no milestone into `main`, a milestone into `main`, a milestone into its integration branch, an unknown task, lume-backlog into `main` and into another base) and list them here. No script tests, since lume-backlog has none for its tooling. #1 is checked end to end on the next pull request into `main` for a task with no milestone.
-- Skipped as an edge case, agreed: a task given a milestone after its pull request into `main` opened stops moving.
+- doc-6:
+  - a new "Tasks with no milestone" section: a branch from `main`, named `<type>/<what-it-does>` in the task's description and shared by the tasks that land together. Staging runs `main` plus that branch alone while it's reviewed. It lands with the "land milestone" workflow, and a running milestone then rebases.
+  - "From task to production", steps 4 and 5; the "Task status" `merged` row and the base paragraph; "Until staging exists". "Urgent fixes" is removed: its path is now the rule.
+- Skills:
+  - task: §2 Branch and §6 Pull request;
+  - planning: the Milestone field names the `Integration branch:` line, and the Priority row goes;
+  - landing: a branch as well as a milestone.
+- README: the task rules no longer give `High` priority a path.
+- `scripts/check-tasks.sh`: a To Do code-repo task with no milestone must name `Integration branch: <type>/<what-it-does>`. The bug-only priority rule goes, since nothing acts on priority now. Existing priorities stay as they are.
+- `land-milestone.yml` / `land-milestone.sh`: a `branch` input, `<type>/<what-it-does>`, in place of `milestone`, exactly one of the two. Delivered is marked only for a milestone.
+- LUME-113, 114 and 115 get their `Integration branch:` lines.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `scripts/task-event.sh` needs no change: it already counts any base other than `main`.
+- The rule applies to To Do tasks only. LUME-116 (lume-cli#6) is already In Review into `foundation/sign-in` under the old rule, and the Done tasks keep their history.
+- Branch names given:
+  - LUME-113: `chore/parallel-tests`
+  - LUME-114: `bug/files-bucket-lifecycle`
+  - LUME-115: `chore/jobs-off-in-tests`
+- The `backlog` CLI can't clear a priority (`--priority ""` and `none` change nothing). As agreed, priorities are left in place and simply not acted on.
+- The workflow keeps its name, "land milestone", so the change stays small.
+<!-- SECTION:NOTES:END -->
