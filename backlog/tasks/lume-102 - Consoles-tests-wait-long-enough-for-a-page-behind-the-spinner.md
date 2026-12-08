@@ -4,7 +4,7 @@ title: Console's tests wait long enough for a page behind the spinner
 status: In Review
 assignee: []
 created_date: '2026-12-08T14:04:54Z'
-updated_date: '2026-12-08T14:08:00Z'
+updated_date: '2026-12-08T14:12:42Z'
 labels:
   - console
 milestone: m-0
@@ -18,7 +18,7 @@ ordinal: 85000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Console's route tests wait for a page with Testing Library's default 1 second. An account's page shows a spinner once loading passes 300 ms and keeps it at least 500 ms (src/platform/loading/use-delayed-pending.ts), so on a slow CI runner, where the first test of a file runs about ten times slower than locally while Chromium starts for the ui project, the page can't appear before about 800 ms plus rendering, and the wait runs out: logo-field.test.tsx's first test failed at 1,054 ms and passed on a rerun at 1,464 ms. The tests' wait is raised to 3 seconds in the test setup, which leaves room for the spinner on a slow runner without slowing any passing test.
+Console's route tests wait for a page with Testing Library's default 1 second. An account's page shows the router's spinner once loading passes 300 ms and keeps it at least 500 ms (defaultPendingMs and defaultPendingMinMs in src/app/router.tsx), so on a slow CI runner, where the first test of a file runs about ten times slower than locally while Chromium starts for the ui project, the page can't appear before about 800 ms plus rendering, and the wait runs out: logo-field.test.tsx's first test failed at 1,054 ms and passed on a rerun at 1,464 ms. The tests' wait is raised to 3 seconds in the test setup, which leaves room for the spinner on a slow runner without slowing any passing test.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
