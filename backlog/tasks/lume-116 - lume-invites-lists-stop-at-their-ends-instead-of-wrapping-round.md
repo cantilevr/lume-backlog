@@ -1,10 +1,10 @@
 ---
 id: LUME-116
 title: lume invite's lists stop at their ends instead of wrapping round
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:13:08Z'
-updated_date: '2026-12-08T15:52:00Z'
+updated_date: '2026-12-08T18:59:00Z'
 labels:
   - cli
 dependencies: []
@@ -24,15 +24,15 @@ Built from: lume-cli src/invite/questions.ts; docs/commands/invite.md, When it a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Moving down past the last product, or up past the first, stays where it is
-- [ ] #2 The same holds for the language
+- [x] #1 Moving down past the last product, or up past the first, stays where it is
+- [x] #2 The same holds for the language
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -42,3 +42,16 @@ Built from: lume-cli src/invite/questions.ts; docs/commands/invite.md, When it a
 - `test/invite.test.ts`: under "with no flags, at a terminal", check that both prompts are asked with `loop: false`.
 - `docs/commands/invite.md`, When it asks: say each list stops at its ends.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `loop: false` also stops the list being drawn as if it scrolled round: both prompts pass it to @inquirer/core's pagination.
+- The rule sits in the language's and the products' rows of invite.md's When it asks table.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/6
+<!-- SECTION:FINAL_SUMMARY:END -->
