@@ -1,10 +1,10 @@
 ---
 id: LUME-174
 title: lume-backlog's workflows make the bot's token with its client ID
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T23:38:24Z'
-updated_date: '2026-12-08T23:39:00Z'
+updated_date: '2026-12-08T23:44:00Z'
 labels: []
 dependencies: []
 type: chore
