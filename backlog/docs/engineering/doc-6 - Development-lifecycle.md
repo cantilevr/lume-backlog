@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-08T21:44:18Z'
+updated_date: '2026-12-08T21:47:58Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -171,6 +171,7 @@ latest release.
 | Repo | What differs from a merge |
 |---|---|
 | `lume-api` | A computed major is refused unless the run's `major` input confirms it. The clients are published by the same rules, and the version is recorded on lume-infra's branch of the same name, under the task of the head commit's subject |
+| `lume-console` | Nothing: a patch, as on every merge |
 | `lume-cli` | The admin client's bump compares the branch's admin client with the latest release's, as there is no pull request. A computed major is refused unless the run's `major` input confirms it |
 | `lume-tokens` | The run's required `bump` input (`patch`, `minor` or `major`) takes the place of the label |
 
