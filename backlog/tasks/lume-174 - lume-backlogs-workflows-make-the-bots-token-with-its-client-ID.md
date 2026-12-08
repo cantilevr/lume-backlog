@@ -1,9 +1,10 @@
 ---
 id: LUME-174
 title: lume-backlog's workflows make the bot's token with its client ID
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T23:38:24Z'
+updated_date: '2026-12-08T23:39:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -30,3 +31,17 @@ Built from: lume-backlog .github/workflows/task-status.yml, send-task-status.yml
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `task-status.yml` (three tokens), `land-milestone.yml` and `send-task-status.yml` pass `client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}` in place of `app-id: ${{ secrets.LUME_BOT_APP_ID }}`.
+- `send-task-status.yml`'s `workflow_call` requires `LUME_BOT_CLIENT_ID` in place of `LUME_BOT_APP_ID`. Every code repo calls it with `secrets: inherit`, so each must hold `LUME_BOT_CLIENT_ID` before this merges.
+- No lume-backlog document names the secret; lume-infra's README does, and LUME-176 changes it.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The client ID is public (`GET /apps/cantilevr-lume-bot` gives `client_id`). The `LUME_BOT_CLIENT_ID` secret is set by the user in lume-api, lume-cli, lume-console, lume-designs, lume-tokens, lume-infra and lume-backlog before this merges; `LUME_BOT_APP_ID` is deleted once LUME-174, LUME-175 and LUME-176 are in `main`.
+<!-- SECTION:NOTES:END -->
