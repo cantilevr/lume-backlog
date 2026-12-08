@@ -1,10 +1,10 @@
 ---
 id: LUME-117
 title: lume invite checks its flags before sending
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-04T20:51:12Z'
-updated_date: '2026-12-08T18:32:00Z'
+updated_date: '2026-12-08T19:00:00Z'
 labels:
   - cli
 milestone: m-0
@@ -24,15 +24,15 @@ Built from: lume-cli src/commands/invite.ts, src/invite/request.ts, src/products
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An invalid email, a name over 80 characters, an unknown language or an unknown product key exits 2 with its sentence, and nothing is sent
-- [ ] #2 A name left out for a new person or account is still refused by the API, with its sentence
+- [x] #1 An invalid email, a name over 80 characters, an unknown language or an unknown product key exits 2 with its sentence, and nothing is sent
+- [x] #2 A name left out for a new person or account is still refused by the API, with its sentence
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -52,9 +52,18 @@ Built from lume-cli `docs/commands/invite.md`, `docs/commands/products.md`, `doc
 <!-- SECTION:NOTES:BEGIN -->
 - Lands after #6 (LUME-116). The two touch different sections of `invite.md` and `test/invite.test.ts`, and a trial merge of both branches has no conflicts.
 - The client's `codeOf` reports `account` and `person.language`, which are unions with `null`, as one `invalid_union` issue, and only its first inner problem. `request.ts` opens the unions itself (as `codeOf` does) so each bad product key, and the account's name, keep their own line and path, then asks `codeOf` for each one's code.
-- `codeOf` calls a blank `--language` `language.required`, a code the API never sends: lume-api's `invite-owner.md` refuses a blank language as `language.invalid`. The check maps it to `language.invalid`, so it reads `--language: must be pt or en`, as the API's refusal did. Fixing `codeOf` in lume-api's mutator would remove the mapping; that's a draft for the user, not part of this PR.
-- One line per field, as the API answers: an email that's both malformed and over 254 characters gets only its first problem. The lines follow the flags table's order (the schema's own order puts `account` before `person`).
-- `--email` left out, and no flags off a terminal, now exit 2 with `--email: required` and send nothing; under `--json` that's `{"code": "cli.flag.invalid", "title": "--email: required"}`.
-- Language and product keys are still not trimmed, as before (only text is); `--products "cellar, menu"` is refused as ` menu isn't a product`. `products on` trims its keys; matching it is left out of this task.
+- `codeOf` calls a blank `--language` `language.required`, a code the API never sends: lume-api's `invite-owner.md` refuses a blank language as `language.invalid`. Agreed with the user: the check maps it to `language.invalid`, so it reads `--language: must be pt or en`, as the API's refusal did. Fixing `codeOf` in lume-api's mutator would remove the mapping; that's a draft for the user, not part of this PR.
+- One line per field, as the API answers (`invite.md`): an email that's both malformed and over 254 characters gets only its first problem. Agreed with the user: the lines follow the flags table's order (the schema's own order puts `account` before `person`).
+- Agreed with the user: `--email` left out, and no flags off a terminal, now exit 2 with `--email: required` and send nothing; under `--json` that's `{"code": "cli.flag.invalid", "title": "--email: required"}`.
+- Agreed with the user: `--language` and each `--products` key are now trimmed before they're checked and sent, as `products on` does, so `--products "cellar, menu"` is accepted. Test: "sends a spaced language and spaced product keys trimmed".
 - `fieldSentenceOf` in `output/errors.ts` is now exported, so the check names flags and words sentences the same way as the API's refusals.
+- From the fresh review: `received` only records requests a handler answered, so the "sends nothing" checks gave `[]` even if a request went out. The "checked before sending" tests now install a recording handler for `POST /admin/invites`; removing the throw in `inviteFrom` fails 14 of them. `test/products.test.ts` has the same pattern and is left as it is: a possible draft for the user.
+- From the fresh review: "gives a single line for an email both malformed and over 254 characters" tests one line per field (it fails with the raw issues). `invite.md`'s table of checks made before sending drops its Code column, since under `--json` the code is `cli.flag.invalid`, as in `products.md`.
+- Agreed with the user: the email is checked with the schema's `zod.email()` as it is, so `lume invite` refuses some addresses the API would take, such as non-ASCII (`joão@casa.pt`, `ana@café.pt`) or IP-literal (`ana@[127.0.0.1]`) ones, as `--email: not a valid address`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/10
+<!-- SECTION:FINAL_SUMMARY:END -->
