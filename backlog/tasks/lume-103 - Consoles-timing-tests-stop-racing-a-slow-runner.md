@@ -1,10 +1,10 @@
 ---
 id: LUME-103
 title: Console's timing tests stop racing a slow runner
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T14:12:55Z'
-updated_date: '2026-12-08T14:16:00Z'
+updated_date: '2026-12-08T14:22:00Z'
 labels:
   - console
 milestone: m-0
@@ -43,5 +43,13 @@ Built from: lume-console test/app/routes/_signedIn.test.tsx, test/features/accou
 - `_signedIn.test.tsx`, the blank page: stop sleeping 200 ms then checking; record when the spinner first shows and expect it 300 ms or more after opening. A slow runner only makes that later.
 - `_signedIn.test.tsx`, the 500 ms minimum: stop sleeping 250 ms then checking; watch the spinner with a `MutationObserver`, recording when it's added and removed, and expect it shown at least 500 ms.
 - `choose-account-page.test.tsx`, the skeleton: hold the accounts' answer until the test has seen the skeleton, then release it, instead of delaying 1 second.
-- Update the testing doc if it names how timing is tested.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Each rewritten test checks a lower bound a slow runner can only make larger: the spinner can't show before its 300 ms timer, nor go before 500 ms from showing. Shortening `pendingMs` or `pendingMinMs` to 100 for a moment makes each fail, so they still catch a break.
+- With 16 processes keeping the CPU busy, both files passed three runs in a row.
+- `Promise.withResolvers` is past the TypeScript target, so the held answer is a plain promise with its `resolve` kept.
+- The testing doc doesn't describe how timing is tested, so it's unchanged.
+<!-- SECTION:NOTES:END -->
