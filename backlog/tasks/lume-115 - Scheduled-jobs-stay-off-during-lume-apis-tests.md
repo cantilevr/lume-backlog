@@ -1,10 +1,10 @@
 ---
 id: LUME-115
 title: Scheduled jobs stay off during lume-api's tests
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-06T17:28:14Z'
-updated_date: '2026-12-08T18:56:00Z'
+updated_date: '2026-12-08T18:59:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -25,14 +25,14 @@ Integration branch: chore/jobs-off-in-tests
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No job fires on its own schedule while lume-api's tests run; each job's test runs it itself
+- [x] #1 No job fires on its own schedule while lume-api's tests run; each job's test runs it itself
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -54,3 +54,9 @@ Integration branch: chore/jobs-off-in-tests
 - Pending the user's confirmation: including `sweep-unused-logos` (daily at 04:15, not named in the task) and the setting names (`lume.<noun>.<verb>-cron`, after the lock's name, following `lume.events.retry-cron`) are my choices; the docs don't settle them.
 - The listing and cellar jobs in `jobs.md`'s table aren't built yet; the new bullet in `jobs.md` gives them the same rule and naming when they are, and `JobsOffInTestsTest` fails if one is added with a fixed cron.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/54
+<!-- SECTION:FINAL_SUMMARY:END -->
