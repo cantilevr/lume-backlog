@@ -1,12 +1,10 @@
 ---
 id: LUME-173
-title: >-
-  A lume-cli rebuild compares the admin client with the branch's own last
-  release
+title: lume-cli versions compare with the branch's own last release
 status: In Review
 assignee: []
 created_date: '2026-12-08T21:56:58Z'
-updated_date: '2026-12-08T22:00:00Z'
+updated_date: '2026-12-08T22:23:05Z'
 labels:
   - cli
 dependencies: []
@@ -19,16 +17,16 @@ ordinal: 148000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-LUME-166's manual rebuild computes the admin client's bump by comparing the branch's admin client with the repo's latest release. The latest release can come from another integration branch: on 2026-12-08 it was v1.0.0 from foundation/sign-in (admin client 2.0.3), so a rebuild of chore/products-tests-catch-sends, on main with admin client 1.6.0 (last released as v0.4.4), read as a downgrade and refused as major. A rebuild compares instead with the release on the branch's own history: the nearest `v*` tag reachable from its head.
+lume-cli's version step compares the admin client and the command manifest with the repo's latest release. The latest release can come from another integration branch: on 2026-12-08 it was v1.0.0 from foundation/sign-in (admin client 2.0.3), so a rebuild of chore/products-tests-catch-sends, on main with admin client 1.6.0 (last released as v0.4.4), read as a downgrade and refused as major, and a merge into any main-based branch would release a major without asking. Both a merge and a rebuild compare instead with the release on the branch's own history: the nearest `v*` tag reachable from the commit being released. The version number is still one bump above the repo's latest release.
 
-Built from: lume-cli .github/workflows/release.yml, docs/conventions.md; lume-backlog doc-6, Versions, Rebuilds
+Built from: lume-cli .github/workflows/release.yml, .github/workflows/version.yml, .github/actions/version; docs/conventions.md; lume-backlog doc-6, Versions
 
 Integration branch: bug/rebuild-compare
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A rebuild of an integration branch computes the admin client's bump against the release on that branch's own history, not a release made from another integration branch
+- [ ] #1 A merge into an integration branch, and a rebuild of one, compute the admin client's and the manifest's bump against the release on that branch's own history, not a release made from another integration branch
 <!-- AC:END -->
 
 ## Definition of Done
