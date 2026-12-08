@@ -1,9 +1,10 @@
 ---
 id: LUME-176
 title: lume-infra's terraform workflow makes the bot's token with its client ID
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T23:38:30Z'
+updated_date: '2026-12-08T23:40:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -32,3 +33,16 @@ Integration branch: chore/app-client-id
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `terraform.yml`'s token for the pull request comments passes `client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}` in place of `app-id: ${{ secrets.LUME_BOT_APP_ID }}`.
+- `docs/README.md` (the secrets table, and The GitHub App) names `LUME_BOT_CLIENT_ID`, the app's client ID.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The client ID is public (`GET /apps/cantilevr-lume-bot`). The user sets `LUME_BOT_CLIENT_ID` in every repo that held `LUME_BOT_APP_ID` before this merges; `LUME_BOT_APP_ID` is deleted once LUME-174, LUME-175 and LUME-176 are in `main`.
+<!-- SECTION:NOTES:END -->
