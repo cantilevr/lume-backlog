@@ -1,10 +1,10 @@
 ---
 id: LUME-169
 title: Landing refuses a branch whose release is older than its code
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T20:35:39Z'
-updated_date: '2026-12-08T21:50:00Z'
+updated_date: '2026-12-08T21:58:00Z'
 labels: []
 dependencies:
   - LUME-165
@@ -44,13 +44,29 @@ Built from: lume-backlog scripts/land-milestone.sh, .github/workflows/land-miles
 <!-- SECTION:PLAN:BEGIN -->
 `scripts/land-milestone.sh` checks, for every repo whose `main` would fast-forward, that the integration branch's head was released, and refuses before moving any `main` otherwise. The documents say how to rebuild.
 
-1. **The check** (in the loop that already compares each repo's `main` with the branch, only for a repo that is `ahead`):
-   - The repo has a release workflow when `.github/workflows/release.yml` exists at the branch's head (contents API, `ref=<head sha>`); otherwise it is not checked (today lume-infra, lume-designs, lume-cellar).
-   - The head is released when a `v*` tag points at it: `repos/<repo>/tags` gives each tag's commit, already peeled, so lightweight and annotated tags both count. This is the same test the release workflows use to refuse a rebuild of a released head.
-   - Pending open question 1: a head whose own commits since its nearest released ancestor all merged with the `no-release` label is accepted.
-   - A refused repo shows in the table as `refuse: <short sha> has no release`, so a dry run lists every one; after the table the run stops naming each repo and the branch, and says to rebuild them (doc-6, Versions, Rebuilds). Nothing moves. Diverged repos keep stopping as they do now.
+1. **The check**, in the loop that compares each repo's `main` with the branch, only for a repo that is `ahead`:
+   - The repo is checked when `.github/workflows/release.yml` exists at the branch's head (contents API, `ref=<head sha>`); a 404 means no release workflow, any other error stops the run.
+   - The head is released when a `v*` tag points at it (`repos/<repo>/tags` gives each tag's commit already peeled, so lightweight and annotated tags count), or when every commit from the head back to its nearest `v*`-tagged ancestor is the merge commit of a merged pull request labelled `no-release` (`repos/<repo>/commits/<sha>/pulls`).
+   - A refused repo shows in the table as `refuse: <short sha> has no release`; after the table the run stops naming every refused repo and the branch, in a dry run too. Nothing moves.
    - It applies to a milestone and to a task's own branch alike.
-2. **doc-6**: "Tasks with no milestone" says the rebased branch's versions are rebuilt by running each repo's release workflow by hand on it (Versions, Rebuilds) before it lands, and that landing refuses a head with no release. "Land and promote" (step 5) says landing checks each head was released.
-3. **Landing skill**: section 2 says what to do when landing refuses for this: run `gh workflow run release.yml -R cantilevr/<repo> -f branch=<branch>` for each repo it names (lume-tokens with `-f bump=patch|minor|major`; lume-api and lume-cli with `-f major=true` when the run refuses a computed major the user confirms), wait for it, and land again.
-4. **Verify**: run the script locally with dry run `true` against the live repos (read-only): `chore/rebuild-after-rebase` (lume-tokens' head 7ea114e is untagged after LUME-168 merged with `no-release`; the other three are tagged), and a milestone, and paste the summaries here. lume-backlog has no script tests, so none are added.
+2. **doc-6**: "Tasks with no milestone" says a rebase leaves the latest release built from the old code, that the versions are rebuilt by running each repo's release workflow by hand (Versions, Rebuilds), and what landing refuses. "From task to production" step 5 says it refuses an unreleased head.
+3. **Landing skill**, section 2: what the refusal looks like and the rebuild command, with lume-tokens' `bump` and lume-api's and lume-cli's `major`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Agreed with the user (they were open questions on the draft):
+
+1. A head whose own commits made no release is accepted when every commit back to its nearest `v*`-tagged ancestor is the merge commit of a pull request labelled `no-release`. A rebased commit belongs to no pull request, so a rebased branch is still refused.
+2. A repo is checked when it has `.github/workflows/release.yml` at the branch's head, not from a fixed list, so lume-cellar is checked once it has one.
+3. A release tag is a `v*` tag, lightweight or annotated, on the exact head SHA, as the release workflows' own refusal of a released head.
+4. Milestones are checked as task branches are.
+5. Every unreleased repo is listed in the table, and the run stops after it, dry runs included.
+
+Found while building:
+
+- The walk back to the nearest tagged ancestor reads one page of 100 commits; a head with no tagged ancestor within it is refused.
+- `chore/rebuild-after-rebase` landed while this was built, so the rebuild command in the skill needs no `--ref`.
+- lume-backlog has no tests for its scripts, so none were added; the check was verified with dry runs against the live repos (below).
+<!-- SECTION:NOTES:END -->
