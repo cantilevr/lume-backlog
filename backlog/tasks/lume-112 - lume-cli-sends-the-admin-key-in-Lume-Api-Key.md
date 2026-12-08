@@ -1,10 +1,10 @@
 ---
 id: LUME-112
 title: lume-cli sends the admin key in Lume-Api-Key
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:12:43Z'
-updated_date: '2026-12-08T16:30:00Z'
+updated_date: '2026-12-08T16:45:00Z'
 labels:
   - cli
 dependencies:
@@ -24,14 +24,14 @@ Built from: lume-cli src/api/client.ts; docs/patterns/calling-the-api.md; doc-10
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lume command sends the key in Lume-Api-Key and no longer in X-Api-Key
+- [x] #1 Every lume command sends the key in Lume-Api-Key and no longer in X-Api-Key
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -49,3 +49,9 @@ This merges together with LUME-111 (lume-api takes the key in `Lume-Api-Key`): e
 <!-- SECTION:NOTES:BEGIN -->
 - Nothing in lume-cli runs against a real lume-api (testing.md): the command tests fake the API with MSW, so they pass without LUME-111. No lume-backlog document names the header; only tasks do.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/7
+<!-- SECTION:FINAL_SUMMARY:END -->
