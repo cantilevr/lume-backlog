@@ -1,10 +1,10 @@
 ---
 id: LUME-114
 title: The files bucket's lifecycle rules stop drifting
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-06T17:05:55Z'
-updated_date: '2026-12-08T17:27:03Z'
+updated_date: '2026-12-08T18:29:00Z'
 labels: []
 dependencies: []
 priority: low
@@ -33,3 +33,13 @@ Integration branch: bug/files-bucket-lifecycle
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The plans of PR #17 and PR #20 show Cloudflare returning the files bucket's lifecycle rules as "Default Multipart Abort Rule" first, then "Delete pending uploads"; `terraform/cloudflare.tf` lists them the other way round. `rules` is a list in the Cloudflare provider (5.29), so its order counts and the provider has no option to compare it as a set.
+
+- Swap the two rules in `cloudflare_r2_bucket_lifecycle.files` so they are listed in the order Cloudflare returns them. Same rules, same values.
+- Check this pull request's own terraform plan: it should show no change to `cloudflare_r2_bucket_lifecycle.files`.
+- `docs/README.md`, Files, describes the rules but not their order: no change expected there.
+<!-- SECTION:PLAN:END -->
