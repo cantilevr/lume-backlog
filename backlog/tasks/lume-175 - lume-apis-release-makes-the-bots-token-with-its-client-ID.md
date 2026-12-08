@@ -1,10 +1,10 @@
 ---
 id: LUME-175
 title: lume-api's release makes the bot's token with its client ID
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T23:38:27Z'
-updated_date: '2026-12-08T23:45:00Z'
+updated_date: '2026-12-08T23:48:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -24,14 +24,14 @@ Integration branch: chore/app-client-id
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The release workflow makes its token without the `app-id` deprecation warning
+- [x] #1 The release workflow makes its token without the `app-id` deprecation warning
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -46,3 +46,9 @@ Integration branch: chore/app-client-id
 <!-- SECTION:NOTES:BEGIN -->
 - The client ID is public (`GET /apps/cantilevr-lume-bot`). The user sets `LUME_BOT_CLIENT_ID` in this repo before this merges; `LUME_BOT_APP_ID` is deleted once LUME-174, LUME-175 and LUME-176 are in `main`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/58
+<!-- SECTION:FINAL_SUMMARY:END -->
