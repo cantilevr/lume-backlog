@@ -1,10 +1,10 @@
 ---
 id: LUME-176
 title: lume-infra's terraform workflow makes the bot's token with its client ID
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T23:38:30Z'
-updated_date: '2026-12-08T23:40:00Z'
+updated_date: '2026-12-08T23:45:00Z'
 labels: []
 dependencies: []
 type: chore
