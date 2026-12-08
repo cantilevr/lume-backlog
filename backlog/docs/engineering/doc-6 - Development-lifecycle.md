@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-08T21:56:07Z'
+updated_date: '2026-12-08T22:29:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -155,7 +155,7 @@ repo.
 | `lume-api` | oasdiff: a breaking contract change is major, additions are minor, anything else is a patch |
 | `lume-api-client`, `lume-api-admin-client` | Take `lume-api`'s version. Each is compared with its own latest published version, and published when a major or minor bump changes its part of the spec, when its own code changes (the mutator, the generator, the build), or when GitHub Packages has none yet |
 | `lume-console`, `lume-cellar` | A patch on every merge |
-| `lume-cli` | The larger of two bumps, and at least a patch: the admin client's, when the pull request upgrades it (its `--json` output is the API's responses), and the command manifest's (a command or flag removed, renamed or made required is major; one added is minor) |
+| `lume-cli` | The larger of two bumps, and at least a patch: the admin client's, when the pull request upgrades it (its `--json` output is the API's responses), and the command manifest's (a command or flag removed, renamed or made required is major; one added is minor). Both are compared with the release on the branch's own history (the nearest `v*` tag reachable from the commit being released), not the latest release, falling back to the latest with none reachable; the version number is still one bump above the repo's latest release |
 | `lume-tokens` | A label on the pull request, required by CI (see below) |
 
 Each release stores the files its next release is compared with (`openapi.json` and
@@ -179,7 +179,7 @@ latest release.
 |---|---|
 | `lume-api` | A computed major is refused unless the run's `major` input confirms it. The clients are published by the same rules, and the version is recorded on lume-infra's branch of the same name, under the task of the head commit's subject |
 | `lume-console` | Nothing: a patch, as on every merge |
-| `lume-cli` | The admin client's bump compares the branch's admin client with the latest release's, as there is no pull request. A computed major is refused unless the run's `major` input confirms it |
+| `lume-cli` | The admin client's bump compares the branch's admin client with the release on the branch's own history (the nearest `v*` tag reachable from the head, falling back to the latest release with none reachable), as there is no pull request; the manifest's bump compares the same way. A computed major is refused unless the run's `major` input confirms it |
 | `lume-tokens` | The run's required `bump` input (`patch`, `minor` or `major`) takes the place of the label |
 
 - Its release note reads `Rebuild of <branch> at <short sha> (<bump>)`.
