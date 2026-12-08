@@ -27,7 +27,7 @@ jobs:
           app-id: ${{ secrets.LUME_BOT_APP_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           token: ${{ steps.token.outputs.token }}
