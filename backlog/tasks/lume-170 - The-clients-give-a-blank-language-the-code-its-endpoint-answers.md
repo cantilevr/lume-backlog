@@ -1,10 +1,10 @@
 ---
 id: LUME-170
 title: The clients give a blank language the code its endpoint answers
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T20:35:42Z'
-updated_date: '2026-12-08T20:41:00Z'
+updated_date: '2026-12-08T20:47:00Z'
 labels:
   - cli
 dependencies: []
@@ -48,3 +48,12 @@ The general rule: `codeOf` gives a field's `required` code only where its endpoi
 - Tests in `clients/test/mutator.test.ts`: a blank `person.language` in `InviteOwnerBody` gives `language.invalid`; a blank `language` in `ChangeMeBody` gives `language.required`.
 - `docs/modules/platform/web/openapi.md`, The clients: `codeOf`'s rule.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The rule the task suggested, blank is invalid for an optional field and required for a required one, doesn't fit the spec: `language` is optional in both `InviteOwnerBody` and `ChangeMeBody`, and invite-owner's other optional fields (`person.name`, `account.name`) rightly give `required` when blank, since the API answers those. The endpoint's own refusal codes are what tell the cases apart, so the rule reads them.
+- The rule applies only to `required`, and falls back to `invalid` only where the endpoint answers it; a field whose endpoint answers neither keeps `required`, as before.
+- The body's operation is its schema name without `Body`, first letter lowercased: the inverse of how `extras.ts` names `fieldsOf`, so no new export is needed.
+- Once this is published, lume-cli can drop its hand mapping in `src/invite/request.ts` (LUME-171).
+<!-- SECTION:NOTES:END -->
