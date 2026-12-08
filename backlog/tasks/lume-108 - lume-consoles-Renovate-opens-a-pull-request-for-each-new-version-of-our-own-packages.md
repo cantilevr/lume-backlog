@@ -3,10 +3,10 @@ id: LUME-108
 title: >-
   lume-console's Renovate opens a pull request for each new version of our own
   packages
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-11-27T00:40:00Z'
-updated_date: '2026-12-08T16:39:51Z'
+updated_date: '2026-12-08T16:45:00Z'
 labels:
   - console
 dependencies:
@@ -25,15 +25,15 @@ Built from: lume-console renovate.json; doc-7 (lume-tokens and lume-api-client)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A new lume-api-client or lume-tokens version opens its own Renovate pull request in lume-console, outside the weekly group
-- [ ] #2 Mend's job log for lume-console shows no lookup failure for an @cantilevr package
+- [x] #1 A new lume-api-client or lume-tokens version opens its own Renovate pull request in lume-console, outside the weekly group
+- [x] #2 Mend's job log for lume-console shows no lookup failure for an @cantilevr package
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Agreed in chat before building: the token is a Mend org secret, every `@cantilev
 - `PACKAGES_READ_TOKEN` is the same name as CI's repo secret; the Mend secret can hold the same token. **It has to exist in developer.mend.io (org secrets) before this merges**, or Renovate's lookups of `@cantilevr` keep failing.
 - Local dry run on this branch: `renovate@45.3.0 --platform=local --dry-run=lookup`, with the secret given through `RENOVATE_SECRETS` from my own `read:packages` token. No warnings. `@cantilevr/lume-api-client` 1.8.0 → 1.8.6 got `renovate/cantilevr-lume-api-client-1.x` and `@cantilevr/lume-cli` 0.2.0 → 0.4.0 got `renovate/cantilevr-lume-cli-0.x`, each its own branch; 27 other updates went to `renovate/all-minor-patch`. `@cantilevr/lume-tokens` was looked up with no newer version.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/26
+<!-- SECTION:FINAL_SUMMARY:END -->
