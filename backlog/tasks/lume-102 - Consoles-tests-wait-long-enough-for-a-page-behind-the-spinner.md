@@ -1,10 +1,10 @@
 ---
 id: LUME-102
 title: Console's tests wait long enough for a page behind the spinner
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T14:04:54Z'
-updated_date: '2026-12-08T14:12:42Z'
+updated_date: '2026-12-08T14:22:00Z'
 labels:
   - console
 milestone: m-0
@@ -23,21 +23,21 @@ Console's route tests wait for a page with Testing Library's default 1 second. A
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A test that waits for an account's page passes when the account takes more than 300 ms to load, so the spinner shows and holds for 500 ms; a test makes that slow load
-- [ ] #2 The whole unit suite passes
+- [x] #1 A test that waits for an account's page passes when the account takes more than 300 ms to load, so the spinner shows and holds for 500 ms; a test makes that slow load
+- [x] #2 The whole unit suite passes
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- Raise Testing Library's `asyncUtilTimeout` to 3 seconds in `test/setup.ts`, which both the unit and the ui projects load, so every `findBy` and `waitFor` waits long enough for a page behind the spinner (300 ms before it shows, 500 ms at least once shown) on a slow runner.
+- Raise Testing Library's `asyncUtilTimeout` to 3 seconds in `test/setup.ts`, which both the unit and the ui projects load, so every `findBy` and `waitFor` waits long enough for a page behind the router's spinner (`defaultPendingMs` 300 and `defaultPendingMinMs` 500 in `src/app/router.tsx`) on a slow runner.
 - Add a test that makes an account load slowly, past 300 ms, so the spinner shows and holds, and waits for the account's page with the default wait. With the old 1 second it fails; with 3 it passes.
 - Update the testing doc.
 <!-- SECTION:PLAN:END -->
@@ -45,8 +45,16 @@ Console's route tests wait for a page with Testing Library's default 1 second. A
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Cause: `logo-field.test.tsx`'s first test failed on CI at 1,054 ms waiting for the Logo group, and passed on a rerun at 1,464 ms. Locally it takes about 100 ms. On CI the first test of a file runs about ten times slower, while Chromium starts for the ui project; once the account's load passes 300 ms the spinner shows and holds 500 ms, so the page can't appear before about 800 ms plus rendering.
+- Cause: `logo-field.test.tsx`'s first test failed on CI at 1,054 ms waiting for the Logo group, and passed on a rerun at 1,464 ms. Locally it takes about 100 ms. On CI the first test of a file runs about ten times slower, while Chromium starts for the ui project; once the account's load passes 300 ms the router's spinner shows and holds 500 ms, so the page can't appear before about 800 ms plus rendering.
 - Route code splitting isn't the cause: turning `autoCodeSplitting` off in tests changed the suite's times by under 5%.
-- The new test answers the account after 1,500 ms: `findByRole` starts once the spinner shows, at about 350 ms, so the page comes about 1.2 seconds into the wait. It failed with the old 1-second wait and passes with 3.
+- The new test answers the account after 2 seconds: `findByRole` starts once the spinner shows, at about 350 ms, so the page comes about 1.65 seconds into the wait, well past the old 1 second (it fails there) and well inside 3. It proves a page more than a second behind the spinner is found; the 500 ms minimum itself is `platform`'s, tested in `_signedIn.test.tsx`.
+- Vitest's per-test limit is 10 seconds (`vitest.config.ts`), so a test with two slow waits ends on Testing Library's error, not on Vitest's 5-second default.
+- Review: the same family of real-time races remains in `_signedIn.test.tsx` (the 200 ms and 250 ms sleeps) and `choose-account-page.test.tsx` (the skeleton behind a 1-second delay); a longer wait can't help those, so they're a draft for a later task.
 - `_signedIn.test.tsx`'s spinner test passed `{ timeout: 2000 }`, now shorter than the default, so it's gone.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/22
+<!-- SECTION:FINAL_SUMMARY:END -->
