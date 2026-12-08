@@ -1,10 +1,10 @@
 ---
 id: LUME-173
 title: lume-cli versions compare with the branch's own last release
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T21:56:58Z'
-updated_date: '2026-12-08T22:23:05Z'
+updated_date: '2026-12-08T22:28:00Z'
 labels:
   - cli
 dependencies: []
@@ -26,32 +26,40 @@ Integration branch: bug/rebuild-compare
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge into an integration branch, and a rebuild of one, compute the admin client's and the manifest's bump against the release on that branch's own history, not a release made from another integration branch
+- [x] #1 A merge into an integration branch, and a rebuild of one, compute the admin client's and the manifest's bump against the release on that branch's own history, not a release made from another integration branch
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- `.github/actions/version` gets an input, `own-history` (default `false`). When it is `true`, the "Latest release" step still reads the repo's latest release's tag (the version number is still bumped from it, so it stays above every existing tag), but downloads `oclif.manifest.json` and `package.json` from the release on the head's own history instead: `git describe --tags --match 'v*' --abbrev=0 HEAD`. `scripts/version.ts` is unchanged: it already takes the tag to bump from and the two files to compare with as separate arguments.
-- Both comparisons move, not only the admin client's: the manifest is compared with the same downloaded release, so it had the same fault (a rebuild compared its commands and flags with another integration branch's).
-- `release.yml` passes `own-history: true` only on `workflow_dispatch`, and checks out with `fetch-depth: 0` so tags and history are there for `git describe`. The merge path and `version.yml` are unchanged.
-- `docs/conventions.md` (CI, The next version) says what a rebuild compares with.
+- `.github/actions/version` compares `oclif.manifest.json` and `package.json` with the files of the release on the branch's own history: `git describe --tags --match 'v*' --abbrev=0 HEAD`, the nearest `v*` tag reachable from the commit being released. It still reads the repo's latest release's tag and bumps the version number from it, so it stays above every existing tag. With no reachable `v*` tag, it compares with the latest release, as before. `scripts/version.ts` is unchanged: it already takes the tag to bump from and the files to compare with as separate arguments.
+- This holds on every path: a merge into an integration branch (`release.yml`, HEAD is the merge commit), a rebuild (`release.yml`, HEAD is the branch's head) and the pull request's `version` comment (`version.yml`, HEAD is the pull request's merge commit, so the tag reached is the base branch's own last release and the comment shows what the merge releases).
+- Both comparisons move, not only the admin client's: the manifest comes from the same downloaded release, so it had the same fault.
+- `release.yml` and `version.yml` check out with `fetch-depth: 0`, so history and tags are there for `git describe`.
+- `docs/conventions.md` (CI, The next version) says what is compared with.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- The manifest was compared with the latest release too (the action downloads both files from one release), so a rebuild now compares both with the branch's own release.
-- With no `v*` tag reachable from the head, the rebuild falls back to the latest release, as before. An open question for the user; it can't happen while `main` carries v0.1.0.
-- `fetch-depth: 0` applies to every release run; on a merge it only fetches more history, nothing reads it.
-- The composite action is read from the commit being released, so a rebuild only compares with its own history on a branch that contains this change (an integration branch rebased onto `main` after this lands). `release.yml` itself comes from the dispatch's ref.
-- The merge path has the same fault: this pull request's own `version` comment says merging releases v2.0.0 (admin client 2.0.3 to 1.6.0), because it compares with v1.0.0 from foundation/sign-in. Left unchanged, as the task scopes it to rebuilds.
+- The manifest was compared with the latest release too (the action downloads both files from one release), so both now compare with the branch's own release.
+- First built for rebuilds only, behind an input; the user then widened the task to merges and the `version` comment, so the comparison is always on and the input is gone.
+- Agreed with the user: with no `v*` tag reachable from the commit, the comparison falls back to the latest release (it can't happen while `main` carries v0.1.0).
+- Agreed with the user: the version number stays one bump above the repo's latest release, even when the comparison is with an older release on the branch's own history (a main-based branch with admin client 1.6.0 releases as 1.0.x).
+- Agreed with the user: the composite action is read from the commit being built, so a rebuild only compares with its own history on a branch that contains this change (an integration branch rebased onto `main` after this lands). `release.yml` itself comes from the dispatch's ref.
 - Simulated with the release files: `scripts/version.ts` with chore/products-tests-catch-sends's `package.json`, tag v1.0.0 and v0.4.4's files (its `git describe`) gives `1.0.1`, patch, where the failed run gave 2.0.0, major.
+- This pull request's own `version` comment read v2.0.0 (major: admin client 2.0.3 to 1.6.0) before the change; with it, it reads a patch.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/15
+<!-- SECTION:FINAL_SUMMARY:END -->
