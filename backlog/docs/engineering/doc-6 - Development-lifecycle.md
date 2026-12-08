@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-07T21:42:38Z'
+updated_date: '2026-12-08T17:27:59Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -33,15 +33,29 @@ flowchart LR
    CD deploys it to staging. Console's staging is the Cloudflare Pages preview of its
    integration branch, served at `console.staging.lumeserve.com` so the session cookie reaches
    `api.staging.lumeserve.com`.
-4. **Review on staging.** Staging is always `main` plus the running milestone and nothing else, so the
-   milestone is tried as it will reach production.
+4. **Review on staging.** Staging is always `main` plus one integration branch and nothing else: the
+   running milestone's, or a task's own while it is reviewed (see Tasks with no milestone). What is on it
+   is tried as it will reach production.
 5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's `main` to its
    integration branch, then copies staging's versions into `environments/production/`. Argo CD deploys them.
-   It marks the deliverable Delivered, with the date, in its release document.
+   For a milestone, it marks the deliverable Delivered, with the date, in its release document.
 
 Production runs exactly the images staging ran: the same commits, the same SHAs, nothing rebuilt.
 Configuration and data differ between the two; configuration differences are a diff between the two
 environment folders.
+
+## Tasks with no milestone
+
+A chore or bug with no milestone gets an integration branch of its own from `main`, named after its type
+and what it does (`chore/renovate-own-packages`); the task's description names it
+(`Integration branch: chore/renovate-own-packages`). Tasks that belong together share it in every repo
+they touch, as a milestone's tasks share theirs. It goes through the same steps as a milestone: each task
+is a branch from it and a pull request back into it, each merge versions and builds, and the "land
+milestone" workflow, given the branch, fast-forwards `main` to it.
+
+While it is reviewed, staging runs `main` plus that branch only, and the running milestone comes off
+staging. Once it lands, the running milestone rebases onto the new `main`, its versions are rebuilt, and
+staging deploys it again.
 
 ## Task status
 
@@ -54,7 +68,7 @@ payload names the task, the stage and the pull request:
 |---|---|---|
 | `started` | The task's pull request opens as a draft | In Progress |
 | `ready` | It is marked ready for review, or opens as a normal pull request | In Review |
-| `merged` | It merges into the integration branch | Done, with its acceptance criteria and Definition of Done ticked, and its final summary linking the pull request |
+| `merged` | It merges into its integration branch | Done, with its acceptance criteria and Definition of Done ticked, and its final summary linking the pull request |
 
 Agents write a task's plan and implementation notes in its pull request's "Plan" and "Implementation
 notes" sections. On every event, `lume-backlog`'s own workflow copies them into the task's
@@ -80,8 +94,9 @@ jobs:
 `lume-backlog`'s own file calls it as `./.github/workflows/send-task-status.yml`, so its pull requests
 run the version they change.
 
-A task branch is `lume-<n>/<what-it-does>`; its pull request's base is the integration branch, any
-base other than `main`, except in `lume-backlog`, where it is `main`.
+A task branch is `lume-<n>/<what-it-does>`; its pull request's base is its integration branch: its
+milestone's, or its own when it has no milestone (see Tasks with no milestone). That is any base other
+than `main`, except in `lume-backlog`, where it is `main`.
 A task updates its own repo's docs in its pull request. Agents never write to `lume-backlog` from a code
 repo: what a task changes in `lume-backlog`'s documents goes in the "Docs to update" section of its pull
 request, and is applied when it merges (see Doc updates). Squash commits take the pull
@@ -167,17 +182,6 @@ A task that needs a version published earlier in the same milestone installs it 
 watches `main`. Versions are public from the moment their task merges. If review later changes that
 code, the fix is the next version; nothing is withdrawn.
 
-## Urgent fixes
-
-A fix that cannot wait for the running milestone (until staging exists, see Until staging exists
-instead):
-
-1. The fix gets an integration branch of its own, from `main`.
-2. Staging runs `main` plus the fix only; the running milestone comes off staging.
-3. The fix is reviewed on staging, then landed and promoted.
-4. The running milestone rebases onto the new `main`, its versions are rebuilt, and staging deploys it
-   again.
-
 ## Until staging exists
 
 Production is `main`, in every repo: Argo CD follows `lume-infra`'s `main`, Console's Cloudflare Pages
@@ -188,6 +192,5 @@ production branch is `lume-console`'s `main`, and Terraform applies only from `l
 - While a milestone runs, you fast-forward each repo's `main` to its integration branch whenever enough
   of the milestone is worth seeing in production. Work goes on in the integration branch, and landing
   fast-forwards what is left.
-- A fix is a task in the running milestone or, when none is running, in the last one landed. It is
-  built in that milestone's integration branch like any other task, and lands with the "land milestone"
-  workflow; landing a milestone again fast-forwards only what changed since.
+- A chore or fix with no milestone lands from its own integration branch (see Tasks with no
+  milestone); landing a branch again fast-forwards only what changed since.

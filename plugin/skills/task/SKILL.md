@@ -14,9 +14,10 @@ description: How a lume task is implemented in a code repo, from reading it to i
 
 ## 2. Branch
 
-- Branch from the milestone's integration branch, named after the milestone in lower case with its
-  release and deliverable separated by a slash ("Cellar: Catalogue" is `cellar/catalogue`). If it does
-  not exist in this repo yet, create it from `main` and push it.
+- Branch from the task's integration branch: its milestone's, named after the milestone in lower case
+  with its release and deliverable separated by a slash ("Cellar: Catalogue" is `cellar/catalogue`); or,
+  for a task with no milestone, the one its description names (`Integration branch: chore/...`; doc-6,
+  Tasks with no milestone). If it does not exist in this repo yet, create it from `main` and push it.
 - Name the task branch `lume-<n>/<what-it-does>` (`lume-12/add-wines`).
 - In `lume-backlog`, the task branch comes from `main` and its pull request goes back into `main`
   (doc-6, "lume-backlog's own tasks").
@@ -53,8 +54,8 @@ description: How a lume task is implemented in a code repo, from reading it to i
 
 ## 6. Pull request
 
-- Into the integration branch. Its title is `LUME-<n>: <what it does>`, and it becomes the squashed
-  commit.
+- Into the integration branch it branched from. Its title is `LUME-<n>: <what it does>`, and it
+  becomes the squashed commit.
 - When the task is built, mark it ready for review; the task moves to In Review, and to Done when it
   merges, with the plan and notes copied again each time.
 - Its description lists each acceptance criterion and the test or check that verifies it, and a "Docs to

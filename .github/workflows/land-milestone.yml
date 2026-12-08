@@ -3,8 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       milestone:
-        description: 'The milestone''s title, such as "Foundation: Sign-in"'
-        required: true
+        description: 'The milestone''s title, such as "Foundation: Sign-in"; or leave it empty and give a branch'
+        required: false
+        type: string
+      branch:
+        description: A task's own integration branch, such as chore/renovate-own-packages, in place of a milestone
+        required: false
         type: string
       dry-run:
         description: List what it would do, without changing anything
@@ -33,16 +37,22 @@ jobs:
           token: ${{ steps.token.outputs.token }}
       - name: Fast-forward each main
         id: land
-        run: scripts/land-milestone.sh "$MILESTONE" "$DRY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [[ -n $MILESTONE && -n $BRANCH || -z $MILESTONE && -z $BRANCH ]]; then
+            echo "give a milestone or a branch, not both" >&2
+            exit 1
+          fi
+          scripts/land-milestone.sh "${MILESTONE:-$BRANCH}" "$DRY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           OWNER: ${{ github.repository_owner }}
           MILESTONE: ${{ inputs.milestone }}
+          BRANCH: ${{ inputs.branch }}
           DRY_RUN: ${{ inputs.dry-run }}
-      - if: ${{ !inputs.dry-run && steps.land.outputs.found != '0' }}
+      - if: ${{ !inputs.dry-run && inputs.milestone != '' && steps.land.outputs.found != '0' }}
         run: npm install --global backlog.md@1.55.3
       - name: Mark the deliverable Delivered
-        if: ${{ !inputs.dry-run && steps.land.outputs.found != '0' }}
+        if: ${{ !inputs.dry-run && inputs.milestone != '' && steps.land.outputs.found != '0' }}
         run: |
           id=$(gh api "/users/${SLUG}[bot]" --jq .id)
           git config user.name "${SLUG}[bot]"
