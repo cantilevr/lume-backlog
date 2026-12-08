@@ -1,10 +1,10 @@
 ---
 id: LUME-104
 title: Console's timing tests hold the answer instead of racing it
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T14:36:43Z'
-updated_date: '2026-12-08T14:37:00Z'
+updated_date: '2026-12-08T14:41:00Z'
 labels:
   - console
 milestone: m-0
@@ -42,10 +42,23 @@ Built from: lume-console test/app/routes/_signedIn.test.tsx, test/platform/forms
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- A small test helper, `holdAnswer()`, in `src/platform/testing/`: a promise a handler awaits, and `release()`, released by `onTestFinished` too, so a failing test never leaves a handler waiting.
-- `_signedIn.test.tsx`: the 500 ms test holds `/identity/me`, finds the spinner, releases you, and expects the spinner shown at least `pendingMinMs`; the blank page holds you too, so the spinner surely comes; both take `pendingMs` and `pendingMinMs`. `watchSpinner` disconnects itself when the test ends.
-- `choose-account-page.test.tsx`: the skeleton uses `holdAnswer()`.
-- `use-lume-form.test.tsx`, Load the latest, and `use-action.test.tsx`, pending: hold the answer, check the busy state, release, check it's done.
-- The absence checks: wait for the work that would have done it to settle (the save finished, the mutation or query idle), then check, instead of sleeping.
-- `docs/patterns/testing.md`: a line on holding an answer.
+- A test helper, `answerOnRelease()`, in `src/platform/testing/api.ts`: an MSW handler that waits for `release()`, released by `onTestFinished` too, so a failing test never leaves a handler waiting.
+- `_signedIn.test.tsx`: the spinner tests hold `/identity/me`; the 500 ms test finds the spinner, releases you, and expects the spinner shown at least `pendingMinMs`; the tests take `pendingMs` and `pendingMinMs`. `watchSpinner` disconnects itself when the test ends.
+- `choose-account-page.test.tsx`: the skeleton uses `answerOnRelease`.
+- `use-lume-form.test.tsx`, Load the latest, and `use-action.test.tsx`, pending: hold the answer while checking the busy state.
+- The absence checks: check once the work that would have done it has settled, not after a sleep.
+- `docs/patterns/testing.md`: how a test holds an answer and checks an absence.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The 500 ms race was TanStack's: `pendingMinMs` only starts once the pending component has rendered, so an answer landing first skips the minimum. Releasing you only after the spinner is found makes the minimum always apply, and the test stronger: you're known at once, yet the spinner must stay.
+- "Shows the spinner from 300 ms until you are known" answered at 600 ms against the 300 ms timer, the same race, so it holds the answer too.
+- Absence checks, each tied to the point where the work would have happened:
+  - the form's 403: the test form shows "Submitted" once react-hook-form's submit has finished (`isSubmitSuccessful`), and the alert, set inside the same submit, is checked then;
+  - `reloadAccessOn403`: a reload would start its refetch synchronously, so `queryClient.isFetching()` is 0 straight after the call;
+  - the logo dropped while uploading: a second upload would swap the preview synchronously, so the preview is checked unchanged straight after the drop, inside `act`.
+- Each rewritten test fails when the code breaks: making the 403 show its alert, reloading on an account's own 403, reloading on another refusal, accepting a drop while busy, and shortening `pendingMs` or `pendingMinMs` each turn the matching test red.
+- With 16 processes keeping the CPU busy, the six files passed three runs in a row.
+<!-- SECTION:NOTES:END -->
