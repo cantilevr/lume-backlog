@@ -46,12 +46,15 @@ has_release_workflow() {
 # Released when a v* tag is on the head, or when every commit back to the nearest tagged ancestor is the
 # merge commit of a pull request labelled no-release; a rebased commit belongs to no pull request.
 released() {
-  local repo=$1 head=$2 tagged sha
-  tagged=$(gh api --paginate "repos/$owner/$repo/tags" -q '.[] | select(.name | startswith("v")) | .commit.sha')
-  for sha in $(gh api "repos/$owner/$repo/commits?sha=$head&per_page=100" -q '.[].sha'); do
+  local repo=$1 head=$2 tagged commits sha no_release failed
+  failed="$repo: a GitHub API call failed; the log has its error"
+  tagged=$(gh api --paginate "repos/$owner/$repo/tags" -q '.[] | select(.name | startswith("v")) | .commit.sha') || stop "$failed"
+  commits=$(gh api "repos/$owner/$repo/commits?sha=$head&per_page=100" -q '.[].sha') || stop "$failed"
+  for sha in $commits; do
     grep -qx "$sha" <<<"$tagged" && return 0
-    [[ -n $(gh api "repos/$owner/$repo/commits/$sha/pulls" \
-      -q ".[] | select(.merge_commit_sha == \"$sha\" and .merged_at != null and any(.labels[]; .name == \"no-release\")) | .number") ]] || return 1
+    no_release=$(gh api "repos/$owner/$repo/commits/$sha/pulls" \
+      -q ".[] | select(.merge_commit_sha == \"$sha\" and .merged_at != null and any(.labels[]; .name == \"no-release\")) | .number") || stop "$failed"
+    [[ -n $no_release ]] || return 1
   done
   return 1
 }

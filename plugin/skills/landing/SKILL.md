@@ -39,8 +39,8 @@ branch in each repo it names, wait for each run to finish, and land again:
 gh workflow run release.yml -R cantilevr/<repo> -f branch=<integration branch>
 ```
 
-- `lume-tokens` also takes `-f bump=patch|minor|major`: the label its changes since its latest release
-  would carry (doc-6, lume-tokens labels). Ask the user which.
+- `lume-tokens` also needs `-f bump=patch|minor|major`, which it requires: the label its changes since
+  its latest release would carry (doc-6, lume-tokens labels). Ask the user which.
 - In `lume-api` and `lume-cli`, a run that computes a major version is refused unless `-f major=true`
   confirms it. Show the user its log, and run it again with that only once they agree.
 
