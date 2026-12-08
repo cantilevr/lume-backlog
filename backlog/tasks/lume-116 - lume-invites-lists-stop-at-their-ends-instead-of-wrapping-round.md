@@ -1,7 +1,7 @@
 ---
 id: LUME-116
 title: lume invite's lists stop at their ends instead of wrapping round
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:13:08Z'
 updated_date: '2026-12-08T15:52:00Z'
