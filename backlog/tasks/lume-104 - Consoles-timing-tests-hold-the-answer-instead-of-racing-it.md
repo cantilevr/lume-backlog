@@ -1,10 +1,10 @@
 ---
 id: LUME-104
 title: Console's timing tests hold the answer instead of racing it
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T14:36:43Z'
-updated_date: '2026-12-08T14:41:00Z'
+updated_date: '2026-12-08T15:02:00Z'
 labels:
   - console
 milestone: m-0
@@ -26,17 +26,17 @@ Built from: lume-console test/app/routes/_signedIn.test.tsx, test/platform/forms
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The spinner's 500 ms minimum is checked with you known as soon as the spinner shows, so a slow runner can't fail it
-- [ ] #2 Load the latest's busy state and an action's pending state are checked while their answer is held, so a slow runner can't fail them
-- [ ] #3 A test that checks something didn't happen checks it once the work that would have done it has settled, not after a fixed sleep
-- [ ] #4 The testing doc says how a test holds an answer, and the whole suite passes
+- [x] #1 The spinner's 500 ms minimum is checked with you known as soon as the spinner shows, so a slow runner can't fail it
+- [x] #2 Load the latest's busy state and an action's pending state are checked while their answer is held, so a slow runner can't fail them
+- [x] #3 A test that checks something didn't happen checks it once the work that would have done it has settled, not after a fixed sleep
+- [x] #4 The testing doc says how a test holds an answer, and the whole suite passes
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,4 +61,12 @@ Built from: lume-console test/app/routes/_signedIn.test.tsx, test/platform/forms
   - the logo dropped while uploading: a second upload would swap the preview synchronously, so the preview is checked unchanged straight after the drop, inside `act`.
 - Each rewritten test fails when the code breaks: making the 403 show its alert, reloading on an account's own 403, reloading on another refusal, accepting a drop while busy, and shortening `pendingMs` or `pendingMinMs` each turn the matching test red.
 - With 16 processes keeping the CPU busy, the six files passed three runs in a row.
+- Review: the router sets its minimum with whole-millisecond `Date.now()` while `watchSpinner` measures with `performance.now()`, so the 500 ms check allows 1 ms. "Ignores a …" also checks no account was loaded.
+- Left as they are: `$accountId.test.tsx`'s "more than a second after the spinner shows" (LUME-102) answers after 2 seconds on purpose, to prove the 3-second wait; it's well inside it, not a race. The `delay("infinite")` holds in `logo-field.test.tsx` and `sign-in-page.test.tsx` never answer and race nothing, so the doc's release rule names `answerOnRelease` only.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/24
+<!-- SECTION:FINAL_SUMMARY:END -->
