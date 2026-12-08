@@ -1,9 +1,10 @@
 ---
 id: LUME-102
 title: Console's tests wait long enough for a page behind the spinner
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T14:04:54Z'
+updated_date: '2026-12-08T14:06:00Z'
 labels:
   - console
 milestone: m-0
@@ -32,3 +33,11 @@ Console's route tests wait for a page with Testing Library's default 1 second. A
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Raise Testing Library's `asyncUtilTimeout` to 3 seconds in `test/setup.ts`, which both the unit and the ui projects load, so every `findBy` and `waitFor` waits long enough for a page behind the spinner (300 ms before it shows, 500 ms at least once shown) on a slow runner.
+- Add a test that makes an account load slowly, past 300 ms, so the spinner shows and holds, and waits for the account's page with the default wait. With the old 1 second it fails; with 3 it passes.
+- Update the testing doc, if it names the wait.
+<!-- SECTION:PLAN:END -->
