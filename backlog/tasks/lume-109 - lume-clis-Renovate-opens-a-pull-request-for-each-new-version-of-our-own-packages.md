@@ -6,7 +6,7 @@ title: >-
 status: In Review
 assignee: []
 created_date: '2026-12-08T15:12:15Z'
-updated_date: '2026-12-08T16:31:00Z'
+updated_date: '2026-12-08T16:39:51Z'
 labels:
   - cli
 dependencies:
@@ -27,7 +27,7 @@ Built from: lume-cli renovate.json; doc-7 (lume-api-admin-client)
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 A new lume-api-admin-client version opens its own Renovate pull request in lume-cli, outside the weekly group
-- [ ] #2 Renovate's dependency dashboard in lume-cli shows no lookup failure for an @cantilevr package
+- [ ] #2 Mend's job log for lume-cli shows no lookup failure for an @cantilevr package
 <!-- AC:END -->
 
 ## Definition of Done

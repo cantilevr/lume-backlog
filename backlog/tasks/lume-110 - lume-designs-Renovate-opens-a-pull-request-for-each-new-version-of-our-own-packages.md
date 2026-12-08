@@ -6,7 +6,7 @@ title: >-
 status: In Review
 assignee: []
 created_date: '2026-12-08T15:12:18Z'
-updated_date: '2026-12-08T16:31:00Z'
+updated_date: '2026-12-08T16:39:51Z'
 labels: []
 dependencies:
   - LUME-107
@@ -26,7 +26,7 @@ Built from: lume-designs renovate.json; doc-7 (lume-tokens)
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 A new lume-tokens version opens its own Renovate pull request in lume-designs, outside the weekly group
-- [ ] #2 Renovate's dependency dashboard in lume-designs shows no lookup failure for an @cantilevr package
+- [ ] #2 Mend's job log for lume-designs shows no lookup failure for an @cantilevr package
 <!-- AC:END -->
 
 ## Definition of Done
