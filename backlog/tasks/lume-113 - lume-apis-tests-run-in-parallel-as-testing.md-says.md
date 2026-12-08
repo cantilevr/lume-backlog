@@ -1,10 +1,10 @@
 ---
 id: LUME-113
 title: lume-api's tests run in parallel, as testing.md says
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-03T14:00:22Z'
-updated_date: '2026-12-08T18:28:00Z'
+updated_date: '2026-12-08T19:20:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -38,10 +38,23 @@ Integration branch: chore/parallel-tests
 
 <!-- SECTION:PLAN:BEGIN -->
 Agreed in chat:
-- Classes and methods run concurrently: `junit.jupiter.execution.parallel.enabled=true`, with `mode.default` and `mode.classes.default` both `concurrent` and the default dynamic parallelism (one thread per core), in `src/test/resources/junit-platform.properties`.
-- `@Isolated` (it runs alone) goes on every test that moves `TestClock` and on every test that reads captured output. Spring's `OutputCaptureExtension` swaps the JVM's single `System.out`, and `JobLogTest` counts every line its job logs. That means `EventRetryTest` (it moves the clock), plus `RequestBoundaryTest`, `JobLogTest`, `EventsTest` and `EventRetryTest` (they read captured output).
-- A Konsist rule over the test sources, next to the structural rules: a test class that moves `TestClock` (`advance`/`set`) or reads captured output (`CapturedOutput` parameter, or `@ExtendWith(OutputCaptureExtension::class)`) is `@Isolated`, itself or through a class it's nested in.
-- `docs/patterns/testing.md`: the captured-output rule next to the clock rule, and the Konsist rule in its architecture row.
-- Settled without asking: Hikari's pool stays at its default. Flyway takes a Postgres advisory lock, so contexts starting together don't migrate at the same time. Jobs firing on their own schedule are LUME-115's.
-- #1 is checked with three full runs locally and three in CI.
+- Classes and methods run concurrently: `junit.jupiter.execution.parallel.enabled=true`, with `mode.default` and `mode.classes.default` set to `concurrent`, and the default dynamic parallelism (one thread per core). The settings are in `src/test/resources/junit-platform.properties`.
+- `@Isolated` (it runs alone) goes on every test that touches state the JVM shares:
+  - every test that moves `TestClock`;
+  - every test that reads captured output: Spring's `OutputCaptureExtension` swaps the JVM's single `System.out`;
+  - every test that reads Sentry's events: Sentry's hub is global, and a context starting beside it sets it up again.
+- A Konsist rule over the test sources, next to the structural rules: a test class that does any of the three above is `@Isolated`, on itself or on a class it's nested in.
+- The container allows 500 Postgres connections (`max_connections` in `TestDatabase`). 16 contexts now start at once, each with 2 pools that can grow to 10, which overran the old 100.
+- A test that counts everything of a kind runs alone (the accounts total). The health-check tracing test looks only at spans for `/health`.
+- `afterMigrate.sql` first takes a Postgres advisory lock (`pg_advisory_xact_lock`). Two contexts (or two instances) running it at once otherwise failed with "tuple concurrently updated".
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- First parallel run: 24 failures. 22 were Postgres refusing connections; the other two were the accounts total and the health-check spans.
+- A later run failed in `afterMigrate.sql`, which runs on every Flyway run even when nothing migrates. Flyway's own lock doesn't cover it. This changes production too: two instances starting together could have hit it.
+- `SentryTest` failed in 2 of 5 runs, until it was `@Isolated`.
+- The suite takes about 98s locally (14 cores) against about 5 min in CI before.
+- The `breaking-change` label is for LUME-111's change (PR #52), which merged into main without a release. This PR doesn't change the contract.
+<!-- SECTION:NOTES:END -->
