@@ -1,9 +1,10 @@
 ---
 id: LUME-104
 title: Console's timing tests hold the answer instead of racing it
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T14:36:43Z'
+updated_date: '2026-12-08T14:37:00Z'
 labels:
   - console
 milestone: m-0
@@ -37,3 +38,14 @@ Built from: lume-console test/app/routes/_signedIn.test.tsx, test/platform/forms
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- A small test helper, `holdAnswer()`, in `src/platform/testing/`: a promise a handler awaits, and `release()`, released by `onTestFinished` too, so a failing test never leaves a handler waiting.
+- `_signedIn.test.tsx`: the 500 ms test holds `/identity/me`, finds the spinner, releases you, and expects the spinner shown at least `pendingMinMs`; the blank page holds you too, so the spinner surely comes; both take `pendingMs` and `pendingMinMs`. `watchSpinner` disconnects itself when the test ends.
+- `choose-account-page.test.tsx`: the skeleton uses `holdAnswer()`.
+- `use-lume-form.test.tsx`, Load the latest, and `use-action.test.tsx`, pending: hold the answer, check the busy state, release, check it's done.
+- The absence checks: wait for the work that would have done it to settle (the save finished, the mutation or query idle), then check, instead of sleeping.
+- `docs/patterns/testing.md`: a line on holding an answer.
+<!-- SECTION:PLAN:END -->
