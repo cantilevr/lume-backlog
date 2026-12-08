@@ -1,0 +1,36 @@
+---
+id: LUME-170
+title: The clients give a blank language the code its endpoint answers
+status: To Do
+assignee: []
+created_date: '2026-12-08T20:35:42Z'
+labels:
+  - cli
+dependencies: []
+type: bug
+project: lume-api
+ordinal: 145000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The clients' shared mutator (`clients/mutator/src/code-of.ts`) turns a blank `language` into `language.required` wherever it appears. That is what `change-my-language` answers (docs/modules/identity/use-cases/change-my-language.md, a required language), but `invite-owner` answers `language.invalid` for a blank `person.language` (docs/modules/account/use-cases/invite-owner.md: a language left out is Portuguese, a blank one is refused). So a client checking `InviteOwnerBody` before sending reports a code the API never gives there; lume-cli maps it back by hand in `src/invite/request.ts` (LUME-117). Found in LUME-117 (lume-cli PR #10).
+
+Built from: lume-api clients/mutator/src/code-of.ts, clients/test/mutator.test.ts; docs/modules/account/use-cases/invite-owner.md; docs/modules/identity/use-cases/change-my-language.md
+
+Integration branch: bug/blank-language-code
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The admin client's check of InviteOwnerBody gives a blank person.language language.invalid, as invite-owner answers
+- [ ] #2 A blank language where the endpoint requires one, as in change-my-language, still gives language.required
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->
