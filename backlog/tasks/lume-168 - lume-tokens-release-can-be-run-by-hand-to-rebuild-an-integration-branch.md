@@ -1,10 +1,10 @@
 ---
 id: LUME-168
 title: lume-tokens' release can be run by hand to rebuild an integration branch
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T20:35:21Z'
-updated_date: '2026-12-08T20:44:00Z'
+updated_date: '2026-12-08T21:31:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -24,14 +24,14 @@ Integration branch: chore/rebuild-after-rebase
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Running the release workflow by hand on an integration branch versions, builds and publishes its head as a merge into it would
+- [x] #1 Running the release workflow by hand on an integration branch versions, builds and publishes its head as a merge into it would
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -51,7 +51,14 @@ Integration branch: chore/rebuild-after-rebase
 <!-- SECTION:NOTES:BEGIN -->
 - The bump comes from a required `bump` input (`patch`, `minor`, `major`), agreed with the user; the release note and the latest-release lookup match the sibling repos (LUME-165 to LUME-167).
 - The job's first step, `Target`, resolves the commit, the label and the note for either trigger; every later step is the merge path's, reading them from it. The PR path's behaviour is unchanged.
-- The branch's head is read with `gh api repos/<repo>/git/ref/heads/<branch>`, which refuses a branch that does not exist; `main` is refused by name.
-- The manual run shares the `release` concurrency group, so it queues behind a merge's release.
-- Checked: actionlint; `pnpm format:check`, `lint`, `typecheck`, `build`; the `Target` step's script run locally with a stub `gh` for a branch, `main`, a missing branch and a merge. The workflow was not run: a run publishes.
+- The manual path takes only an integration branch, the same rule as the sibling repos: the input must be `<a>/<b>`, not start with `refs/`, `lume-` or `renovate/` (so not `main`, `refs/heads/main`, a tag, a SHA or a task branch), and exist as a branch (`git ls-remote --exit-code --heads origin`, the input passed through the environment). Its head SHA is resolved there, and exactly that SHA is checked out and released; anything else is refused before building. The job checks out first (the merge commit, or the dispatched ref) so `origin` is there for `ls-remote`.
+- A manual run refuses a head that already carries a `v*` tag (agreed with the user): it is already released. `git ls-remote --tags origin 'v*'` is compared with the head SHA, peeled tags included. A run that fails partway is recovered with "Re-run failed jobs", not by dispatching again; in this repo the tag is the last step, so nothing runs after it.
+- A manual run shares the `release` concurrency group, where a pending run can cancel another pending one; LUME-169's landing check catches a branch left without a release.
+- Checked: actionlint; `pnpm format:check`, `lint`, `typecheck`, `build`; the `Target` step's script run locally against this repo's `origin`: `chore/rebuild-after-rebase` and `foundation/sign-in` resolve to their heads; `main`, `refs/heads/main`, `lume-168/release-by-hand`, `renovate/foo`, `v0.1.0`, `rebuild-after-rebase`, `a/b/c` and the missing `chore/nope` are refused. Against a local copy of this repo as `origin`: a branch whose head carries `v0.1.0` (a lightweight tag) or an annotated `v*` tag is refused as already released, and a branch with an untagged head resolves to it. The workflow was not run: a run publishes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-tokens/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
