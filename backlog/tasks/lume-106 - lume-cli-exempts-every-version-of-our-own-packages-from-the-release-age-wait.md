@@ -1,9 +1,10 @@
 ---
 id: LUME-106
 title: lume-cli exempts every version of our own packages from the release-age wait
-status: To Do
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:11:48Z'
+updated_date: '2026-12-08T16:30:00Z'
 labels:
   - cli
 dependencies: []
@@ -32,3 +33,21 @@ Built from: lume-cli pnpm-workspace.yaml; doc-7
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `pnpm-workspace.yaml`, replace the one pinned `@cantilevr` entry under `minimumReleaseAgeExclude` (`@cantilevr/lume-api-admin-client@1.6.0`) with the pattern `"@cantilevr/*"`. The file has no other setting.
+- Run `pnpm install` and check the lockfile comes out unchanged.
+- No test: what's checked is pnpm's own behaviour, not the tool's. Acceptance criterion #1 is checked by hand, as lume-console's LUME-105 did: installing a `@cantilevr` version younger than the release age, with no entry added to `pnpm-workspace.yaml`; the check is described below.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- No `@cantilevr` version was published in the last few minutes, so the check for #1 sets a release age longer than a fresh version's: in scratch copies of `package.json`, `pnpm-lock.yaml` and `pnpm-workspace.yaml` (the repo has no `.npmrc`; the registry comes from the user's), with `minimumReleaseAge: 7200` (five days) added, `pnpm add @cantilevr/lume-api-admin-client@1.8.0 --lockfile-only` (1.8.0, the latest, was published 2026-12-05T08:57Z, about 3 days 7 hours before):
+  - with this branch's `pnpm-workspace.yaml`: installs (`package.json` gets 1.8.0), and `pnpm-workspace.yaml` is unchanged;
+  - with `main`'s: refused, `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, "@cantilevr/lume-api-admin-client@1.8.0 was published at 2026-12-05T08:57:44Z, within the minimumReleaseAge cutoff".
+- `pnpm install` on the branch leaves the lockfile as it was ("Lockfile is up to date").
+- No doc in this repo mentions the pinned entry.
+<!-- SECTION:NOTES:END -->
