@@ -2,7 +2,7 @@
 # Fast-forwards the main of every lume repo with the integration branch, except lume-backlog, to that
 # branch: a milestone's, or a task's own (doc-6, Land and promote; Tasks with no milestone). Every repo is
 # checked before any moves, and nothing moves while a doc pull request is open in lume-backlog (doc-6, Doc
-# updates).
+# updates), or while the branch's head in a repo with a release workflow is not released (doc-6, Rebuilds).
 # Usage: land-milestone.sh milestone "<Release>: <Deliverable>" true|false
 #        land-milestone.sh branch <type>/<what-it-does> true|false
 # Needs OWNER, and GH_TOKEN for a token that may push to each main. Prints a markdown report.
@@ -35,6 +35,26 @@ stop() {
 }
 
 short() { echo "${1:0:7}"; }
+
+has_release_workflow() {
+  local error
+  error=$(gh api "repos/$owner/$1/contents/.github/workflows/release.yml?ref=$2" --silent 2>&1) && return 0
+  [[ $error == *"HTTP 404"* ]] && return 1
+  stop "$1: could not read its release workflow: $error"
+}
+
+# Released when a v* tag is on the head, or when every commit back to the nearest tagged ancestor is the
+# merge commit of a pull request labelled no-release; a rebased commit belongs to no pull request.
+released() {
+  local repo=$1 head=$2 tagged sha
+  tagged=$(gh api --paginate "repos/$owner/$repo/tags" -q '.[] | select(.name | startswith("v")) | .commit.sha')
+  for sha in $(gh api "repos/$owner/$repo/commits?sha=$head&per_page=100" -q '.[].sha'); do
+    grep -qx "$sha" <<<"$tagged" && return 0
+    [[ -n $(gh api "repos/$owner/$repo/commits/$sha/pulls" \
+      -q ".[] | select(.merge_commit_sha == \"$sha\" and .merged_at != null and any(.labels[]; .name == \"no-release\")) | .number") ]] || return 1
+  done
+  return 1
+}
 
 trap 'echo; echo "**Stopped:** a GitHub API call failed; the log has its error"' ERR
 
@@ -70,6 +90,7 @@ echo "| Repo | main | Action |"
 echo "|---|---|---|"
 
 moves=()
+unreleased=()
 found=0
 for repo in $repos; do
   to=$(gh api "repos/$owner/$repo/git/matching-refs/heads/$branch" -q ".[] | select(.ref == \"refs/heads/$branch\") | .object.sha")
@@ -85,6 +106,11 @@ for repo in $repos; do
     identical | behind) echo "| $repo | $(short "$from") | skip: main already has \`$branch\` |" ;;
     ahead)
       (( ahead == 1 )) && commits="1 commit" || commits="$ahead commits"
+      if has_release_workflow "$repo" "$to" && ! released "$repo" "$to"; then
+        echo "| $repo | $(short "$from") → $(short "$to") | refuse: $(short "$to") has no release |"
+        unreleased+=("$repo")
+        continue
+      fi
       echo "| $repo | $(short "$from") → $(short "$to") | fast-forward, $commits |"
       moves+=("$repo $from $to")
       ;;
@@ -95,6 +121,14 @@ done
 
 # The workflow marks a milestone's deliverable Delivered only when some repo has its branch.
 [[ -z ${GITHUB_OUTPUT:-} ]] || echo "found=$found" >>"$GITHUB_OUTPUT"
+
+if (( ${#unreleased[@]} > 0 )); then
+  names=$(printf '%s, ' "${unreleased[@]}")
+  names=${names%, }
+  echo
+  echo "\`$branch\`'s head has no release in $names; rebuild it there with the release workflow (doc-6, Rebuilds), then land again."
+  stop "\`$branch\` is not released in $names"
+fi
 
 if $dry_run; then
   echo
