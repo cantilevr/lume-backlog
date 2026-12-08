@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-07T18:57:38Z'
+updated_date: '2026-12-08T10:39:09Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -20,6 +20,7 @@ terms and policies themselves get a legal review before launch.
 |---|---|---|---|---|
 | Name, email, Google account | Customers | Signing in, invitations | Console | Controller |
 | Business details: name, logo, address, WhatsApp contact | Customers | Shown to buyers and guests; personal data when the customer is a sole trader | Console, Cellar | Controller |
+| IP address, browser | Buyers on a seller's shared link | Serving the pages; kept only in Cloudflare's and the logs' own retention. `lume-cellar` sends Sentry no IP | Cellar | Controller |
 | Name, email, role, PIN, shifts, clock-in times | Staff | Accounts, schedules, working-time records | Team | Processor |
 | Name, phone, party size | Guests on the waiting list | The text message when a table frees up | Floor | Processor |
 | Name, phone, party size, date and time, allergies, notes | Guests who book | Bookings, confirmations, reminders, cancellations | Reservations | Processor |
@@ -36,7 +37,7 @@ terms and policies themselves get a legal review before launch.
 | Service | Receives | Where |
 |---|---|---|
 | Hetzner | Everything lume stores, on its server | Germany (Nuremberg) |
-| Cloudflare | Traffic to Console and the API, DNS; files (logos, photos) and the database's backups, in R2 | Global; R2 in its EU jurisdiction |
+| Cloudflare | Traffic to Console, the API and `lume-cellar`, DNS; in R2, public files (logos, photos, technical sheets), sellers' imported files in a private bucket, and the database's backups | Global; R2 in its EU jurisdiction |
 | Resend | Email addresses, email content | United States, under the EU Standard Contractual Clauses and the EU-US Data Privacy Framework |
 | Twilio | Phone numbers, message content | SMS: Ireland (Twilio's IE1 region). WhatsApp: United States. Transfers under Twilio's Binding Corporate Rules, with the Standard Contractual Clauses as fallback |
 | Grafana Cloud | Logs, metrics and alert history, with whatever personal data reaches a log line | EU |
@@ -59,7 +60,7 @@ Where lume is a processor, the restaurant decides; these are lume's defaults and
 | Customer accounts and business details | While the account is open; deleted 30 days after it closes | lume's choice |
 | Sign-in sessions, with the browser each was started from | 30 days after the session ends | lume's choice |
 | Sign-in links | A day after being used, cancelled or expired | lume's choice |
-| Cellar's imports | 30 days after they finish; the uploaded files until the first daily sweep after the import finishes, once they're a day old | lume's choice |
+| Cellar's imports | 30 days after they finish; the uploaded files until the first daily sweep after the import finishes, once they're a day old. In every account, with Cellar on or off | lume's choice |
 | lume's invoices to its customers | 10 years | IRC Code, article 123(4) |
 | Staff accounts, roles, shifts | Until the person leaves the team | lume's choice |
 | PINs | Deleted when the person leaves the team | lume's choice |
@@ -74,10 +75,35 @@ Allergies are health data, a special category under GDPR; bookings keep them in 
 The VAT Code's article 52, rewritten by Decree-Law 49/2025, is checked with the accountant at the legal
 review.
 
+## Cookies
+
+No page asks for consent: every cookie lume sets is needed for what the person asked, which Lei
+41/2004, article 5, exempts. None tracks or measures.
+
+| Cookie | App | Kept | Why it needs no consent |
+|---|---|---|---|
+| The sign-in session | Console | Until the session ends | Signing in, which the person asked for |
+| The sidebar's state | Console | 7 days | Remembers a choice the person made |
+| `lume_cart` | `lume-cellar` | 30 days from the last change, for one seller's address | The cart the buyer is filling in |
+| `lume_lang` | `lume-cellar` | 6 months | Set only when the buyer picks a language, remembering that choice |
+
+## Alcohol
+
+- **No age gate.** No Portuguese law requires one on a site that shows a catalogue and sells nothing;
+  the sale is the seller's, agreed with the buyer on WhatsApp.
+- **Selling to minors:** `lume-cellar`'s footer says "Não é permitida a venda de bebidas alcoólicas a
+  menores de 18 anos.", and the terms of service make the ban (Decree-Law 50/2013) the seller's to
+  uphold.
+- **Advertising:** what a seller writes about a wine is theirs; the terms of service make them
+  responsible for the Advertising Code's rules on alcohol (Codigo da Publicidade, article 17).
+
 ## Before the first customer
 
+Before the Cellar release's Shared catalogue deliverable, when the first seller's catalogue goes
+public:
+
 - Terms of service.
-- A privacy policy.
+- A privacy policy, linked from `lume-cellar`'s footer.
 - A data processing agreement for every customer.
 - A published list of the services above.
 

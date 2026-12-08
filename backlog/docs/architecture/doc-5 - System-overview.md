@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-07T12:59:44Z'
+updated_date: '2026-12-08T10:39:10Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -33,6 +33,7 @@ flowchart LR
   cli([lume-cli]) -->|lume-api-admin-client| api
   api --> db[(Postgres)]
   api --> files[(R2<br/>photos, PDFs)]
+  api --> ai[OpenRouter<br/>import's AI model]
   api --> email[Resend<br/>email]
   api --> sms[Twilio<br/>SMS, WhatsApp]
   api --> stripe[Stripe<br/>payments]
@@ -61,11 +62,12 @@ flowchart LR
 |---|---|
 | Cluster | Hetzner Cloud, Nuremberg: one `cax21` server (4 Arm vCPUs, 8 GB) running k3s, with no load balancer |
 | Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`lume-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
-| Files | Cloudflare R2: one public bucket, `lume-files`, served at `files.lumeserve.com` |
+| Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.lumeserve.com`, and a private one for the files sellers import, never served |
 | Console hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
 | Edge | Cloudflare proxies `api` and `files` and terminates TLS |
 | Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API; nothing in the cluster is reachable from outside except the Kubernetes API |
+| AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
 | Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
 | Payments | Stripe, each restaurant with its own connected account |

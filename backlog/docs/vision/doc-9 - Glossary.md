@@ -3,7 +3,7 @@ id: doc-9
 title: Glossary
 type: other
 created_date: '2026-11-20T13:12:00Z'
-updated_date: '2026-12-07T22:20:34Z'
+updated_date: '2026-12-08T10:39:10Z'
 ---
 The words lume uses, meant the same way in every doc, repo, screen and conversation. A term is added the
 first time two places could mean different things by it.
@@ -18,7 +18,8 @@ first time two places could mean different things by it.
 | Shell | What stays around every page of an account in Console: the sidebar and the top bar | |
 | Home | The screen Console opens on after sign-in: the account's modules, and links to the apps its team uses | |
 | Cart | What a buyer picks on a seller's shared catalogue, each wine in a format with a quantity, kept in their browser and sent to the seller as a WhatsApp message. Not an order: lume keeps nothing | "6 x 750 ml, 1 Magnum" |
-| Catalogue | What a seller shows the people it sells to: its wines, with their formats and prices | A seller's catalogue in Console; the shared catalogue at `cellar.lumeserve.com/<seller>` |
+| Catalogue | What a seller shows the people it sells to: its wines, with their formats and prices | A seller's catalogue in Console; the shared catalogue at `cellar.lumeserve.com/<address>` |
+| Shared link | An account's public address, the name in its public links, set in Console's settings and used by every product. Not its postal address | `cellar.lumeserve.com/quinta-x` |
 | Listing | One thing an account sells, with its offers: a wine in Cellar, a dish in Menu. `lume-api`'s `listing` API module keeps them for every product | A wine |
 | Offer | One way a listing is sold, at one price. Cellar calls a wine's offers formats | A 750 ml bottle, a case of six, a glass |
 | Option | A choice on a dish, defined in Menu and picked in Orders | "Cooking: medium", "no onions" |

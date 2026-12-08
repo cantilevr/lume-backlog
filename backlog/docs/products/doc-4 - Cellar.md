@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-12-08T09:32:26Z'
+updated_date: '2026-12-08T10:39:10Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and send the seller their cart, or anything they want to ask, on WhatsApp.
@@ -43,7 +43,7 @@ seller --> uc6
 | Where | What happens there |
 |---|---|
 | Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import |
-| `lume-cellar`, at `cellar.lumeserve.com/<seller>` | Buyers browse the shared catalogue, add wines to a cart, and send it to the seller on WhatsApp, on phones and desktops |
+| `lume-cellar`, at `cellar.lumeserve.com/<address>` | Buyers browse the shared catalogue, add wines to a cart, and send it to the seller on WhatsApp, on phones and desktops |
 
 ## What a wine holds
 
@@ -55,7 +55,7 @@ seller --> uc6
 | Grape | No; old-vine field blends and many producers don't list them |
 | Vintage | No; Tawny and Ruby Ports and most sparkling wines carry none |
 | Alcohol | Yes |
-| Price per format | Yes, at least one format. A format is a bottle size or a case. |
+| Price per format | Yes, at least one format. A format is a bottle size or a case. Prices include VAT |
 | Photo | No; the seller uploads it |
 | Tasting notes | No |
 | Technical sheet | No; a PDF the seller uploads |
@@ -70,7 +70,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
 | 1 | The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets | High | High | Console 1 |
-| 2 | The shared link: browse and filter by producer, region and grape, a page per wine, contact on WhatsApp | High | Medium | 1, Console 2 |
+| 2 | The shared link: browse and filter by producer, region and grape, a page per wine, contact on WhatsApp | High | Medium | 1, Console 2, 16 |
 | 3 | The cart: buyers add wines in their formats to a cart and send it to the seller as a WhatsApp message listing what they want | High | Low | 2 |
 | 4 | Trade price list: a list for trade buyers (see Open) | Medium | Low | 1 |
 | 5 | Import: an agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews | High | Medium | 1 |
@@ -84,3 +84,4 @@ In order of priority. How the order is set is in the README, under "How work is 
 ## Open
 
 - **Trade price list:** a printable or downloadable list for trade buyers.
+- **Prices without VAT:** trade buyers are usually quoted without VAT; whether the trade price list shows them so.
