@@ -3,10 +3,10 @@ id: LUME-109
 title: >-
   lume-cli's Renovate opens a pull request for each new version of our own
   packages
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:12:15Z'
-updated_date: '2026-12-08T16:39:51Z'
+updated_date: '2026-12-08T16:45:00Z'
 labels:
   - cli
 dependencies:
@@ -26,15 +26,15 @@ Built from: lume-cli renovate.json; doc-7 (lume-api-admin-client)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A new lume-api-admin-client version opens its own Renovate pull request in lume-cli, outside the weekly group
-- [ ] #2 Mend's job log for lume-cli shows no lookup failure for an @cantilevr package
+- [x] #1 A new lume-api-admin-client version opens its own Renovate pull request in lume-cli, outside the weekly group
+- [x] #2 Mend's job log for lume-cli shows no lookup failure for an @cantilevr package
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Lands after LUME-106's pull request (#8), which exempts `@cantilevr/*` from pnpm
 - `docs/conventions.md` gets a Renovate section; its CI section already names `PACKAGES_READ_TOKEN` for the workflows, and the README describes no Renovate setup, so neither changes.
 - Neither criterion can be reached before this merges and the `PACKAGES_READ_TOKEN` secret exists in developer.mend.io: Renovate runs on `main` only.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/9
+<!-- SECTION:FINAL_SUMMARY:END -->
