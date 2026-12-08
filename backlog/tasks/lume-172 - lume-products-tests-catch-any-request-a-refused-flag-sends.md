@@ -1,10 +1,10 @@
 ---
 id: LUME-172
 title: lume products' tests catch any request a refused flag sends
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T20:35:47Z'
-updated_date: '2026-12-08T20:40:00Z'
+updated_date: '2026-12-08T20:42:00Z'
 labels:
   - cli
 dependencies: []
@@ -47,4 +47,5 @@ Verified by mutation: drop the `throw` in `src/products/request.ts` that refuses
 
 <!-- SECTION:NOTES:BEGIN -->
 - LUME-117's change is on `foundation/sign-in`, not yet on `main`, but it needs no shared helper: its fix is a `beforeEach` using the existing `answer` builder, so this applies the same pattern with `noContent`.
+- Mutation check: with the `throw` for refused flags removed from `src/products/request.ts`, all 10 "exits 2, sending nothing" cases (5 for `on`, 5 for `off`) now fail on `expect(received).toEqual([])`; before this change the same mutation got past that line and failed only on the stderr check. The "without a required flag" cases are refused by oclif before `request.ts`, so this mutation does not reach them; they now have the same handler installed.
 <!-- SECTION:NOTES:END -->
