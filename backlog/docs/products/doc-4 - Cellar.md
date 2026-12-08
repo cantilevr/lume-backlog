@@ -3,11 +3,12 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-12-07T22:20:33Z'
+updated_date: '2026-12-08T09:32:26Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and send the seller their cart, or anything they want to ask, on WhatsApp.
-Cellar keeps no orders. The catalogue is in Portuguese and English.
+Cellar keeps no orders. The catalogue is in the seller's languages: Portuguese, English or both.
+Buyers choose only when there are two.
 
 ## Who uses it
 

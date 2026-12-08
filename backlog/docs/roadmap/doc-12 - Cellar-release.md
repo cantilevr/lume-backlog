@@ -3,7 +3,7 @@ id: doc-12
 title: Cellar release
 type: specification
 created_date: '2026-11-20T14:22:00Z'
-updated_date: '2026-12-07T22:20:33Z'
+updated_date: '2026-12-08T09:32:21Z'
 ---
 The deliverables of the Cellar release, in order. Each deliverable is one milestone, named after it
 ("Cellar: Catalogue"). The numbers are capabilities in the product and app docs named before them.
@@ -11,9 +11,10 @@ The deliverables of the Cellar release, in order. Each deliverable is one milest
 | # | Deliverable | Brings | Status |
 |---|---|---|---|
 | 1 | Catalogue | **Cellar:** 1 the seller's catalogue | Planned |
-| 2 | Shared catalogue | **Cellar:** 2 the shared link | Planned |
-| 3 | Cart | **Cellar:** 3 the cart | Planned |
-| 4 | Import | **Cellar:** 5 import | Planned |
+| 2 | Languages | **Console:** 6 languages, Portuguese, English or both | Planned |
+| 3 | Shared catalogue | **Cellar:** 2 the shared link | Planned |
+| 4 | Cart | **Cellar:** 3 the cart | Planned |
+| 5 | Import | **Cellar:** 5 import | Planned |
 
 ## Later
 
