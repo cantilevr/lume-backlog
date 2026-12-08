@@ -1,9 +1,10 @@
 ---
 id: LUME-170
 title: The clients give a blank language the code its endpoint answers
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T20:35:42Z'
+updated_date: '2026-12-08T20:41:00Z'
 labels:
   - cli
 dependencies: []
@@ -34,3 +35,16 @@ Integration branch: bug/blank-language-code
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The API decides a blank language per endpoint: `Language.of` refuses blank with `language.required`, which change-my-language answers, while invite-owner's controller (`AdminAccountController.languageOf`) treats a blank optional `person.language` as `language.invalid`. Both bodies have `language` optional in the spec (change-me's is a `Change`, left out is no change), so whether a field is optional can't tell them apart. What does tell them apart is each operation's refusal codes (`@Refuses`, in the spec as the `default` response's `code` enum, and in each client as `refusalsOf`): invite-owner lists `language.invalid` but not `language.required`, change-me lists both.
+
+The general rule: `codeOf` gives a field's `required` code only where its endpoint answers it; where the endpoint doesn't, and answers the field's `invalid` code, it gives that.
+
+- `clients/mutator/src/code-of.ts`: `codeLookup` also takes `refusalsOf`, finds each body schema's operation from its name (`InviteOwnerBody` is `inviteOwner`, the inverse of how `extras.ts` names `fieldsOf`), and applies the rule.
+- `admin-client/src/index.ts` and `api-client/src/index.ts` pass their `refusalsOf`.
+- Tests in `clients/test/mutator.test.ts`: a blank `person.language` in `InviteOwnerBody` gives `language.invalid`; a blank `language` in `ChangeMeBody` gives `language.required`.
+- `docs/modules/platform/web/openapi.md`, The clients: `codeOf`'s rule.
+<!-- SECTION:PLAN:END -->
