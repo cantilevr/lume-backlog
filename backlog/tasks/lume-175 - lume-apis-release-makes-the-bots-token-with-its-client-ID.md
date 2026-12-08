@@ -1,10 +1,10 @@
 ---
 id: LUME-175
 title: lume-api's release makes the bot's token with its client ID
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T23:38:27Z'
-updated_date: '2026-12-08T23:40:00Z'
+updated_date: '2026-12-08T23:45:00Z'
 labels: []
 dependencies: []
 type: chore
