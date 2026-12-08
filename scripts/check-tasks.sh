@@ -11,8 +11,9 @@ problems=$(jq -r --argjson labels "$labels" '
     (if .type == "feature" and .milestone == null then "a feature needs a milestone" else empty end),
     (.labels[] | select(. as $l | $labels | index($l) | not) | "unknown label \(.)")
   ][] | "\($t.id): \(.)"' <<<"$tasks")
-for id in $(jq -r '.tasks[] | select((.archived | not) and .milestone == null and .project != "lume-backlog" and .status == "To Do") | .id' <<<"$tasks"); do
-  backlog task view "$id" --json | jq -e '.task.description // "" | test("(^|\n)Integration branch: `?(chore|bug|docs|spike)/[a-z0-9-]+`?(\n|$)")' >/dev/null ||
+unbranched=$(jq -r '.tasks[] | select((.archived | not) and .milestone == null and .project != "lume-backlog" and .status == "To Do") | .id' <<<"$tasks")
+for id in $unbranched; do
+  backlog task view "$id" --json | jq -e '.task.description // "" | test("(^|\n)Integration branch: (`(chore|bug|docs|spike)/[a-z0-9-]+`|(chore|bug|docs|spike)/[a-z0-9-]+) *(\n|$)")' >/dev/null ||
     problems+=$'\n'"$id: a task with no milestone names its integration branch: Integration branch: <type>/<what-it-does>"
 done
 problems=${problems#$'\n'}

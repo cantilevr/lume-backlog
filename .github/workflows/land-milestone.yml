@@ -38,11 +38,17 @@ jobs:
       - name: Fast-forward each main
         id: land
         run: |
-          if [[ -n $MILESTONE && -n $BRANCH || -z $MILESTONE && -z $BRANCH ]]; then
+          if [[ -n $MILESTONE && -n $BRANCH ]]; then
             echo "give a milestone or a branch, not both" >&2
             exit 1
+          elif [[ -n $MILESTONE ]]; then
+            scripts/land-milestone.sh milestone "$MILESTONE" "$DRY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [[ -n $BRANCH ]]; then
+            scripts/land-milestone.sh branch "$BRANCH" "$DRY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "give a milestone or a branch" >&2
+            exit 1
           fi
-          scripts/land-milestone.sh "${MILESTONE:-$BRANCH}" "$DRY_RUN" | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           OWNER: ${{ github.repository_owner }}

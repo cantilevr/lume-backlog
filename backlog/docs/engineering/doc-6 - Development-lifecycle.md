@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-08T17:27:59Z'
+updated_date: '2026-12-08T17:40:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -46,16 +46,17 @@ environment folders.
 
 ## Tasks with no milestone
 
-A chore or bug with no milestone gets an integration branch of its own from `main`, named after its type
-and what it does (`chore/renovate-own-packages`); the task's description names it
-(`Integration branch: chore/renovate-own-packages`). Tasks that belong together share it in every repo
-they touch, as a milestone's tasks share theirs. It goes through the same steps as a milestone: each task
-is a branch from it and a pull request back into it, each merge versions and builds, and the "land
-milestone" workflow, given the branch, fast-forwards `main` to it.
+A code repo's task with no milestone (a chore, bug, docs or spike task) gets an integration branch of
+its own from `main`, named after its type and what it does (`chore/renovate-own-packages`); the task's
+description names it (`Integration branch: chore/renovate-own-packages`). Tasks that belong together
+share it in every repo they touch, as a milestone's tasks share theirs. It goes through the same steps
+as a milestone: each task is a branch from it and a pull request back into it, each merge versions and
+builds, and the "land milestone" workflow, given the branch, fast-forwards `main` to it.
 
 While it is reviewed, staging runs `main` plus that branch only, and the running milestone comes off
 staging. Once it lands, the running milestone rebases onto the new `main`, its versions are rebuilt, and
-staging deploys it again.
+staging deploys it again. Either kind of integration branch rebases onto `main` before it lands whenever
+`main` has moved under it.
 
 ## Task status
 
@@ -131,7 +132,7 @@ flowchart LR
    not settle, or that concerns another code repo's docs. If the agent fails, a draft pull request on
    the same branch lists the items to apply by hand.
 
-The documents describe `main` plus the running milestone, as staging does. The "land milestone"
+The documents describe `main` plus every integration branch not yet landed. The "land milestone"
 workflow refuses to land while a doc pull request is open, or while a task status run is still going,
 so the next milestone starts on current documents. When CI cannot run the agent, the doc-updates skill applies the same items in a local
 session with the user.
@@ -192,5 +193,5 @@ production branch is `lume-console`'s `main`, and Terraform applies only from `l
 - While a milestone runs, you fast-forward each repo's `main` to its integration branch whenever enough
   of the milestone is worth seeing in production. Work goes on in the integration branch, and landing
   fast-forwards what is left.
-- A chore or fix with no milestone lands from its own integration branch (see Tasks with no
+- A task with no milestone lands from its own integration branch (see Tasks with no
   milestone); landing a branch again fast-forwards only what changed since.
