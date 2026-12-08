@@ -1,9 +1,10 @@
 ---
 id: LUME-168
 title: lume-tokens' release can be run by hand to rebuild an integration branch
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T20:35:21Z'
+updated_date: '2026-12-08T20:42:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -32,3 +33,15 @@ Integration branch: chore/rebuild-after-rebase
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+`.github/workflows/release.yml` gains a `workflow_dispatch` trigger, so a rebased integration branch can be rebuilt by hand (doc-6, Tasks with no milestone):
+
+- Inputs: `branch` (required, an integration branch) and `bump` (required, a choice of `patch`, `minor` or `major`; no `no-release`, since a rebuild must tag the head).
+- A first step resolves what the run releases: on a merge, the merge commit, the PR's labels, and the note `#<PR> <title> (<bump>)`; by hand, it refuses `main` or a branch that does not exist, takes the branch's head SHA, the `bump` input as the label, and the note `Rebuild of <branch> at <short sha> (<bump>)`.
+- The rest of the job is the merge path unchanged, on that SHA: `scripts/version.sh` from the label and `gh release view` (the repo's latest release), install, build, set the version, publish, `gh release create` tagging the SHA.
+- `docs/README.md` (Versions, Checks and releases) says a rebuild is run by hand with a bump.
+- Checked with actionlint and the repo's checks; the workflow is not run, since a run publishes.
+<!-- SECTION:PLAN:END -->
