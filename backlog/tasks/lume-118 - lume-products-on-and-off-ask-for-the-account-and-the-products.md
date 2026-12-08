@@ -1,9 +1,10 @@
 ---
 id: LUME-118
 title: lume products on and off ask for the account and the products
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:16:20Z'
+updated_date: '2026-12-08T23:06:00Z'
 labels:
   - cli
 milestone: m-0
@@ -36,3 +37,27 @@ Built from: lume-cli src/commands/products/on.ts, src/commands/products/off.ts, 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `--account` and `--products` stop being oclif-required. `productsFrom` refuses a missing one itself, as `cli.flag.invalid` (exit 2): `--account: required`, `--products: required`, listed with any other flag problem. A flag made optional is not a major in the version comparison.
+- `on` and `off` check `this.isAsking()` (no flags, stdin and stderr a terminal, no `--json`); when asking, `src/products/questions.ts` gives `{ account, products }`, otherwise `productsFrom(flags)` does. The send loop and what's printed stay as they are.
+- `askForProducts(api, on | off)`, on stderr:
+  - loads every account with `everyAccount` (`listAccounts`, 200 a page, to the end);
+  - with none, says `No account yet. Invite one with \`lume invite\`.` on stderr, exits 0, sends nothing;
+  - the account from `@inquirer/prompts`' `search`: each choice its name and its owners, matched by name or an owner's email, case ignored; `search` never wraps, so it stops at its ends;
+  - the products offered: for `on`, the client's `AccountProduct`s the account doesn't have; for `off`, those it has; none ticked, `loop: false`, at least one to be ticked (`required: true`);
+  - none to offer: `<name> has every product on.` / `<name> has no product on.` on stderr, exit 0, sends nothing.
+- Tests in `test/products.test.ts`, with the prompts mocked and stdin and stderr marked as a terminal, as `invite.test.ts` does.
+- `docs/commands/products.md`: the flags' rule, the refusals (`required`), a "When it asks" section, and `lume products on` as an example; `docs/patterns/commands.md`: `products/questions.ts` in the code tree.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: the flags become optional and a missing one is refused by the tool, `--<flag>: required`, rather than kept oclif-required.
+- Agreed with the user: nothing to offer, and no account at all, say so on stderr and exit 0.
+- Agreed with the user: the products checkbox needs at least one ticked.
+- Agreed with the user: the account search matches the name or an owner's email.
+<!-- SECTION:NOTES:END -->
