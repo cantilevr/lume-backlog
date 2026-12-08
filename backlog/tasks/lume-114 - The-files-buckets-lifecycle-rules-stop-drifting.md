@@ -1,11 +1,13 @@
 ---
-id: DRAFT-8
+id: LUME-114
 title: The files bucket's lifecycle rules stop drifting
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-06T17:05:55Z'
+updated_date: '2026-12-08T15:12:51Z'
 labels: []
 dependencies: []
+priority: low
 type: bug
 project: lume-infra
 ---
