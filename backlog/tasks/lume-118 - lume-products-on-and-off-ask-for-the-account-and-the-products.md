@@ -1,10 +1,10 @@
 ---
 id: LUME-118
 title: lume products on and off ask for the account and the products
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:16:20Z'
-updated_date: '2026-12-08T23:17:00Z'
+updated_date: '2026-12-08T23:29:00Z'
 labels:
   - cli
 milestone: m-0
@@ -25,17 +25,17 @@ Built from: lume-cli src/commands/products/on.ts, src/commands/products/off.ts, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Run with no flags at a terminal, lume products on and off let you pick the account from a list you can search by name, showing each account's owners
-- [ ] #2 on offers only the products the account doesn't have, off only those it has; with none to offer it says so and sends nothing
-- [ ] #3 What you pick is turned on or off and printed as with flags
-- [ ] #4 With --json, or not at a terminal, a missing flag is still refused as before
+- [x] #1 Run with no flags at a terminal, lume products on and off let you pick the account from a list you can search by name, showing each account's owners
+- [x] #2 on offers only the products the account doesn't have, off only those it has; with none to offer it says so and sends nothing
+- [x] #3 What you pick is turned on or off and printed as with flags
+- [x] #4 With --json, or not at a terminal, a missing flag is still refused as before
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +66,9 @@ Built from: lume-cli src/commands/products/on.ts, src/commands/products/off.ts, 
 - Found in review: `search` writes the highlighted choice's line back as the term on Tab, so the term is also matched against the whole line (`Casa Ferreira — ana@casa.pt`); otherwise Tab emptied the list. An account with no owners reads as its name alone.
 - Agreed with the user: `off` on an account whose products are all unknown to this lume-cli still says `<name> has no product on.`; products.md notes it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/16
+<!-- SECTION:FINAL_SUMMARY:END -->
