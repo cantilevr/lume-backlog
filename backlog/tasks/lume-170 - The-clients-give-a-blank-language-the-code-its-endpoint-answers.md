@@ -1,10 +1,10 @@
 ---
 id: LUME-170
 title: The clients give a blank language the code its endpoint answers
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T20:35:42Z'
-updated_date: '2026-12-08T20:47:00Z'
+updated_date: '2026-12-08T21:29:00Z'
 labels:
   - cli
 dependencies: []
@@ -25,15 +25,15 @@ Integration branch: bug/blank-language-code
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The admin client's check of InviteOwnerBody gives a blank person.language language.invalid, as invite-owner answers
-- [ ] #2 A blank language where the endpoint requires one, as in change-my-language, still gives language.required
+- [x] #1 The admin client's check of InviteOwnerBody gives a blank person.language language.invalid, as invite-owner answers
+- [x] #2 A blank language where the endpoint requires one, as in change-my-language, still gives language.required
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -52,8 +52,16 @@ The general rule: `codeOf` gives a field's `required` code only where its endpoi
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- The rule the task suggested, blank is invalid for an optional field and required for a required one, doesn't fit the spec: `language` is optional in both `InviteOwnerBody` and `ChangeMeBody`, and invite-owner's other optional fields (`person.name`, `account.name`) rightly give `required` when blank, since the API answers those. The endpoint's own refusal codes are what tell the cases apart, so the rule reads them.
+- The rule the task suggested, blank is invalid for an optional field and required for a required one, doesn't fit the spec: `language` is optional in both `InviteOwnerBody` and `ChangeMeBody`, and invite-owner's other optional fields (`person.name`, `account.name`) rightly give `required` when blank, since the API answers those. The endpoint's own refusal codes are what tell the cases apart, so the rule reads them. Agreed with the user: a field's code follows its endpoint's refusal list.
 - The rule applies only to `required`, and falls back to `invalid` only where the endpoint answers it; a field whose endpoint answers neither keeps `required`, as before.
 - The body's operation is its schema name without `Body`, first letter lowercased: the inverse of how `extras.ts` names `fieldsOf`, so no new export is needed.
+- The rule also changes a blank `whatsapp` in `ChangeAccountDetailsBody` from `account.whatsapp.required`, a code the API never answers, to `account.whatsapp.invalid`, which `PhoneNumber.of` answers; lume-console sees this once it installs the new client. Tested in `clients/test/mutator.test.ts`, "where the endpoint never answers the field's required code".
+- Out of scope, found in review: a missing `PrepareLogoUploadBody.size` gives `account.logo.size.required` in the client, but the API answers `request.field.malformed` (a non-null `Long`, `ProblemHandler.kt:44`). It was wrong before this PR too.
 - Once this is published, lume-cli can drop its hand mapping in `src/invite/request.ts` (LUME-171).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/56
+<!-- SECTION:FINAL_SUMMARY:END -->
