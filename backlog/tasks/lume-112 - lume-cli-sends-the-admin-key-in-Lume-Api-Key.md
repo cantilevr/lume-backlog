@@ -1,9 +1,10 @@
 ---
 id: LUME-112
 title: lume-cli sends the admin key in Lume-Api-Key
-status: To Do
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:12:43Z'
+updated_date: '2026-12-08T16:30:00Z'
 labels:
   - cli
 dependencies:
@@ -32,3 +33,19 @@ Built from: lume-cli src/api/client.ts; docs/patterns/calling-the-api.md; doc-10
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `src/api/client.ts` configures the admin client with the key in `Lume-Api-Key` instead of `X-Api-Key`; every command gets its client from there, so this one change covers them all.
+- Each command's test (`invite`, `products on`/`off`, `accounts list`) asserts the request carries the key in `Lume-Api-Key` and has no `X-Api-Key`.
+- `docs/patterns/calling-the-api.md` names the new header.
+
+This merges together with LUME-111 (lume-api takes the key in `Lume-Api-Key`): each alone breaks admin calls.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Nothing in lume-cli runs against a real lume-api (testing.md): the command tests fake the API with MSW, so they pass without LUME-111. No lume-backlog document names the header; only tasks do.
+<!-- SECTION:NOTES:END -->
