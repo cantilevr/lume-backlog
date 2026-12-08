@@ -3,10 +3,10 @@ id: LUME-107
 title: >-
   lume-designs exempts every version of our own packages from the release-age
   wait
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:11:51Z'
-updated_date: '2026-12-08T16:30:00Z'
+updated_date: '2026-12-08T16:45:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -24,15 +24,15 @@ Built from: lume-designs pnpm-workspace.yaml; doc-7
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Installing a @cantilevr package version published minutes ago adds no entry to pnpm-workspace.yaml
-- [ ] #2 pnpm-workspace.yaml names no single @cantilevr version
+- [x] #1 Installing a @cantilevr package version published minutes ago adds no entry to pnpm-workspace.yaml
+- [x] #2 pnpm-workspace.yaml names no single @cantilevr version
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -52,3 +52,9 @@ Built from: lume-designs pnpm-workspace.yaml; doc-7
 - `pnpm install` on the branch leaves the lockfile as it was.
 - No doc in this repo names the pinned entry.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-designs/pull/6
+<!-- SECTION:FINAL_SUMMARY:END -->
