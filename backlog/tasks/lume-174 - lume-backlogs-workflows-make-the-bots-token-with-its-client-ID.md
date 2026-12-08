@@ -1,10 +1,10 @@
 ---
 id: LUME-174
 title: lume-backlog's workflows make the bot's token with its client ID
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T23:38:24Z'
-updated_date: '2026-12-08T23:44:00Z'
+updated_date: '2026-12-08T23:48:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -22,14 +22,14 @@ Built from: lume-backlog .github/workflows/task-status.yml, send-task-status.yml
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 task status, send task status and land milestone make their token without the `app-id` deprecation warning
+- [x] #1 task status, send task status and land milestone make their token without the `app-id` deprecation warning
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -45,3 +45,9 @@ Built from: lume-backlog .github/workflows/task-status.yml, send-task-status.yml
 <!-- SECTION:NOTES:BEGIN -->
 - The client ID is public (`GET /apps/cantilevr-lume-bot` gives `client_id`). The `LUME_BOT_CLIENT_ID` secret is set by the user in lume-api, lume-cli, lume-console, lume-designs, lume-tokens, lume-infra and lume-backlog before this merges; `LUME_BOT_APP_ID` is deleted once LUME-174, LUME-175 and LUME-176 are in `main`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/23
+<!-- SECTION:FINAL_SUMMARY:END -->
