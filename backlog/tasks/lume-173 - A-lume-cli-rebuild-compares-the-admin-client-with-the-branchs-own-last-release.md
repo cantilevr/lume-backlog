@@ -3,10 +3,10 @@ id: LUME-173
 title: >-
   A lume-cli rebuild compares the admin client with the branch's own last
   release
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T21:56:58Z'
-updated_date: '2026-12-08T21:58:00Z'
+updated_date: '2026-12-08T22:00:00Z'
 labels:
   - cli
 dependencies: []
@@ -46,3 +46,14 @@ Integration branch: bug/rebuild-compare
 - `release.yml` passes `own-history: true` only on `workflow_dispatch`, and checks out with `fetch-depth: 0` so tags and history are there for `git describe`. The merge path and `version.yml` are unchanged.
 - `docs/conventions.md` (CI, The next version) says what a rebuild compares with.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The manifest was compared with the latest release too (the action downloads both files from one release), so a rebuild now compares both with the branch's own release.
+- With no `v*` tag reachable from the head, the rebuild falls back to the latest release, as before. An open question for the user; it can't happen while `main` carries v0.1.0.
+- `fetch-depth: 0` applies to every release run; on a merge it only fetches more history, nothing reads it.
+- The composite action is read from the commit being released, so a rebuild only compares with its own history on a branch that contains this change (an integration branch rebased onto `main` after this lands). `release.yml` itself comes from the dispatch's ref.
+- The merge path has the same fault: this pull request's own `version` comment says merging releases v2.0.0 (admin client 2.0.3 to 1.6.0), because it compares with v1.0.0 from foundation/sign-in. Left unchanged, as the task scopes it to rebuilds.
+- Simulated with the release files: `scripts/version.ts` with chore/products-tests-catch-sends's `package.json`, tag v1.0.0 and v0.4.4's files (its `git describe`) gives `1.0.1`, patch, where the failed run gave 2.0.0, major.
+<!-- SECTION:NOTES:END -->
