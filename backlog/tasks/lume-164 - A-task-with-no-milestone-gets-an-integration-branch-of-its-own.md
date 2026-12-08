@@ -1,10 +1,10 @@
 ---
 id: LUME-164
 title: A task with no milestone gets an integration branch of its own
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T16:32:03Z'
-updated_date: '2026-12-08T17:38:00Z'
+updated_date: '2026-12-08T17:49:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -22,17 +22,17 @@ Built from: scripts/check-tasks.sh, scripts/land-milestone.sh, .github/workflows
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A code-repo task with no milestone names its integration branch, <type>/<what-it-does>, and check-tasks.sh refuses one that does not
-- [ ] #2 The land workflow lands a named integration branch as it lands a milestone's, without marking any deliverable Delivered
-- [ ] #3 The task, planning and landing skills and doc-6 say such a task branches from and goes into its own integration branch, which is reviewed on staging alone and lands on its own, and that a running milestone rebases after it lands
-- [ ] #4 Nothing in the skills, doc-6, the README or check-tasks.sh acts on a task's priority
+- [x] #1 A code-repo task with no milestone names its integration branch, <type>/<what-it-does>, and check-tasks.sh refuses one that does not
+- [x] #2 The land workflow lands a named integration branch as it lands a milestone's, without marking any deliverable Delivered
+- [x] #3 The task, planning and landing skills and doc-6 say such a task branches from and goes into its own integration branch, which is reviewed on staging alone and lands on its own, and that a running milestone rebases after it lands
+- [x] #4 Nothing in the skills, doc-6, the README or check-tasks.sh acts on a task's priority
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,5 +63,17 @@ Agreed in chat. The first plan, counting pull requests into `main` for tasks wit
   - LUME-114: `bug/files-bucket-lifecycle`
   - LUME-115: `chore/jobs-off-in-tests`
 - The `backlog` CLI can't clear a priority (`--priority ""` and `none` change nothing). As agreed, priorities are left in place and simply not acted on.
+- Fresh review, settled:
+  - doc-6's section covers every type but `feature`, and code repos only, as `check-tasks.sh` does; the planning skill and README say "in a code repo".
+  - doc-6 says either kind of integration branch rebases onto `main` before it lands whenever `main` has moved under it, which the landing skill's "rebasing first" points to.
+  - "The documents describe `main` plus every integration branch not yet landed."
+  - The workflow says which input it got, and names the right problem when neither is given.
+  - `check-tasks.sh` takes the branch with balanced backticks or none, allows trailing spaces, and fails on a jq error.
 - The workflow keeps its name, "land milestone", so the change stays small.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/16
+<!-- SECTION:FINAL_SUMMARY:END -->
