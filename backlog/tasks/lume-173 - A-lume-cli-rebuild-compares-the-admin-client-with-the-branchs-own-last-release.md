@@ -3,9 +3,10 @@ id: LUME-173
 title: >-
   A lume-cli rebuild compares the admin client with the branch's own last
   release
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T21:56:58Z'
+updated_date: '2026-12-08T21:58:00Z'
 labels:
   - cli
 dependencies: []
@@ -36,3 +37,12 @@ Integration branch: bug/rebuild-compare
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `.github/actions/version` gets an input, `own-history` (default `false`). When it is `true`, the "Latest release" step still reads the repo's latest release's tag (the version number is still bumped from it, so it stays above every existing tag), but downloads `oclif.manifest.json` and `package.json` from the release on the head's own history instead: `git describe --tags --match 'v*' --abbrev=0 HEAD`. `scripts/version.ts` is unchanged: it already takes the tag to bump from and the two files to compare with as separate arguments.
+- Both comparisons move, not only the admin client's: the manifest is compared with the same downloaded release, so it had the same fault (a rebuild compared its commands and flags with another integration branch's).
+- `release.yml` passes `own-history: true` only on `workflow_dispatch`, and checks out with `fetch-depth: 0` so tags and history are there for `git describe`. The merge path and `version.yml` are unchanged.
+- `docs/conventions.md` (CI, The next version) says what a rebuild compares with.
+<!-- SECTION:PLAN:END -->
