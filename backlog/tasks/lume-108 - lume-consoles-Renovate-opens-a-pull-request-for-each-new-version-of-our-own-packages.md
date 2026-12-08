@@ -3,10 +3,10 @@ id: LUME-108
 title: >-
   lume-console's Renovate opens a pull request for each new version of our own
   packages
-status: To Do
+status: In Review
 assignee: []
 created_date: '2026-11-27T00:40:00Z'
-updated_date: '2026-12-08T15:12:15Z'
+updated_date: '2026-12-08T16:30:00Z'
 labels:
   - console
 dependencies:
@@ -35,3 +35,24 @@ Built from: lume-console renovate.json; doc-7 (lume-tokens and lume-api-client)
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Agreed in chat before building: the token is a Mend org secret, every `@cantilevr` package gets its own pull request, and #2 is checked in Mend's job log because issues are off here.
+
+- `renovate.json`:
+  - a `hostRules` entry for `npm.pkg.github.com` (`hostType: npm`) whose token is `{{ secrets.PACKAGES_READ_TOKEN }}`, an org secret in developer.mend.io holding a classic token with `read:packages`, like CI's `PACKAGES_READ_TOKEN`;
+  - the weekly minor-and-patch group rule gets `matchPackageNames: ["!@cantilevr/**"]`, so a new version of any of our packages falls outside it and, with no schedule, opens its own pull request as soon as Renovate sees it.
+- `docs/conventions.md`: a Renovate section saying both.
+- Check the config with `renovate-config-validator --strict`, and the grouping with a local Renovate dry run (`--platform=local`) that lists each update's branch.
+- Once merged and the secret is set: check on main that Mend's next job for lume-console looks up every `@cantilevr` package, and that the next lume-api-client or lume-tokens version opens its own pull request.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `config:recommended` (Renovate 45) has no release-age wait of its own; only pnpm's applies, which LUME-105 exempts our packages from.
+- `PACKAGES_READ_TOKEN` is the same name as CI's repo secret; the Mend secret can hold the same token. **It has to exist in developer.mend.io (org secrets) before this merges**, or Renovate's lookups of `@cantilevr` keep failing.
+- Local dry run on this branch: `renovate@45.3.0 --platform=local --dry-run=lookup`, with the secret given through `RENOVATE_SECRETS` from my own `read:packages` token. No warnings. `@cantilevr/lume-api-client` 1.8.0 → 1.8.6 got `renovate/cantilevr-lume-api-client-1.x` and `@cantilevr/lume-cli` 0.2.0 → 0.4.0 got `renovate/cantilevr-lume-cli-0.x`, each its own branch; 27 other updates went to `renovate/all-minor-patch`. `@cantilevr/lume-tokens` was looked up with no newer version.
+<!-- SECTION:NOTES:END -->
