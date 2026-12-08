@@ -1,10 +1,10 @@
 ---
 id: LUME-172
 title: lume products' tests catch any request a refused flag sends
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T20:35:47Z'
-updated_date: '2026-12-08T20:42:00Z'
+updated_date: '2026-12-08T21:26:00Z'
 labels:
   - cli
 dependencies: []
@@ -25,27 +25,36 @@ Integration branch: chore/products-tests-catch-sends
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each products test that checks a refused flag sends nothing fails when the command sends a request
+- [x] #1 Each products test that checks a refused flag sends nothing fails when the command sends a request
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-In `test/products.test.ts`, the "checked before sending" block gets a `beforeEach` that installs `noContent(method, `${products}/:product`)`, the same way LUME-117 made `test/invite.test.ts` install `answer("post", invites, invited())` for its own "checked before sending" block. A request sent anyway is then answered and recorded in `received`, so `expect(received).toEqual([])` fails. Nothing changes in `test/api.ts`: the existing builders already record what they answer.
+`test/api.ts` gets `anyRequest()`: an MSW handler for any method and any address that records the request in `received` and answers 204. In `test/products.test.ts`, the "checked before sending" block installs it in a `beforeEach`, so any request a refused flag lets out is recorded and `expect(received).toEqual([])` fails. The block's two `--json` tests also assert nothing was sent. `docs/patterns/testing.md` says how a "sends nothing" test is written.
 
-Verified by mutation: drop the `throw` in `src/products/request.ts` that refuses the flags, check the "sends nothing" tests fail on `received`, then restore.
+Verify by mutation: make the command really send despite refused flags, and separately inject a stray request at the command's start; every test in the block must fail on `received`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- LUME-117's change is on `foundation/sign-in`, not yet on `main`, but it needs no shared helper: its fix is a `beforeEach` using the existing `answer` builder, so this applies the same pattern with `noContent`.
-- Mutation check: with the `throw` for refused flags removed from `src/products/request.ts`, all 10 "exits 2, sending nothing" cases (5 for `on`, 5 for `off`) now fail on `expect(received).toEqual([])`; before this change the same mutation got past that line and failed only on the stderr check. The "without a required flag" cases are refused by oclif before `request.ts`, so this mutation does not reach them; they now have the same handler installed.
+- LUME-117's fix in `test/invite.test.ts` (on `foundation/sign-in`, not yet on `main`) installs `answer("post", invites, ...)`. That works for invite because it always POSTs to one fixed path. Products sends to a path built from the flags, so a handler for `${products}/:product` missed the bad-account rows (`0193b0c4`, `x`) and `--products ""` (`.../products/`), and any other method or path. A catch-all handler is needed instead. invite's tests are left as they are.
+- The first commit on this PR used `noContent(method, `${products}/:product`)`, and its mutation claim was wrong: with only the `throw` removed, `product.parse` throws a ZodError before anything is sent for the bad-key rows, and the bad-account rows sent to unmatched paths, so none failed on `received`. A fresh review caught it; the second commit replaces the handler and the check below replaces the claim.
+- Mutation A, a command that really sends: in `src/products/request.ts`, removed the `throw` for problems and replaced `keys.map((it) => product.parse(it))` with `keys as AccountProduct[]`. All 12 tests in the block that reach `productsFrom` (5 "exits 2, sending nothing" rows and "writes the tool's own code with --json", for `on` and `off`) fail on `expect(received).toEqual([])`.
+- Mutation B, a stray request: in `src/commands/products/on.ts` and `off.ts`, added `await fetch(`${process.env.LUME_API_URL}/admin/accounts`)` (a GET to another path) before `this.parse`. All 18 tests in the block, for `on` and `off`, fail on `expect(received).toEqual([])`, checked per test with vitest's JSON reporter: the 5 "sending nothing" rows, both `--json` tests and both "without a required flag" tests.
+- Both mutations were restored; `pnpm check` passes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/11
+<!-- SECTION:FINAL_SUMMARY:END -->
