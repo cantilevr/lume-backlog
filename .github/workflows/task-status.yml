@@ -13,7 +13,7 @@ jobs:
       - id: token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.LUME_BOT_APP_ID }}
+          client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
       - uses: actions/checkout@v7
@@ -78,7 +78,7 @@ jobs:
       - id: token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.LUME_BOT_APP_ID }}
+          client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
       - uses: actions/checkout@v7
@@ -141,7 +141,7 @@ jobs:
         if: always() && steps.pr.outputs.apply == 'true'
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ secrets.LUME_BOT_APP_ID }}
+          client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
       - name: Open the pull request
