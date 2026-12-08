@@ -1,10 +1,10 @@
 ---
 id: LUME-117
 title: lume invite checks its flags before sending
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-04T20:51:12Z'
-updated_date: '2026-12-08T15:16:29Z'
+updated_date: '2026-12-08T18:30:00Z'
 labels:
   - cli
 milestone: m-0
@@ -34,3 +34,15 @@ Built from: lume-cli src/commands/invite.ts, src/invite/request.ts, src/products
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from lume-cli `docs/commands/invite.md`, `docs/commands/products.md`, `docs/patterns/*`, LUME-69 (`src/products/request.ts`) and lume-api's `invite-owner.md`. Lands after #6 (LUME-116), which also changes `invite.md` and `test/invite.test.ts`.
+
+1. `src/invite/request.ts`: `inviteFrom` builds the request as now (text trimmed, blank names sent as none), then checks it with the admin client's `schemas.InviteOwnerBody` before it's returned. Any problem throws `Failure("cli.flag.invalid", 2, …)`, one line per problem, as `products on` does; nothing is sent.
+2. Each zod issue becomes the API's code through the client's `codeOf`, the same lookup `questions.ts` uses for the email, and then its line through `output/errors.ts`: `<flag>: <sentence>`, the sentences `invite.md` already gives (`--email: not a valid address`, `--owner-name: over 80 characters`, `--language: must be pt or en`, `--products: billing isn't a product`, …). The issues inside `account` and `language` (unions with `null`) are opened up so every bad product key gets its own line, as in `products on`; one line per field, in the order of the flags table.
+3. What only the API knows stays the API's: a name required for a new person or account, and an invite in progress.
+4. Tests in `test/invite.test.ts`, own `describe` ("checked before sending"): each bad flag exits 2 with its line and sends nothing (MSW records no request); several at once; `--json` gives `{"code": "cli.flag.invalid", "title"}`. The "sent as typed" tests become these, and a missing name is still the API's refusal with its sentence.
+5. Docs: `invite.md`'s "Flags are sent as typed" becomes the checks made before sending, with a table of what's found before sending, as `products.md` has. doc-10 doesn't say flags are sent as typed, so Docs to update is none so far.
+<!-- SECTION:PLAN:END -->
