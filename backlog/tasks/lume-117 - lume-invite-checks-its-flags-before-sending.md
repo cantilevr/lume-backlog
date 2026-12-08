@@ -1,10 +1,10 @@
 ---
 id: LUME-117
 title: lume invite checks its flags before sending
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-04T20:51:12Z'
-updated_date: '2026-12-08T18:30:00Z'
+updated_date: '2026-12-08T18:32:00Z'
 labels:
   - cli
 milestone: m-0
@@ -46,3 +46,15 @@ Built from lume-cli `docs/commands/invite.md`, `docs/commands/products.md`, `doc
 4. Tests in `test/invite.test.ts`, own `describe` ("checked before sending"): each bad flag exits 2 with its line and sends nothing (MSW records no request); several at once; `--json` gives `{"code": "cli.flag.invalid", "title"}`. The "sent as typed" tests become these, and a missing name is still the API's refusal with its sentence.
 5. Docs: `invite.md`'s "Flags are sent as typed" becomes the checks made before sending, with a table of what's found before sending, as `products.md` has. doc-10 doesn't say flags are sent as typed, so Docs to update is none so far.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Lands after #6 (LUME-116). The two touch different sections of `invite.md` and `test/invite.test.ts`, and a trial merge of both branches has no conflicts.
+- The client's `codeOf` reports `account` and `person.language`, which are unions with `null`, as one `invalid_union` issue, and only its first inner problem. `request.ts` opens the unions itself (as `codeOf` does) so each bad product key, and the account's name, keep their own line and path, then asks `codeOf` for each one's code.
+- `codeOf` calls a blank `--language` `language.required`, a code the API never sends: lume-api's `invite-owner.md` refuses a blank language as `language.invalid`. The check maps it to `language.invalid`, so it reads `--language: must be pt or en`, as the API's refusal did. Fixing `codeOf` in lume-api's mutator would remove the mapping; that's a draft for the user, not part of this PR.
+- One line per field, as the API answers: an email that's both malformed and over 254 characters gets only its first problem. The lines follow the flags table's order (the schema's own order puts `account` before `person`).
+- `--email` left out, and no flags off a terminal, now exit 2 with `--email: required` and send nothing; under `--json` that's `{"code": "cli.flag.invalid", "title": "--email: required"}`.
+- Language and product keys are still not trimmed, as before (only text is); `--products "cellar, menu"` is refused as ` menu isn't a product`. `products on` trims its keys; matching it is left out of this task.
+- `fieldSentenceOf` in `output/errors.ts` is now exported, so the check names flags and words sentences the same way as the API's refusals.
+<!-- SECTION:NOTES:END -->
