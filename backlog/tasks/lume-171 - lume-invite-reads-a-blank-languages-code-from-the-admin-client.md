@@ -1,10 +1,10 @@
 ---
 id: LUME-171
 title: lume invite reads a blank language's code from the admin client
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T20:35:44Z'
-updated_date: '2026-12-08T21:38:00Z'
+updated_date: '2026-12-08T21:42:00Z'
 labels:
   - cli
 milestone: m-0
@@ -25,15 +25,15 @@ Built from: lume-cli src/invite/request.ts, test/invite.test.ts; docs/commands/i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-cli has no mapping of its own from language.required to language.invalid
-- [ ] #2 A blank --language still exits 2 with --language: must be pt or en, and sends nothing
+- [x] #1 lume-cli has no mapping of its own from language.required to language.invalid
+- [x] #2 A blank --language still exits 2 with --language: must be pt or en, and sends nothing
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -54,3 +54,9 @@ Built from: lume-cli src/invite/request.ts, test/invite.test.ts; docs/commands/i
 - Criterion #2's test needed no change to catch a regression: lume-cli has no sentence for `language.required`, so with the mapping gone and the client back at 1.6.0 it fails, printing `--language: the API refused it with \`language.required\`, which this lume-cli doesn't know. ...` instead of `--language: must be pt or en`. Checked by running it against 1.6.0, then restoring 2.0.3. A separate test of the client's `codeOf` would test the client, not lume-cli, so none was added.
 - `docs/commands/invite.md` says a blank `--language` is `--language: must be pt or en`, as the API would answer; still true, and no doc mentions the mapping.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/14
+<!-- SECTION:FINAL_SUMMARY:END -->
