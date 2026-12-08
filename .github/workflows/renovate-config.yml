@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: npx --yes --package renovate@44.234.1 renovate-config-validator --strict renovate.json
+      - run: npx --yes --package renovate@45.20.7 renovate-config-validator --strict renovate.json
