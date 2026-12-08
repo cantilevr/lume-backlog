@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-08T17:40:00Z'
+updated_date: '2026-12-08T21:44:18Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -140,7 +140,8 @@ session with the user.
 ## Versions
 
 Every repo uses semantic versions kept in git tags, computed by CI when a task merges into the
-integration branch. Nothing is written back into the repo.
+integration branch, or when an integration branch is rebuilt (below). Nothing is written back into the
+repo.
 
 | Repo | How the bump is decided |
 |---|---|
@@ -160,6 +161,23 @@ release, and CI shows the computed version on the pull request before it merges.
 A repo's first version is 0.1.0. With no earlier release there is nothing to compare, so the first
 release only stores the file the next one is compared with. A client's first version is `lume-api`'s
 version at the merge that first publishes it.
+
+### Rebuilds
+
+A rebuild is a repo's release workflow run by hand on an integration branch. It releases the branch's
+head as a merge releases its merge commit, with the bump computed the same way against the repo's
+latest release.
+
+| Repo | What differs from a merge |
+|---|---|
+| `lume-api` | A computed major is refused unless the run's `major` input confirms it. The clients are published by the same rules, and the version is recorded on lume-infra's branch of the same name, under the task of the head commit's subject |
+| `lume-cli` | The admin client's bump compares the branch's admin client with the latest release's, as there is no pull request. A computed major is refused unless the run's `major` input confirms it |
+| `lume-tokens` | The run's required `bump` input (`patch`, `minor` or `major`) takes the place of the label |
+
+- Its release note reads `Rebuild of <branch> at <short sha> (<bump>)`.
+- It takes only an existing integration branch: never `main`, `refs/...`, a task branch
+  (`lume-<n>/...`), a Renovate branch (`renovate/...`), a tag or a SHA.
+- It refuses a head that is already released, one that carries a `v*` tag.
 
 ### lume-tokens labels
 
