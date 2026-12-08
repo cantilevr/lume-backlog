@@ -1,10 +1,10 @@
 ---
 id: LUME-169
 title: Landing refuses a branch whose release is older than its code
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T20:35:39Z'
-updated_date: '2026-12-08T21:58:00Z'
+updated_date: '2026-12-08T22:27:00Z'
 labels: []
 dependencies:
   - LUME-165
@@ -28,15 +28,15 @@ Built from: lume-backlog scripts/land-milestone.sh, .github/workflows/land-miles
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Landing refuses, naming the repo and the branch, an integration branch whose head in a repo with a release workflow has no release tag, and moves no main
-- [ ] #2 doc-6 and the landing skill say how to rebuild a rebased branch's versions before landing it
+- [x] #1 Landing refuses, naming the repo and the branch, an integration branch whose head in a repo with a release workflow has no release tag, and moves no main
+- [x] #2 doc-6 and the landing skill say how to rebuild a rebased branch's versions before landing it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,7 +66,14 @@ Agreed with the user (they were open questions on the draft):
 
 Found while building:
 
+- A failed API call while reading a repo's tags, commits or their pull requests stops the run as an API failure, rather than reporting the repo unreleased (verified with a `gh` wrapper failing the tags call).
 - The walk back to the nearest tagged ancestor reads one page of 100 commits; a head with no tagged ancestor within it is refused.
 - `chore/rebuild-after-rebase` landed while this was built, so the rebuild command in the skill needs no `--ref`.
 - lume-backlog has no tests for its scripts, so none were added; the check was verified with dry runs against the live repos (below).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/21
+<!-- SECTION:FINAL_SUMMARY:END -->
