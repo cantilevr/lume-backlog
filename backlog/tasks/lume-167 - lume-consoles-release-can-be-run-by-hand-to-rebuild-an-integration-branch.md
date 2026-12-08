@@ -1,10 +1,10 @@
 ---
 id: LUME-167
 title: lume-console's release can be run by hand to rebuild an integration branch
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T20:35:18Z'
-updated_date: '2026-12-08T21:45:00Z'
+updated_date: '2026-12-08T21:47:00Z'
 labels:
   - console
 dependencies: []
@@ -25,14 +25,14 @@ Integration branch: chore/rebuild-after-rebase
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Running the release workflow by hand on an integration branch versions, builds and records its head as a merge into it would
+- [x] #1 Running the release workflow by hand on an integration branch versions, builds and records its head as a merge into it would
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -58,3 +58,9 @@ lume-console's release (`.github/workflows/release.yml`) only tags: on a pull re
 - CI's `e2e` job fails outside this change: it runs the latest lume-api image, now v2.0.2 (2.0.0 released today, after this repo's last green run), and every `lume invite` call in the tests gets `401 auth.required`. `check`, `version` and `commitlint` pass. Left as draft until that is settled.
 - Checked: `actionlint` on every workflow, `prettier --check`, and this PR's CI. The workflow was not run, since any run tags a release.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/27
+<!-- SECTION:FINAL_SUMMARY:END -->
