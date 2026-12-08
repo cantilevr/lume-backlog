@@ -1,9 +1,10 @@
 ---
 id: LUME-167
 title: lume-console's release can be run by hand to rebuild an integration branch
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T20:35:18Z'
+updated_date: '2026-12-08T20:40:00Z'
 labels:
   - console
 dependencies: []
@@ -33,3 +34,15 @@ Integration branch: chore/rebuild-after-rebase
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+lume-console's release (`.github/workflows/release.yml`) only tags: on a pull request merged into an integration branch it computes the next version with `scripts/version.sh` (a patch on every merge, doc-6 Versions) and creates the GitHub release `v<version>` on the merge commit. There is no image and nothing recorded in lume-infra; Cloudflare Pages builds the branch itself.
+
+- Add a `workflow_dispatch` trigger with a required `branch` input, the integration branch to release.
+- The same `release` job runs for it: checks out the branch's head instead of the merge commit, computes the version the same way, and creates `v<version>` on that head, with notes naming the branch and that it was run by hand.
+- A manual run given `main` fails before doing anything, as the merge path never releases `main`.
+- Update `docs/conventions.md`, where it describes `release.yml`.
+- Check with actionlint and the repo's CI. The criterion can only be checked for real once this is merged, after the next rebase: the PR describes that check.
+<!-- SECTION:PLAN:END -->
