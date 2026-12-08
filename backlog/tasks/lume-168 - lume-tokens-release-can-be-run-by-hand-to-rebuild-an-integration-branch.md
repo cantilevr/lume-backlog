@@ -1,10 +1,10 @@
 ---
 id: LUME-168
 title: lume-tokens' release can be run by hand to rebuild an integration branch
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T20:35:21Z'
-updated_date: '2026-12-08T20:42:00Z'
+updated_date: '2026-12-08T20:44:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -45,3 +45,13 @@ Integration branch: chore/rebuild-after-rebase
 - `docs/README.md` (Versions, Checks and releases) says a rebuild is run by hand with a bump.
 - Checked with actionlint and the repo's checks; the workflow is not run, since a run publishes.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The bump comes from a required `bump` input (`patch`, `minor`, `major`), agreed with the user; the release note and the latest-release lookup match the sibling repos (LUME-165 to LUME-167).
+- The job's first step, `Target`, resolves the commit, the label and the note for either trigger; every later step is the merge path's, reading them from it. The PR path's behaviour is unchanged.
+- The branch's head is read with `gh api repos/<repo>/git/ref/heads/<branch>`, which refuses a branch that does not exist; `main` is refused by name.
+- The manual run shares the `release` concurrency group, so it queues behind a merge's release.
+- Checked: actionlint; `pnpm format:check`, `lint`, `typecheck`, `build`; the `Target` step's script run locally with a stub `gh` for a branch, `main`, a missing branch and a merge. The workflow was not run: a run publishes.
+<!-- SECTION:NOTES:END -->
