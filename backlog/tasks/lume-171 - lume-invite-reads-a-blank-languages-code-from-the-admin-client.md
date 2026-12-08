@@ -4,8 +4,10 @@ title: lume invite reads a blank language's code from the admin client
 status: To Do
 assignee: []
 created_date: '2026-12-08T20:35:44Z'
+updated_date: '2026-12-08T21:35:18Z'
 labels:
   - cli
+milestone: m-0
 dependencies:
   - LUME-170
 type: chore
@@ -19,8 +21,6 @@ ordinal: 146000
 LUME-117 maps the admin client's `language.required` to `language.invalid` by hand in `src/invite/request.ts` (`apiCodeOf`), since the client gave a blank `person.language` the wrong code. Once the admin client gives `language.invalid` itself (the task this depends on), lume-cli upgrades the client and drops the mapping.
 
 Built from: lume-cli src/invite/request.ts, test/invite.test.ts; docs/commands/invite.md
-
-Integration branch: chore/blank-language-code
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
