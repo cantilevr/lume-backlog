@@ -1,10 +1,10 @@
 ---
 id: LUME-165
 title: lume-api's release can be run by hand to rebuild an integration branch
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T20:35:12Z'
-updated_date: '2026-12-08T20:41:00Z'
+updated_date: '2026-12-08T20:50:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -37,19 +37,25 @@ Integration branch: chore/rebuild-after-rebase
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-`release.yml` gains a `workflow_dispatch` trigger with one input, `branch`: the integration branch to rebuild. The same three jobs run for both triggers, so a manual run versions, builds and records the branch's head exactly as a merge into it would:
+`release.yml` gains a `workflow_dispatch` trigger with two inputs: `branch`, the integration branch to rebuild, and `major`, a boolean that confirms a major version. The same three jobs run for both triggers, so a manual run versions, builds and records the branch's head exactly as a merge into it would:
 
-- **release**: refuses `main` (and anything that isn't a branch on origin), checks out the branch's head and resolves its commit once, so every job uses that one commit even if the branch moves during the run. The version comes from `.github/actions/version` as on a merge: oasdiff compares the head's `openapi.json` and `openapi-admin.json` with the latest release's, a breaking change is major, additions minor, anything else a patch. Then the emails, the arm64 image tagged with the version and the commit, and `gh release create v<version> --target <commit>` with both spec files.
+- **release**: first, before anything is checked out or built, takes only an existing integration branch: the input must look like `<a>/<b>`, not start with `refs/` or `lume-` (a task branch), and exist on origin; `main`, tags and SHAs fail the shape. It resolves the branch's head SHA there, and checks out, tags and records exactly that SHA, even if the branch moves during the run. It refuses a head that already carries a `v*` tag. The version comes from `.github/actions/version` as on a merge: oasdiff compares the head's `openapi.json` and `openapi-admin.json` with the repo's latest release's; a breaking change is major, additions minor, anything else a patch. A major is refused unless `major` is set, before the build. Then the emails, the arm64 image tagged with the version and the SHA, and `gh release create v<version> --target <sha>` with both spec files, its notes `Rebuild of <branch> at <short sha> (<bump>)`.
 - **clients**: `.github/actions/clients` picks the clients to publish at that version, as on a merge.
 - **record**: `scripts/record-version.sh` commits the version to lume-infra's branch of the same name, as on a merge.
 
-What a pull request gives a merge, a manual run takes from the head commit: the commit is the head itself, and the title is the head commit's subject, the squashed `LUME-<n>: <what it does>` of the last pull request that merged, which is what that merge recorded with. The release notes say it was rebuilt by hand, on which branch.
+A merge takes its commit and title from the pull request. A manual run takes them from the head: the commit is the head itself, and the title `record-version.sh` takes its task from is the head commit's subject. That subject is the squashed `LUME-<n>: <what it does>` of the last pull request that merged into the branch.
 
-A head that already carries a release tag is refused before anything is built: it has been released, and a second version for the same commit would be a duplicate.
-
-No confirmation is asked for a major: a merge's release takes the bump oasdiff gives, and the `breaking-change` label only gates the pull request before it merges. A rebuild's code has all gone through those pull requests.
-
-The repo's docs that describe releases (`docs/patterns/testing.md`, "The contract"; `docs/modules/platform/web/openapi.md`, "Publishing") say a release also runs by hand on an integration branch.
-
-Checked with actionlint (and its shellcheck of the run scripts). The run itself can only be checked after it merges into `main` (a `workflow_dispatch` workflow is dispatchable only once it is on the default branch).
+The repo's docs that describe releases (`docs/patterns/testing.md`, "The contract"; `docs/modules/platform/web/openapi.md`, "Publishing") say how and when to run it.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The user settled how a manual run decides its bump, for all four repos (LUME-165 to LUME-168): the same way a merge does, with oasdiff against the repo's latest release as the merge path counts it. A computed major needs the boolean `major` input, the manual run's equivalent of the `breaking-change` label, and is refused without it. The release note reads `Rebuild of <branch> at <short sha> (<bump>)`.
+- The branch is checked with `gh api repos/<repo>/git/ref/heads/<branch>`, which is an exact match and also gives the head SHA, rather than `git ls-remote`, because no repo is checked out yet at that point. The input reaches the shell only through `env`.
+- Refusing a head that already carries a release tag is my addition: a second version for the same commit would be a duplicate. It is the same check LUME-169's landing makes.
+- The record commit in lume-infra (`LUME-<n>: record lume-api <version>`) takes its task from the head commit's subject, since `record-version.sh` needs a task and a manual run has no pull request.
+- A manual run shares the `release` concurrency group with merges, so it queues behind a running release. In that group a pending run can cancel another pending one, so a run can be dropped. LUME-169's landing check catches a branch that is left without a release.
+- A `workflow_dispatch` workflow can be dispatched only once its file is on the default branch, so the run can't be tried before this lands on `main`.
+- Checked: actionlint, with its shellcheck of every `run:` block, passes. I ran the `target` step's script locally against this repo. It refuses `main`, `refs/heads/main`, a task branch, a SHA, a tag and a branch that doesn't exist (`chore/nope`, a 404), and it resolves `chore/parallel-tests` to its head SHA. The `head` step's script refuses a commit that is already tagged (`0b1c089`, `v2.0.2`). On an untagged commit, it outputs the commit's subject and `Rebuild of chore/rebuild-after-rebase at f2cb0b8`.
+<!-- SECTION:NOTES:END -->
