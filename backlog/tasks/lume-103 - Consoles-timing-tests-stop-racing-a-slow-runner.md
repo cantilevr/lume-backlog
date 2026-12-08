@@ -1,10 +1,10 @@
 ---
 id: LUME-103
 title: Console's timing tests stop racing a slow runner
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T14:12:55Z'
-updated_date: '2026-12-08T14:22:00Z'
+updated_date: '2026-12-08T14:23:00Z'
 labels:
   - console
 milestone: m-0
@@ -24,17 +24,17 @@ Built from: lume-console test/app/routes/_signedIn.test.tsx, test/features/accou
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The blank page is checked by when the spinner first shows, at 300 ms or later, so a slow runner can't fail it
-- [ ] #2 The spinner's 500 ms minimum is checked by when it shows and when it goes, so a slow runner can't fail it
-- [ ] #3 The accounts' skeleton is checked while the accounts are held back until the test has seen it
-- [ ] #4 The whole unit suite passes
+- [x] #1 The blank page is checked by when the spinner first shows, at 300 ms or later, so a slow runner can't fail it
+- [x] #2 The spinner's 500 ms minimum is checked by when it shows and when it goes, so a slow runner can't fail it
+- [x] #3 The accounts' skeleton is checked while the accounts are held back until the test has seen it
+- [x] #4 The whole unit suite passes
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -53,3 +53,9 @@ Built from: lume-console test/app/routes/_signedIn.test.tsx, test/features/accou
 - `Promise.withResolvers` is past the TypeScript target, so the held answer is a plain promise with its `resolve` kept.
 - The testing doc doesn't describe how timing is tested, so it's unchanged.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/23
+<!-- SECTION:FINAL_SUMMARY:END -->
