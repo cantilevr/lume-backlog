@@ -1,10 +1,10 @@
 ---
 id: LUME-125
 title: 'listing: the tables and the repository'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:09Z'
-updated_date: '2026-12-09T14:53:00Z'
+updated_date: '2026-12-09T15:08:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A listing is stored with its name, description and offers, with every translation, and read back the same, in its account alone.
-- [ ] #2 Each table is readable and writable only within its account.
-- [ ] #3 Offers are stored by their ids, in the seller's order.
+- [x] #1 A listing is stored with its name, description and offers, with every translation, and read back the same, in its account alone.
+- [x] #2 Each table is readable and writable only within its account.
+- [x] #3 Offers are stored by their ids, in the seller's order.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -49,7 +49,7 @@ Docs to update: none.
   - `translation`: `(account_id, text_id)` references the text `on delete cascade`, `(account_id, text_id, language)` is unique, and the language is `pt` or `en`.
   - The listing's name and description and the offer's label reference `text` by `(account_id, ..._text_id)` with a plain foreign key, so deleting a text that something still uses fails loudly.
 - `TextId` in `shared/Ids.kt`, like `ListingId` and `OfferId`. `TranslatedText` carries its id: `of(id, values, max, tooLong)`. The caller makes the id with its clock, as it does for a new offer, so the domain still has no clock. A text row's id is the `TranslatedText`'s.
-- `ListingRepository` (`insert`, `find`, `findAll`) and `JooqListingRepository`. `insert` writes the texts and their translations, then the listing, then the offers in order. `find` and `findAll` take three queries whatever the count: the listings, their offers in `position` order, and the translations of every text they use. `findAll` answers in the order asked and skips a missing id, which `ListingReader` (LUME-126) turns into a loud failure. `update`, `delete`, `photoKeys` and `nameOnlyIn` come with the tasks that use them.
+- `ListingRepository` (`insert`, `find(account, id)`, `findAll(account, ids)`) and `JooqListingRepository`. `insert` writes the texts and their translations, then the listing, then the offers in order. `find` and `findAll` take three queries whatever the count: the listings, their offers in `position` order, and the translations of every text they use. `findAll` answers in the order asked and skips a missing id, which `ListingReader` (LUME-126) turns into a loud failure. `update`, `delete`, `photoKeys` and `nameOnlyIn` come with the tasks that use them.
 - Test fixtures: `ListingBuilder.aListing(account, name, description, offers, languages)` goes through `Listing.create` and the repository, in a fixture command. `anOffer(...)` and `aText(...)` return the domain's `Offer` and `TranslatedText`. `ListingRows` is for the policy tests. The photo argument comes with LUME-152.
 - Tests: `ListingRepositoryTest` and `ListingTablesTest`.
 - Docs: `persistence.md` (the choices above, and which repository functions exist now), `domain.md` (`TranslatedText`'s id), the module's `testing.md` (the builder as built), and `patterns/testing.md` (the test heap).
@@ -67,4 +67,12 @@ Docs to update: none.
 - `TextId` is in `shared` beside the other ids, though no other module points at a text; `shared/values.md`, `shared/README.md` and `patterns/modules.md` list it. `domain.md` says a text belongs to one field: writing one `TranslatedText` in two fields would hit `text`'s primary key.
 - The policy tests run over each of the four tables (`ListingRows` reaches a table by its name through the generated schema): rows can't be seen from another account, a row can't be copied into another account or moved to one (refused by row-level security), another account's rows can't be changed or deleted, and reading outside any account fails.
 - The full `./gradlew check` ran out of memory in the test JVM (Gradle's default 512 MB heap). It showed as an `OutOfMemoryError` in `JooqClassesTest`, and in another run as context loads failing in `JobsTest`, `JobLogTest`, `SentryTest` and `RequestBoundaryTest`: Spring keeps about 35 test contexts, and this PR adds one. Agreed: the test task gets `maxHeapSize = "1g"`, and `patterns/testing.md` ("Running") says so. The two new test classes share one context.
+
+- Agreed after review: the repository's reads take the account, `find(account, id)` and `findAll(account, ids)`, and every query filters by `account_id` as well as being held to it by the policies, as `patterns/tenancy.md` says. `persistence.md` and `application.md` show the signatures. `JooqAccountRepository` is unchanged; an account's id is the account.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/63
+<!-- SECTION:FINAL_SUMMARY:END -->
