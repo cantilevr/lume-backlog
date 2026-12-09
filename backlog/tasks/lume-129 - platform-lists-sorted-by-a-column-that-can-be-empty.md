@@ -1,10 +1,10 @@
 ---
 id: LUME-129
 title: 'platform: lists sorted by a column that can be empty'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:18Z'
-updated_date: '2026-12-09T21:25:00Z'
+updated_date: '2026-12-09T21:38:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,14 +27,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A list sorted by a column with empty values puts them last, and paging through it returns every row once, across pages.
+- [x] #1 A list sorted by a column with empty values puts them last, and paging through it returns every row once, across pages.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Built from `modules/platform/web/paging.md`.
 - Left, as forged cursors only: a cursor value that isn't a number, for a number column, converts to `null` (an odd page, not `paging.cursor.invalid`); `ListMyAccounts` given a forged `null` name answers 500, as it already did before this change. `Keyset` is ascending only; no list offers a descending order yet.
 - lume-api docs changed here: platform `web/paging.md` (`Keyset` in the diagram and how `after` is built, replacing "the repository spells out"), platform `README.md` (a `persistence` row for `Keyset`), platform `testing/testing.md` (the widget's new columns and fixtures), account `persistence.md` (`page` goes through its `Keyset`), `patterns/paging.md` (the one list whose later pages aren't as fast as the first).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/67
+<!-- SECTION:FINAL_SUMMARY:END -->
