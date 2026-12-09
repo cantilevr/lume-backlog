@@ -1,10 +1,10 @@
 ---
 id: LUME-130
 title: 'cellar: the module and its wines'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:21Z'
-updated_date: '2026-12-09T21:58:00Z'
+updated_date: '2026-12-09T22:08:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -61,4 +61,10 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before building: `Grapes` value class; folding moves to `shared`; `publish` on a published wine answers false; `CellarErrors` holds only the codes used.
+- `Wine` holds its facts as one `WineFacts`, not five fields, so its constructor mirrors what changes together and `changeFacts` compares them in one go. `domain.md`'s diagram shows it.
+- `WineOffer` holds `listing`'s public `Quantity`, the one `ListingApi` answers and takes, so the store can map either way without a copy.
+- `WineOffers.check` fails with `error(...)`, an `IllegalStateException`, on an offer without a quantity or with one in grams: a bug, never a refusal.
+- `changeFacts` checks a published wine's completeness even when the facts didn't change, since the listing about to be saved may be what leaves it incomplete.
+- The spec's `Permission` enum now lists cellar's 13, so `openapi.json` is regenerated. None is in `x-held-outside-accounts`.
+- `Grape.of` takes `String?`, refusing none as blank, so a `null` in the grapes list is `cellar.grape.required` on its item.
 <!-- SECTION:NOTES:END -->
