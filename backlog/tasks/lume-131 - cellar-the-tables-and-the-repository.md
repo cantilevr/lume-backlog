@@ -1,10 +1,10 @@
 ---
 id: LUME-131
 title: 'cellar: the tables and the repository'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:25:23Z'
-updated_date: '2026-12-08T15:26:57Z'
+updated_date: '2026-12-09T22:47:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -39,3 +39,26 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `cellar`'s first migration, `V1__create_wine.sql`, in `internal/adapter/persistence/migration/`:
+  - the collation `cellar.pt_primary` (`pt-u-ks-level1`, nondeterministic), as `account.pt_primary`;
+  - `cellar.wine`: `(account_id, id)` its key, `id` the listing's, no foreign key; producer, region, vintage, alcohol, `sheet_key` (empty until LUME-155), status, `created_at`, `version`. Checks: alcohol 0 to 250, vintage from 1800, status `DRAFT` or `PUBLISHED`. The list's index on `(account_id, producer collate cellar.pt_primary nulls last, region collate cellar.pt_primary nulls last, vintage nulls last, id)`;
+  - `cellar.wine_grape`: `(account_id, id)`, `id` defaulting to `uuidv7()`; `(account_id, wine_id)` references the wine `on delete cascade`; `(account_id, wine_id, position)` unique, position from 0; grape 1 to 120 characters, as the diagram says; `wine_grape_grape_key`, a unique index on `(account_id, wine_id, grape collate cellar.pt_primary)`.
+  - `afterMigrate.sql` gives both the standard policy and the history trigger.
+- jOOQ classes generated into `cellar.internal.adapter.persistence.jooq` (`-PwriteJooq`).
+- `WineRepository` (`find(account, id)`, `insert(wine)`) in `application/port/`, and `JooqWineRepository`: `insert` writes the wine, then its grapes with `position` their index; `find` reads the wine and its grapes in `position` order, filtered by the account as well as by the policies (agreed, as `listing` does). A `DuplicateKeyException` on `wine_grape_grape_key` becomes `Refused(cellar.grapes.duplicate)`, with the exception as its cause (agreed: a refusal with no field, since the repository knows nothing of the request); any other is rethrown.
+- `WineRecord(wine, listing: ListingDetails)` and `WineReader.get(account, id)`: one read-only transaction, the wine or `NotFound(cellar.wine.not_found)`, then `ListingApi.get`.
+- Fixtures: `CellarFixtures` with `WineBuilder.aWine(account, facts, name, notes, offers, status)`, creating its listing through `ListingApi` in the same fixture command, then the wine (`sheet` comes with LUME-155), and `WineRows` for the policies' tests.
+- Tests: `WineRepositoryTest` (facts, grapes in order, the listing's id, another account's wine not found; two grapes the domain lets through but the collation holds equal, such as "Weißburgunder" and "Weissburgunder", refused with `cellar.grapes.duplicate`), `WineTablesTest` (policies, history, checks, the grape index refusing case and accent variants written past the domain), `WineReaderTest` (`get`, and not found).
+- Docs: cellar `persistence.md` (`find(account, id)`, what exists, the refusal), `application.md`'s diagram, `testing.md`, `add-wine.md` and `change-wine.md`'s refusals (`cellar.grapes.duplicate` with no field, when only the database catches it).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed before building: the repository refuses with `Refused(cellar.grapes.duplicate)`, no field; `find` takes the account, as `listing`'s does.
+- No code translated a unique constraint into a refusal before this; `platform/persistence.md` describes the pattern, and this is its first use.
+<!-- SECTION:NOTES:END -->
