@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-09T00:07:00Z'
+updated_date: '2026-12-09T00:55:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -43,7 +43,7 @@ flowchart LR
 
 | What | Address |
 |---|---|
-| Console | `console.lumeserve.com`, and `app.lumeserve.com` as well |
+| Console | `console.lumeserve.com` |
 | API | `api.lumeserve.com` |
 | Cellar catalogues | `cellar.lumeserve.com/<seller>` |
 | Public files (logos, photos) | `files.lumeserve.com` |
@@ -65,7 +65,7 @@ flowchart LR
 | Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.lumeserve.com`, and a private one for the files sellers import, never served |
 | Console hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
-| Edge | Cloudflare proxies `app`, `console`, `api` and `files` and terminates TLS |
+| Edge | Cloudflare proxies `console`, `api` and `files` and terminates TLS |
 | Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API; nothing in the cluster is reachable from outside except the Kubernetes API |
 | AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
 | Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend |
