@@ -1,10 +1,10 @@
 ---
 id: LUME-127
 title: 'platform: number minimums and translated texts in the spec'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:13Z'
-updated_date: '2026-12-09T17:15:00Z'
+updated_date: '2026-12-09T17:21:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A number schema with a minimum is written with `minimum` and its `too_small` code, or its `x-codes` one.
-- [ ] #2 A request field that's a translated text is a map whose values refer to its value schema.
+- [x] #1 A number schema with a minimum is written with `minimum` and its `too_small` code, or its `x-codes` one.
+- [x] #2 A request field that's a translated text is a map whose values refer to its value schema.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ Docs to update: none.
 - No production number has a minimum yet, so `ValueCodesTest` doesn't check `too_small` against a refusal; the first one (`listing.offer.units`, `cellar.vintage`) adds its row there.
 - A fresh review found no bugs. Its experiment ran the real springdoc pipeline with a fixture controller: nested and list request types, responses, and either converter order give the maps. Applied: the nullable test's assertion, a test's name, the `// given` markers, the doc's wording, and `ModelProperties`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/65
+<!-- SECTION:FINAL_SUMMARY:END -->
