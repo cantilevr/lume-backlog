@@ -1,10 +1,10 @@
 ---
 id: LUME-122
 title: 'shared: money, languages, and listing ids'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:01Z'
-updated_date: '2026-12-09T09:31:00Z'
+updated_date: '2026-12-09T10:13:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `Money` reads and writes `{"cents": 1250, "currency": "EUR"}`. Any other currency is refused where the JSON is read.
-- [ ] #2 `Languages.of` refuses an empty list with `languages.required`, and a language given twice with `languages.duplicate`. `DEFAULT` is Portuguese alone, and `main` is the first.
-- [ ] #3 The spec has the `money` and `languages` schemas, with their codes.
+- [x] #1 `Money` reads and writes `{"cents": 1250, "currency": "EUR"}`. Any other currency is refused where the JSON is read.
+- [x] #2 `Languages.of` refuses an empty list with `languages.required`, and a language given twice with `languages.duplicate`. `DEFAULT` is Portuguese alone, and `main` is the first.
+- [x] #3 The spec has the `money` and `languages` schemas, with their codes.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -58,5 +58,12 @@ From `modules/shared/values.md`, `patterns/money.md` and `modules/platform/web/o
 - `Languages` is a value class (Konsist: one `val`), so Jackson's Kotlin module writes it as its list, and each `Language` as its key: no new serializer.
 - `Money`'s constructor is private (`@ConsistentCopyVisibility`); Jackson's Kotlin module still reads it, and an unknown currency fails as any unknown enum value (`InvalidFormatException`, which `ProblemHandler` answers 400 `request.malformed`).
 - `maxItems` of `languages` is `Language.entries.size`: with each language once, a third can't be given.
+- Fresh review: indented the rule table's new rows, added `Languages` to json.md's table, made the `maxItems` check assert the documented 2.
 - The value schemas are written into both groups, so `openapi-admin.json` gains `languages` and `money` too, as it has `email` and `language`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/60
+<!-- SECTION:FINAL_SUMMARY:END -->
