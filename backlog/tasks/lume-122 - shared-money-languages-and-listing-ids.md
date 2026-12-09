@@ -1,9 +1,10 @@
 ---
 id: LUME-122
 title: 'shared: money, languages, and listing ids'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:25:01Z'
+updated_date: '2026-12-09T09:27:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -37,3 +38,15 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `modules/shared/values.md`, `patterns/money.md` and `modules/platform/web/openapi.md`:
+
+- `shared`: `ListingId` and `OfferId` (UUIDv7, printed `listing:…`, `offer:…`); `Money` (data class, `of`, `euros`, refusing nothing) and `Currency` (`EUR`); `Languages`, a value class over the account's languages: `of` refuses none (or null) with `languages.required` and a language twice with `languages.duplicate`, `main` is the first, `DEFAULT` is Portuguese alone, `has(language)`. Codes in `SharedErrors`.
+- JSON: `Money` is `{"cents", "currency"}` through Jackson's Kotlin module; another currency fails as an unknown enum value (400 `request.malformed`). `Languages` is written as its list of keys; a request reads a raw list and the controller builds it through `fields` (from LUME-123), like `Language`.
+- `platform/web`: `ValueSchema` becomes a sealed type: `Text`, `Number`, `ListOf` (items refer to another schema), `Fields` (inline properties, all required); the writer is a `when` over it. New `languages` (array of `language`, `minItems: 1`, `maxItems: 2`, `uniqueItems`) and `money` (`cents` `integer` `int64`, `currency` `enum: [EUR]`) schemas, declared by `platform`.
+- openapi.md's rule→code table gains `minItems: 1` → `<schema>.required` and `uniqueItems` → `<schema>.duplicate` (`ValueRules.DUPLICATE`), so the languages codes follow from its rules.
+- Tests: `IdsTest` for the new ids, a Money JSON test against lume's mapper, a Languages test, `ValueCodesTest` for the languages codes, the committed `openapi.json`.
+<!-- SECTION:PLAN:END -->
