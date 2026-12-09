@@ -1,10 +1,10 @@
 ---
 id: LUME-126
 title: 'listing: create and read listings'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:11Z'
-updated_date: '2026-12-09T16:15:00Z'
+updated_date: '2026-12-09T16:25:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -45,7 +45,7 @@ Docs to update: none.
 - `ListingApi` with `create(account, NewListing, languages)`, `get(account, listing)` and `getAll(account, listings)`, and `ListingApiImpl` calling `ListingStore.create` and `ListingReader.get`/`getAll`. Every call joins the caller's transaction, held to its account by `@InAccount`.
 - The front door's types: `NewListing` and `NewOffer` for `create`, neither with an id (`ListingInput` and `OfferInput`, with an offer's optional id, come with `change` in LUME-128); `ListingDetails` and `ListingOffer` for what it answers.
 - The front door's copies of `TranslatedText` (its values only, no id: `of(values, max, tooLong)` and `languages`) and `Quantity` with `QuantityUnit`, with the domain's rules. A parameterised test checks each pair refuses and keeps the same values.
-- `ListingApiImpl` maps the front door's types to the domain's through `Fields`, giving each text and offer a new id from the clock: `Offer.of` refuses `units` and `price` on `offers[i].units` and `offers[i].price`. `ListingStore.create` then calls `Listing.create`, whose refusals (`listing.language.unused` on `offers[1].label.pt`, too many offers and duplicates on `offers`) come all together. A request with both kinds gets the value refusals first.
+- `FrontDoorTypes`, beside `ListingApiImpl`, maps the front door's types to the domain's through `Fields`, giving each text and offer a new id from the clock: `Offer.of` refuses `units` and `price` on `offers[i].units` and `offers[i].price`. `ListingStore.create` then calls `Listing.create`, whose refusals (`listing.language.unused` on `offers[1].label.pt`, too many offers and duplicates on `offers`) come all together. A request with both kinds gets the value refusals first.
 - A text too long is refused on its language's field, `name.pt`: `InvalidValue` gets an optional `at`, the part below the field, which `Fields.field` appends; both `TranslatedText` copies set it to the first language too long.
 - `ListingDetails.photoUrl` is built from the stored key with `FileStore.publicUrl`.
 - `get` refuses a listing not in the account with `NotFound(listing.not_found)`; `getAll` answers in the order asked, and an id with no listing fails loudly. `ListingErrors` gains `LISTING_NOT_FOUND`.
@@ -58,4 +58,10 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before building: the front door's `TranslatedText` holds values only; a text too long is on `name.<language>`; `create` has its own input types, without ids; refusals come in two stages; the photo's URL comes from `FileStore.publicUrl`; `InCommand` moves into platform's fixtures.
+- `Offer.of` uses `at` too, `units` or `price`, so `Fields` puts its refusal on `offers[i].units` or `offers[i].price`, as add-wine's table says, with no mapping by code.
+- Separate input types reach cellar's docs: `AddWineRequest`'s offers are a `NewOfferRequest`, with no `id`, so an id sent when adding is `request.field.unknown`, as a version is; add-wine's `offers[i].id: listing.offer.not_found` row goes. LUME-132's description names `OfferRequest`; it builds `NewOfferRequest` too, as `web.md` now says.
+- The mapping lives in `FrontDoorTypes`, a component beside `ListingApiImpl`, so the impl stays three one-line calls. It's the one place that knows both the front door's types and the domain's, and the one with the clock for new ids.
+- Reading maps the domain's values back through the front door's `of`, so a stored value that breaks today's rules fails loudly, as the repository's own read already does (LUME-125). `application.md` says so.
+- A fresh review found no bugs. Applied: a `create` test for a text too long (`name.pt`, `offers[1].label.pt`), the domain doc naming who gives new ids, two misplaced sentences in `application.md`, `Offer.of`'s shape, `ListingFixtures` in `testing.md`, and tidier test assertions. Kept: `ListingApiTest` imports the same fixtures as `ListingRepositoryTest`, so the two share one Spring context.
+- `getAll`'s loud failure names the ids missing: `account:… has no listing for [listing:…]`.
 <!-- SECTION:NOTES:END -->
