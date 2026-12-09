@@ -1,10 +1,10 @@
 ---
 id: LUME-131
 title: 'cellar: the tables and the repository'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:23Z'
-updated_date: '2026-12-09T22:57:00Z'
+updated_date: '2026-12-09T23:52:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -29,15 +29,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A wine is stored with its facts, its grapes in order and its listing's id, and read back in its account alone.
-- [ ] #2 A wine saved with two grapes differing only in case or accents is refused with `cellar.grapes.duplicate`, even when the domain's check is bypassed.
+- [x] #1 A wine is stored with its facts, its grapes in order and its listing's id, and read back in its account alone.
+- [x] #2 A wine saved with two grapes differing only in case or accents is refused with `cellar.grapes.duplicate`, even when the domain's check is bypassed.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,11 +60,17 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before building: the repository refuses with `Refused(cellar.grapes.duplicate)`, no field; `find` takes the account, as `listing`'s does.
-- No code translated a unique constraint into a refusal before this; `platform/persistence.md` describes the pattern, and this is its first use. The constraint is told by its name in the error's message, since the Postgres driver is only on the runtime classpath (`runtimeOnly`), so `PSQLException` can't be read.
+- Agreed after the first review: the Postgres driver becomes a compile dependency, and `platform`'s `DuplicateKeyException.violates(constraint)` reads the constraint's name from `PSQLException`. Only `platform` imports the driver, a new Konsist rule (checked by hand: a planted import in `cellar` fails it). `conventions.md` and `platform/persistence.md` say so.
+- Agreed after the first review: `Vintage.stored(year)` rebuilds a stored vintage without checking it against today, so `JooqWineRepository` no longer needs the clock. Giving every value type a `stored` factory, with Konsist rules for its use, is a separate task (a draft in `lume-backlog`).
+- No code translated a unique constraint into a refusal before this; `platform/persistence.md` describes the pattern, and this is its first use.
 - The domain's `Grapes` check (`String.folded()`) and the collation don't agree on everything: "Weißburgunder" and "Weissburgunder" pass the domain, and `cellar.pt_primary` holds them equal. Only the index catches those, so `add-wine.md` and `change-wine.md` list `cellar.grapes.duplicate` with no field for them.
-- Reading a wine back rebuilds its vintage with `Vintage.of(raw, Year.now(clock))`, as the domain gives no other way. It can't fail in production (a UTC clock, and years only go up), only in a test that moves `TestClock` back before a stored vintage.
-- `JooqWineRepository` takes the `Clock` for that.
 - `WineBuilder.grapesUnchecked()` builds `Grapes` past the domain's check, through the value class's `box-impl`, for the AC's "even when the domain's check is bypassed". Test code only.
 - The diagrams now show `find(account, id)` next to `findAll(ids)` and `lock(id)`. Those come with their own tasks, which should take the account too, as listing's do.
 - A fresh-context review found no bugs. Fixed from it: a test that grapes come back by `position` whatever order they were written in, the fixtures' texts held to 80 characters as listing's are, and a nested test class renamed so it no longer shares its name with `Grapes`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/69
+<!-- SECTION:FINAL_SUMMARY:END -->
