@@ -1,9 +1,10 @@
 ---
 id: LUME-121
 title: app.lumeserve.com retired
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:24:58Z'
+updated_date: '2026-12-09T00:37:00Z'
 labels:
   - console
 milestone: m-1
@@ -39,3 +40,13 @@ Docs to update: doc-5 (Edge).
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `environments/production/lume-api/values.yaml`: `lume.web.sign-in-url` becomes `https://console.lumeserve.com/sign-in` and `lume.web.allowed-origin` `https://console.lumeserve.com`.
+- `terraform/cloudflare.tf`: `local.console_domains` holds `console.lumeserve.com` alone, so `app.lumeserve.com`'s Pages domain and CNAME are destroyed, and the files bucket's CORS rule allows `https://console.lumeserve.com` alone. No redirect. The two `moved` blocks LUME-119 added go: production's state still holds the old addresses, since `main` has not been fast-forwarded, and the net change is the same.
+- `docs/README.md`: the zone's SSL row and Console name `console` alone.
+
+This task closes slice 0. After `main` is fast-forwarded and applied, check in production: sign in from an email link at console.lumeserve.com, and change the logo.
+<!-- SECTION:PLAN:END -->
