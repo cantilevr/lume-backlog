@@ -1,10 +1,10 @@
 ---
 id: LUME-131
 title: 'cellar: the tables and the repository'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:23Z'
-updated_date: '2026-12-09T22:47:00Z'
+updated_date: '2026-12-09T22:57:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -60,5 +60,11 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before building: the repository refuses with `Refused(cellar.grapes.duplicate)`, no field; `find` takes the account, as `listing`'s does.
-- No code translated a unique constraint into a refusal before this; `platform/persistence.md` describes the pattern, and this is its first use.
+- No code translated a unique constraint into a refusal before this; `platform/persistence.md` describes the pattern, and this is its first use. The constraint is told by its name in the error's message, since the Postgres driver is only on the runtime classpath (`runtimeOnly`), so `PSQLException` can't be read.
+- The domain's `Grapes` check (`String.folded()`) and the collation don't agree on everything: "Weißburgunder" and "Weissburgunder" pass the domain, and `cellar.pt_primary` holds them equal. Only the index catches those, so `add-wine.md` and `change-wine.md` list `cellar.grapes.duplicate` with no field for them.
+- Reading a wine back rebuilds its vintage with `Vintage.of(raw, Year.now(clock))`, as the domain gives no other way. It can't fail in production (a UTC clock, and years only go up), only in a test that moves `TestClock` back before a stored vintage.
+- `JooqWineRepository` takes the `Clock` for that.
+- `WineBuilder.grapesUnchecked()` builds `Grapes` past the domain's check, through the value class's `box-impl`, for the AC's "even when the domain's check is bypassed". Test code only.
+- The diagrams now show `find(account, id)` next to `findAll(ids)` and `lock(id)`. Those come with their own tasks, which should take the account too, as listing's do.
+- A fresh-context review found no bugs. Fixed from it: a test that grapes come back by `position` whatever order they were written in, the fixtures' texts held to 80 characters as listing's are, and a nested test class renamed so it no longer shares its name with `Grapes`.
 <!-- SECTION:NOTES:END -->
