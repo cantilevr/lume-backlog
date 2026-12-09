@@ -1,10 +1,10 @@
 ---
 id: LUME-123
 title: 'account: the account''s languages'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:04Z'
-updated_date: '2026-12-09T11:58:00Z'
+updated_date: '2026-12-09T12:03:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -51,3 +51,13 @@ From account `domain.md`, `persistence.md`, `application.md` and `use-cases/get-
 - lume-api's `openapi.md`: a line saying the list rows of the rule→code table are the API's only until the clients handle them (agreed, from LUME-122's review).
 - Tests: `AccountTablesTest` (default for a row inserted without it; refusals of `{}`, `{pt,pt}`, `{fr}`), `AccountWebTest` (`GET /accounts/{accountId}` answers `languages`), `AccountApiTest` (the summary), `AccountRepositoryTest` (round trip).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `update()` doesn't write `languages` yet (agreed): `persistence.md` already describes it, and it arrives with `changeLanguages`, where a test can reach it. The account docs otherwise already matched this task.
+- The check constraint is `account_languages_check`: one dimension, one or two entries, each `pt` or `en`, and the second unlike the first. With at most two, that's "each once" without a subquery, which a check can't hold.
+- The jOOQ column is `Array<String?>?` though the column is `not null`; the repository reads it through `Languages.of`, so a damaged row fails loudly rather than being patched.
+- `anAccount` takes a sixth argument, over detekt's function limit of 5: `@Suppress("LongParameterList")` on it, as `InviteOwnerTest` and `TurnProductOffTest` already do in the test sources.
+- `openapi.md` now says the rule table's list rows are the API's alone until the clients read them (agreed after LUME-122's review). The client fix goes with `PUT /accounts/{id}/languages`.
+<!-- SECTION:NOTES:END -->
