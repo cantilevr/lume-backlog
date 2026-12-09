@@ -1,10 +1,10 @@
 ---
 id: LUME-122
 title: 'shared: money, languages, and listing ids'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:01Z'
-updated_date: '2026-12-09T09:27:00Z'
+updated_date: '2026-12-09T09:31:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -50,3 +50,13 @@ From `modules/shared/values.md`, `patterns/money.md` and `modules/platform/web/o
 - openapi.md's rule→code table gains `minItems: 1` → `<schema>.required` and `uniqueItems` → `<schema>.duplicate` (`ValueRules.DUPLICATE`), so the languages codes follow from its rules.
 - Tests: `IdsTest` for the new ids, a Money JSON test against lume's mapper, a Languages test, `ValueCodesTest` for the languages codes, the committed `openapi.json`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed before building: `ValueSchema` becomes a sealed type; the languages codes follow from two new rows in openapi.md's rule table (`minItems: 1` → `required`, `uniqueItems` → `duplicate`) rather than `x-codes`; a request reads languages as a raw list and the controller builds `Languages` through `fields`.
+- `Languages` is a value class (Konsist: one `val`), so Jackson's Kotlin module writes it as its list, and each `Language` as its key: no new serializer.
+- `Money`'s constructor is private (`@ConsistentCopyVisibility`); Jackson's Kotlin module still reads it, and an unknown currency fails as any unknown enum value (`InvalidFormatException`, which `ProblemHandler` answers 400 `request.malformed`).
+- `maxItems` of `languages` is `Language.entries.size`: with each language once, a third can't be given.
+- The value schemas are written into both groups, so `openapi-admin.json` gains `languages` and `money` too, as it has `email` and `language`.
+<!-- SECTION:NOTES:END -->
