@@ -1,10 +1,10 @@
 ---
 id: LUME-119
 title: Console at console.lumeserve.com
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:24:54Z'
-updated_date: '2026-12-09T00:03:00Z'
+updated_date: '2026-12-09T00:07:00Z'
 labels:
   - console
 milestone: m-1
@@ -26,15 +26,15 @@ Docs to update: doc-5 (Console hosting, Edge).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 console.lumeserve.com serves Console's build from Cloudflare Pages, beside app.lumeserve.com, once lume-infra's `main` is fast-forwarded after this task.
-- [ ] #2 R2's CORS rule allows uploads from console.lumeserve.com too.
+- [x] #1 console.lumeserve.com serves Console's build from Cloudflare Pages, beside app.lumeserve.com, once lume-infra's `main` is fast-forwarded after this task.
+- [x] #2 R2's CORS rule allows uploads from console.lumeserve.com too.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -55,3 +55,9 @@ In `docs/README.md`: the zone's SSL row, Files (CORS) and Console (custom domain
 <!-- SECTION:NOTES:BEGIN -->
 - The domains are one set with `for_each`, rather than a second pair of resources, so LUME-121 retires `app.lumeserve.com` by removing it from the set, and CORS follows from the same list.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/37
+<!-- SECTION:FINAL_SUMMARY:END -->
