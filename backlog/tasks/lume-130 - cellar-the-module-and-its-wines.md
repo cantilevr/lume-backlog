@@ -1,10 +1,10 @@
 ---
 id: LUME-130
 title: 'cellar: the module and its wines'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:21Z'
-updated_date: '2026-12-09T22:08:00Z'
+updated_date: '2026-12-09T22:42:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The values refuse what their docs refuse: a vintage before 1800, alcohol outside 0 to 250 tenths, over 10 grapes.
-- [ ] #2 Two grapes that differ only in case or accents ("Touriga Nacional", "touriga nacional") are refused with `cellar.grapes.duplicate`.
-- [ ] #3 Every cellar permission is the `OWNER`'s, and none is held outside an account.
+- [x] #1 The values refuse what their docs refuse: a vintage before 1800, alcohol outside 0 to 250 tenths, over 10 grapes.
+- [x] #2 Two grapes that differ only in case or accents ("Touriga Nacional", "touriga nacional") are refused with `cellar.grapes.duplicate`.
+- [x] #3 Every cellar permission is the `OWNER`'s, and none is held outside an account.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +68,9 @@ Docs to update: none.
 - The spec's `Permission` enum now lists cellar's 13, so `openapi.json` is regenerated. None is in `x-held-outside-accounts`.
 - `Grape.of` takes `String?`, refusing none as blank, so a `null` in the grapes list is `cellar.grape.required` on its item.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/68
+<!-- SECTION:FINAL_SUMMARY:END -->
