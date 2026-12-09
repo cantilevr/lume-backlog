@@ -1,10 +1,10 @@
 ---
 id: LUME-128
 title: 'listing: change and remove listings'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:16Z'
-updated_date: '2026-12-09T19:38:00Z'
+updated_date: '2026-12-09T19:51:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `change` keeps an offer sent with its id, its id unchanged; adds one sent without; drops the ones left out; and refuses an id the listing doesn't hold with `listing.offer.not_found` on `offers[i].id`.
-- [ ] #2 `change` keeps translations in languages the account no longer has. `get` of a removed listing is `LISTING_NOT_FOUND`.
-- [ ] #3 The spec has listing's value schemas, with their codes. Every number schema among them names its code in `x-codes`, so the client and the API give the same one.
+- [x] #1 `change` keeps an offer sent with its id, its id unchanged; adds one sent without; drops the ones left out; and refuses an id the listing doesn't hold with `listing.offer.not_found` on `offers[i].id`.
+- [x] #2 `change` keeps translations in languages the account no longer has. `get` of a removed listing is `LISTING_NOT_FOUND`.
+- [x] #3 The spec has listing's value schemas, with their codes. Every number schema among them names its code in `x-codes`, so the client and the API give the same one.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -87,3 +87,9 @@ Built from listing `application.md`, `domain.md` and `persistence.md`.
 - Agreed after the review: the duplicate check compares the offers as sent, so two offers differing only in a hidden language are refused as `listing.offer.duplicate` until the seller tells them apart. `domain.md` says so, and `ListingTest` covers it.
 - For later: Console's `add-wine.md` lists `listing.offer.not_found`'s sentence; `listing.offer.repeated` needs one when Console's wine page sends offers (LUME-145). Console never sends a repeat, so it can be generic.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/66
+<!-- SECTION:FINAL_SUMMARY:END -->
