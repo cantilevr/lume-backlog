@@ -1,10 +1,10 @@
 ---
 id: LUME-120
 title: 'identity: Console''s origin is console.lumeserve.com'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:24:56Z'
-updated_date: '2026-12-09T00:15:00Z'
+updated_date: '2026-12-09T00:17:00Z'
 labels:
   - console
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The API answers a request from console.lumeserve.test, the tests' Console, with the session cookie, and refuses one from app.lumeserve.test as any other origin.
-- [ ] #2 A bad `lume.web.allowed-origin` fails startup with a message naming console.lumeserve.com.
+- [x] #1 The API answers a request from console.lumeserve.test, the tests' Console, with the session cookie, and refuses one from app.lumeserve.test as any other origin.
+- [x] #2 A bad `lume.web.allowed-origin` fails startup with a message naming console.lumeserve.com.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -48,3 +48,9 @@ The docs (`configuration.md`, `patterns/authentication.md`, identity's `security
 - `CorsTest`'s "From any other origin" runs for `https://app.lumeserve.test` as well as `https://elsewhere.test`.
 - `AllowedOriginTest` checks the refusal's message names `console.lumeserve.com`.
 <!-- SECTION:PLAN:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/59
+<!-- SECTION:FINAL_SUMMARY:END -->
