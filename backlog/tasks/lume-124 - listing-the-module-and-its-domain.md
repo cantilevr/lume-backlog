@@ -1,10 +1,10 @@
 ---
 id: LUME-124
 title: 'listing: the module and its domain'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:06Z'
-updated_date: '2026-12-09T13:53:00Z'
+updated_date: '2026-12-09T14:12:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `TranslatedText` trims each text and drops a blank one. `in(language, languages)` falls back only within the account's languages, never to a hidden one.
-- [ ] #2 `Quantity` refuses zero or less with `listing.quantity.invalid`.
-- [ ] #3 An offer refuses units under 1 (`listing.offer.units_invalid`) and a price of zero or less (`listing.offer.price_invalid`). A listing refuses two offers alike (`listing.offer.duplicate`), and over 20 (`listing.offers.too_many`, `max`).
+- [x] #1 `TranslatedText` trims each text and drops a blank one. `in(language, languages)` falls back only within the account's languages, never to a hidden one.
+- [x] #2 `Quantity` refuses zero or less with `listing.quantity.invalid`.
+- [x] #3 An offer refuses units under 1 (`listing.offer.units_invalid`) and a price of zero or less (`listing.offer.price_invalid`). A listing refuses two offers alike (`listing.offer.duplicate`), and over 20 (`listing.offers.too_many`, `max`).
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +66,9 @@ Docs to update: none.
 - `domain.md` now says where each refusal gets its field, and shows the limits as constants on `Listing` and `Offer`.
 - A text's length is `String.length`, UTF-16 units, as `AccountName`'s is: an emoji counts as two.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/62
+<!-- SECTION:FINAL_SUMMARY:END -->
