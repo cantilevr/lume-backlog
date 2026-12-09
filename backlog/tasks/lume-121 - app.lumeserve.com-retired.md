@@ -1,10 +1,10 @@
 ---
 id: LUME-121
 title: app.lumeserve.com retired
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:24:58Z'
-updated_date: '2026-12-09T00:37:00Z'
+updated_date: '2026-12-09T00:40:00Z'
 labels:
   - console
 milestone: m-1
@@ -50,3 +50,9 @@ Docs to update: doc-5 (Edge).
 
 This task closes slice 0. After `main` is fast-forwarded and applied, check in production: sign in from an email link at console.lumeserve.com, and change the logo.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Since the slice lands as one fast-forward, LUME-119's `moved` blocks never reach production's state: this pull request's plan, against that state, destroys `cloudflare_pages_domain.console` and `cloudflare_dns_record.app` and creates `console.lumeserve.com`'s pair (2 to add, 2 to change, 2 to destroy; the second change is LUME-114's lifecycle drift).
+<!-- SECTION:NOTES:END -->
