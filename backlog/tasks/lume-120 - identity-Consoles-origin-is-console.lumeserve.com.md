@@ -1,10 +1,10 @@
 ---
 id: LUME-120
 title: 'identity: Console''s origin is console.lumeserve.com'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:24:56Z'
-updated_date: '2026-12-08T15:26:57Z'
+updated_date: '2026-12-09T00:08:00Z'
 labels:
   - console
 milestone: m-1
@@ -37,3 +37,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The docs (`configuration.md`, `patterns/authentication.md`, identity's `security.md`, notification's adapters and application) already name `console.lumeserve.com`; the code and tests catch up. Production's values are LUME-121's.
+
+- `AllowedOrigin`'s startup message gives `https://console.lumeserve.com` as its example.
+- The test configuration's Console becomes `https://console.lumeserve.test` (allowed origin and sign-in URL), and so do the tests that name it: `CorsTest`, `SendSignInEmailTest`, `EmailSenderChoiceTest`; `MustacheEmailTemplatesTest` and `AllowedOriginTest`'s examples use `console.lumeserve.com`.
+- `CorsTest`'s "From any other origin" runs for `https://app.lumeserve.test` as well as `https://elsewhere.test`.
+- `AllowedOriginTest` checks the refusal's message names `console.lumeserve.com`.
+<!-- SECTION:PLAN:END -->
