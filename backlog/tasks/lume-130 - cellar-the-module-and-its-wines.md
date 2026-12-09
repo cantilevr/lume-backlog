@@ -1,10 +1,10 @@
 ---
 id: LUME-130
 title: 'cellar: the module and its wines'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:25:21Z'
-updated_date: '2026-12-08T15:26:57Z'
+updated_date: '2026-12-09T21:58:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -38,3 +38,27 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- The package `com.lumeserve.api.cellar` with `internal/core/domain/` and `internal/core/application/permission/`. `Module.CELLAR` exists already.
+- Values, each throwing `InvalidValue` for the use case's `Fields` to put on its field:
+  - `Producer.of(raw)` and `Region.of(raw)`: trimmed, blank is none, over 120 is `cellar.producer.too_long` / `cellar.region.too_long` (`max` 120).
+  - `Grape.of(raw)`: trimmed, blank is `cellar.grape.required`, over 120 is `cellar.grape.too_long`.
+  - `Grapes.of(list)`, a value class like `Languages` (agreed): over 10 is `cellar.grapes.too_many` (`max` 10), then two alike when trimmed, lowercased and without accents is `cellar.grapes.duplicate`, one at a time.
+  - `Vintage.of(raw, today: Year)`: 1800 to `today`, else `cellar.vintage.invalid` (`min` 1800, `max` the year).
+  - `Alcohol.of(raw)`: 0 to 250 tenths, else `cellar.alcohol.invalid` (`min` 0, `max` 250).
+- Folding text (NFD, marks removed, lowercased) moves to `shared` as `String.folded()` (agreed); `listing`'s `Offer` uses it too.
+- `WineFacts`, `WineStatus` (`DRAFT`, `PUBLISHED`), `WineListing(named, offers)`, `WineOffer(quantity, units)` with `listing`'s `Quantity`, and `WineOffers.check(offers)`, which fails as a bug (not a refusal) on an offer without a quantity in ML.
+- `Wine` without the sheet (LUME-155): `add(listing, account, facts, now)` a draft at version 0; `missing(listing)` in the order `producer`, `alcohol`, `name`, `offers`; `publish(listing)` refuses an incomplete wine with `Refused(cellar.wine.incomplete, missing)`, and answers false when already published (agreed); `unpublish()` answers false on a draft; `changeFacts(facts, listing)` refuses, before changing anything, a change that leaves a published wine incomplete, and answers whether the facts changed.
+- `CellarPermissions` with the role permissions only: `WINES_ADD`, `CHANGE`, `REMOVE`, `PUBLISH`, `UNPUBLISH`, `LIST`, `VIEW`, `PHOTOS_*`, `SHEETS_*`; a bean in `CellarPermissionsConfig`. The rest come with their tasks.
+- `CellarErrors` with only the codes this task refuses with (agreed), as LUME-124 did.
+- Tests per type, and `CellarPermissionsTest`. Docs: cellar's `domain.md` shows `Grapes`; `shared`'s `values.md` the folding.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed before building: `Grapes` value class; folding moves to `shared`; `publish` on a published wine answers false; `CellarErrors` holds only the codes used.
+<!-- SECTION:NOTES:END -->
