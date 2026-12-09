@@ -1,10 +1,10 @@
 ---
 id: LUME-121
 title: app.lumeserve.com retired
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:24:58Z'
-updated_date: '2026-12-09T00:40:00Z'
+updated_date: '2026-12-09T00:54:00Z'
 labels:
   - console
 milestone: m-1
@@ -29,16 +29,16 @@ Docs to update: doc-5 (Edge).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sign-in links and the API's CORS name console.lumeserve.com, through lume-api's production `values.yaml`.
-- [ ] #2 app.lumeserve.com answers nothing: its DNS record and its Pages domain are gone, with no redirect.
-- [ ] #3 R2's CORS rule allows console.lumeserve.com alone.
+- [x] #1 Sign-in links and the API's CORS name console.lumeserve.com, through lume-api's production `values.yaml`.
+- [x] #2 app.lumeserve.com answers nothing: its DNS record and its Pages domain are gone, with no redirect.
+- [x] #3 R2's CORS rule allows console.lumeserve.com alone.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ This task closes slice 0. After `main` is fast-forwarded and applied, check in p
 <!-- SECTION:NOTES:BEGIN -->
 - Since the slice lands as one fast-forward, LUME-119's `moved` blocks never reach production's state: this pull request's plan, against that state, destroys `cloudflare_pages_domain.console` and `cloudflare_dns_record.app` and creates `console.lumeserve.com`'s pair (2 to add, 2 to change, 2 to destroy; the second change is LUME-114's lifecycle drift).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/38
+<!-- SECTION:FINAL_SUMMARY:END -->
