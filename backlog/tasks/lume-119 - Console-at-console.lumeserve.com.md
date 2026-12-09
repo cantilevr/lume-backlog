@@ -1,10 +1,10 @@
 ---
 id: LUME-119
 title: Console at console.lumeserve.com
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:24:54Z'
-updated_date: '2026-12-09T00:02:00Z'
+updated_date: '2026-12-09T00:03:00Z'
 labels:
   - console
 milestone: m-1
@@ -42,12 +42,16 @@ Docs to update: doc-5 (Console hosting, Edge).
 <!-- SECTION:PLAN:BEGIN -->
 In `terraform/cloudflare.tf`:
 
-- A second Pages custom domain on `lume-console`, `console.lumeserve.com`, beside `app.lumeserve.com`, with its own proxied CNAME to the project's `pages.dev` address.
-- The files bucket's CORS rule allows `https://console.lumeserve.com` as well as `https://app.lumeserve.com`.
+- Console's custom domains become one set, `local.console_domains`: `app.lumeserve.com` and `console.lumeserve.com`. The Pages domain and its proxied CNAME are made for each, and `moved` blocks carry the existing `app` resources to their new addresses, so they are not recreated.
+- The files bucket's CORS rule allows every address in that set.
 
-`app.lumeserve.com` stays until LUME-121 removes it. Production's `lume-api` values are not touched here (LUME-121).
+`app.lumeserve.com` stays until LUME-121, which only takes it out of the set. Production's `lume-api` values are not touched here (LUME-121).
 
 In `docs/README.md`: the zone's SSL row, Files (CORS) and Console (custom domains) name both addresses.
-
-Verified by the pull request's terraform plan (two resources added, the CORS rule changed in place), and in production once `main` is fast-forwarded and applied: console.lumeserve.com serves Console, and an upload from it is allowed by R2.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The domains are one set with `for_each`, rather than a second pair of resources, so LUME-121 retires `app.lumeserve.com` by removing it from the set, and CORS follows from the same list.
+<!-- SECTION:NOTES:END -->
