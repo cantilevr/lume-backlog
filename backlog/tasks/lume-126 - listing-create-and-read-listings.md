@@ -1,9 +1,10 @@
 ---
 id: LUME-126
 title: 'listing: create and read listings'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:25:11Z'
+updated_date: '2026-12-09T16:15:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -37,3 +38,24 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `ListingApi` with `create(account, NewListing, languages)`, `get(account, listing)` and `getAll(account, listings)`, and `ListingApiImpl` calling `ListingStore.create` and `ListingReader.get`/`getAll`. Every call joins the caller's transaction, held to its account by `@InAccount`.
+- The front door's types: `NewListing` and `NewOffer` for `create`, neither with an id (`ListingInput` and `OfferInput`, with an offer's optional id, come with `change` in LUME-128); `ListingDetails` and `ListingOffer` for what it answers.
+- The front door's copies of `TranslatedText` (its values only, no id: `of(values, max, tooLong)` and `languages`) and `Quantity` with `QuantityUnit`, with the domain's rules. A parameterised test checks each pair refuses and keeps the same values.
+- `ListingApiImpl` maps the front door's types to the domain's through `Fields`, giving each text and offer a new id from the clock: `Offer.of` refuses `units` and `price` on `offers[i].units` and `offers[i].price`. `ListingStore.create` then calls `Listing.create`, whose refusals (`listing.language.unused` on `offers[1].label.pt`, too many offers and duplicates on `offers`) come all together. A request with both kinds gets the value refusals first.
+- A text too long is refused on its language's field, `name.pt`: `InvalidValue` gets an optional `at`, the part below the field, which `Fields.field` appends; both `TranslatedText` copies set it to the first language too long.
+- `ListingDetails.photoUrl` is built from the stored key with `FileStore.publicUrl`.
+- `get` refuses a listing not in the account with `NotFound(listing.not_found)`; `getAll` answers in the order asked, and an id with no listing fails loudly. `ListingErrors` gains `LISTING_NOT_FOUND`.
+- `InCommand` moves from identity's test fixtures to platform's, for both modules' tests.
+- Tests: `ListingApiTest`, and the copies' checks in `TranslatedTextTest` and `QuantityTest`.
+- Docs: listing `application.md`, `domain.md`; cellar `add-wine.md`, `application.md`, `web.md` (the new input types, no `offers[i].id` refusal on add); `platform/error/errors.md` and `shared/values.md` (`at`); `patterns/testing.md` / platform `testing.md` (`InCommand`).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed before building: the front door's `TranslatedText` holds values only; a text too long is on `name.<language>`; `create` has its own input types, without ids; refusals come in two stages; the photo's URL comes from `FileStore.publicUrl`; `InCommand` moves into platform's fixtures.
+<!-- SECTION:NOTES:END -->
