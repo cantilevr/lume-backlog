@@ -1,10 +1,10 @@
 ---
 id: LUME-133
 title: 'cellar: list the wines, and one wine'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:28Z'
-updated_date: '2026-12-10T10:10:00Z'
+updated_date: '2026-12-10T10:36:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `GET .../cellar/wines` answers the account's wines by producer, region and vintage, empty values last, paged, with `?status=`, and with `?count=true` answering `total`.
-- [ ] #2 `GET .../cellar/wines/{wineId}` answers the wine, or 404 `cellar.wine.not_found`, another account's wine included. An unknown `?status=` is 400 `request.field.malformed`.
-- [ ] #3 The name, the tasting notes and each format's label come back with every translation, those in a language the account doesn't have included.
+- [x] #1 `GET .../cellar/wines` answers the account's wines by producer, region and vintage, empty values last, paged, with `?status=`, and with `?count=true` answering `total`.
+- [x] #2 `GET .../cellar/wines/{wineId}` answers the wine, or 404 `cellar.wine.not_found`, another account's wine included. An unknown `?status=` is 400 `request.field.malformed`.
+- [x] #3 The name, the tasting notes and each format's label come back with every translation, those in a language the account doesn't have included.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,7 +62,14 @@ Built from `use-cases/list-wines.md` (status only; the other filters come with L
 - Agreed: `?status=` binds as `WineStatus?`; `WineQuery` holds only `status` until LUME-157.
 - `WineQuery` sits in `application/port/`, beside `WineRepository`, which takes it.
 - From a fresh review: the paging test pages, one at a time, the same wines the order test sorts, so a page ends between two values the collation holds equal and between a vintage and an empty one. Its loop is bounded. `list-wines.md`'s flow shows `AccountApi.get`.
+- Agreed: a cursor edited by hand so that a value doesn't convert to its column's type, such as `"abc"` for a vintage, isn't refused. jOOQ reads the value as empty and the page leaves rows out, but only of the caller's own rows. `patterns/paging.md` and `platform/web/paging.md` now say so, instead of claiming every damaged cursor is refused.
 - `page` reads each wine's grapes in the same query, as an array subquery in `position` order, as `JooqAccountRepository.page` reads an account's languages.
 - No new `WineRepositoryTest` cases: the order, paging across empty values, the status filter and the count are all tested through `ListWinesTest`, as use case tests carry the weight.
 - `list-wines.md`'s query and flow now say `WineReader.page` adds the count in its transaction; `persistence.md` says `page` and `count` exist.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/71
+<!-- SECTION:FINAL_SUMMARY:END -->
