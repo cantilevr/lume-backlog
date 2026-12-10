@@ -1,10 +1,10 @@
 ---
 id: LUME-135
 title: Cellar's route and Product off
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:33Z'
-updated_date: '2026-12-10T13:35:00Z'
+updated_date: '2026-12-10T13:52:00Z'
 labels:
   - cellar
   - console
@@ -68,3 +68,17 @@ flowchart TD
 - **Lint**: `account` and `identity` import no product feature (`features/cellar`); described below, not tested.
 - **Tests**: `needs.test.ts` for `needsModule`; `use-access.test.tsx` for `hasModule`; `product-off-page.test.tsx` (owner and not, accessibility); a route test, `cellar.test.tsx`: Product off at `/cellar/...` while Cellar is off, "No access" without `cellar:wines:list`; `shell-nav.test.tsx`: Cellar shown with the module and opening `/cellar`, hidden without; an e2e test opening Cellar from the sidebar.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed: Cellar's Wines links to `/cellar` until LUME-136 brings `/cellar/wines` (a typed link to a route that doesn't exist fails the type check). `/cellar`'s index draws only the shell for now, and LUME-136 makes it go to Wines, as `routing.md` already says, so `routing.md` and `shell.md` are left as they are.
+- Agreed: an owner is whoever holds `account:details:change`; `access.md` says so.
+- An address under `/cellar` that isn't a page, such as `/cellar/wines` today, shows the root's "Page not found", as `errors.md` says for any address that isn't a page; the router matches no route there, so `/cellar`'s check doesn't run. Each Cellar page is a child of `/cellar`, so each shows Product off once it exists.
+- The top bar's `Place` takes a section without a page: `/cellar`'s is the section Cellar, named from `platform`'s product names, and shown as where you are (`shell.md`).
+- `anOwner` holds every role permission the client now has, Cellar's included, since `testing.md` says "every permission". The account builders default to Portuguese alone (`languages: ["pt"]`), as the API opens an account; `testing.md` says so.
+- From a fresh review: a test that a 403 `product.off` while on a Cellar page reloads the account and shows Product off, as the No access one does; the route test for the open case now checks that every match succeeded and the breadcrumb, not only that nothing failed; `access.md` says "every Cellar page" rather than "every `/cellar/...` address", and lists `isOn` and `listPermissionOf`; `NoAccess` from `needsModule` names the list permission; `Place` is a union, so a route can't have neither a section nor a page.
+- `listing.offer.not_found` isn't one of the client's codes yet; its sentence is in, as `add-wine.md`'s table has it.
+- **Lint**: `products` in `eslint.config.js` lists the product features (`cellar`); a feature may import another's `index.ts` only when it isn't a product's, so `account` can't import `cellar`, while `cellar` can import `account` and `app/` anything. Checked by hand: a file in `features/account` importing `@/features/cellar` is refused ("There is no policy allowing dependencies from ... feature="account" to ... feature="cellar""), and one in `features/cellar` importing `@/features/account` is not. `conventions.md` says so.
+- The e2e test couldn't run locally (the local token can't read the API's image); CI runs it.
+<!-- SECTION:NOTES:END -->
