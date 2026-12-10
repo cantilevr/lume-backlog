@@ -1,10 +1,10 @@
 ---
 id: LUME-141
 title: 'Add a wine: the page'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:48Z'
-updated_date: '2026-12-10T22:00:00Z'
+updated_date: '2026-12-10T22:16:00Z'
 labels:
   - cellar
   - console
@@ -95,4 +95,16 @@ sequenceDiagram
 - Agreed: the breadcrumb is Cellar › Wines › Add a wine, as designed; `shell.md` gains a parent page.
 - Agreed: vintage is a `NumberField` with no decimals, not a `TextField`.
 - Saving lands on Wines with no "Saved" for now; LUME-146 opens the wine's page, which shows it.
+- `useAddWine` invalidates the account's wine lists and counts with `refetchType: "all"`, awaited: on Add a wine no list is on screen, so a plain invalidation would only mark them stale, and Wines' loader (`ensureInfiniteQueryData`) would hand back the old list without the new wine. Loading them again before the action is done means Wines opens on the list with it. The wine itself isn't put in the cache yet: nothing reads it until the wine's page (LUME-145, LUME-146).
+- Trimming inside objects leaves a blank text out (a translated text's blank language), and an object left with nothing is treated as emptied, so `name: { pt: "  " }` is sent as `null`; that's how add-wine.md's "a blank one left out" is met, in `useLumeForm`, not in `TranslatedField`, so typing a leading space isn't swallowed.
+- An API refusal is the form's when its field's first name is one of the form's: `grapes[1]` becomes `grapes.1`, `name.pt` stays, and focus moves to the field itself (`setFocus` on `grapes`, `name`), since a path inside a field has no element of its own.
+- The sidebar marks Wines with `fuzzy` matching, so the wine's page (LUME-145) keeps it marked too.
+- The design draws Save on in the empty Add a wine; Console keeps it off (agreed). Designs are deleted once the milestone lands, so lume-designs isn't changed.
+
+- From a fresh review:
+  - Save turned back on once the POST answered, while `useAddWine` reloaded the lists and the page moved on, so a second click added the wine twice. `useLumeForm` now holds `isSaving` for the whole save, `onDone` and `onAdded` included, and Cancel does nothing while saving (`aria-disabled`, its click prevented). Tested in `use-lume-form.test.tsx` "stays saving, adding nothing twice and staying put on Cancel, until it has moved on".
+  - `forms.md`'s Moments table said every save sends a patch; it now says only a form that edits does.
+  - `WineForm`'s test no longer repeats `TagsField`'s duplicate state or a third vintage rule (testing.md rules 1 and 3).
+  - Left as it is: reloading every cached list before moving on can be slow in a big cellar; it ends with LUME-146, which lands on the wine's page instead.
+  - For LUME-142: a refusal on `offers[...]` counts as the form's, since `offers` is in its defaults, so until `FormatsField` draws it, it would show nowhere. Today `offers` is always `[]`.
 <!-- SECTION:NOTES:END -->
