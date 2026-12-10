@@ -1,10 +1,10 @@
 ---
 id: LUME-138
 title: 'Wines: the table'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:25:40Z'
-updated_date: '2026-12-08T15:26:58Z'
+updated_date: '2026-12-10T19:54:00Z'
 labels:
   - cellar
   - console
@@ -42,3 +42,36 @@ Docs to update: doc-4, the seller's flow: wines: the table.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `docs/pages/wines.md` (Calls, the table, its states and text), `docs/patterns/data.md` (loading, infinite queries), `docs/patterns/errors.md` (the reference), `docs/patterns/language.md` (money), `docs/patterns/testing.md`, and the Wines design (`lume-designs`, `src/console/cellar/Wines.tsx`): [`#wines`](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#wines), [`#wines-more`](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#wines-more), [`#wines-loading-more`](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#wines-loading-more), [`#wines-load-more-failed`](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#wines-load-more-failed), and, agreed, [`#wines-no-match`](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#wines-no-match) for the status filter.
+
+```mermaid
+flowchart TB
+  route["routes/.../cellar/wines/index.tsx<br/>validateSearch: status DRAFT or PUBLISHED, anything else dropped<br/>loaderDeps: status, so loadWines(queryClient, accountId, status)"]
+  hook["api/use-wines.ts: useWines(accountId, status)<br/>infinite query, limit=50, count=true on the first page, after= the next"]
+  page["WinesPage"]
+  filters["WineFilters: ToggleGroup All, Drafts, Published<br/>navigates to ?status=, All drops it"]
+  table["WineTable: DataTable with media<br/>name, producer, region, vintage, status, price"]
+  thumb["WineThumbnail: Thumbnail 40px, the bottle icon"]
+  more["Load more: useDelayedPending's spinner<br/>FailureAlert with the reference under the table when it fails"]
+  route --> page
+  page --> hook
+  page --> filters
+  page -->|"128 wines"| table
+  table --> thumb
+  page --> more
+```
+
+- **The status filter** is in the address, `?status=DRAFT|PUBLISHED`; a value that isn't one is dropped. The loader depends on it, so changing it behaves as a page change: the list stays, then the skeleton after 300 ms (agreed).
+- **Empty**: no wines and no filter is "No wines yet", as now; a status filter matching nothing is "No wines match these filters." with "Clear filters", which goes back to All (agreed: brought forward from LUME-159, which extends it to the other filters).
+- **The count**, "128 wines", is the first page's `total`, above the table.
+- **The name** is in your language if the account has it and the wine is named in it, else in the account's main one, else "No name", muted; a name in a language the account removed never shows (agreed).
+- **The price** is the cheapest offer's, by its cents, as `Intl` money, with its size: "12,50 € · 750 ml", "1,5 l" from 1000 ml, and "6 × 750 ml" for more than one unit, as the design (agreed); nothing without offers. **The vintage** is "NV" when empty. **The status** is a "Draft" outline `Badge` or a "Published" one.
+- **Load more** shows while there's a next page; it's disabled at once and shows its spinner after `useDelayedPending`'s delay; a failure shows `FailureAlert` under the table, "Couldn't load more wines. Try again.", with the reference when `referenceOf` gives one, and Load more stays.
+- `WinesSkeleton` gains the filters' place and `DataTableSkeleton` with media. The rows aren't links yet (LUME-146).
+- **Tests**: the page (filter, address, count, empty states, load more and its failure, Portuguese, axe), `WineTable`, `WineThumbnail`, `WineFilters`, `useWines`; end to end, `e2e/support/wines.ts`' `addWine`, a signed-in `POST` through `/api` with an `Idempotency-Key`, and a test listing wines added through the API.
+- **Docs**: `wines.md` (the price's units and litres, the status-only "No wines match", the name rule's fallback, `sizeWithUnits`), and `testing.md`'s end-to-end list.
+<!-- SECTION:PLAN:END -->
