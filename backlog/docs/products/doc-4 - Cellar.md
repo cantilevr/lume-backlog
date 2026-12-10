@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-12-08T10:39:10Z'
+updated_date: '2026-12-10T17:24:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and send the seller their cart, or anything they want to ask, on WhatsApp.
@@ -42,7 +42,7 @@ seller --> uc6
 
 | Where | What happens there |
 |---|---|
-| Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import |
+| Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import. Opening Cellar opens Wines, which says "No wines yet" in an account with none |
 | `lume-cellar`, at `cellar.lumeserve.com/<address>` | Buyers browse the shared catalogue, add wines to a cart, and send it to the seller on WhatsApp, on phones and desktops |
 
 ## What a wine holds
