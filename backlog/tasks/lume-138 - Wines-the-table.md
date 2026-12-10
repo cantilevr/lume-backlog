@@ -1,10 +1,10 @@
 ---
 id: LUME-138
 title: 'Wines: the table'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:40Z'
-updated_date: '2026-12-10T19:54:00Z'
+updated_date: '2026-12-10T20:20:00Z'
 labels:
   - cellar
   - console
@@ -75,3 +75,35 @@ flowchart TB
 - **Tests**: the page (filter, address, count, empty states, load more and its failure, Portuguese, axe), `WineTable`, `WineThumbnail`, `WineFilters`, `useWines`; end to end, `e2e/support/wines.ts`' `addWine`, a signed-in `POST` through `/api` with an `Idempotency-Key`, and a test listing wines added through the API.
 - **Docs**: `wines.md` (the price's units and litres, the status-only "No wines match", the name rule's fallback, `sizeWithUnits`), and `testing.md`'s end-to-end list.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Hook.** `useWines(accountId, status)` returns:
+  - the wines and the first page's `total`;
+  - `hasMore`, `loadMore`, `isLoadingMore`;
+  - `loadMoreFailure`, from `isFetchNextPageError`.
+
+  A suspense query throws only when it has no data, so a failed next page leaves the rows on screen. The reference shows only when `referenceOf` gives one: a 5xx, no answer, or a code only a bug in Console can cause.
+- **Status in the query.** It's sent only when set, so "All" has its own cache entry with no `status` key. Next pages carry it as well.
+- **The address.** The route's `validateSearch` keeps `status` only when it's `DRAFT` or `PUBLISHED`. `loaderDeps` makes a filter change a page change. `WineFilters` navigates with the current search merged in, so LUME-159's filters will stay when the status changes.
+- **Formats.**
+  - Money and numbers go through `platform/i18n/formats.ts` (`formattedMoney`, `formattedNumber`) with `pt-PT` or `en-GB`, from the new `localeOf`. Portuguese puts a no-break space before "€".
+  - Volume is "750 ml", or "1,5 l" from 1000 ml. A case is `sizeWithUnits`, "6 × 750 ml".
+- **New `ui/` parts.**
+  - `PagedList` holds the count above the list, and the failure and the centred "Load more" under it. A page can't hold HTML or `className`, so this needed a part.
+  - `ToggleGroupSkeleton` is the filters' place in `WinesSkeleton`, a bar one control tall.
+- **`WineThumbnail`** passes `photoUrl` to `Thumbnail`. That's always `null` until photos arrive (LUME-154), so the bottle icon shows.
+- **Page tests.** MSW can't route by query string, so they answer `/cellar/wines` with one handler keyed on `after` or `status` (`answerWines`). It can also hold an answer until released, as `answerOnRelease` does.
+- **E2E `addWine`.** It sends `page.request.post` through `/api` with the browser's session cookie. Its `Idempotency-Key` is `randomUUID()`, which the API accepts as a UUID of any version.
+- **Fresh review.** Fixed:
+  - given/when/then markers in the rule and format tests;
+  - the spinner test no longer races the clock;
+  - types written out instead of derived;
+  - Portuguese tests split so each proves its own text;
+  - a test for the skeleton on a filter change;
+  - docs: a filter change as a page change (`wines.md`, `data.md`), the next-page failure (`errors.md`), `formattedNumber` (`language.md`), next pages' `count=false` (`wines.md`).
+
+  Also fixed, though it was already wrong: `errors.md` said Console always sends 200 at a time; it's "at most 200".
+- **CI flake (agreed to fix here).** In the `ui` browser project, Vite found the app's dependencies mid-run and reloaded. Whichever test file was loading at that moment failed: `input.test.tsx`, `page.test.tsx`, `toggle.test.tsx`. It also hit LUME-137, and failed this branch four times. The fix lists those dependencies in the `ui` project's `optimizeDeps.include`, documented in `testing.md`. CI's log no longer shows the reload.
+<!-- SECTION:NOTES:END -->
