@@ -1,10 +1,10 @@
 ---
 id: LUME-140
 title: The wine's fields
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:45Z'
-updated_date: '2026-12-10T21:39:00Z'
+updated_date: '2026-12-10T21:55:00Z'
 labels:
   - cellar
   - console
@@ -31,15 +31,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each field shows its value, takes typing, and shows an error from its path (`grapes`, `alcohol`).
-- [ ] #2 `NumberField` takes a decimal comma or point, and `TagsField` adds and removes chips.
+- [x] #1 Each field shows its value, takes typing, and shows an error from its path (`grapes`, `alcohol`).
+- [x] #2 `NumberField` takes a decimal comma or point, and `TagsField` adds and removes chips.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -104,3 +104,9 @@ flowchart LR
   - Left as they are: texts beyond the max in one paste are dropped (the max's sentence shows); a paste holding both a duplicate and text after its last comma keeps the duplicate in the input; a marked chip is marked by colour only, with the error under the field naming the rule; the chips' remove buttons are small, as in the design.
 - Not in this task: `useLumeForm` with values that are objects and lists (trimming inside them, comparing them for `isChanged`, an API refusal on `grapes[2]` landing on its field rather than as a bug); LUME-141 and LUME-142 meet them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/34
+<!-- SECTION:FINAL_SUMMARY:END -->
