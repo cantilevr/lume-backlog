@@ -1,10 +1,10 @@
 ---
 id: LUME-136
 title: Wines' shell
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:35Z'
-updated_date: '2026-12-10T14:27:00Z'
+updated_date: '2026-12-10T14:37:00Z'
 labels:
   - cellar
   - console
@@ -60,11 +60,11 @@ flowchart TD
 ```
 
 - **The route**: `cellar/wines.tsx`, its place the section Cellar and the page Wines ("Cellar › Wines"), its title "Wines · Casa Ferreira · lume", its loader `loadWines`, its pending component `WinesSkeleton`. `cellar/index.tsx` goes to `/cellar/wines`, replacing the address.
-- **The sidebar**: Wines links to `/cellar/wines`, and stays marked on the pages under it.
+- **The sidebar**: Wines links to `/cellar/wines`.
 - **`features/cellar`**: `api/use-wines.ts`, `winesQuery(accountId)`: a TanStack Query infinite query on `GET /cellar/wines?limit=50&count=true`, the next page from `next`; `loadWines` for the route and `useWines` for the page, with `useSuspenseInfiniteQuery`. `pages/wines-page.tsx`, `WinesPage`: `Page`, `PageHeader` "Wines", and, when the first page has no wines, `PageMessage` with the `Wine` icon, "No wines yet" and `noWinesBodyEarly`, "Add your first wine.", with no action yet (Add a wine comes with its page, LUME-141). With wines it shows the header alone until LUME-138 brings the table (agreed). `WinesSkeleton`: the header's skeleton; the filters' and the rows' come with them. `index.ts` exports them.
 - **Text**: `wines`, `noWinesTitle` and `noWinesBodyEarly` in `cellar`'s locales.
 - **Tests**: the page's (No wines yet, the header alone with wines, no `axe` violations); the route's (`/cellar` goes to Wines, the title, the breadcrumb); the sidebar's (Wines opens `/cellar/wines`); the end-to-end test opens Wines from the sidebar in a new account and sees "No wines yet", replacing the one that opened Cellar.
-- **Docs**: `shell.md` (only `/cellar`'s Product off and No access have a section without a page now), `testing.md` (the end-to-end row), `features.md` (`features/cellar`'s files).
+- **Docs**: `testing.md`: the end-to-end row, and the `aWine()` builder; `shell.md`: Cellar is a section with no page of its own, and `/cellar` has no page but Product off and No access.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -73,4 +73,12 @@ flowchart TD
 - Agreed: Wines loads the list now, rather than always saying "No wines yet" until LUME-138.
 - Agreed: "No wines yet" is `PageMessage` as it is, with no border; the design draws it framed.
 - Agreed: with wines, Wines shows its header alone until LUME-138.
+- Wines' route is `cellar/wines/index.tsx`, not `cellar/wines.tsx`, so `/wines/new` and `/wines/$wineId` will be its siblings rather than children drawn inside it.
+- Wines has no `beforeLoad` of its own: `/cellar`'s `needsModule` already checks `cellar:wines:list`, the permission `routing.md` gives `/wines`.
+- The count is asked only with the first page (`count=true`), and the next pages go without it, as `wines.md` says ("the count comes with the first"). `use-wines.test.tsx` checks both.
+- `/cellar`'s Product off and No access are drawn by the layout before its index can go to Wines, so the breadcrumb there is "Cellar" alone; at `/cellar/wines` it's "Cellar › Wines", Cellar not a link, as Settings. `shell.md` says both.
+- `features.md` is left as it is: it already lists `features/cellar` and says a product is a folder in the same shape as `account`.
+- From a fresh review: a Portuguese test, and the tab's title checked in the page's test rather than the route's; `shell.md` updated. The sidebar test waits for Wines to draw before checking it's marked: CI was slower than the list's load, and the mark follows the page, not the address. Wines is marked only on `/cellar/wines` itself; whoever adds a page under it decides whether it stays marked there. The list's query key is the client's own for those params (`getListWinesQueryKey`); a plain query with the same params would clash with the infinite one, which nothing does today.
+- For LUME-138: `WinesSkeleton` is the header's alone; `wines.md`'s skeleton also has the filters and five rows.
+- The end-to-end test couldn't run locally (the local token can't read the API's image); CI runs it. It replaces the one that opened Cellar, since opening Wines is the same path.
 <!-- SECTION:NOTES:END -->
