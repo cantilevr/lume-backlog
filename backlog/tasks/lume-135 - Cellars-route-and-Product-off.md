@@ -1,10 +1,10 @@
 ---
 id: LUME-135
 title: Cellar's route and Product off
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:33Z'
-updated_date: '2026-12-10T13:52:00Z'
+updated_date: '2026-12-10T14:03:00Z'
 labels:
   - cellar
   - console
@@ -32,16 +32,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With Cellar on and `cellar:wines:list`, Cellar is in the sidebar. With Cellar on but without `cellar:wines:list`, `/cellar/...` shows "No access", checked by a route test.
-- [ ] #2 Every `/cellar/...` address shows "Product off" while Cellar is off, with the owner told how to turn it on.
-- [ ] #3 An end-to-end test opens Cellar from the sidebar.
+- [x] #1 With Cellar on and `cellar:wines:list`, Cellar is in the sidebar. With Cellar on but without `cellar:wines:list`, `/cellar/...` shows "No access", checked by a route test.
+- [x] #2 Every `/cellar/...` address shows "Product off" while Cellar is off, with the owner told how to turn it on.
+- [x] #3 An end-to-end test opens Cellar from the sidebar.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -82,3 +82,9 @@ flowchart TD
 - **Lint**: `products` in `eslint.config.js` lists the product features (`cellar`); a feature may import another's `index.ts` only when it isn't a product's, so `account` can't import `cellar`, while `cellar` can import `account` and `app/` anything. Checked by hand: a file in `features/account` importing `@/features/cellar` is refused ("There is no policy allowing dependencies from ... feature="account" to ... feature="cellar""), and one in `features/cellar` importing `@/features/account` is not. `conventions.md` says so.
 - The e2e test couldn't run locally (the local token can't read the API's image); CI runs it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/29
+<!-- SECTION:FINAL_SUMMARY:END -->
