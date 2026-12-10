@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-08T22:29:00Z'
+updated_date: '2026-12-10T13:17:32Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -67,9 +67,9 @@ merged with the `no-release` label.
 
 ## Task status
 
-A task's status follows its pull request; nobody moves it by hand. A code repo's CI tells `lume-backlog`
-each stage of the task's pull request with a `repository_dispatch` event of type `task-status`, whose
-payload names the task, the stage and the pull request:
+A task's status follows its pull request; nobody moves it by hand, except to Blocked. A code repo's
+CI tells `lume-backlog` each stage of the task's pull request with a `repository_dispatch` event of
+type `task-status`, whose payload names the task, the stage and the pull request:
 `{"task": "LUME-<n>", "stage": "<stage>", "repo": "<repo>", "pr": <number>}`.
 
 | Stage | Sent when | Status |
@@ -84,6 +84,10 @@ implementation plan and implementation notes, and commits as `lume-bot`, one eve
 `LUME-<n>: move to <status>`, or `LUME-<n>: update the plan and notes` when only they changed. An
 event that changes nothing makes no commit. A task never moves back: an event for a stage behind the
 task's status leaves the status as it is.
+
+A task whose work is parked, waiting on something outside the task, is moved to Blocked by hand. Its
+pull request stays a draft, and the task's implementation notes say what it waits for. Blocked ranks
+with In Progress: `ready` and `merged` still move it on, `started` leaves it Blocked.
 
 A repo sends the events with one file, `.github/workflows/report-task-status.yml`, which calls
 `lume-backlog`'s reusable workflow on its pull requests:

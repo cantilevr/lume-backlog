@@ -1,6 +1,6 @@
 project_name: "lume"
 default_status: "To Do"
-statuses: ["To Do", "In Progress", "In Review", "Done"]
+statuses: ["To Do", "In Progress", "Blocked", "In Review", "Done"]
 labels: ["cellar", "console", "cli"]
 priorities: ["High", "Low"]
 types: ["feature", "bug", "chore", "docs", "spike"]

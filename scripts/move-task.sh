@@ -23,7 +23,7 @@ esac
 rank() {
   case $1 in
     "To Do") echo 0 ;;
-    "In Progress") echo 1 ;;
+    "In Progress" | "Blocked") echo 1 ;;
     "In Review") echo 2 ;;
     "Done") echo 3 ;;
     *) echo "unknown status: $1" >&2; exit 1 ;;
