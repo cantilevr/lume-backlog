@@ -1,10 +1,10 @@
 ---
 id: LUME-180
 title: 'listing: an offer''s price is above zero in the spec'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-10T22:28:54Z'
-updated_date: '2026-12-10T22:51:00Z'
+updated_date: '2026-12-10T22:52:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 In the API client, an `AddWineBody` offer priced at 0 cents, or below, gives `listing.offer.price_invalid` before sending.
-- [ ] #2 `money` elsewhere in the spec keeps no minimum.
-- [ ] #3 The API still refuses a price of 0 with `listing.offer.price_invalid` on `offers[i].price`.
+- [x] #1 In the API client, an `AddWineBody` offer priced at 0 cents, or below, gives `listing.offer.price_invalid` before sending.
+- [x] #2 `money` elsewhere in the spec keeps no minimum.
+- [x] #3 The API still refuses a price of 0 with `listing.offer.price_invalid` on `offers[i].price`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ Today an offer's price is a `$ref` to `money`, whose `cents` has no minimum, and
 - A money's own rule is on its `cents`, so before sending the price's refusal is on `offers.0.price.cents`, and after on `offers[0].price`, the domain naming the money itself. `openapi.md` says so; Console's price field shows both (LUME-142).
 - The `version` check counts the new minimum on a request field as one breaking change: the `breaking-change` label is on, as agreed, so this merge makes lume-api, and the api client, 3.0.0.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/73
+<!-- SECTION:FINAL_SUMMARY:END -->
