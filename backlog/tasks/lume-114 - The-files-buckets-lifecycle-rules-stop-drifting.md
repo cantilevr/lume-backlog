@@ -1,10 +1,10 @@
 ---
 id: LUME-114
 title: The files bucket's lifecycle rules stop drifting
-status: In Progress
+status: Blocked
 assignee: []
 created_date: '2026-12-06T17:05:55Z'
-updated_date: '2026-12-08T18:29:00Z'
+updated_date: '2026-12-10T13:17:32Z'
 labels: []
 dependencies: []
 priority: low
@@ -43,3 +43,9 @@ The plans of PR #17 and PR #20 show Cloudflare returning the files bucket's life
 - Check this pull request's own terraform plan: it should show no change to `cloudflare_r2_bucket_lifecycle.files`.
 - `docs/README.md`, Files, describes the rules but not their order: no change expected there.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Blocked: waiting for a Cloudflare provider release that handles the empty `condition = {}` on the unused transition and the rule order (cloudflare/terraform-provider-cloudflare#7506). lume-infra PR #35 stays a draft until then.
+<!-- SECTION:NOTES:END -->
