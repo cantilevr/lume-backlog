@@ -1,10 +1,10 @@
 ---
 id: LUME-180
 title: 'listing: an offer''s price is above zero in the spec'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-10T22:28:54Z'
-updated_date: '2026-12-10T22:30:00Z'
+updated_date: '2026-12-10T22:51:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -46,9 +46,22 @@ Built from `modules/platform/web/openapi.md` (value schemas, `x-codes`, the clie
 
 Today an offer's price is a `$ref` to `money`, whose `cents` has no minimum, and the clients' `fieldsOf.AddWineBody` has no entry under `offers[].price`, so a price of 0 passes `AddWineBody` and only the API refuses it, with `listing.offer.price_invalid` on `offers[i].price`.
 
-- **The schema**, `ListingValueSchemas.offerPriceSchema()`: a `Fields` value schema, `listing.offer.price`, `money`'s shape: `cents` an `integer`, `minimum: 1`, `x-codes` `too_small`: `listing.offer.price_invalid`; `currency` `enum: [EUR]`. Built with a helper beside `moneySchema()` in `platform/web`'s `ValueSchemas`, so both moneys are written the same way and `money` keeps no minimum.
-- **The request**, `NewOfferRequest.price`: `@field:Schema(ref = "#/components/schemas/listing.offer.price")`. `OfferResponse.price` stays `money`. `openapi.json` regenerated.
-- **The clients**, `clients/scripts/extras.ts`: `valueTypesIn` follows a `$ref` to an object value schema into its fields, naming each field's value type `<schema>.<field>` (as the Kotlin side names them, `money.cents`), and `codesOf` takes a field's own `x-codes` under that name. So `fieldsOf.AddWineBody["offers[].price.cents"]` is `listing.offer.price.cents`, and `codesOf["listing.offer.price.cents"].too_small` is `listing.offer.price_invalid`; `codeOf` then gives it for 0 cents, by LUME-134's number rule.
-- **Tests**: `ValueCodesTest` checks the price schema's minimum and code against `Offer.of`, and that `money` has no minimum; `clients/test/clients.test.ts` the new `fieldsOf` and `codesOf` entries; `clients/test/mutator.test.ts` an `AddWineBody` offer at 0 and at -1 cents gives `listing.offer.price_invalid`. `AddWineWebTest` already checks the API's refusal on `offers[i].price`.
-- **Docs**: `openapi.md` (the value-type table, and `fieldsOf` on a `Fields` schema's fields) and `listing/application.md` (listing's spec schemas).
+- **The schema**, `ListingValueSchemas.offerPriceSchema()`: a `Fields` value schema, `listing.offer.price`, `money`'s shape, with `cents` at `minimum: 1` and `x-codes` `too_small`: `listing.offer.price_invalid`. Built by `ValueSchemas.moneyOf(name, minimumCents, codes)`, which `moneySchema()` uses too, so `money` keeps no minimum.
+- **A `Fields` schema's fields are value types of their own**: each is written as its own schema, `<schema>.<field>` (`money.cents`, `listing.offer.price.cents`), which the object's property refers to by `$ref`. So the clients' `extras.ts` finds each field's value type and its `x-codes` as it does any value type's, unchanged: `fieldsOf.AddWineBody["offers[].price.cents"]` is `listing.offer.price.cents`, and `codesOf["listing.offer.price.cents"].too_small` is `listing.offer.price_invalid`.
+- **The request**, `NewOfferRequest.price`: `@field:Schema(ref = "#/components/schemas/listing.offer.price")`. `OfferResponse.price` stays `money`. `openapi.json` and `openapi-admin.json` regenerated.
+- **Tests**: `ValueCodesTest` checks the price's minimum and code against `Offer.of`, and that `money` has no minimum; `clients/test/clients.test.ts` the new `fieldsOf` entries; `clients/test/mutator.test.ts` an `AddWineBody` offer at 0 and at -1 cents gives `listing.offer.price_invalid`.
+- **Docs**: `openapi.md` (a `Money` field, `Fields`, the value-type table, `fieldsOf`, where a money's refusal lands) and `listing/application.md` (listing's spec schemas).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed in chat: the minimum goes on a listing price type, not on `money`, so `money` stays general.
+- Agreed in chat: a `Fields` schema's fields become schemas of their own, referred to by `$ref`, rather than written inline. Inline, `extras.ts` would have had to tell a value schema's object (`money`) from a request model (`NewOfferRequest`), both a `$ref` to an object, which only their names do. `money` gains `money.cents` and `money.currency` in the spec; its shape is the same.
+- The `$ref` is written in full, `#/components/schemas/<name>`: swagger expands a bare name only when it has no dot, as `language` does for `languages`' items.
+- The value schemas are written into both specs, so `openapi-admin.json` gains the new schemas too, as it holds `listing.offer.units` already; the admin client will publish with this merge.
+
+- From a fresh review: once `cents` and `currency` had value types, `codeOf` gave a price without its cents `listing.offer.price.cents.required`, and another currency `listing.offer.price.currency.invalid`, codes the API never sends and Console has no sentence for; it gave `request.field.malformed` before. The API answers both with `request.field.malformed`, reading the JSON, so `moneyOf` names that code in `x-codes` for `required` on `cents`, and for `required` and `invalid` on `currency`, on `money` and every money built from it. Tested in the mutator and in `AddWineWebTest`, whose new malformed tests show the API names the same fields, `offers[0].price.cents` and `offers[0].price.currency`.
+- A money's own rule is on its `cents`, so before sending the price's refusal is on `offers.0.price.cents`, and after on `offers[0].price`, the domain naming the money itself. `openapi.md` says so; Console's price field shows both (LUME-142).
+- The `version` check counts the new minimum on a request field as one breaking change: the `breaking-change` label is on, as agreed, so this merge makes lume-api, and the api client, 3.0.0.
+<!-- SECTION:NOTES:END -->
