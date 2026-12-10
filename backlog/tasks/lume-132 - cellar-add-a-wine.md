@@ -1,10 +1,10 @@
 ---
 id: LUME-132
 title: 'cellar: add a wine'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:25Z'
-updated_date: '2026-12-10T00:05:00Z'
+updated_date: '2026-12-10T00:53:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -59,5 +59,18 @@ Built from `use-cases/add-wine.md`, cellar `web.md` and `application.md`.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Agreed before building: the account's languages go on `WineRecord`, so `WineView.from(record, sheetUrl)` can work out `missing`.
+- Agreed before building: the account's languages go on `WineRecord`, so `WineView.from(record, sheetUrl)` can work out `missing`. `WineReader.get` now reads them too.
+- `NewOfferRequest`, as web.md names it, not the task's `OfferRequest`, which keeps its `id` for changing a wine.
+- `ListingFields.onRequest` puts `listing`'s refusals on the request's own fields (`description` to `notes`). `ChangeWine` will use it too.
+- Agreed: `listing` checks units, prices, the number of offers, offers alike and unused languages inside the store's transaction, so those refusals come only once the form's own pass. `add-wine.md` now says so.
+- `WineForm` answers refusals in the request's field order. It checks the grapes' count and duplicates over the grapes that passed on their own, and length-checks a text's other languages even when one key isn't a language.
+- A blank key in a translated text is `language.invalid`, on `name.` (the field and the empty key).
+- Agreed: detekt's `ReturnCount` no longer counts guard clauses (`excludeGuardClauses: true`). `conventions.md` says so.
+- Found in a fresh review, agreed: a retry with the same `Idempotency-Key` answered 409 `command.already_done` for any wine with a text, because the stored `WineView` didn't read back. `JsonConfig` now writes and reads a `Language` map key as `"pt"`, and `listing`'s front-door `TranslatedText` drops its `languages` getter, which was written out and refused as an unknown field on the way back. `platform/web/json.md` says so. Every later wine command needed this too.
+- `MoneySchemas`, a `ModelConverter` beside `TranslatedTextSchemas`, writes a `Money` field as a `$ref` to `money`, so springdoc no longer adds a stray `Money` schema. `openapi.md` says so.
+- Agreed: `cellar.grape` has `minLength: 1`, so the client catches an empty grape before sending. web.md and `openapi.md` say so.
+- Agreed: tests follow `patterns/testing.md`. Each condition the store decides is in `AddWineTest`. `AddWineWebTest` keeps one test per field `WineForm` builds, one `listing` refusal on its request field, and the request's shape.
+- `status` and `missing` are plain strings in the spec, as web.md has them, not enums.
+- The cellar value schemas appear in `openapi-admin.json` too, as every value schema does.
+- The generated client's `fieldsOf` doesn't map `name`, `notes` or `offers[].label` yet. Maps are LUME-134's job.
 <!-- SECTION:NOTES:END -->
