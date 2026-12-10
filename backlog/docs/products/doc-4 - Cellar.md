@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-12-10T21:04:00Z'
+updated_date: '2026-12-10T23:27:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and send the seller their cart, or anything they want to ask, on WhatsApp.
@@ -56,7 +56,7 @@ seller --> uc6
 | Grape | No; old-vine field blends and many producers don't list them |
 | Vintage | No; Tawny and Ruby Ports and most sparkling wines carry none |
 | Alcohol | Yes |
-| Price per format | Yes, at least one format. A format is a bottle size or a case. Prices include VAT |
+| Price per format | Yes, at least one format, at most 20. A format is a bottle size (375, 500 or 750 ml, a Magnum, or another size in ml) or a case (6 or 12, or another number of units), with an optional label. Each has a price above zero, VAT included. Two formats alike, in size, units and label (case and accents ignored), are refused |
 | Photo | No; the seller uploads it |
 | Tasting notes | No |
 | Technical sheet | No; a PDF the seller uploads |
