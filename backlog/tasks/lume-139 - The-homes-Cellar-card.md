@@ -1,10 +1,10 @@
 ---
 id: LUME-139
 title: The home's Cellar card
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:43Z'
-updated_date: '2026-12-10T21:00:00Z'
+updated_date: '2026-12-10T21:03:00Z'
 labels:
   - cellar
   - console
@@ -31,17 +31,17 @@ Docs to update: doc-4, the seller's flow: the home's Cellar card.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With Cellar on and `cellar:wines:list`, the home shows the card with "12 published, 3 drafts" and "Open Cellar", to Wines, or "No wines yet." when there are none.
-- [ ] #2 Without `cellar:wines:list`, or while Cellar is off, there's no card.
-- [ ] #3 If the counts can't load, the card says so and the rest of the home shows. The counts refresh when you come back to the tab.
-- [ ] #4 An end-to-end test signs in to an account the seed made with Cellar on, and sees its card.
+- [x] #1 With Cellar on and `cellar:wines:list`, the home shows the card with "12 published, 3 drafts" and "Open Cellar", to Wines, or "No wines yet." when there are none.
+- [x] #2 Without `cellar:wines:list`, or while Cellar is off, there's no card.
+- [x] #3 If the counts can't load, the card says so and the rest of the home shows. The counts refresh when you come back to the tab.
+- [x] #4 An end-to-end test signs in to an account the seed made with Cellar on, and sees its card.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,26 +59,27 @@ sequenceDiagram
   participant H as HomePage (account)
   participant C as CellarCard (cellar)
   R->>M: each module with hasModule(product)
-  M->>Q: loadCard = loadWineCounts: prefetchQuery, which never throws
+  M->>Q: loadCard = loadWineCounts, a prefetchQuery, which never throws
   Note over R: HomeSkeleton, with a ModuleCardSkeleton per module you have
   Q->>API: GET .../cellar/wines?status=PUBLISHED&limit=1&count=true
   Q->>API: GET .../cellar/wines?status=DRAFT&limit=1&count=true
   alt both answer
     API-->>Q: their totals
-  else no answer or a 5xx
-    API-->>Q: the error stays in the cache; onError still runs (Sentry, 401, 403)
+  else no answer, a 5xx, or no total
+    API-->>Q: the error stays in the cache, and onError still runs (Sentry, 401, 403)
   end
   R->>H: the modules, as a prop
   H->>C: each card whose module you have
-  C->>Q: useWineCounts: useQuery, read by its status
-  alt counts
+  C->>Q: useWineCounts, a useQuery
+  alt it has counts
     C-->>H: "12 published, 3 drafts", Open Cellar
-  else none
+  else the counts are 0 and 0
     C-->>H: "No wines yet.", Open Cellar
-  else failed
-    C-->>H: "Couldn't load the wines."; the rest of the home shows
+  else it failed, with no counts
+    C-->>H: "Couldn't load the wines.", and the rest of the home shows
   end
-  Note over C,Q: back to the tab past 30 s: refetched (refetchOnWindowFocus)
+  Note over C,Q: back to the tab past 30 s, the counts reload
+  Note over C,Q: while they reload, the card keeps what it shows, and counts stay if the reload fails
 ```
 
 - **`ui/ModuleCard`** (shadcn's `Card`, as the design): an icon, the module's name, a line of figures, a bar while they load, and a link in its footer through `asChild`. **`ModuleCardSkeleton`** for the home's skeleton (agreed).
@@ -112,3 +113,9 @@ sequenceDiagram
   - Doc gaps: `features.md` (cellar's exports), and `home.md`'s Calls "When" column and plural keys.
 - Checked that the tests catch regressions: a loader that ignores the module fails "shows no card ... asks for no wines", and a card with `refetchOnWindowFocus` off fails both refresh tests.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/33
+<!-- SECTION:FINAL_SUMMARY:END -->
