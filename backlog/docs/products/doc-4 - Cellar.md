@@ -42,7 +42,7 @@ seller --> uc6
 
 | Where | What happens there |
 |---|---|
-| Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import |
+| Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import. Opening Cellar opens Wines, which says "No wines yet" in an account with none |
 | The home in Console | Cellar's card, for a seller whose account has Cellar on and who may list wines: how many wines are published and how many are drafts ("12 published, 3 drafts"), or "No wines yet.", with a link to the wines. If the counts can't load, the card says so and the rest of the home shows |
 | `lume-cellar`, at `cellar.lumeserve.com/<address>` | Buyers browse the shared catalogue, add wines to a cart, and send it to the seller on WhatsApp, on phones and desktops |
 
