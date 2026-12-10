@@ -1,10 +1,10 @@
 ---
 id: LUME-136
 title: Wines' shell
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:35Z'
-updated_date: '2026-12-10T14:37:00Z'
+updated_date: '2026-12-10T17:24:00Z'
 labels:
   - cellar
   - console
@@ -31,15 +31,15 @@ Docs to update: doc-4, the seller's flow: opening Cellar.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cellar's sidebar entry opens Wines, which says "No wines yet" in an account with none.
-- [ ] #2 An end-to-end test opens Wines in a new account.
+- [x] #1 Cellar's sidebar entry opens Wines, which says "No wines yet" in an account with none.
+- [x] #2 An end-to-end test opens Wines in a new account.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -82,3 +82,9 @@ flowchart TD
 - For LUME-138: `WinesSkeleton` is the header's alone; `wines.md`'s skeleton also has the filters and five rows.
 - The end-to-end test couldn't run locally (the local token can't read the API's image); CI runs it. It replaces the one that opened Cellar, since opening Wines is the same path.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/30
+<!-- SECTION:FINAL_SUMMARY:END -->
