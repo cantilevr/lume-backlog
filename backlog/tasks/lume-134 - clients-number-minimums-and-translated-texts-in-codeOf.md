@@ -1,10 +1,10 @@
 ---
 id: LUME-134
 title: 'clients: number minimums and translated texts in codeOf'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:30Z'
-updated_date: '2026-12-10T12:55:00Z'
+updated_date: '2026-12-10T13:12:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -47,7 +47,7 @@ On `cellar/catalogue` today, against the generated `AddWineBody`: a vintage of 1
 
 - **Number minimums**, `mutator/src/code-of.ts`: `ruleOf` reads a `too_small` on a number (Zod's `origin` `number` or `bigint`) as `too_small`, so `codesOf` maps it to the schema's `x-codes` (`cellar.vintage.invalid`, `listing.offer.units_invalid`, `listing.quantity.invalid`, `cellar.alcohol.invalid`), or else to `<schema>.too_small`. A `too_small` on text or a list keeps today's reading: `required` at a minimum of 1, else `too_short`.
 - **Translated texts**, `scripts/extras.ts`: `valueTypesIn` follows a map's `additionalProperties` to its value type. In `fieldsOf` the map's key is written `*`, meaning any language (agreed): `fieldsOf.AddWineBody["name.*"]` is `listing.name`, `["offers[].label.*"]` is `listing.label`. One entry covers every language, so a new language needs nothing here.
-- **`codeOf`** looks up an issue's path as it is, then with its last key as `*`, so `name.pt` finds `name.*`. That works whether the map is nullable or not: Zod reports the value's issue at `name.pt` either way.
+- **`codeOf`** builds an issue's key one segment at a time: a key that's a field of the body stays as it is, and any other becomes `*`. So `name.pt` finds `name.*`. That works whether the map is nullable or not: Zod reports the value's issue at `name.pt` either way.
 - **Tests**, `test/mutator.test.ts`, against `app.schemas.AddWineBody`: vintage 1799, units 0, volume 0, alcohol -1 and 251; `name.pt` and `notes.en` too long, an offer's `label.pt` too long. A non-nullable map and a number minimum without `x-codes` (`<schema>.too_small`) are checked through `codeLookup` with small hand-made Zod schemas, since no request has either yet. `test/clients.test.ts` checks `fieldsOf.AddWineBody`.
 - **Docs**: `openapi.md`, on `fieldsOf`: `*` stands for any key of a map, beside `[]` for an array's index.
 <!-- SECTION:PLAN:END -->
@@ -56,4 +56,9 @@ On `cellar/catalogue` today, against the generated `AddWineBody`: a vintage of 1
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed: one `fieldsOf` entry for any language (`name.*`), not one per language, so adding a language is easy. The language stays in the field (`name.pt`), not in the code: the API answers `listing.name.too_long` on `name.pt`.
+- Orval writes `AddWineBody`'s nullable maps as `.nullish()`, not as a union, so Zod reports a value's issue at `name.pt` directly. A `Change` that can clear a map (`oneOf` the map and `null`, as `ChangeWineBody` will be) is a union, but Zod 4 also reports a too-long value there at `name.pt` itself, not as an `invalid_union`.
+- From a fresh review: `codeOf` first swapped only the path's last key for `*`, which misses a map of lists or of objects (`lists.*[]`, `objects.*.text`). It now matches a map's key anywhere in the path: each key that's a field of the body stays as it is, and any other becomes `*`. So a field named like a language still wins, and an issue on the map itself (`name: "Vinho"`) stays `request.field.malformed`. No request has such a map yet, so a test checks it with a hand-made schema. A body that is itself a map is written `*`, not `.*`.
+- Seen, not changed: `openapi.md` says the clients don't read the list rows of the rule→code table. In fact `codeOf` already gives a list's `minItems: 1` as `required`; only `duplicate` is missing. The Languages task fixes the list rows. The client also takes any string as a translated text's key, while the API refuses one that isn't a language with `language.invalid`; a form never sends one.
+- Before this change, an alcohol of -1 already gave `cellar.alcohol.invalid`, by chance: a `minimum` of 0 read as `required`, which addWine doesn't answer, so the `invalid` code took over. It's tested now all the same.
+- The new tests fail on the old code: 9 of them, every one but alcohol.
 <!-- SECTION:NOTES:END -->
