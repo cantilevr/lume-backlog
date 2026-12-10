@@ -4,13 +4,15 @@ title: 'Add a wine: formats and prices'
 status: To Do
 assignee: []
 created_date: '2026-12-08T15:25:50Z'
+updated_date: '2026-12-10T22:29:08Z'
 labels:
   - cellar
   - console
 milestone: m-1
 dependencies:
-  - LUME-141
   - LUME-134
+  - LUME-141
+  - LUME-180
 type: feature
 project: lume-console
 ordinal: 117000
