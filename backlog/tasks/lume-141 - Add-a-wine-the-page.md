@@ -1,10 +1,10 @@
 ---
 id: LUME-141
 title: 'Add a wine: the page'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:48Z'
-updated_date: '2026-12-10T22:16:00Z'
+updated_date: '2026-12-10T22:18:00Z'
 labels:
   - cellar
   - console
@@ -31,17 +31,17 @@ Docs to update: doc-4, the seller's flow: add a wine: the page.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner fills in the producer, name, region, grapes, vintage, alcohol and notes, saves a draft, and lands on Wines with it listed. `/wines/new` needs `cellar:wines:add`.
-- [ ] #2 "Add a wine" shows in Wines' header, in its empty state and on the home's card, only with `cellar:wines:add`.
-- [ ] #3 The API's refusals land on their fields. Alcohol is typed in percent, and leaving with changes asks first.
-- [ ] #4 An end-to-end test adds a wine and finds it in Wines.
+- [x] #1 An owner fills in the producer, name, region, grapes, vintage, alcohol and notes, saves a draft, and lands on Wines with it listed. `/wines/new` needs `cellar:wines:add`.
+- [x] #2 "Add a wine" shows in Wines' header, in its empty state and on the home's card, only with `cellar:wines:add`.
+- [x] #3 The API's refusals land on their fields. Alcohol is typed in percent, and leaving with changes asks first.
+- [x] #4 An end-to-end test adds a wine and finds it in Wines.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -108,3 +108,9 @@ sequenceDiagram
   - Left as it is: reloading every cached list before moving on can be slow in a big cellar; it ends with LUME-146, which lands on the wine's page instead.
   - For LUME-142: a refusal on `offers[...]` counts as the form's, since `offers` is in its defaults, so until `FormatsField` draws it, it would show nowhere. Today `offers` is always `[]`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/35
+<!-- SECTION:FINAL_SUMMARY:END -->
