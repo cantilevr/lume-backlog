@@ -1,10 +1,10 @@
 ---
 id: LUME-138
 title: 'Wines: the table'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:40Z'
-updated_date: '2026-12-10T20:20:00Z'
+updated_date: '2026-12-10T20:21:00Z'
 labels:
   - cellar
   - console
@@ -31,16 +31,16 @@ Docs to update: doc-4, the seller's flow: wines: the table.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The table lists the wines with their status, and the status filter narrows them, kept in the address (`?status=`). Load more fetches the next page.
-- [ ] #2 The price column shows the cheapest format's price, with its size, "12,50 € · 750 ml", and is empty without formats. A wine without a vintage shows "NV", and one without a name "No name".
-- [ ] #3 A wine's name shows in your language when the account has it, otherwise in its main one. The states show as designed, in both languages, and an end-to-end test lists wines made through the API. It adds the end-to-end helper `addWine` (`e2e/support/wines.ts`): a signed-in `POST` through the `/api` proxy, with an `Idempotency-Key`.
+- [x] #1 The table lists the wines with their status, and the status filter narrows them, kept in the address (`?status=`). Load more fetches the next page.
+- [x] #2 The price column shows the cheapest format's price, with its size, "12,50 € · 750 ml", and is empty without formats. A wine without a vintage shows "NV", and one without a name "No name".
+- [x] #3 A wine's name shows in your language when the account has it, otherwise in its main one. The states show as designed, in both languages, and an end-to-end test lists wines made through the API. It adds the end-to-end helper `addWine` (`e2e/support/wines.ts`): a signed-in `POST` through the `/api` proxy, with an `Idempotency-Key`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -107,3 +107,9 @@ flowchart TB
   Also fixed, though it was already wrong: `errors.md` said Console always sends 200 at a time; it's "at most 200".
 - **CI flake (agreed to fix here).** In the `ui` browser project, Vite found the app's dependencies mid-run and reloaded. Whichever test file was loading at that moment failed: `input.test.tsx`, `page.test.tsx`, `toggle.test.tsx`. It also hit LUME-137, and failed this branch four times. The fix lists those dependencies in the `ui` project's `optimizeDeps.include`, documented in `testing.md`. CI's log no longer shows the reload.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/32
+<!-- SECTION:FINAL_SUMMARY:END -->
