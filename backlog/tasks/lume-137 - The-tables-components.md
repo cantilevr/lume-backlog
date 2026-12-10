@@ -1,10 +1,10 @@
 ---
 id: LUME-137
 title: The table's components
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:37Z'
-updated_date: '2026-12-10T19:31:00Z'
+updated_date: '2026-12-10T19:40:00Z'
 labels:
   - cellar
   - console
@@ -29,15 +29,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `DataTable` shows its rows, its skeleton while loading, and a row as a link when given one.
-- [ ] #2 `ToggleGroup` marks one choice and reports a change. `Thumbnail` fits an image in its square, or shows its icon.
+- [x] #1 `DataTable` shows its rows, its skeleton while loading, and a row as a link when given one.
+- [x] #2 `ToggleGroup` marks one choice and reports a change. `Thumbnail` fits an image in its square, or shows its icon.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -81,3 +81,9 @@ flowchart TB
 - Agreed after the review: the first column is drawn in medium weight, and a column's `isPlaceholder(row)` draws its cell muted at normal weight, as `DescriptionItem` does, so `WineTable` can draw the design's name and "No name" without `className`.
 - From a fresh review: the row-link test clicks every row's price, so it fails if a row isn't `relative` (each link's `::after` would then cover the whole table, the last on top); the skeleton's header cells are `<td>`s, since `axe` flags `<th>`s holding only bars; its bars are 20px, text's line, so a skeleton row is as tall as a loaded one without media too; the box clips its rounded corners (`overflow-hidden`), as shadcn's own data table does; `align: "end"` is `text-end`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/31
+<!-- SECTION:FINAL_SUMMARY:END -->
