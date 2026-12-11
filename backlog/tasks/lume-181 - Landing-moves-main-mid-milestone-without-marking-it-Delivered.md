@@ -1,10 +1,10 @@
 ---
 id: LUME-181
 title: Landing moves main mid-milestone without marking it Delivered
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-11T00:22:07Z'
-updated_date: '2026-12-11T00:23:00Z'
+updated_date: '2026-12-11T00:27:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -51,3 +51,12 @@ The "land milestone" workflow gets a `deliver` input, a boolean that is on unles
    - Section 1: taking a running milestone to production needs neither every task Done nor the user's review, only the user saying so and no doc pull request open.
    - Section 2: the command with `-f deliver=false`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A workflow_dispatch run with `--ref` uses the branch's own workflow, so this branch's version was tried before merging, on Cellar: Catalogue, in dry runs only. With `deliver` off, the summary ends "- Cellar: Catalogue stays as it is in its release document", and "Mark the deliverable Delivered" is skipped. With nothing said, that line doesn't show, and the steps are as on `main`. Both found the same moves: lume-api 14 commits, lume-console 8, lume-infra 14.
+- The summary's line follows the landing step, so a run that stops (an open doc pull request, a diverged branch, an unreleased head) doesn't print it.
+- From a fresh review: a dry run with `deliver` on said nothing about marking, so the summary shown before the real run couldn't catch a forgotten `deliver=false`; it now ends "- Cellar: Catalogue would be marked Delivered in its release document" (dry run 48681467041). And the landing skill's section 3, deleting the milestone's designs, now waits for the deliverable to be Delivered, since a running milestone still needs them.
+- actionlint flags `client-id` on `create-github-app-token@v3` here, as in every workflow since LUME-174: its metadata predates the input. Unrelated to this task.
+<!-- SECTION:NOTES:END -->
