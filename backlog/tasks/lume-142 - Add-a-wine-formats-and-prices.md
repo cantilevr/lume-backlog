@@ -1,10 +1,10 @@
 ---
 id: LUME-142
 title: 'Add a wine: formats and prices'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:50Z'
-updated_date: '2026-12-10T23:10:00Z'
+updated_date: '2026-12-10T23:27:00Z'
 labels:
   - cellar
   - console
@@ -32,16 +32,16 @@ Docs to update: doc-4, the seller's flow: add a wine: formats and prices.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner adds formats, a standard size, a case or another size in ml, each with a price and "IVA incluído", and removes them.
-- [ ] #2 A refusal on `offers[2].price` lands on that row's price.
-- [ ] #3 An end-to-end test adds a wine with two formats.
+- [x] #1 An owner adds formats, a standard size, a case or another size in ml, each with a price and "IVA incluído", and removes them.
+- [x] #2 A refusal on `offers[2].price` lands on that row's price.
+- [x] #3 An end-to-end test adds a wine with two formats.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -84,3 +84,9 @@ How:
 - Left as is, and documented: a refusal of `offers` as a whole moves no focus (only a race can cause it now); the size's `Select` is disabled while saving, since Radix's has no read-only; e2e sees the cheapest format in Wines, as the table shows only that one.
 - jsdom lacks the pointer capture and `scrollIntoView` Radix's `Select` calls; `test/setup-jsdom.ts` gives them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/36
+<!-- SECTION:FINAL_SUMMARY:END -->
