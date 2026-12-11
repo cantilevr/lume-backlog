@@ -1,10 +1,10 @@
 ---
 id: LUME-188
 title: 'Add a wine: grapes and formats take their maxima from the API client'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T12:10:59Z'
-updated_date: '2026-12-11T15:15:00Z'
+updated_date: '2026-12-11T15:32:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The wine form takes its grape and format maxima from the API client: Console writes neither 10 nor 20.
-- [ ] #2 Adding an 11th grape or a 21st format is refused with the same message as before.
+- [x] #1 The wine form takes its grape and format maxima from the API client: Console writes neither 10 nor 20.
+- [x] #2 Adding an 11th grape or a 21st format is refused with the same message as before.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Docs to update: none.
 - Review: a wine-page test of the grape limit was dropped, since the limit's state is `TagsField`'s and the test passed with either request's maxima; `wine.md` keeps pointing at `add-wine.md`, which names `changeWineMaxima`.
 - The 4.0.0 client was published by lume-api's release run for LUME-187 while this task started.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/48
+<!-- SECTION:FINAL_SUMMARY:END -->
