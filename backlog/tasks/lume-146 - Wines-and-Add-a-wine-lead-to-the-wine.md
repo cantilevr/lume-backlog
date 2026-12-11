@@ -1,10 +1,10 @@
 ---
 id: LUME-146
 title: Wines and Add a wine lead to the wine
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:00Z'
-updated_date: '2026-12-11T14:57:00Z'
+updated_date: '2026-12-11T15:06:00Z'
 labels:
   - cellar
   - console
@@ -29,16 +29,16 @@ Docs to update: doc-4, the seller adding a wine.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Wines' rows link to the wine's page.
-- [ ] #2 Saving a new wine in Add a wine opens its page, not Wines.
-- [ ] #3 An end-to-end test adds a wine and lands on its page, then opens it again from Wines.
+- [x] #1 Wines' rows link to the wine's page.
+- [x] #2 Saving a new wine in Add a wine opens its page, not Wines.
+- [x] #3 An end-to-end test adds a wine and lands on its page, then opens it again from Wines.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ From `docs/pages/wines.md`, `docs/pages/add-wine.md` and `docs/pages/wine.md`.
 - `wine.md` no longer says `useChangeWine` reloads the lists "as `useAddWine` does".
 - The end-to-end tests need `PACKAGES_READ_TOKEN`, so they ran in CI only (green).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/47
+<!-- SECTION:FINAL_SUMMARY:END -->
