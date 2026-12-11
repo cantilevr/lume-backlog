@@ -1,10 +1,10 @@
 ---
 id: LUME-189
 title: 'platform: each module tests and documents its own value schemas'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-10T23:42:17Z'
-updated_date: '2026-12-11T15:41:00Z'
+updated_date: '2026-12-11T15:56:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -28,16 +28,16 @@ Docs to update: none (lume-api's own docs change in its pull request).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No code in `platform`, main or test, imports a module's code: only `platform` and `shared`.
-- [ ] #2 Each module's value schemas are tested in that module, against its own rules; `shared`'s in `platform`.
-- [ ] #3 `openapi.json` and `openapi-admin.json` are the same as before.
+- [x] #1 No code in `platform`, main or test, imports a module's code: only `platform` and `shared`.
+- [x] #2 Each module's value schemas are tested in that module, against its own rules; `shared`'s in `platform`.
+- [x] #3 `openapi.json` and `openapi-admin.json` are the same as before.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,5 +60,11 @@ Docs to update: none (lume-api's own docs change in its pull request).
 - **Open, for you to settle:** rows for schemas written ahead of the code. `account.address` (`PublicAddress`) is in the docs, but `main` has no `PublicAddress` and no `account.address` schema, in code or in `openapi.json`. `listing.photo.content_type` and `listing.photo.size` are named in the docs but not declared by `ListingValueSchemas`. Both moved as they were, to `account/web.md` and `listing/web.md`.
 - Review: one round, with an independent reviewer. It added a test of `account.whatsapp`'s code (b3a8438), so `AccountValueSchemasTest` covers every account schema in the code. A suggestion that the Konsist rule also catch fully qualified references was dropped: criterion #1 is about imports, and a text scan would flag comments.
 - `InviteOwnerTest` fails when run on its own (`--tests '*InviteOwnerTest'`), on `main` too: emails not seen, or `CannotCreateTransactionException`. It passes in the full `check`. This was already the case before this change.
-- LUME-187 (on another branch) changes `ValueCodesTest` and `openapi.md` too, adding the grapes' and the offers' checks. Whichever lands second moves those into `CellarValueSchemasTest` and `ListingValueSchemasTest`, and their rows into the modules' `web.md`.
+- Agreed 2026-12-11: `chore/value-schemas` was cut from `main`, but the latest release, v4.0.0, came from `cellar/catalogue`, which is ahead of `main`. So `version` compared this branch with that release and read `cellar/catalogue`'s additions as 5 breaking changes. `chore/value-schemas` now starts from `cellar/catalogue`, and this branch is rebased onto it. That brought in LUME-187's grapes and offers checks: the grapes' test and the `cellar.grapes` row moved to `CellarValueSchemasTest` and `cellar/web.md`, and the offers' value type test to `ListingValueSchemasTest` and `listing/web.md`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/78
+<!-- SECTION:FINAL_SUMMARY:END -->
