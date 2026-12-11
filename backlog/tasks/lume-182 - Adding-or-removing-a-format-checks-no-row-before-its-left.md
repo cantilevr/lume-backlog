@@ -1,9 +1,10 @@
 ---
 id: LUME-182
 title: Adding or removing a format checks no row before it's left
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T01:05:42Z'
+updated_date: '2026-12-11T01:18:00Z'
 labels:
   - cellar
   - console
@@ -39,3 +40,19 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The cause, in react-hook-form 7.92: after an `append` or a `remove`, `useFieldArray` runs the resolver on the whole `offers` list, unless the form checks on blur or on submit, and puts every row's errors in place, those of rows never left included. Under `onTouched` that's every add and remove.
+
+In `FormatsField`, an add or a remove first notes which of the rows' fields show an error, as the action leaves them (react-hook-form moves errors and touched fields with the rows). When the next errors for the list arrive, any error on a row's field that hasn't been left, and wasn't showing, is cleared. So:
+
+- a field's error still shows once it's been left, and on Save, as the form pattern says;
+- an error already showing, as one from a Save, stays, on the row it moved with;
+- the list's own error (`offers`, such as too many) is left as it is.
+
+`useLumeForm`'s mode and the resolver stay as they are, so every other form, and Save, check as before. `docs/patterns/forms.md` (`FormatsField`) says it.
+
+Tests, in `formats-field.test.tsx`: one per criterion, failing first.
+<!-- SECTION:PLAN:END -->
