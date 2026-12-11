@@ -1,10 +1,10 @@
 ---
 id: LUME-177
 title: lume-console builds without deprecated APIs
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-10T22:06:13Z'
-updated_date: '2026-12-11T12:06:00Z'
+updated_date: '2026-12-11T12:08:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -48,7 +48,17 @@ Integration branch: chore/no-deprecated-apis
   - `fetchQuery(q)` → `query(q)` (`useReloadAccount`, `loadAccount`'s retry after a failure), and `fetchInfiniteQuery` → `infiniteQuery` in the tests.
   - `prefetchQuery(q)` → `query(q)` with its failure dropped, so `loadWineCounts` still never throws and the card shows the failure; `data.md` says how.
 - `React.FormEvent`, deprecated in `@types/react`, becomes `React.SubmitEvent` in `ui/form.tsx` and its test.
-- The jsdom `matchMedia` stub drops the deprecated `addListener` and `removeListener`, if nothing in the tests calls them.
-- `docs/conventions.md`'s "Rules lint enforces" names the rule; `docs/patterns/data.md` names `query` where it names `prefetchQuery`.
+- The jsdom `matchMedia` stub keeps `addListener` and `removeListener`, which `MediaQueryList` still declares, each with the rule disabled on its line and why.
+- `docs/conventions.md`'s "Rules lint enforces" names the rule; `docs/patterns/data.md` names `query` where it named `prefetchQuery`.
 - Existing unit and e2e tests stay as they are, except where they call a deprecated API themselves.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `query({ ...q, staleTime: "static" })` keeps `ensureQueryData`'s behaviour exactly: in query-core 5.108 `isStaleByTime("static")` is false whenever there is data, before it looks at `isInvalidated`, so cached data is returned even after an invalidation, as before. The routes' re-run on an access change still comes from the router being invalidated, not from these calls.
+- `query` defaults `retry` to `false` when unset, as `fetchQuery` did; the client's own default is already `false`.
+- `loadWineCounts` is `await queryClient.query(...).catch(() => undefined)`, TanStack's own suggestion for `prefetchQuery`; `promise/prefer-await-to-then` allows `.catch`.
+- `test/setup-jsdom.ts` can't drop `addListener`/`removeListener`: `satisfies MediaQueryList` needs them, since the DOM type still declares them. Declaring them in a stub isn't using them, so each line disables the rule with its reason, as the repo already does for `consistent-type-definitions` where a type forces it. `docs/conventions.md` says when that's allowed.
+- No lint rule in this repo has a test, so criterion #1 is a check, below.
+<!-- SECTION:NOTES:END -->
