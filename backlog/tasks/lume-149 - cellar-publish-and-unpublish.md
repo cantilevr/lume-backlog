@@ -1,9 +1,10 @@
 ---
 id: LUME-149
 title: 'cellar: publish and unpublish'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:26:07Z'
+updated_date: '2026-12-11T14:18:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -37,3 +38,17 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `use-cases/publish-wine.md`, `unpublish-wine.md`, and cellar's `application.md` and `web.md`. `Wine.publish(listing)` and `Wine.unpublish()` already exist in the domain, with the `cellar.wine.incomplete` refusal and its `missing`.
+
+- **Events**: `WinePublished` and `WineUnpublished` in `cellar.events`, each an `AccountEvent` with the wine's id, like `WineChanged`.
+- **`WineStore.publish(account, id, version)`**: `lockAt` (404 `cellar.wine.not_found`, 409 `conflict.stale`), reads the listing with `ListingApi.get`, `wine.publish(WineListings.of(listing, languages))`; when it changed, `wines.update` and publishes `WinePublished`; otherwise writes nothing. Answers a `WineRecord`.
+- **`WineStore.unpublish(account, id, version)`**: the same, with `wine.unpublish()` and `WineUnpublished`.
+- **`PublishWine` and `UnpublishWine`**: `CommandUseCase`s with `WINES_PUBLISH` / `WINES_UNPUBLISH`, answering `WineView.from(record, sheetUrl = null)` as `ChangeWine` does (the sheet comes with LUME-155).
+- **Web**: `VersionRequest { version }`; `PUT .../wines/{wineId}/published` with it, and `DELETE .../wines/{wineId}/published?version=`, both answering 200 `WineResponse`, with their `@Refuses`. Regenerate `openapi.json`.
+- **Tests**: `PublishWineTest` and `UnpublishWineTest` (use case: publishes, incomplete with `missing`, twice writes nothing and no event, stale, not found, product off, access denied, event published, idempotent retry); `PublishWineWebTest` and `UnpublishWineWebTest` (200 with the wine, 422 with `missing`, 409, 404, malformed version).
+- **Docs**: cellar's `application.md`/`web.md` and the two use-case files checked against the code.
+<!-- SECTION:PLAN:END -->
