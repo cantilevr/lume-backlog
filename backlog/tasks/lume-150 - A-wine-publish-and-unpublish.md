@@ -1,10 +1,10 @@
 ---
 id: LUME-150
 title: 'A wine: publish and unpublish'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:10Z'
-updated_date: '2026-12-11T17:07:00Z'
+updated_date: '2026-12-11T17:10:00Z'
 labels:
   - cellar
   - console
@@ -33,16 +33,16 @@ Docs to update: doc-4, the seller's flow: a wine: publish and unpublish.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Publish is off while something is missing, and the alert names what's missing ("the producer, the alcohol and a format").
-- [ ] #2 Publishing with unsaved changes asks to save first. Unpublish takes it back to a draft. A 409 on Publish, Unpublish or Remove reloads the wine and shows the toast. Without `cellar:wines:publish` or `:unpublish` there's no Publish or Unpublish.
-- [ ] #3 An end-to-end test publishes a wine and sees it Published in Wines.
+- [x] #1 Publish is off while something is missing, and the alert names what's missing ("the producer, the alcohol and a format").
+- [x] #2 Publishing with unsaved changes asks to save first. Unpublish takes it back to a draft. A 409 on Publish, Unpublish or Remove reloads the wine and shows the toast. Without `cellar:wines:publish` or `:unpublish` there's no Publish or Unpublish.
+- [x] #3 An end-to-end test publishes a wine and sees it Published in Wines.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +70,9 @@ Built from `docs/pages/wine.md` (Publish, `MissingAlert`, the button-409 toast) 
 - Out of scope, raised as DRAFT-2: LUME-148's test "holds the dialog open, with a spinner, until the removal and the reloaded lists answer" races on `cellar/catalogue` too. Once the removal answers, the move to Wines goes pending and, after `pendingMs`, hides the wine page with its dialog, on the same 300 ms as the spinner the test waits for.
 - Out of scope, raised as DRAFT-3: the end-to-end test "opens a wine by its address, changes its price…" fails now and then in Chromium. It failed on this PR's first CI run and on LUME-188's.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/51
+<!-- SECTION:FINAL_SUMMARY:END -->
