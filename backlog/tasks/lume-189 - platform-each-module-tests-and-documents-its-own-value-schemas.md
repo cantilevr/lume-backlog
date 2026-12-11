@@ -1,10 +1,10 @@
 ---
 id: LUME-189
 title: 'platform: each module tests and documents its own value schemas'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T23:42:17Z'
-updated_date: '2026-12-11T12:30:19Z'
+updated_date: '2026-12-11T15:13:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -39,3 +39,18 @@ Docs to update: none (lume-api's own docs change in its pull request).
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- **Value schema tests move to their modules.** `ValueCodesTest`'s checks of `account`, `identity`, `listing` and `cellar` move to `AccountValueSchemasTest`, `IdentityValueSchemasTest`, `ListingValueSchemasTest` and `CellarValueSchemasTest`, each in its module's `internal/adapter/web` test package, beside its `*ValueSchemas`. They test against the module's own domain. The helpers they share (`refusalOf`, and the value-type check that a text's `required`, `too_long` and `invalid` codes follow its schema) go in `platform.testing`. `ValueCodesTest` keeps only `shared`'s values: `email`, `language`, `languages` and `money`.
+- **`FakeEmailSender` leaves `TestDatabase`.** It becomes a `@Component` with `@ConditionalOnProperty(lume.email.sender = fake)`, the same way `SmtpConfig` and `ResendConfig` choose their sender. The test configuration already sets `sender: fake`, so every Spring test's scan finds it, and `TestDatabase` stops importing it. Tests that `@Import` it themselves drop that import.
+- **A Konsist rule for criterion #1.** `StructuralRules` gets a rule that `platform`'s files import nothing from `com.lumeserve.api` except `platform` and `shared`. `StructuralRulesTest` runs it over both main and test code. It gets a row in `conventions.md`.
+- **Docs.** `openapi.md` keeps the mechanism and `shared`'s rows. Each module's rows move to its `web.md`. `listing` gets a new `web.md` (added to its README), holding its schemas, which move there from `application.md`. `identity`'s description moves from `application.md` to its `web.md`. `platform/testing/testing.md`, `notification/testing.md` and `patterns/testing.md` follow the `FakeEmailSender` change.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed 2026-12-11: `TestDatabase`'s import of `notification`'s `FakeEmailSender` also breaks criterion #1, so it moves in this task. Criterion #1 is tested with Konsist, which reads test sources too; Modulith's `verify()` reads only main code.
+<!-- SECTION:NOTES:END -->
