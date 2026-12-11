@@ -1,10 +1,10 @@
 ---
 id: LUME-145
 title: 'A wine: the page and its form'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:57Z'
-updated_date: '2026-12-11T14:39:00Z'
+updated_date: '2026-12-11T14:41:00Z'
 labels:
   - cellar
   - console
@@ -36,17 +36,17 @@ Docs to update: doc-4, the seller changing a wine.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The wine's page shows its header and the form, filled in. Saving changes it, and Discard puts back what's saved.
-- [ ] #2 A save refused as stale keeps what you typed and offers "Load the latest". A wine removed by someone else shows "This wine was removed.", and an address whose wine id isn't a UUID shows Page not found.
-- [ ] #3 A save refused as incomplete shows the form's alert, naming what's missing. Without `cellar:wines:view`, the page shows "No access", checked by a route test.
-- [ ] #4 An end-to-end test opens a wine by its address, changes its price and sees it after a reload.
+- [x] #1 The wine's page shows its header and the form, filled in. Saving changes it, and Discard puts back what's saved.
+- [x] #2 A save refused as stale keeps what you typed and offers "Load the latest". A wine removed by someone else shows "This wine was removed.", and an address whose wine id isn't a UUID shows Page not found.
+- [x] #3 A save refused as incomplete shows the form's alert, naming what's missing. Without `cellar:wines:view`, the page shows "No access", checked by a route test.
+- [x] #4 An end-to-end test opens a wine by its address, changes its price and sees it after a reload.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -78,3 +78,9 @@ Docs to update: doc-4, the seller changing a wine.
 - Review (fresh context, two rounds): every point settled. Agreed with the reviewer to keep `WineForm`'s one narrowing cast (generics leave `Path<Values>` unresolved; `UseFormReturn` is invariant), and to use `query(...)` rather than the deprecated `ensureQueryData`/`fetchQuery`.
 - The end-to-end test couldn't run locally (no `PACKAGES_READ_TOKEN`); CI runs it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/46
+<!-- SECTION:FINAL_SUMMARY:END -->
