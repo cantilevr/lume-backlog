@@ -57,6 +57,8 @@ It does not yet promote staging's versions to production (until staging exists, 
 
 ## 3. The designs
 
+Only once the deliverable is Delivered: a running milestone landed with `deliver` off still needs them.
+
 Delete from `lume-designs` the designs of the pages the milestone built, and from each app's page docs
 the links to them: one pull request in `lume-designs`, and one in each app. Agree the list of pages with
 the user first.
