@@ -1,10 +1,10 @@
 ---
 id: LUME-149
 title: 'cellar: publish and unpublish'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:07Z'
-updated_date: '2026-12-11T14:18:00Z'
+updated_date: '2026-12-11T14:25:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -52,3 +52,12 @@ From `use-cases/publish-wine.md`, `unpublish-wine.md`, and cellar's `application
 - **Tests**: `PublishWineTest` and `UnpublishWineTest` (use case: publishes, incomplete with `missing`, twice writes nothing and no event, stale, not found, product off, access denied, event published, idempotent retry); `PublishWineWebTest` and `UnpublishWineWebTest` (200 with the wine, 422 with `missing`, 409, 404, malformed version).
 - **Docs**: cellar's `application.md`/`web.md` and the two use-case files checked against the code.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `Wine.publish` and `Wine.unpublish` were already in the domain (LUME-130), with the `cellar.wine.incomplete` refusal; this task wires them through `WineStore`.
+- `unpublish` reads the listing too, though the rule doesn't need it, since the answer is the whole wine. `unpublish-wine.md`'s flow now shows that read.
+- Both answer `sheetUrl = null`, as `ChangeWine` does, until the sheet comes with LUME-155.
+- A name only in a language the account no longer has can't be written through `listing` (it refuses `listing.language.unused`), so its test drops the language afterwards with `AccountRows.rewriteLanguagesIn`, as `GetWineTest` does.
+<!-- SECTION:NOTES:END -->
