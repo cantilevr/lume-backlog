@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-12-11T15:56:00Z'
+updated_date: '2026-12-11T16:23:00Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and send the seller their cart, or anything they want to ask, on WhatsApp.
@@ -42,7 +42,7 @@ seller --> uc6
 
 | Where | What happens there |
 |---|---|
-| Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import. Opening Cellar opens Wines, which says "No wines yet" in an account with none. A row of Wines opens its wine. A seller who may add wines finds "Add a wine" in Wines' header and in that empty state: a form for the producer, name, region, grapes, vintage, alcohol and notes, saved as a draft; saving opens the wine's page, not Wines. A wine's page shows its photo, title and status (draft or published) over the same form, filled in: the seller changes it and saves, or discards to put back what was saved. If someone else changed the wine meanwhile, the save is refused and keeps what was typed, with "Load the latest"; if the wine lacks what publishing needs, the form says what is missing; if the wine was removed, the page says "This wine was removed." with a way back to Wines. The page needs the right to list wines. A seller without `cellar:wines:change` who opens a wine sees its values, not its form: "Not set" where a value is empty, the formats as a list, no photo field |
+| Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import. Opening Cellar opens Wines, which says "No wines yet" in an account with none. A row of Wines opens its wine. A seller who may add wines finds "Add a wine" in Wines' header and in that empty state: a form for the producer, name, region, grapes, vintage, alcohol and notes, saved as a draft; saving opens the wine's page, not Wines. A wine's page shows its photo, title and status (draft or published) over the same form, filled in: the seller changes it and saves, or discards to put back what was saved. If someone else changed the wine meanwhile, the save is refused and keeps what was typed, with "Load the latest"; if the wine lacks what publishing needs, the form says what is missing; if the wine was removed, the page says "This wine was removed." with a way back to Wines. The page needs the right to list wines. A seller without `cellar:wines:change` who opens a wine sees its values, not its form: "Not set" where a value is empty, the formats as a list, no photo field. A seller who may remove wines finds Remove in the "More" menu of a wine's page; it asks "Remove this wine?" first, then goes back to Wines without the wine and says "Wine removed.". If the removal fails, the wine stays and the seller is told |
 | The home in Console | Cellar's card, for a seller whose account has Cellar on and who may list wines: how many wines are published and how many are drafts ("12 published, 3 drafts"), or "No wines yet.", with a link to the wines, or to Add a wine for a seller who may add them. If the counts can't load, the card says so and the rest of the home shows |
 | `lume-cellar`, at `cellar.lumeserve.com/<address>` | Buyers browse the shared catalogue, add wines to a cart, and send it to the seller on WhatsApp, on phones and desktops |
 
