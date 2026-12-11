@@ -1,10 +1,10 @@
 ---
 id: LUME-185
 title: 'Forms: an error appears on leaving or Save, and goes as you type'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-11T09:57:58Z'
-updated_date: '2026-12-11T10:16:00Z'
+updated_date: '2026-12-11T10:40:00Z'
 labels:
   - cellar
   - console
@@ -59,5 +59,17 @@ Docs to update: none.
 - `FormatsField` loses `useRowsCheckedOnceLeft`, the snapshot that cleared what the list's check gave to fields not yet left. After a remove, it checks again only the labels refused as duplicates, since removing one of two alike tells them apart. A change inside a row still checks them again, as now.
 - With nothing checking the list, an API refusal on a row stays through adds, removes and leaving its field, until the field changes or the form is saved again.
 - Tests: the timing of the checks in `use-lume-form.test.tsx` (before and after a Save, with typing and leaving), an API refusal kept through add, remove and leaving in `formats-field.test.tsx`, and the existing tests that expected an error to appear while typing in a field already left are changed to the new rule.
-- Docs: `docs/patterns/forms.md`, Checking (the new rule) and `FormatsField` (no clearing after the list's check, and what re-checks a duplicate).
+- Docs: `docs/patterns/forms.md`, Checking (the new rule), `FormatsField` (no clearing after the list's check, and what re-checks a duplicate) and the states table (how long a refusal stays); `docs/pages/add-wine.md`, a size left without one is refused before Save.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- React-hook-form's `useFieldArray` checks the whole list after an add or a remove unless the form checks on blur before a Save and, after one, re-checks on Save only (its effect's condition in react-hook-form 7). Here both hold, so it checks nothing on add or remove, and the snapshot LUME-182 kept to clear that check's errors goes, with its reliance on react-hook-form's update order.
+- With nothing re-checking the list, a refused duplicate must be checked again after a remove. React-hook-form announces an add or a remove to `watch` under the list's own name, `offers`, so `useDuplicatesGoOnceFixed` now listens to it as well as to changes inside a row. No `changeRows` wrapper is needed.
+- The as-you-type check reads the error a field shows (`getFieldState(name).error`, the one `useController` draws), so a translated label's error under `label.pt` counts as its field's. Every field writes through `useController`, so every typed change comes as a `change` event under its field's name; `setValue` calls, as picking a size, don't, and already ask for their own check where they need one.
+- A Save that goes through resets the form from its answer (`reset`), which clears react-hook-form's "submitted", so leaving a field checks it again until the next Save.
+- From a fresh review: two refusals don't stay until their field changes, and both arise only when Console and the API disagree, so they're documented, not coded. A refusal of the whole list (`listing.offers.too_many`, possible only if the API's limit falls below Console's 20) stays through adds and removes until the next Save, where `onTouched`'s list check used to clear it. And the API's own `listing.offer.duplicate` is checked again by Console's rule on any change to the rows, a row added or removed included, as it already was for a change inside a row; it goes if Console doesn't count the rows as alike. `forms.md`'s states table says both.
+- Leaving a field checks it again once the form starts again: from a Save's answer, on Discard, or on Load the latest, each a `reset`.
+- Mutation-checked: dropping the as-you-type hook, not re-checking duplicates on add or remove, `onTouched`, `reValidateMode: "onBlur"`, and re-checking any field once left instead of one with an error each fail the tests below.
+<!-- SECTION:NOTES:END -->
