@@ -1,10 +1,10 @@
 ---
 id: LUME-177
 title: lume-console builds without deprecated APIs
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-10T22:06:13Z'
-updated_date: '2026-12-11T12:08:00Z'
+updated_date: '2026-12-11T12:18:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -26,16 +26,16 @@ Integration branch: chore/no-deprecated-apis
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lint fails when the code uses a deprecated API
-- [ ] #2 The app and its tests use no deprecated API
-- [ ] #3 Pages load their data as before: the existing unit and e2e tests pass unchanged
+- [x] #1 Lint fails when the code uses a deprecated API
+- [x] #2 The app and its tests use no deprecated API
+- [x] #3 Pages load their data as before: the existing unit and e2e tests pass unchanged
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,5 +60,11 @@ Integration branch: chore/no-deprecated-apis
 - `query` defaults `retry` to `false` when unset, as `fetchQuery` did; the client's own default is already `false`.
 - `loadWineCounts` is `await queryClient.query(...).catch(() => undefined)`, TanStack's own suggestion for `prefetchQuery`; `promise/prefer-await-to-then` allows `.catch`.
 - `test/setup-jsdom.ts` can't drop `addListener`/`removeListener`: `satisfies MediaQueryList` needs them, since the DOM type still declares them. Declaring them in a stub isn't using them, so each line disables the rule with its reason, as the repo already does for `consistent-type-definitions` where a type forces it. `docs/conventions.md` says when that's allowed.
-- No lint rule in this repo has a test, so criterion #1 is a check, below.
+- No lint rule in this repo has a test. Criterion #1 is verified by the check below rather than a test, as agreed with the user in review.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/45
+<!-- SECTION:FINAL_SUMMARY:END -->
