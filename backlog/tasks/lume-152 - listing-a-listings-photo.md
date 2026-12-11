@@ -1,10 +1,10 @@
 ---
 id: LUME-152
 title: 'listing: a listing''s photo'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:15Z'
-updated_date: '2026-12-11T16:14:00Z'
+updated_date: '2026-12-11T16:21:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -47,6 +47,7 @@ Docs to update: none.
 - **Spec:** `ListingValueSchemas` declares `listing.photo.content_type` and `listing.photo.size`, with their codes, as the logo's.
 - **Fixtures:** `aListing()` takes a `photo`.
 - **Tests:** domain (`ListingTest`), repository (`ListingRepositoryTest`), front door (`ListingApiTest`: change, remove, public URL, not found), `ValueCodesTest` for the photo's schemas against `PHOTO_RULES`.
+- **Spec:** `openapi.json` and `openapi-admin.json` regenerated.
 - **Docs:** `listing/application.md` (the store answers a pair; agreed), `domain.md` (`PHOTO_RULES`), `persistence.md` (`update` writes the photo).
 <!-- SECTION:PLAN:END -->
 
@@ -54,5 +55,7 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - The store's `changePhoto`/`removePhoto` answer `Pair<Listing, Boolean>`, like `change`, not `ListingChange` as `application.md`'s diagram had: `ListingChange` holds `ListingDetails`, which only `FrontDoorTypes` builds. Agreed with the user; the diagram is corrected.
+- `JooqListingRepository.update` didn't write `photo_key`; it does now, so a photo set or cleared is saved.
+- `ListingStore`'s `change`, `changePhoto` and `removePhoto` share one private `changed` step: change the listing, `update` only when it changed.
 - The photo's rules live in the domain, `Listing.PHOTO_RULES`, beside the other limits (agreed): `listing` has no file service, since the product accepts the file through `FileIntake`.
 <!-- SECTION:NOTES:END -->
