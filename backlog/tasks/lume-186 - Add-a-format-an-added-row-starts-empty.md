@@ -1,10 +1,10 @@
 ---
 id: LUME-186
 title: 'Add a format: an added row starts empty'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T09:58:05Z'
-updated_date: '2026-12-11T10:40:00Z'
+updated_date: '2026-12-11T10:45:00Z'
 labels:
   - cellar
   - console
@@ -25,15 +25,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A format added after one is removed starts with no price and no label, whatever the removed row held.
-- [ ] #2 Such a row counts as no change until something is entered in it.
+- [x] #1 A format added after one is removed starts with no price and no label, whatever the removed row held.
+- [x] #2 Such a row counts as no change until something is entered in it.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -52,3 +52,9 @@ Docs to update: none.
 - An added row now sends `label: null` when its label is left empty, where it used to leave `label` out. The spec has it optional and nullable, and `TranslatedField` already sends `null` for a label typed and emptied; "takes the size's refusal away once a size is picked, and sends it" now expects it.
 - Both new tests failed before the fix: the added row showed the removed row's price, 9.00, and the form counted a change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/42
+<!-- SECTION:FINAL_SUMMARY:END -->
