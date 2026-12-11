@@ -1,10 +1,10 @@
 ---
 id: LUME-184
 title: A format row with nothing in it isn't a change
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T01:06:01Z'
-updated_date: '2026-12-11T01:51:00Z'
+updated_date: '2026-12-11T08:29:00Z'
 labels:
   - cellar
   - console
@@ -30,16 +30,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 On Add a wine, adding a format and entering nothing leaves Save off, and Cancel leaves without asking.
-- [ ] #2 Choosing a size, or typing a price or a label, in the added row turns Save on and makes leaving ask first.
-- [ ] #3 Removing a row that had something in it is still a change.
+- [x] #1 On Add a wine, adding a format and entering nothing leaves Save off, and Cancel leaves without asking.
+- [x] #2 Choosing a size, or typing a price or a label, in the added row turns Save on and makes leaving ask first.
+- [x] #3 Removing a row that had something in it is still a change.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Tests in `use-lume-form.test.tsx`, "useLumeForm, adding": the adding form gets a
 - Picking Other in an added row and entering nothing is no change either: Other isn't a size, and nothing is in the values.
 - Review: `isEmpty` is named `isEmptyItem`, apart from `isNothing`, which also decides what's sent; `forms.md` says such a row is still checked, and refused, with other changes (it's refused before sending); the tests check Save alone, since leaving on `isChanged` is `lume-form.test.tsx`'s.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/40
+<!-- SECTION:FINAL_SUMMARY:END -->
