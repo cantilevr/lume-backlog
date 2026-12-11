@@ -1,10 +1,10 @@
 ---
 id: LUME-147
 title: 'A wine: read only'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:02Z'
-updated_date: '2026-12-11T15:45:00Z'
+updated_date: '2026-12-11T15:50:00Z'
 labels:
   - cellar
   - console
@@ -45,16 +45,17 @@ Docs to update: doc-4, the seller's flow: a wine: read only.
 <!-- SECTION:PLAN:BEGIN -->
 From `docs/pages/wine.md` (the "Without `cellar:wines:change`" state, `WineDetails`), `docs/patterns/access.md` (a page you may see but not change) and the design `#wine-read-only`.
 
-- `WinePage` keeps its header, and below it chooses by `can("cellar:wines:change")`: the form as today, or the read-only part. The form's hooks move into a `WineEditor` part, as Details' `DetailsForm`, so a reader starts no form.
-- Read only: the technical sheet's row, which, with no sheet before LUME-156, is its legend "Technical sheet" and "Not set" muted; a `Separator`; then `WineDetails`, a `DescriptionList` of producer, name, region, grapes, vintage, alcohol, tasting notes and formats, "Not set" muted where empty. No `PhotoField`: the photo is the header's thumbnail.
-- Name and notes read as the header's title does (`wineName`'s rule): the page's language if the account has it, else the account's main one. Grapes joined with `Intl.ListFormat`? No: with ", " as the design. Alcohol as a percentage in the page's language.
-- The formats as a list, each "6 × 750 ml · 12,50 €" (size, then price), as designed, no label; size from the table's existing size helper.
-- `notSet` and `sheet` added to cellar's locales from wine.md's Text.
-- Tests: a route test and a component test for `WineDetails`, with an account builder lacking `cellar:wines:change`, in both languages. No end-to-end test, since only `OWNER` exists.
+- `WinePage` keeps its header and chooses below it by `can("cellar:wines:change")`: the form as before, or the read-only part. The form's hooks move into a `WineEditor` part, as Details' `DetailsForm` does, so a reader makes no form.
+- Read only: `SheetField`, which before LUME-156 is only the legend "Technical sheet" and "Not set", muted; then a `Separator`; then `WineDetails`, a `DescriptionList` of producer, name, region, grapes, vintage, alcohol, tasting notes and formats, with "Not set" muted where empty. There's no `PhotoField`: the photo is the header's thumbnail.
+- Name and notes follow the header title's rule (`wineName`'s, now `translatedIn`). Grapes are joined with ", ", as designed. Alcohol goes through a new `formattedPercent`.
+- The formats are a list (`DescriptionLines`, new in `ui/`), each "6 × 750 ml · €70.00" (size, then price, `sizeWithPrice`), without the label, as designed.
+- Tests: route tests and a component test for `WineDetails`, using a new builder, `anOwnerWithout(["cellar:wines:change"])`, in both languages. There's no end-to-end test, since only `OWNER` exists.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: name and notes follow `wineName`'s rule; a format line is size · price, without its label, as designed.
+- `SheetField` takes no props yet: with no sheet API before LUME-155/156, its only state here is "Not set". LUME-156 grows it.
+- `test/builders/people.ts` gains `anOwnerWithout(permissions)`, for the pages' states without a permission (no publish, no remove come next).
 <!-- SECTION:NOTES:END -->
