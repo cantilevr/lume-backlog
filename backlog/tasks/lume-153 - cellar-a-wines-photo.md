@@ -1,10 +1,10 @@
 ---
 id: LUME-153
 title: 'cellar: a wine''s photo'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:17Z'
-updated_date: '2026-12-11T16:34:00Z'
+updated_date: '2026-12-11T16:48:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -55,3 +55,17 @@ Built from `cellar/use-cases/prepare-photo-upload.md`, `change-photo.md`, `remov
 - **Tests:** a use case test per use case (each variation and each Refusals row: not uploaded ×4 shapes, wrong type, too large, stale, not found, R2 unavailable with the claim released, remove with no photo writing nothing, `WineChanged` published), a web test per endpoint (an invalid field answered 422 on its field; a missing `?version=`), and `GetWine` / `ListWines` answering the photo's URL on `files.lumeserve.com`. The contract snapshot is regenerated.
 - **Docs:** the three use case files and `web.md`/`application.md` checked against the code and corrected where they differ.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `FileIntake` throws `InvalidValue` with no field, so `FileRefusals.onField`, in `cellar`'s application service package, wraps it in a field error: `contentType` or `size` when preparing (by the code), `key` when changing. It's the shape `LogoFiles.onField` has, kept in `cellar` rather than `platform`, since `files.md` says the use case wraps it. The sheet's use cases will reuse it.
+- `WineStore.changePhoto` and `removePhoto` share one private step, `changedListing`: read the account's languages, and only when the `ListingChange` says the listing changed, `wines.update(wine)` (raising the version) and `WineChanged`. Changing the photo always changes it, since `accept` writes a fresh key; removing one the wine doesn't have writes nothing.
+- `PreparePhotoUpload.Query` carries the wine's id from the path, though it doesn't read the wine, as its doc says.
+- `ChangePhoto` accepts the file before the store's transaction, so an unknown wine or a stale version is refused after the copy; the copy is left for `listing`'s sweep, as `change-photo.md` says.
+- `WineBuilder.aWine` takes a `photo`, set through `ListingApi.changePhoto` in the same fixture command; `cellar/testing.md` follows.
+- `prepare-photo-upload.md` shows `FileIntake.prepareUpload(..., PUBLIC)`; until Import, `FileIntake` takes no visibility (`platform/files/files.md`), so the call has none. The doc is left as the end state.
+- In tests the public base is `https://files.test`; in production it's `lume.files.public-base-url`, `https://files.lumeserve.com` (`docs/configuration.md`). The tests check the URL is the file store's public URL of the stored key.
+
+- Review (fresh-context reviewer, two rounds, all points settled): fixed `platform`'s README row and `files.md`'s bullet order; added `FileRefusals` and `ChangePhoto`'s dependencies to the diagrams; dropped tests that repeated `FileIntakeTest`, and file writes that reads don't need. The prepare Query keeps the wine's id: the controller must declare `{wineId}` for the spec, and its doc now says it isn't read.
+<!-- SECTION:NOTES:END -->
