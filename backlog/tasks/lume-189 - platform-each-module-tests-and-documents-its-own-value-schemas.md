@@ -1,10 +1,10 @@
 ---
 id: LUME-189
 title: 'platform: each module tests and documents its own value schemas'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-10T23:42:17Z'
-updated_date: '2026-12-11T15:13:00Z'
+updated_date: '2026-12-11T15:41:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -43,14 +43,22 @@ Docs to update: none (lume-api's own docs change in its pull request).
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- **Value schema tests move to their modules.** `ValueCodesTest`'s checks of `account`, `identity`, `listing` and `cellar` move to `AccountValueSchemasTest`, `IdentityValueSchemasTest`, `ListingValueSchemasTest` and `CellarValueSchemasTest`, each in its module's `internal/adapter/web` test package, beside its `*ValueSchemas`. They test against the module's own domain. The helpers they share (`refusalOf`, and the value-type check that a text's `required`, `too_long` and `invalid` codes follow its schema) go in `platform.testing`. `ValueCodesTest` keeps only `shared`'s values: `email`, `language`, `languages` and `money`.
-- **`FakeEmailSender` leaves `TestDatabase`.** It becomes a `@Component` with `@ConditionalOnProperty(lume.email.sender = fake)`, the same way `SmtpConfig` and `ResendConfig` choose their sender. The test configuration already sets `sender: fake`, so every Spring test's scan finds it, and `TestDatabase` stops importing it. Tests that `@Import` it themselves drop that import.
-- **A Konsist rule for criterion #1.** `StructuralRules` gets a rule that `platform`'s files import nothing from `com.lumeserve.api` except `platform` and `shared`. `StructuralRulesTest` runs it over both main and test code. It gets a row in `conventions.md`.
-- **Docs.** `openapi.md` keeps the mechanism and `shared`'s rows. Each module's rows move to its `web.md`. `listing` gets a new `web.md` (added to its README), holding its schemas, which move there from `application.md`. `identity`'s description moves from `application.md` to its `web.md`. `platform/testing/testing.md`, `notification/testing.md` and `patterns/testing.md` follow the `FakeEmailSender` change.
+- **Value schema tests move to their modules.** `ValueCodesTest`'s checks of `account`, `identity`, `listing` and `cellar` move to `AccountValueSchemasTest`, `IdentityValueSchemasTest`, `ListingValueSchemasTest` and `CellarValueSchemasTest`, each in its module's `internal/adapter/web` test package, beside its `*ValueSchemas`. They test against the module's own domain. The helpers they share, `refusalOf` and `TextValueType` (whose `refusesWithItsSchemasCodes()` checks a text's `required`, `too_long` and `invalid` codes against its schema), go in `platform.testing`. `ValueCodesTest` keeps only `shared`'s values: `email`, `language`, `languages` and `money`.
+- **`FakeEmailSender` leaves `TestDatabase`.** It stays a `@TestComponent` and gains `@ConditionalOnProperty(lume.email.sender = fake)`. `notification.testing`'s `FakeEmailSenderConfiguration`, a test-only auto-configuration listed in `src/test/resources/META-INF/spring/…AutoConfiguration.imports`, imports it into every `@SpringBootTest`.
+- **A Konsist rule for criterion #1.** `StructuralRules.platformImportsAModule` checks that `platform`'s files import nothing from `com.lumeserve.api` except `platform` and `shared`. `StructuralRulesTest` runs it over both main and test code. It has a row in `conventions.md` and a line in `patterns/modules.md`.
+- **Docs.** `openapi.md` keeps the mechanism and `shared`'s rows. Each module's rows move to its `web.md`. `listing` gets a new `web.md` (added to its README), and its schemas' description moves there from `application.md`. `identity`'s moves from `application.md` to its `web.md`. `platform/testing/testing.md` and `notification/testing.md` follow the `FakeEmailSender` change and describe the new helpers.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Agreed 2026-12-11: `TestDatabase`'s import of `notification`'s `FakeEmailSender` also breaks criterion #1, so it moves in this task. Criterion #1 is tested with Konsist, which reads test sources too; Modulith's `verify()` reads only main code.
+- Agreed 2026-12-11: `TestDatabase`'s import of `notification`'s `FakeEmailSender` also broke criterion #1, so it moves in this task. It stays a `@TestComponent`, as `platform/testing/testing.md`'s fixture rule says, and a test-only auto-configuration imports it, since a `@TestComponent` is never scanned.
+- Agreed 2026-12-11: criterion #1 is tested with Konsist, which reads test sources too. Modulith's `verify()` reads only main code.
+- I checked the Konsist rule by temporarily adding a `listing` import to a `platform.testing` file: "the tests follow the rule" failed on it.
+- `ValueCodesTest` gets a test of `money` of its own (no minimum; `request.field.malformed` for its fields' `required` and `invalid`). Before, `money` was checked only inside the offer price's test, which now lives in `listing`.
+- `TextValueType`'s `invalid` is now optional and checked only where the schema has a `format`, `pattern` or `enum`. Its `longerThan` defaults to `max + 1` letters.
+- **Open, for you to settle:** rows for schemas written ahead of the code. `account.address` (`PublicAddress`) is in the docs, but `main` has no `PublicAddress` and no `account.address` schema, in code or in `openapi.json`. `listing.photo.content_type` and `listing.photo.size` are named in the docs but not declared by `ListingValueSchemas`. Both moved as they were, to `account/web.md` and `listing/web.md`.
+- Review: one round, with an independent reviewer. It added a test of `account.whatsapp`'s code (b3a8438), so `AccountValueSchemasTest` covers every account schema in the code. A suggestion that the Konsist rule also catch fully qualified references was dropped: criterion #1 is about imports, and a text scan would flag comments.
+- `InviteOwnerTest` fails when run on its own (`--tests '*InviteOwnerTest'`), on `main` too: emails not seen, or `CannotCreateTransactionException`. It passes in the full `check`. This was already the case before this change.
+- LUME-187 (on another branch) changes `ValueCodesTest` and `openapi.md` too, adding the grapes' and the offers' checks. Whichever lands second moves those into `CellarValueSchemasTest` and `ListingValueSchemasTest`, and their rows into the modules' `web.md`.
 <!-- SECTION:NOTES:END -->
