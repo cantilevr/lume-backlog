@@ -1,10 +1,10 @@
 ---
 id: LUME-184
 title: A format row with nothing in it isn't a change
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-11T01:06:01Z'
-updated_date: '2026-12-11T01:37:00Z'
+updated_date: '2026-12-11T01:51:00Z'
 labels:
   - cellar
   - console
@@ -60,4 +60,6 @@ Tests in `use-lume-form.test.tsx`, "useLumeForm, adding": the adding form gets a
 <!-- SECTION:NOTES:BEGIN -->
 - A form that sends a patch (`edits` without `sends: 'whole'`) wouldn't send a list whose only change is an empty item, since it sends changed fields only. No such form has a list of objects today: the wine's page sends the whole wine.
 - A row whose price or label was typed and then emptied holds `null` there, so it counts as empty again.
+- Picking Other in an added row and entering nothing is no change either: Other isn't a size, and nothing is in the values.
+- Review: `isEmpty` is named `isEmptyItem`, apart from `isNothing`, which also decides what's sent; `forms.md` says such a row is still checked, and refused, with other changes (it's refused before sending); the tests check Save alone, since leaving on `isChanged` is `lume-form.test.tsx`'s.
 <!-- SECTION:NOTES:END -->
