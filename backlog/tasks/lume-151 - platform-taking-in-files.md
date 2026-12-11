@@ -1,10 +1,10 @@
 ---
 id: LUME-151
 title: 'platform: taking in files'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:12Z'
-updated_date: '2026-12-11T15:56:00Z'
+updated_date: '2026-12-11T16:04:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -51,5 +51,14 @@ From `docs/modules/platform/files/files.md` (`FileIntake`) and `docs/patterns/fi
   - `unused(account, module, current)`: the keys under the module's prefix not in `current` and written a day or more ago;
   - `delete(keys)` and `publicUrl(key)`.
 - `FileIntakeTest`, plain objects over `FakeFileStore` and `TestClock`, one test per refusal and per rule in the criteria.
-- `files.md` updated where it says what this release's `FileIntake` takes, if it differs from the code.
+- `files.md` updated where it says what this release's `FileIntake` takes.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `FileIntake` throws `InvalidValue` with the rules' codes, `notUploaded` included, and leaves the field to the use case, as `files.md` says; `LogoFiles` keeps its own field mapping.
+- `unused` takes `current` as a `Set<FileKey>`: a module may point to several files (a wine's photo and sheet). `files.md` now says so, with the public-only note.
+- `FileIntakeTest` is a plain test over `FakeFileStore` and a `TestClock` it never moves: the "a day or more" boundary is tested with an intake whose clock is offset (`Clock.offset`), so the class needn't be `@Isolated`.
+- Review: `files.md`'s note now says everything the diagram has that isn't built until Import (`FileKeys`' visibility, `acceptAll`, `read`, the private bucket); `FakeFileStore` records the lifetime an upload is signed with (`signedTtlOf`), so criterion 1 checks the signature, not only `expiresAt`.
+<!-- SECTION:NOTES:END -->
