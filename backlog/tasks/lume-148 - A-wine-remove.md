@@ -1,10 +1,10 @@
 ---
 id: LUME-148
 title: 'A wine: remove'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:05Z'
-updated_date: '2026-12-11T16:10:00Z'
+updated_date: '2026-12-11T16:21:00Z'
 labels:
   - cellar
   - console
@@ -60,4 +60,7 @@ From `docs/pages/wine.md` (Remove; the states Removing, Removing waiting, Couldn
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: after a confirmed Remove, Console goes to Wines without the leave guard asking, even with unsaved changes in the form.
+
+- `docs/pages/wine.md`'s Remove now says where Remove is (the header's "More" menu), that it skips the leave guard, what `useRemoveWine` does to the cache, and what a failure shows. `docs/patterns/testing.md`'s end-to-end list gains removing a wine.
+- Before Shared catalogue, the dialog's body is `removeWineBodyEarly`.
 <!-- SECTION:NOTES:END -->
