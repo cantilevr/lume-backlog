@@ -1,10 +1,10 @@
 ---
 id: LUME-187
 title: 'cellar: a wine''s grapes and formats have their maxima in the spec'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T21:21:58Z'
-updated_date: '2026-12-11T12:10:59Z'
+updated_date: '2026-12-11T14:45:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -40,3 +40,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- **A new rule, `too_many`**: `maxItems` of a list gives `<schema>.too_many`. It goes in `ValueRules`, in `openapi.md`'s codes table and in the mutator's `codeOf`, where Zod's `too_big` on an array becomes `too_many`, not `too_long`.
+- **Grapes**: a value schema, `cellar.grapes`, in `CellarValueSchemas`: a `ListOf` `cellar.grape`, `maxItems: Grapes.MAX` (10). `ListOf`'s `minItems` and `unique` become optional, since grapes have neither (the accent-blind duplicate rule stays the API's and `TagsField`'s). `AddWineRequest.grapes` and `ChangeWineRequest.grapes` refer to it. `extras.ts`'s `fieldsOf` follows a ref to a list into its items, so it gives `grapes` → `cellar.grapes` and keeps `grapes[]` → `cellar.grape`.
+- **Offers**: their items differ between the add request (`NewOfferRequest`) and the change request (`OfferRequest`), so they get no schema of their own. Each request's `offers` field carries `maxItems: ListingRules.OFFERS_MAX` (20) and `x-value-type: listing.offers`, and `fieldsOf` reads that label as the field's value type: `offers` → `listing.offers`, giving `listing.offers.too_many`. Agreed with the user.
+- **Constants**: Orval's own, from `maxItems`: `schemas.addWineBodyGrapesMax`, `schemas.changeWineBodyGrapesMax`, `schemas.addWineBodyOffersMax`, `schemas.changeWineBodyOffersMax`. Agreed with the user.
+- **Tests**: the clients' `codeOf` for 11 grapes and 21 offers in both bodies, and the constants; `fieldsOf`'s new entries; `ValueCodesTest` for `cellar.grapes`; web tests that add and change wine with 11 grapes and with 21 offers and get the codes.
+- **Docs**: `openapi.md` (value types table, codes table, `x-value-type`, `fieldsOf`), cellar's `web.md`, and the add-wine and change-wine use cases where they name the request's rules.
+<!-- SECTION:PLAN:END -->
