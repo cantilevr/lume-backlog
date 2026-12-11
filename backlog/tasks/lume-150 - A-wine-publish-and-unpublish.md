@@ -1,10 +1,10 @@
 ---
 id: LUME-150
 title: 'A wine: publish and unpublish'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:10Z'
-updated_date: '2026-12-11T16:33:00Z'
+updated_date: '2026-12-11T17:07:00Z'
 labels:
   - cellar
   - console
@@ -57,3 +57,16 @@ Built from `docs/pages/wine.md` (Publish, `MissingAlert`, the button-409 toast) 
 - **Save and publish** (agreed): with unsaved changes, Publish opens `ConfirmDialog` "Save your changes before publishing?", with Save and publish (not destructive) and Cancel. The dialog stays open with its spinner, Cancel and Escape waiting, until the save and then the publish answer. A failed save closes it and shows in the form. A failed publish closes it and shows its toast. To support this, `ConfirmDialog` gets an optional description and a non-destructive confirm, and `useLumeForm`'s `submit` answers whether it saved (`forms.md` updated).
 - **Tests:** the hooks' tests (permission, cache, recoveries), `MissingAlert`'s, `ConfirmDialog`'s new variant, `useLumeForm`'s `submit` result, the page's states (owner: the page), and an end-to-end test that publishes a wine and sees it Published in Wines (`testing.md`'s list updated).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `useLumeForm`'s `submit` now answers whether it saved, and the form has `focusFirstError()`. It finds the first field with an error, in the form's own order, through `getFieldState`, then tries `methods.setFocus` on that path and each shorter one until focus moves. It uses only react-hook-form's public API (agreed with the user; `registeredOn`'s existing use of `control._fields` is DRAFT-1). The dialog holds focus while the form saves, so a field refusal can't take it; `ConfirmDialog`'s new `focusOnClose` hands focus to the refused field as the dialog closes, instead of back to Publish.
+- `ConfirmDialog` takes an optional description and `isDestructive` (on by default), for "Save and publish".
+- Publish and Unpublish send the version in the cache (`ensureQueryData`), so Save and publish publishes with the version the save answered.
+- `useRemoveWine`'s recovery (reload the wine on a 409, and the lists and the wine on a 404) moved to `reloadAfterRefusal`, which the three buttons' hooks share. A publish refused as incomplete reloads the wine too.
+- From review: Publish and Unpublish answer with a new version, which the form takes (`onChanged(sent, wine)` on both hooks, as `LogoField`'s `useLogo` does), so a Save after them doesn't conflict. Both buttons also wait while the form saves, so they never send the version that save replaces. `wine.md` says both.
+- Sonner keeps toasts in a store shared between tests, so a toast from one test showed in the next. `test/setup-jsdom.ts` now dismisses every toast after each test.
+- Out of scope, raised as DRAFT-2: LUME-148's test "holds the dialog open, with a spinner, until the removal and the reloaded lists answer" races on `cellar/catalogue` too. Once the removal answers, the move to Wines goes pending and, after `pendingMs`, hides the wine page with its dialog, on the same 300 ms as the spinner the test waits for.
+- Out of scope, raised as DRAFT-3: the end-to-end test "opens a wine by its address, changes its price…" fails now and then in Chromium. It failed on this PR's first CI run and on LUME-188's.
+<!-- SECTION:NOTES:END -->
