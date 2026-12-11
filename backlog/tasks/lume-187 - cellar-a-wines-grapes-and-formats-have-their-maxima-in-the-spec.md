@@ -1,10 +1,10 @@
 ---
 id: LUME-187
 title: 'cellar: a wine''s grapes and formats have their maxima in the spec'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-10T21:21:58Z'
-updated_date: '2026-12-11T14:45:00Z'
+updated_date: '2026-12-11T15:01:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -48,6 +48,15 @@ Docs to update: none.
 - **Grapes**: a value schema, `cellar.grapes`, in `CellarValueSchemas`: a `ListOf` `cellar.grape`, `maxItems: Grapes.MAX` (10). `ListOf`'s `minItems` and `unique` become optional, since grapes have neither (the accent-blind duplicate rule stays the API's and `TagsField`'s). `AddWineRequest.grapes` and `ChangeWineRequest.grapes` refer to it. `extras.ts`'s `fieldsOf` follows a ref to a list into its items, so it gives `grapes` → `cellar.grapes` and keeps `grapes[]` → `cellar.grape`.
 - **Offers**: their items differ between the add request (`NewOfferRequest`) and the change request (`OfferRequest`), so they get no schema of their own. Each request's `offers` field carries `maxItems: ListingRules.OFFERS_MAX` (20) and `x-value-type: listing.offers`, and `fieldsOf` reads that label as the field's value type: `offers` → `listing.offers`, giving `listing.offers.too_many`. Agreed with the user.
 - **Constants**: Orval's own, from `maxItems`: `schemas.addWineBodyGrapesMax`, `schemas.changeWineBodyGrapesMax`, `schemas.addWineBodyOffersMax`, `schemas.changeWineBodyOffersMax`. Agreed with the user.
-- **Tests**: the clients' `codeOf` for 11 grapes and 21 offers in both bodies, and the constants; `fieldsOf`'s new entries; `ValueCodesTest` for `cellar.grapes`; web tests that add and change wine with 11 grapes and with 21 offers and get the codes.
-- **Docs**: `openapi.md` (value types table, codes table, `x-value-type`, `fieldsOf`), cellar's `web.md`, and the add-wine and change-wine use cases where they name the request's rules.
+- **Docs**: `openapi.md` (value types table, codes table, `x-value-type`, list refs, `fieldsOf`, constants) and cellar's `web.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- springdoc writes a `List` field with `@field:Schema(ref = ...)` as the `$ref` plus `type: array` and `items: {type: string}`, and Orval reads those siblings over the referenced schema: the grapes lost their items' `min(1).max(120)`. A new springdoc customiser, `ValueSchemas.writeListsAsRefs`, writes a list field that refers to a schema as the `$ref` alone. It also applies to the accounts' `languages` responses, which now validate as `enum ['pt', 'en']` in the client (they were `zod.string()`).
+- `ListOf`'s items are written as a full `#/components/schemas/...` ref: swagger only expands short refs without a dot, so `cellar.grape` stayed a bare name.
+- `docs/modules/cellar/web.md` still said an offer's `price` refers to `money`; since LUME-180 it refers to `listing.offer.price`. Corrected while rewriting that paragraph.
+- The offers' value type is named once, `ListingRules.OFFERS` (`listing.offers`), which both requests write as `x-value-type`; `ValueCodesTest` checks its `too_many` code is `ListingCodes.OFFERS_TOO_MANY`, so a renamed code can't leave the client showing one the API never answers. Found in review.
+- A new `maxItems` on a request field is a breaking change: the merge makes lume-api and the api client a new major (`breaking-change` label).
+<!-- SECTION:NOTES:END -->
