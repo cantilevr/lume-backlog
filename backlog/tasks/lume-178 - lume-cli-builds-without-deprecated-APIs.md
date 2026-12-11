@@ -1,9 +1,10 @@
 ---
 id: LUME-178
 title: lume-cli builds without deprecated APIs
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T22:06:16Z'
+updated_date: '2026-12-11T12:05:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -34,3 +35,18 @@ Integration branch: chore/no-deprecated-apis
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Turn on `@typescript-eslint/no-deprecated` as `error` in `eslint.config.js`, with the other type-checked rules. The `.js` files that run with type checking disabled are left out, as the rule needs type information.
+- Run `pnpm lint` to confirm nothing in lume-cli uses a deprecated API today.
+- Add the rule to `docs/conventions.md`'s Code style table, so a dependency bump that deprecates something we use is known to fail lint.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `pnpm lint` passed with the rule on: lume-cli uses no deprecated API today, so nothing needed migrating.
+- No test was added: `docs/patterns/testing.md` says lint rules aren't tested, as they belong to the linter. The criterion is verified by the check below.
+<!-- SECTION:NOTES:END -->
