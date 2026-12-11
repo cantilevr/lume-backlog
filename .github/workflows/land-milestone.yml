@@ -10,6 +10,11 @@ on:
         description: A task's own integration branch, such as chore/renovate-own-packages, in place of a milestone
         required: false
         type: string
+      deliver:
+        description: For a milestone, mark its deliverable Delivered; turn it off to take a running milestone to production
+        required: true
+        default: true
+        type: boolean
       dry-run:
         description: List what it would do, without changing anything
         required: true
@@ -55,10 +60,14 @@ jobs:
           MILESTONE: ${{ inputs.milestone }}
           BRANCH: ${{ inputs.branch }}
           DRY_RUN: ${{ inputs.dry-run }}
-      - if: ${{ !inputs.dry-run && inputs.milestone != '' && steps.land.outputs.found != '0' }}
+      - if: ${{ inputs.milestone != '' && !inputs.deliver }}
+        run: echo "- $MILESTONE stays as it is in its release document" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          MILESTONE: ${{ inputs.milestone }}
+      - if: ${{ !inputs.dry-run && inputs.deliver && inputs.milestone != '' && steps.land.outputs.found != '0' }}
         run: npm install --global backlog.md@1.55.3
       - name: Mark the deliverable Delivered
-        if: ${{ !inputs.dry-run && inputs.milestone != '' && steps.land.outputs.found != '0' }}
+        if: ${{ !inputs.dry-run && inputs.deliver && inputs.milestone != '' && steps.land.outputs.found != '0' }}
         run: |
           id=$(gh api "/users/${SLUG}[bot]" --jq .id)
           git config user.name "${SLUG}[bot]"

@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-10T13:17:32Z'
+updated_date: '2026-12-11T00:22:56Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -39,7 +39,8 @@ flowchart LR
 5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's `main` to its
    integration branch, then copies staging's versions into `environments/production/`. Argo CD deploys them.
    It refuses a branch whose head is not released (see Tasks with no milestone). For a milestone, it
-   marks the deliverable Delivered, with the date, in its release document.
+   marks the deliverable Delivered, with the date, in its release document, unless it is told not to
+   (`deliver` off), as for a milestone still running (see Until staging exists).
 
 Production runs exactly the images staging ran: the same commits, the same SHAs, nothing rebuilt.
 Configuration and data differ between the two; configuration differences are a diff between the two
@@ -221,7 +222,8 @@ production branch is `lume-console`'s `main`, and Terraform applies only from `l
 - A task merge commits its deployable's version to `environments/production/` on `lume-infra`'s
   integration branch. It reaches production when that branch reaches `main`.
 - While a milestone runs, you fast-forward each repo's `main` to its integration branch whenever enough
-  of the milestone is worth seeing in production. Work goes on in the integration branch, and landing
-  fast-forwards what is left.
+  of the milestone is worth seeing in production: the "land milestone" workflow with `deliver` off, which
+  makes every check landing makes and leaves the release document as it is. Work goes on in the
+  integration branch, and landing fast-forwards what is left, marking the deliverable Delivered.
 - A task with no milestone lands from its own integration branch (see Tasks with no
   milestone); landing a branch again fast-forwards only what changed since.
