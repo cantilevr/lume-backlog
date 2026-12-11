@@ -1,9 +1,10 @@
 ---
 id: LUME-148
 title: 'A wine: remove'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:26:05Z'
+updated_date: '2026-12-11T16:10:00Z'
 labels:
   - cellar
   - console
@@ -41,3 +42,22 @@ Docs to update: doc-4, the seller's flow: a wine: remove.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `docs/pages/wine.md` (Remove; the states Removing, Removing waiting, Couldn't remove, Changed by someone else on a button, Removed by someone else, Without `cellar:wines:remove`), `docs/patterns/errors.md`, `access.md`, `data.md` and the designs `#wine-remove`, `#wine-removing`, `#wine-remove-failed`, `#wine-no-remove`.
+
+- `useRemoveWine(accountId, wineId)` in `features/cellar/api/`: `useAction` with `permissionOf.removeWine`, sending the cache's version. Once done, it drops the wine from the cache (so coming back opens it from the API) and reloads the wine lists and counts (`reloadWineLists`).
+- `WinePage`'s header gets, with `cellar:wines:remove`, a "More" menu (`DropdownMenu`, a ghost icon button) holding Remove, destructive. Without it, no menu.
+- Remove opens `ConfirmDialog`: "Remove this wine?", `removeWineBodyEarly`; its Remove shows the spinner after `useDelayedPending`, and Cancel and Escape wait while it runs.
+- Done: go to Wines, ignoring the leave guard (agreed: confirming Remove is the decision), with a toast "Wine removed.".
+- Failed: no answer, a 5xx or any other code: a toast "Couldn't remove the wine. Try again.", with the reference when there's one. 409 `conflict.stale`: the wine refetches, and the toast "This wine was changed by someone else. Check it and try again."; what's typed stays. 404 `cellar.wine.not_found`: the lists and the wine reload, and the page shows "This wine was removed.". 403: the platform's handler, no toast of our own.
+- Tests: a hook test for `useRemoveWine` (permission, cache), page tests for each state above and without the permission, and an end-to-end test that removes a wine.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: after a confirmed Remove, Console goes to Wines without the leave guard asking, even with unsaved changes in the form.
+<!-- SECTION:NOTES:END -->
