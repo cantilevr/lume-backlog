@@ -1,10 +1,10 @@
 ---
 id: LUME-183
 title: 'Add a format: the new row has no size yet'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T01:05:51Z'
-updated_date: '2026-12-11T01:08:30Z'
+updated_date: '2026-12-11T01:28:00Z'
 labels:
   - cellar
   - console
@@ -41,3 +41,20 @@ Docs to update: doc-4, the seller's flow: add a wine: formats and prices.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Design first, agreed before code: the state is drawn in cantilevr/lume-designs#8 ([`#add-wine-no-size`](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#add-wine-no-size)), and `docs/pages/add-wine.md` (Formats, States, Text) says it in this pull request's first commit. No code until both are signed off.
+
+Then, in `FormatsField`:
+
+- "Add a format" appends a row with no `volumeMl` and no `units`; `FormatsField` loses its `added` prop, and `WineForm` its `newFormat` for added rows (the starting row stays 750 ml).
+- A row's size has three states: a preset, Other, or none chosen. With none, the `Select` shows `text.sizeChoose` as its placeholder, and shows neither the millilitres nor the units.
+- The refusal: with no size, the schema refuses the row's `volumeMl` and `units`; the size shows one sentence for both, `text.sizeRequired`, under it, marked invalid, as `MoneyField`'s `requiredText` replaces the schema's sentence. Once a size is picked the refusal goes, as an error does as you type.
+- Leaving the size: the size isn't a react-hook-form field of its own (Other's `NumberField`s hold `volumeMl` and `units`), so leaving its trigger with its list closed checks the row's `volumeMl` and `units`. Opening the list moves focus into it, and that isn't leaving.
+- `duplicateOffers` counts a row with no size as alike none.
+- New text keys `sizeChoose` and `sizeRequired`, in both languages; `docs/patterns/forms.md` (`FormatsField`) follows.
+
+Tests: one per criterion, in `formats-field.test.tsx`, and `add-wine-page`'s for the added row.
+<!-- SECTION:PLAN:END -->
