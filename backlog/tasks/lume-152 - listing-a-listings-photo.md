@@ -1,10 +1,10 @@
 ---
 id: LUME-152
 title: 'listing: a listing''s photo'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:15Z'
-updated_date: '2026-12-11T16:21:00Z'
+updated_date: '2026-12-11T16:30:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `changePhoto` and `removePhoto` set and clear a listing's photo, which `get` answers as a public URL.
-- [ ] #2 `photoRules` are PNG, JPEG or WebP, up to 5 MB, and the spec's photo schemas name their codes.
+- [x] #1 `changePhoto` and `removePhoto` set and clear a listing's photo, which `get` answers as a public URL.
+- [x] #2 `photoRules` are PNG, JPEG or WebP, up to 5 MB, and the spec's photo schemas name their codes.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ Docs to update: none.
 - `ListingStore`'s `change`, `changePhoto` and `removePhoto` share one private `changed` step: change the listing, `update` only when it changed.
 - The photo's rules live in the domain, `Listing.PHOTO_RULES`, beside the other limits (agreed): `listing` has no file service, since the product accepts the file through `FileIntake`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/80
+<!-- SECTION:FINAL_SUMMARY:END -->
