@@ -1,10 +1,10 @@
 ---
 id: LUME-147
 title: 'A wine: read only'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:02Z'
-updated_date: '2026-12-11T15:50:00Z'
+updated_date: '2026-12-11T15:56:00Z'
 labels:
   - cellar
   - console
@@ -29,15 +29,15 @@ Docs to update: doc-4, the seller's flow: a wine: read only.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Without `cellar:wines:change`, the wine shows as values: "Not set" muted where empty, the formats as a list, no photo field, and the sheet's row showing "Not set". The read-only sheet row with a sheet comes with LUME-156.
-- [ ] #2 It shows as designed, in both languages, checked by route and component tests with an account builder lacking `cellar:wines:change`; there's no end-to-end test, since only `OWNER` exists.
+- [x] #1 Without `cellar:wines:change`, the wine shows as values: "Not set" muted where empty, the formats as a list, no photo field, and the sheet's row showing "Not set". The read-only sheet row with a sheet comes with LUME-156.
+- [x] #2 It shows as designed, in both languages, checked by route and component tests with an account builder lacking `cellar:wines:change`; there's no end-to-end test, since only `OWNER` exists.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ From `docs/pages/wine.md` (the "Without `cellar:wines:change`" state, `WineDetai
 - `SheetField` takes no props yet: with no sheet API before LUME-155/156, its only state here is "Not set". LUME-156 grows it.
 - `test/builders/people.ts` gains `anOwnerWithout(permissions)`, for the pages' states without a permission (no publish, no remove come next).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/49
+<!-- SECTION:FINAL_SUMMARY:END -->
