@@ -1,10 +1,10 @@
 ---
 id: LUME-183
 title: 'Add a format: the new row has no size yet'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T01:05:51Z'
-updated_date: '2026-12-11T01:50:00Z'
+updated_date: '2026-12-11T06:56:00Z'
 labels:
   - cellar
   - console
@@ -30,16 +30,16 @@ Docs to update: doc-4, the seller's flow: add a wine: formats and prices.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 "Add a format" adds a row with no size chosen, showing the size's placeholder, and moves focus to its size.
-- [ ] #2 Leaving a row's size without choosing one, or pressing Save, shows the size's refusal under it, and nothing is sent.
-- [ ] #3 Two rows without a label are refused as alike only once they share a size and units.
+- [x] #1 "Add a format" adds a row with no size chosen, showing the size's placeholder, and moves focus to its size.
+- [x] #2 Leaving a row's size without choosing one, or pressing Save, shows the size's refusal under it, and nothing is sent.
+- [x] #3 Two rows without a label are refused as alike only once they share a size and units.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +74,9 @@ Tests: one per criterion, in `formats-field.test.tsx`, and `add-wine-page`'s for
   - `shouldValidate` on a preset's `setValue` is now tested: without it the size's refusal stays, and shows under the millilitres once Other is picked.
 - Seen in review, not changed here: a row added where a removed row was still takes that row's default price and label the same way (harmless on Add a wine, which starts without a price; it matters for the wine's page, LUME-145). And after removing a row then adding one, a failed Save focuses the row's price before its size, in react-hook-form's registration order.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/38
+<!-- SECTION:FINAL_SUMMARY:END -->
