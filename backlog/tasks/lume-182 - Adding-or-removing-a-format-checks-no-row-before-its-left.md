@@ -1,10 +1,10 @@
 ---
 id: LUME-182
 title: Adding or removing a format checks no row before it's left
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-11T01:05:42Z'
-updated_date: '2026-12-11T01:18:00Z'
+updated_date: '2026-12-11T01:34:00Z'
 labels:
   - cellar
   - console
@@ -46,7 +46,7 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 The cause, in react-hook-form 7.92: after an `append` or a `remove`, `useFieldArray` runs the resolver on the whole `offers` list, unless the form checks on blur or on submit, and puts every row's errors in place, those of rows never left included. Under `onTouched` that's every add and remove.
 
-In `FormatsField`, an add or a remove first notes which of the rows' fields show an error, as the action leaves them (react-hook-form moves errors and touched fields with the rows). When the next errors for the list arrive, any error on a row's field that hasn't been left, and wasn't showing, is cleared. So:
+In `FormatsField`, an add or a remove first notes which of the rows' fields show an error, as the action leaves them (react-hook-form moves errors and touched fields with the rows). When that list check's errors arrive, any error on a row's field that hasn't been left, and wasn't showing, is cleared. So:
 
 - a field's error still shows once it's been left, and on Save, as the form pattern says;
 - an error already showing, as one from a Save, stays, on the row it moved with;
@@ -56,3 +56,14 @@ In `FormatsField`, an add or a remove first notes which of the rows' fields show
 
 Tests, in `formats-field.test.tsx`: one per criterion, failing first.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A second cause: `append` focuses the new row's first field by default, its price; `FormatsField` then moves focus to the size, so the price was left and checked at once. `append` now passes `shouldFocus: false`, since `FormatsField` places focus itself.
+- The note of what showed lives only for the list check react-hook-form runs after the action: from `offers` being validated until its errors land (or it ends with none changed). Kept longer, it would clear a Save's or the API's refusal of a field not yet left; a test covers that.
+- Review found that `useDuplicatesGoOnceFixed` re-checked refused labels on the list's own add or remove; that check overlapped the list's and ended the note early, so with a duplicate refused, adding or removing a row still showed errors on rows not left. It now follows only a change inside a row (`offers.`), which is all it needs, since the list's check re-checks every row; and the note waits until `offers` is no longer validating at all.
+- The API's refusal of a row's field still goes when a row is added or removed, as on `cellar/catalogue`: react-hook-form's list check replaces the list's errors with the schema's. This task doesn't change it; `forms.md` says only a Save's check is kept.
+- `forms.md` names the order of react-hook-form 7 this relies on, which the tests would catch changing.
+- The tests wait for the list check to end through a probe that shows `formState.isValidating`, so "no error" is checked once the work that would show one has settled.
+<!-- SECTION:NOTES:END -->
