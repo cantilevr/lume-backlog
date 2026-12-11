@@ -1,10 +1,10 @@
 ---
 id: LUME-148
 title: 'A wine: remove'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:05Z'
-updated_date: '2026-12-11T16:21:00Z'
+updated_date: '2026-12-11T16:22:00Z'
 labels:
   - cellar
   - console
@@ -31,16 +31,16 @@ Docs to update: doc-4, the seller's flow: a wine: remove.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Remove asks first, then removes the wine and goes back to Wines, without it.
-- [ ] #2 A slow or failed removal shows as designed. Without `cellar:wines:remove` there's no Remove.
-- [ ] #3 An end-to-end test removes a wine.
+- [x] #1 Remove asks first, then removes the wine and goes back to Wines, without it.
+- [x] #2 A slow or failed removal shows as designed. Without `cellar:wines:remove` there's no Remove.
+- [x] #3 An end-to-end test removes a wine.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ From `docs/pages/wine.md` (Remove; the states Removing, Removing waiting, Couldn
 - `docs/pages/wine.md`'s Remove now says where Remove is (the header's "More" menu), that it skips the leave guard, what `useRemoveWine` does to the cache, and what a failure shows. `docs/patterns/testing.md`'s end-to-end list gains removing a wine.
 - Before Shared catalogue, the dialog's body is `removeWineBodyEarly`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/50
+<!-- SECTION:FINAL_SUMMARY:END -->
