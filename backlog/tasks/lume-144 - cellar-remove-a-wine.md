@@ -1,10 +1,10 @@
 ---
 id: LUME-144
 title: 'cellar: remove a wine'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:55Z'
-updated_date: '2026-12-11T12:04:00Z'
+updated_date: '2026-12-11T12:09:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -48,12 +48,14 @@ Built from `docs/modules/cellar/use-cases/remove-wine.md` and the `remove` flow 
 - **Store:** `WineStore.remove` locks the wine with `lock(account, id)` (404 when none, 409 `conflict.stale` when the version differs), then `delete(account, id, version)` (its grapes by the cascade), then `ListingApi.remove(account, id)` (the listing, offers and texts), then publishes `WineRemoved`, all in the one transaction. It holds the lock, so `delete` answering false is a bug: `check`.
 - **Repository:** `delete(account, id, version): Boolean`, filtered by the account as well as the policy.
 - **Event:** `WineRemoved(header, wine)`, no `subject` yet, as `WineChanged`.
-- **Tests:** `RemoveWineTest` (use case: removes wine and listing, then gone from the list and `get` is not found; stale; unknown; event), `RemoveWineWebTest` (204, then 404 and absent from the list; 409; 404; no version), `WineRepositoryTest.Delete`.
-- **Docs:** `persistence.md` and `application.md` (`delete(account, id, version)`, and that it exists), `remove-wine.md` (the flow's `lock(account, wine)` and `delete`), `openapi.json`.
+- **Tests:** `RemoveWineTest` (use case), `RemoveWineWebTest`, `WineRepositoryTest.Delete`.
+- **Docs:** `persistence.md` and `application.md` (`delete(account, id, version)`, and that it exists), `remove-wine.md` (the flow's `lock(account, wine)` and `delete`), `testing.md` (the new fixtures), `openapi.json`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before coding: `delete` takes the account, `delete(account, id, version)`, filtering by it as well as the policy, as `patterns/tenancy.md` asks and as `lock(account, id)` does since LUME-143; the docs' `delete(id, version)` follows.
+- "In one transaction" is tested by removing a wine whose listing is already gone (`WineBuilder.removeListing`): `ListingApi.remove` refuses with `listing.not_found` after the wine's row was deleted, and the wine and its grapes are still there, with no `WineRemoved`. That needed two fixtures, `WineBuilder.delete()` and `removeListing()`, which `testing.md` now describes.
+- `ListingApi.remove` takes no version: the wine's version, checked under its lock, guards the listing, as in `change`.
 <!-- SECTION:NOTES:END -->
