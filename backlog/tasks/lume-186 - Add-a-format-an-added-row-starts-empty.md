@@ -1,10 +1,10 @@
 ---
 id: LUME-186
 title: 'Add a format: an added row starts empty'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-11T09:58:05Z'
-updated_date: '2026-12-11T10:16:00Z'
+updated_date: '2026-12-11T10:40:00Z'
 labels:
   - cellar
   - console
@@ -41,6 +41,14 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 - `FormatsField`'s Add appends a whole empty row, `volumeMl`, `units`, `price` and `label` all `null`, so none of them falls back on the defaults of a row removed from its place.
 - LUME-184 already counts a row with nothing in it as no change, so such a row is no change until something is entered.
-- Tests in `formats-field.test.tsx`: a form opened with two priced and labelled formats, one removed and one added; the added row shows no price and no label, and the form counts it as no change.
-- Docs: `docs/patterns/forms.md`, `FormatsField`: a row added holds nothing, not only no size.
+- Tests: in `formats-field.test.tsx`, a form opened with two priced formats, the second labelled, has the second removed and a format added; the added row shows no price and no label. In `use-lume-form.test.tsx`, a format removed, then added and entered again as it was, is no change.
+- Docs: `docs/patterns/forms.md`, `FormatsField`: a row added holds nothing, not only no size, and is no change until something is entered.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Removing a format is itself a change, so "no change" can't be seen for the added row alone. The test that tells the bug apart enters the removed format again as it was: with the bug, the added row already holds the removed row's price, the price typed is added onto it, and the form counts a change.
+- An added row now sends `label: null` when its label is left empty, where it used to leave `label` out. The spec has it optional and nullable, and `TranslatedField` already sends `null` for a label typed and emptied; "takes the size's refusal away once a size is picked, and sends it" now expects it.
+- Both new tests failed before the fix: the added row showed the removed row's price, 9.00, and the form counted a change.
+<!-- SECTION:NOTES:END -->
