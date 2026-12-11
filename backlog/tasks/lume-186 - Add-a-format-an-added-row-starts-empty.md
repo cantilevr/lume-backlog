@@ -1,9 +1,10 @@
 ---
 id: LUME-186
 title: 'Add a format: an added row starts empty'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T09:58:05Z'
+updated_date: '2026-12-11T10:16:00Z'
 labels:
   - cellar
   - console
@@ -34,3 +35,12 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `FormatsField`'s Add appends a whole empty row, `volumeMl`, `units`, `price` and `label` all `null`, so none of them falls back on the defaults of a row removed from its place.
+- LUME-184 already counts a row with nothing in it as no change, so such a row is no change until something is entered.
+- Tests in `formats-field.test.tsx`: a form opened with two priced and labelled formats, one removed and one added; the added row shows no price and no label, and the form counts it as no change.
+- Docs: `docs/patterns/forms.md`, `FormatsField`: a row added holds nothing, not only no size.
+<!-- SECTION:PLAN:END -->
