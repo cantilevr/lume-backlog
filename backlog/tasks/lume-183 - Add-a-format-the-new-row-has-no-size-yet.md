@@ -4,6 +4,7 @@ title: 'Add a format: the new row has no size yet'
 status: To Do
 assignee: []
 created_date: '2026-12-11T01:05:51Z'
+updated_date: '2026-12-11T01:08:30Z'
 labels:
   - cellar
   - console
@@ -22,7 +23,7 @@ ordinal: 117200
 
 Agreed in chat (2026-12-11), over two alternatives: adding the preset after the last row's size (it guesses, and can still copy an earlier row), and checking duplicates only on Save (no early warning).
 
-Design first: the row with no size, its placeholder and its refusal are drawn as a new state in the Add a wine designs, and `docs/pages/add-wine.md` (Formats, States, text) is updated with their text in both languages, agreed before code. Wording to agree: the placeholder, "Choose a size" / "Escolha o formato", and the refusal, "Choose the size." / "Escolha o formato.".
+Design first: the row with no size, its placeholder and its refusal are drawn as a new state in the Add a wine designs, and `docs/pages/add-wine.md` (Formats, States, text) is updated with their text in both languages, agreed before code. Agreed in chat: the placeholder, "Choose a size" / "Escolha um formato", and the refusal, "Choose the size." / "Escolha o formato.", as "Enter the price." / "Escreva o preço.".
 
 Docs to update: doc-4, the seller's flow: add a wine: formats and prices.
 <!-- SECTION:DESCRIPTION:END -->
