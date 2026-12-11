@@ -1,10 +1,10 @@
 ---
 id: LUME-153
 title: 'cellar: a wine''s photo'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:17Z'
-updated_date: '2026-12-11T16:48:00Z'
+updated_date: '2026-12-11T16:59:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The photo's upload, change and removal work as their docs say, each refused on its field (`contentType`, `size`, `key`).
-- [ ] #2 `GetWine` and the list answer the photo's URL on files.lumeserve.com.
-- [ ] #3 A stale version is refused with `conflict.stale`, an unknown wine with 404 `cellar.wine.not_found`, and when R2 doesn't answer it's 503 `server.unavailable`.
+- [x] #1 The photo's upload, change and removal work as their docs say, each refused on its field (`contentType`, `size`, `key`).
+- [x] #2 `GetWine` and the list answer the photo's URL on files.lumeserve.com.
+- [x] #3 A stale version is refused with `conflict.stale`, an unknown wine with 404 `cellar.wine.not_found`, and when R2 doesn't answer it's 503 `server.unavailable`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ Built from `cellar/use-cases/prepare-photo-upload.md`, `change-photo.md`, `remov
 
 - Review (fresh-context reviewer, two rounds, all points settled): fixed `platform`'s README row and `files.md`'s bullet order; added `FileRefusals` and `ChangePhoto`'s dependencies to the diagrams; dropped tests that repeated `FileIntakeTest`, and file writes that reads don't need. The prepare Query keeps the wine's id: the controller must declare `{wineId}` for the spec, and its doc now says it isn't read.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/81
+<!-- SECTION:FINAL_SUMMARY:END -->
