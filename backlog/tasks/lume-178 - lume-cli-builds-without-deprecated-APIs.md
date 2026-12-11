@@ -1,7 +1,7 @@
 ---
 id: LUME-178
 title: lume-cli builds without deprecated APIs
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-10T22:06:16Z'
 updated_date: '2026-12-11T12:05:00Z'
