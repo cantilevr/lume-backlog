@@ -1,10 +1,10 @@
 ---
 id: LUME-178
 title: lume-cli builds without deprecated APIs
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-10T22:06:16Z'
-updated_date: '2026-12-11T12:05:00Z'
+updated_date: '2026-12-11T12:06:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -26,14 +26,14 @@ Integration branch: chore/no-deprecated-apis
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lint fails when the code uses a deprecated API
+- [x] #1 Lint fails when the code uses a deprecated API
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -50,3 +50,9 @@ Integration branch: chore/no-deprecated-apis
 - `pnpm lint` passed with the rule on: lume-cli uses no deprecated API today, so nothing needed migrating.
 - No test was added: `docs/patterns/testing.md` says lint rules aren't tested, as they belong to the linter. The criterion is verified by the check below.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/17
+<!-- SECTION:FINAL_SUMMARY:END -->
