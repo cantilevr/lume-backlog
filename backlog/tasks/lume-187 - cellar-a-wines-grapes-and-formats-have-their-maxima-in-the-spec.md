@@ -1,10 +1,10 @@
 ---
 id: LUME-187
 title: 'cellar: a wine''s grapes and formats have their maxima in the spec'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-10T21:21:58Z'
-updated_date: '2026-12-11T15:01:00Z'
+updated_date: '2026-12-11T15:05:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 In the API client, an `AddWineBody` or `ChangeWineBody` with 11 grapes gives `cellar.grapes.too_many` before sending, and one with 21 offers gives `listing.offers.too_many`.
-- [ ] #2 The API client exports both maxima as constants.
-- [ ] #3 The API still refuses an 11th grape and a 21st offer with those codes.
+- [x] #1 In the API client, an `AddWineBody` or `ChangeWineBody` with 11 grapes gives `cellar.grapes.too_many` before sending, and one with 21 offers gives `listing.offers.too_many`.
+- [x] #2 The API client exports both maxima as constants.
+- [x] #3 The API still refuses an 11th grape and a 21st offer with those codes.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ Docs to update: none.
 - The offers' value type is named once, `ListingRules.OFFERS` (`listing.offers`), which both requests write as `x-value-type`; `ValueCodesTest` checks its `too_many` code is `ListingCodes.OFFERS_TOO_MANY`, so a renamed code can't leave the client showing one the API never answers. Found in review.
 - A new `maxItems` on a request field is a breaking change: the merge makes lume-api and the api client a new major (`breaking-change` label).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/77
+<!-- SECTION:FINAL_SUMMARY:END -->
