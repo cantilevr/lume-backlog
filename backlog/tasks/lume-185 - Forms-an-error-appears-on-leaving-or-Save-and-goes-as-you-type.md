@@ -1,9 +1,10 @@
 ---
 id: LUME-185
 title: 'Forms: an error appears on leaving or Save, and goes as you type'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T09:57:58Z'
+updated_date: '2026-12-11T10:16:00Z'
 labels:
   - cellar
   - console
@@ -49,3 +50,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `useLumeForm` moves from react-hook-form's `onTouched` to `mode: "onBlur"` with `reValidateMode: "onSubmit"`. A field is checked when it's left until the form is first saved, every field is checked on Save, and react-hook-form checks nothing else. In these modes `useFieldArray` doesn't check the whole list after an add or a remove.
+- A new hook in `useLumeForm` watches changes: a field that shows an error is checked again as you type, so the error changes or goes once it's fixed. It uses only `watch`, `getFieldState` and `trigger`. Every field writes through `useController`, so every change arrives as a `change` event under the field's name.
+- `FormatsField` loses `useRowsCheckedOnceLeft`, the snapshot that cleared what the list's check gave to fields not yet left. After a remove, it checks again only the labels refused as duplicates, since removing one of two alike tells them apart. A change inside a row still checks them again, as now.
+- With nothing checking the list, an API refusal on a row stays through adds, removes and leaving its field, until the field changes or the form is saved again.
+- Tests: the timing of the checks in `use-lume-form.test.tsx` (before and after a Save, with typing and leaving), an API refusal kept through add, remove and leaving in `formats-field.test.tsx`, and the existing tests that expected an error to appear while typing in a field already left are changed to the new rule.
+- Docs: `docs/patterns/forms.md`, Checking (the new rule) and `FormatsField` (no clearing after the list's check, and what re-checks a duplicate).
+<!-- SECTION:PLAN:END -->
