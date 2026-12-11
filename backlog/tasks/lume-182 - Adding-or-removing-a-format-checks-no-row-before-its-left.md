@@ -1,10 +1,10 @@
 ---
 id: LUME-182
 title: Adding or removing a format checks no row before it's left
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T01:05:42Z'
-updated_date: '2026-12-11T01:34:00Z'
+updated_date: '2026-12-11T01:35:00Z'
 labels:
   - cellar
   - console
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Adding a format shows no error on any row: a row's price and label are checked when first left, or on Save.
-- [ ] #2 Removing a format shows no error on a row whose fields haven't been left.
-- [ ] #3 Two rows alike are still refused when the second row's label is left, or on Save, and the refusal goes once the rows are told apart.
+- [x] #1 Adding a format shows no error on any row: a row's price and label are checked when first left, or on Save.
+- [x] #2 Removing a format shows no error on a row whose fields haven't been left.
+- [x] #3 Two rows alike are still refused when the second row's label is left, or on Save, and the refusal goes once the rows are told apart.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,3 +67,9 @@ Tests, in `formats-field.test.tsx`: one per criterion, failing first.
 - `forms.md` names the order of react-hook-form 7 this relies on, which the tests would catch changing.
 - The tests wait for the list check to end through a probe that shows `formState.isValidating`, so "no error" is checked once the work that would show one has settled.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/37
+<!-- SECTION:FINAL_SUMMARY:END -->
