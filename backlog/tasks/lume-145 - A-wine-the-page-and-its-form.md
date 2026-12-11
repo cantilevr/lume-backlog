@@ -1,10 +1,10 @@
 ---
 id: LUME-145
 title: 'A wine: the page and its form'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:25:57Z'
-updated_date: '2026-12-11T14:20:00Z'
+updated_date: '2026-12-11T14:39:00Z'
 labels:
   - cellar
   - console
@@ -54,11 +54,27 @@ Docs to update: doc-4, the seller changing a wine.
 <!-- SECTION:PLAN:BEGIN -->
 - Bump `@cantilevr/lume-api-client` to 3.2.0, for `getWine`, `changeWine`, `ChangeWineBody` and `cellar.wine.incomplete`.
 - `platform/forms`: `Edits` takes `sends?: 'whole'`; with it, `useLumeForm` sends every field and the version, still counting only the changed ones for Save and Discard (as `forms.md` already says). Tested in `test/platform/forms/` with the editing form.
-- Route `/_signedIn/accounts/$accountId/cellar/wines/$wineId`: `beforeLoad` refuses a `wineId` that isn't a UUID with `schemas.GetWineParams` (`notFound()`, "Page not found"), then `needs(cellar:wines:view)`; the loader loads the wine; `pendingComponent` `WineSkeleton`; its `errorComponent` shows `PageMessage` "This wine was removed." with "Go to Wines" on a 404 `cellar.wine.not_found`, else rethrows to `PageError`; `head` gives "producer name vintage · account · lume", else "Wine".
-- `features/cellar/api/`: `useWine` (`wineQuery`, `loadWine`, `useSuspenseQuery`); `useChangeWine` (`useAction`, `permissionOf.changeWine`), which puts the answer in the cache and marks the wine lists and counts stale; a refusal `cellar.wine.incomplete` is rethrown with `params.fields`, its `missing` read as the `missing.*` keys and joined with `Intl.ListFormat` in the page's language (a `missingText` helper LUME-150's `MissingAlert` will reuse); on `cellar.wine.not_found` the page shows "This wine was removed.".
-- `WinePage`: `Page`, `PageHeader` with `WineThumbnail`, the wine's title and its status `Badge`, a `Separator`, then `WineForm` with `useLumeForm({ schema: ChangeWineBody, defaults: valuesOf(wine), action: change, edits: { sends: 'whole', valuesOf, loadLatest } })`, each format keeping its `id`. `WineForm`'s values type widens to take the change request's offers' ids.
+- Route `/_signedIn/accounts/$accountId/cellar/wines/$wineId`: `beforeLoad` needs `cellar:wines:view`; the loader refuses a `wineId` that isn't a UUID with `schemas.GetWineParams` (`notFound()`, "Page not found"), then loads the wine; `pendingComponent` `WineSkeleton`; its `errorComponent` shows `PageMessage` "This wine was removed." with "Go to Wines" on a 404 `cellar.wine.not_found`, else `PageError`; `head` gives "producer name vintage · account · lume", else "Wine".
+- `features/cellar/api/`: `use-wine.ts` (`wineQuery`, `loadWine`, `useWine`, `useReloadWine`, the title); `useChangeWine` (`useAction`, `permissionOf.changeWine`), which puts the answer in the cache and loads the wine lists and counts again; a refusal `cellar.wine.incomplete` is rethrown with `params.fields`, its `missing` read as the `missing.*` keys and joined with `Intl.ListFormat` (`missingText`, which LUME-150's `MissingAlert` will reuse); on `cellar.wine.not_found` the page shows "This wine was removed.".
+- `WinePage`: `Page`, `PageHeader` with `WineThumbnail`, the wine's title and `WineStatusBadge` (moved out of the table) in a new badge slot, a `Separator`, then `WineForm` with `useLumeForm({ schema: ChangeWineBody, defaults: valuesOf(wine), action: change, edits: { sends: 'whole', valuesOf, loadLatest } })`, each format keeping its `id`.
 - The breadcrumb's last item is the wine's title, read from the cache (agreed with the user), so the shell gets a `wine` place.
-- Text: `wine`, `cellar.wine.incomplete`, `missing.*`, `goToWines` in both languages.
-- Tests: the page's test (filled form, Save sends the whole wine with the version, Discard, stale with Load the latest, incomplete's alert, gone on opening and on Save, axe), the route's (not a UUID → Page not found; without `cellar:wines:view` → No access), the hooks' tests, and an end-to-end test that opens a wine by its address, changes its price and sees it after a reload.
-- Docs: `wine.md`, `forms.md`, `routing.md`/`shell.md` where they change, `testing.md`'s end-to-end list.
+- Text: `wine`, `goToWines`, `cellar.wine.incomplete`, `missing.*` in both languages.
+- Tests: the page's, the route's, the hooks', the parts', the top bar's, and an end-to-end test.
+- Docs: `wine.md`, `features.md`, `shell.md`, `errors.md`, `testing.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- 3.2.0 lists `listing.offer.repeated` (an offer id sent twice, on `offers[i].id`). Console sends each format's id once, so it joins the codes only a bug in Console can cause (`textFor`'s list and `errors.md`), as LUME-128 foresaw ("it can be generic").
+- `WineForm` takes either form, the add's or the change's; react-hook-form's types are invariant, so it reads the change's as the add's with one cast, commented: the change holds every field the add does, plus the version and the formats' ids, which have no field.
+- `sends: 'whole'` sends the version from the form's starting point, not the values', so a version taken with `takeVersion` is the one sent.
+- The wine lists are invalidated with `refetchType: "all"`, as `useAddWine` does: Wines' loader reads its lists with `staleTime: "static"`, which returns an invalidated list without refetching it, so Wines would otherwise show the wine as it was, or a wine that's gone.
+- `WineStatusBadge` moved out of `wine-table.tsx` into its own file, for the header; its test moved with it.
+- `PageHeader` gets a `badge` slot under the title, as the design draws the status.
+- The UUID check is in `loadWine`, so the route's `beforeLoad` checks the permission first.
+- "Gone" lives in the wine's query: `useWine` answers `isGone` when its error is `cellar.wine.not_found`. A Save's 404 refetches the wine so its query holds that error; Load the latest's 404 leaves it there; a background reload that finds it gone shows it too (dropping what was typed, since a Save could only get the 404). `loadWine` loads a wine that failed last time from the API, not the cache, as `loadAccount` does, so Back to a removed wine shows it removed.
+- A save, and Load the latest, call `router.invalidate()`, as the details do, so the tab's title follows the wine.
+- Review (fresh context, two rounds): every point settled. Agreed with the reviewer to keep `WineForm`'s one narrowing cast (generics leave `Path<Values>` unresolved; `UseFormReturn` is invariant), and to use `query(...)` rather than the deprecated `ensureQueryData`/`fetchQuery`.
+- The end-to-end test couldn't run locally (no `PACKAGES_READ_TOKEN`); CI runs it.
+<!-- SECTION:NOTES:END -->
