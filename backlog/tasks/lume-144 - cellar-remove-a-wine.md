@@ -1,10 +1,10 @@
 ---
 id: LUME-144
 title: 'cellar: remove a wine'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:25:55Z'
-updated_date: '2026-12-11T12:09:00Z'
+updated_date: '2026-12-11T13:28:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `DELETE .../cellar/wines/{wineId}?version=` removes the wine and its listing in one transaction. It's then gone from the list and answers 404.
-- [ ] #2 A stale version is refused with `conflict.stale`, and an unknown wine with 404 `cellar.wine.not_found`.
+- [x] #1 `DELETE .../cellar/wines/{wineId}?version=` removes the wine and its listing in one transaction. It's then gone from the list and answers 404.
+- [x] #2 A stale version is refused with `conflict.stale`, and an unknown wine with 404 `cellar.wine.not_found`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -58,4 +58,11 @@ Built from `docs/modules/cellar/use-cases/remove-wine.md` and the `remove` flow 
 - Agreed before coding: `delete` takes the account, `delete(account, id, version)`, filtering by it as well as the policy, as `patterns/tenancy.md` asks and as `lock(account, id)` does since LUME-143; the docs' `delete(id, version)` follows.
 - "In one transaction" is tested by removing a wine whose listing is already gone (`WineBuilder.removeListing`): `ListingApi.remove` refuses with `listing.not_found` after the wine's row was deleted, and the wine and its grapes are still there, with no `WineRemoved`. That needed two fixtures, `WineBuilder.delete()` and `removeListing()`, which `testing.md` now describes.
 - `ListingApi.remove` takes no version: the wine's version, checked under its lock, guards the listing, as in `change`.
+- After a fresh-context review (second commit): a test that a retry with the same command id answers as the first remove did, publishing nothing again; `remove-wine.md` says it publishes `WineRemoved`, as its siblings say of theirs; a repository test renamed to say the version isn't the wine's, rather than that it moved on. Left as they are: a test of two removes at once (the docs promise nothing there), and `listing.not_found` from `ListingApi.remove`, which the wine's lock makes unreachable outside the one-transaction test.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/75
+<!-- SECTION:FINAL_SUMMARY:END -->
