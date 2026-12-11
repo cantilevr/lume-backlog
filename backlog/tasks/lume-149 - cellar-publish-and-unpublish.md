@@ -1,10 +1,10 @@
 ---
 id: LUME-149
 title: 'cellar: publish and unpublish'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:07Z'
-updated_date: '2026-12-11T14:25:00Z'
+updated_date: '2026-12-11T14:39:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `PUT .../published` publishes a wine with a producer, a name, alcohol and a format. Otherwise it's refused with `cellar.wine.incomplete` and `missing`.
-- [ ] #2 `DELETE .../published` takes it back to a draft. Doing either twice writes nothing the second time.
-- [ ] #3 Publishing or unpublishing from a version that isn't the wine's is refused with `conflict.stale`, and an unknown wine with 404 `cellar.wine.not_found`.
+- [x] #1 `PUT .../published` publishes a wine with a producer, a name, alcohol and a format. Otherwise it's refused with `cellar.wine.incomplete` and `missing`.
+- [x] #2 `DELETE .../published` takes it back to a draft. Doing either twice writes nothing the second time.
+- [x] #3 Publishing or unpublishing from a version that isn't the wine's is refused with `conflict.stale`, and an unknown wine with 404 `cellar.wine.not_found`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ From `use-cases/publish-wine.md`, `unpublish-wine.md`, and cellar's `application
 - Both answer `sheetUrl = null`, as `ChangeWine` does, until the sheet comes with LUME-155.
 - A name only in a language the account no longer has can't be written through `listing` (it refuses `listing.language.unused`), so its test drops the language afterwards with `AccountRows.rewriteLanguagesIn`, as `GetWineTest` does.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/76
+<!-- SECTION:FINAL_SUMMARY:END -->
