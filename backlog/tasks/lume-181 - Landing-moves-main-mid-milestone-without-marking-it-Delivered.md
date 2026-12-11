@@ -1,10 +1,10 @@
 ---
 id: LUME-181
 title: Landing moves main mid-milestone without marking it Delivered
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T00:22:07Z'
-updated_date: '2026-12-11T00:27:00Z'
+updated_date: '2026-12-11T00:38:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -22,16 +22,16 @@ Built from: lume-backlog .github/workflows/land-milestone.yml, scripts/land-mile
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Landing a milestone can be told not to mark its deliverable Delivered: it fast-forwards each repo's main as it does now, with every check it makes now, and leaves the release document as it is
-- [ ] #2 Landing a milestone with nothing said marks it Delivered, as it does now
-- [ ] #3 doc-6 and the landing skill say how to take a running milestone to production
+- [x] #1 Landing a milestone can be told not to mark its deliverable Delivered: it fast-forwards each repo's main as it does now, with every check it makes now, and leaves the release document as it is
+- [x] #2 Landing a milestone with nothing said marks it Delivered, as it does now
+- [x] #3 doc-6 and the landing skill say how to take a running milestone to production
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ The "land milestone" workflow gets a `deliver` input, a boolean that is on unles
 - From a fresh review: a dry run with `deliver` on said nothing about marking, so the summary shown before the real run couldn't catch a forgotten `deliver=false`; it now ends "- Cellar: Catalogue would be marked Delivered in its release document" (dry run 48681467041). And the landing skill's section 3, deleting the milestone's designs, now waits for the deliverable to be Delivered, since a running milestone still needs them.
 - actionlint flags `client-id` on `create-github-app-token@v3` here, as in every workflow since LUME-174: its metadata predates the input. Unrelated to this task.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/31
+<!-- SECTION:FINAL_SUMMARY:END -->
