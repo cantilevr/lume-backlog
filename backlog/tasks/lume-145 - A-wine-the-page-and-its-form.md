@@ -4,7 +4,7 @@ title: 'A wine: the page and its form'
 status: To Do
 assignee: []
 created_date: '2026-12-08T15:25:57Z'
-updated_date: '2026-12-08T15:26:58Z'
+updated_date: '2026-12-11T01:06:10Z'
 labels:
   - cellar
   - console
@@ -12,6 +12,7 @@ milestone: m-1
 dependencies:
   - LUME-142
   - LUME-144
+  - LUME-184
 type: feature
 project: lume-console
 ordinal: 120000
