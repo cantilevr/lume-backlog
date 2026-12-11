@@ -1,10 +1,10 @@
 ---
 id: LUME-145
 title: 'A wine: the page and its form'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:25:57Z'
-updated_date: '2026-12-11T09:58:09Z'
+updated_date: '2026-12-11T14:20:00Z'
 labels:
   - cellar
   - console
@@ -48,3 +48,17 @@ Docs to update: doc-4, the seller changing a wine.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Bump `@cantilevr/lume-api-client` to 3.2.0, for `getWine`, `changeWine`, `ChangeWineBody` and `cellar.wine.incomplete`.
+- `platform/forms`: `Edits` takes `sends?: 'whole'`; with it, `useLumeForm` sends every field and the version, still counting only the changed ones for Save and Discard (as `forms.md` already says). Tested in `test/platform/forms/` with the editing form.
+- Route `/_signedIn/accounts/$accountId/cellar/wines/$wineId`: `beforeLoad` refuses a `wineId` that isn't a UUID with `schemas.GetWineParams` (`notFound()`, "Page not found"), then `needs(cellar:wines:view)`; the loader loads the wine; `pendingComponent` `WineSkeleton`; its `errorComponent` shows `PageMessage` "This wine was removed." with "Go to Wines" on a 404 `cellar.wine.not_found`, else rethrows to `PageError`; `head` gives "producer name vintage · account · lume", else "Wine".
+- `features/cellar/api/`: `useWine` (`wineQuery`, `loadWine`, `useSuspenseQuery`); `useChangeWine` (`useAction`, `permissionOf.changeWine`), which puts the answer in the cache and marks the wine lists and counts stale; a refusal `cellar.wine.incomplete` is rethrown with `params.fields`, its `missing` read as the `missing.*` keys and joined with `Intl.ListFormat` in the page's language (a `missingText` helper LUME-150's `MissingAlert` will reuse); on `cellar.wine.not_found` the page shows "This wine was removed.".
+- `WinePage`: `Page`, `PageHeader` with `WineThumbnail`, the wine's title and its status `Badge`, a `Separator`, then `WineForm` with `useLumeForm({ schema: ChangeWineBody, defaults: valuesOf(wine), action: change, edits: { sends: 'whole', valuesOf, loadLatest } })`, each format keeping its `id`. `WineForm`'s values type widens to take the change request's offers' ids.
+- The breadcrumb's last item is the wine's title, read from the cache (agreed with the user), so the shell gets a `wine` place.
+- Text: `wine`, `cellar.wine.incomplete`, `missing.*`, `goToWines` in both languages.
+- Tests: the page's test (filled form, Save sends the whole wine with the version, Discard, stale with Load the latest, incomplete's alert, gone on opening and on Save, axe), the route's (not a UUID → Page not found; without `cellar:wines:view` → No access), the hooks' tests, and an end-to-end test that opens a wine by its address, changes its price and sees it after a reload.
+- Docs: `wine.md`, `forms.md`, `routing.md`/`shell.md` where they change, `testing.md`'s end-to-end list.
+<!-- SECTION:PLAN:END -->
