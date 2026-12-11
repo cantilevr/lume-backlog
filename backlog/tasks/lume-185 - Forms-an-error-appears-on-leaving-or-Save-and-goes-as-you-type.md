@@ -1,10 +1,10 @@
 ---
 id: LUME-185
 title: 'Forms: an error appears on leaving or Save, and goes as you type'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T09:57:58Z'
-updated_date: '2026-12-11T10:40:00Z'
+updated_date: '2026-12-11T10:41:00Z'
 labels:
   - cellar
   - console
@@ -37,18 +37,18 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Before a form is first saved, leaving a field checks it. Typing in a field with no error shows none until the field is left.
-- [ ] #2 Save checks every field. Afterwards, a field showing an error is checked again as you type, so the error changes or goes once fixed.
-- [ ] #3 Adding or removing a format shows no error on a field not yet left, and every error already showing stays on the row it moved with.
-- [ ] #4 A refusal from the API under a field stays through adds, removes and leaving the field, until the field is changed or the form is saved again.
-- [ ] #5 Two formats alike are still refused when the second one's label is left, or on Save. The refusal goes once they're told apart, by a change or by removing one.
+- [x] #1 Before a form is first saved, leaving a field checks it. Typing in a field with no error shows none until the field is left.
+- [x] #2 Save checks every field. Afterwards, a field showing an error is checked again as you type, so the error changes or goes once fixed.
+- [x] #3 Adding or removing a format shows no error on a field not yet left, and every error already showing stays on the row it moved with.
+- [x] #4 A refusal from the API under a field stays through adds, removes and leaving the field, until the field is changed or the form is saved again.
+- [x] #5 Two formats alike are still refused when the second one's label is left, or on Save. The refusal goes once they're told apart, by a change or by removing one.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,3 +73,9 @@ Docs to update: none.
 - Leaving a field checks it again once the form starts again: from a Save's answer, on Discard, or on Load the latest, each a `reset`.
 - Mutation-checked: dropping the as-you-type hook, not re-checking duplicates on add or remove, `onTouched`, `reValidateMode: "onBlur"`, and re-checking any field once left instead of one with an error each fail the tests below.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/41
+<!-- SECTION:FINAL_SUMMARY:END -->
