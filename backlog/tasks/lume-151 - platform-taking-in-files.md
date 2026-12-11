@@ -1,10 +1,10 @@
 ---
 id: LUME-151
 title: 'platform: taking in files'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:12Z'
-updated_date: '2026-12-11T16:04:00Z'
+updated_date: '2026-12-11T16:13:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `prepareUpload` refuses a declared type or size the rules don't allow, and signs a pending key for 10 minutes.
-- [ ] #2 `accept` refuses a key outside the account's pending prefix, a missing file, or one replaced while it was checked. It copies the file under the module's prefix as its real type.
-- [ ] #3 `unused` answers the files under a prefix that aren't current and were written a day or more ago.
+- [x] #1 `prepareUpload` refuses a declared type or size the rules don't allow, and signs a pending key for 10 minutes.
+- [x] #2 `accept` refuses a key outside the account's pending prefix, a missing file, or one replaced while it was checked. It copies the file under the module's prefix as its real type.
+- [x] #3 `unused` answers the files under a prefix that aren't current and were written a day or more ago.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +62,9 @@ From `docs/modules/platform/files/files.md` (`FileIntake`) and `docs/patterns/fi
 - `FileIntakeTest` is a plain test over `FakeFileStore` and a `TestClock` it never moves: the "a day or more" boundary is tested with an intake whose clock is offset (`Clock.offset`), so the class needn't be `@Isolated`.
 - Review: `files.md`'s note now says everything the diagram has that isn't built until Import (`FileKeys`' visibility, `acceptAll`, `read`, the private bucket); `FakeFileStore` records the lifetime an upload is signed with (`signedTtlOf`), so criterion 1 checks the signature, not only `expiresAt`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/79
+<!-- SECTION:FINAL_SUMMARY:END -->
