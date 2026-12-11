@@ -1,7 +1,7 @@
 ---
 id: LUME-179
 title: lume-tokens builds without deprecated APIs
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-10T22:06:19Z'
 updated_date: '2026-12-11T12:07:00Z'
@@ -26,14 +26,14 @@ Integration branch: chore/no-deprecated-apis
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lint fails when the code uses a deprecated API
+- [x] #1 Lint fails when the code uses a deprecated API
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -51,3 +51,9 @@ Integration branch: chore/no-deprecated-apis
 - Only `build.ts` is type-checked by lint; `eslint.config.js` and `commitlint.config.mjs` keep the untyped rules, as in lume-cli.
 - No test was added: lume-tokens has no tests, and a lint rule belongs to the linter. The criterion is verified by the check below.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-tokens/pull/4
+<!-- SECTION:FINAL_SUMMARY:END -->
