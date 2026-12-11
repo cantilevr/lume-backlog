@@ -1,9 +1,10 @@
 ---
 id: LUME-179
 title: lume-tokens builds without deprecated APIs
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T22:06:19Z'
+updated_date: '2026-12-11T12:06:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -34,3 +35,19 @@ Integration branch: chore/no-deprecated-apis
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Turn on `@typescript-eslint/no-deprecated` as `error` in `eslint.config.js`. The rule needs type information, which lint doesn't have today: give the TypeScript files it through `parserOptions.projectService`, and leave the `.js` and `.mjs` config files out with `tseslint.configs.disableTypeChecked`, since `tsconfig.json` doesn't include them.
+- Run `pnpm lint` to confirm nothing in lume-tokens uses a deprecated API today.
+- Name the rule in `docs/README.md`'s "Checks" row, so a dependency bump that deprecates something we use is known to fail lint.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `pnpm lint` passed with the rule on: lume-tokens uses no deprecated API today, so nothing needed migrating.
+- Only `build.ts` is type-checked by lint; `eslint.config.js` and `commitlint.config.mjs` keep the untyped rules, as in lume-cli.
+- No test was added: lume-tokens has no tests, and a lint rule belongs to the linter. The criterion is verified by the check below.
+<!-- SECTION:NOTES:END -->
