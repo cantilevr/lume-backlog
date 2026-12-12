@@ -1,10 +1,10 @@
 ---
 id: LUME-162
 title: 'listing: sweep unused photos'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:40Z'
-updated_date: '2026-12-12T17:30:00Z'
+updated_date: '2026-12-12T17:31:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every day, in every account, photo files no listing points to, written a day or more ago, are deleted.
-- [ ] #2 A listing's current photo, and pending files, are never deleted.
+- [x] #1 Every day, in every account, photo files no listing points to, written a day or more ago, are deleted.
+- [x] #2 A listing's current photo, and pending files, are never deleted.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ Built from `docs/modules/listing/use-cases/sweep-unused-photos.md`, `listing/job
 - `MetricsTest`'s daily jobs include `sweep-unused-photos`.
 - Reviewed by a fresh-context reviewer: its three findings (the platform jobs table, the account filter, and duplicates removed twice) are fixed and settled.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/86
+<!-- SECTION:FINAL_SUMMARY:END -->
