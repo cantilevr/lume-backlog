@@ -1,10 +1,10 @@
 ---
 id: LUME-154
 title: 'A wine: the photo'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:20Z'
-updated_date: '2026-12-12T02:17:00Z'
+updated_date: '2026-12-12T13:12:00Z'
 labels:
   - cellar
   - console
@@ -33,16 +33,16 @@ Docs to update: doc-4, the seller's flow: a wine: the photo.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner picks or drops a photo, sees it upload with "Saved" beside it once done, and it shows in the header and in Wines.
-- [ ] #2 After saving a new wine opens its page, add-wine.md's "Saved" shows beside the photo's hint for 3 seconds.
-- [ ] #3 A wrong type, too large, a failed upload, and removing, with its failure, show as designed. Without the photo's permissions there are no buttons. A 409 on the photo's buttons reloads the wine and shows the toast. An end-to-end test uploads a PNG and sees it in Wines.
+- [x] #1 An owner picks or drops a photo, sees it upload with "Saved" beside it once done, and it shows in the header and in Wines.
+- [x] #2 After saving a new wine opens its page, add-wine.md's "Saved" shows beside the photo's hint for 3 seconds.
+- [x] #3 A wrong type, too large, a failed upload, and removing, with its failure, show as designed. Without the photo's permissions there are no buttons. A 409 on the photo's buttons reloads the wine and shows the toast. An end-to-end test uploads a PNG and sees it in Wines.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,5 +68,11 @@ Built from `docs/pages/wine.md` (The photo, the button-409 toast), `docs/pages/w
 - `useFocusAfterRemoving` moved from `LogoField` to `platform/document/`, since `PhotoField` needs it too. The one-pixel PNG for end-to-end tests moved to `e2e/support/files.ts`, since two specs use it now.
 - Unlike the logo, a 409 on the photo doesn't show a `FormAlert`. Following `wine.md`, the wine refetches through `reloadAfterRefusal` and the `changedElsewhere` toast shows. A 404 shows "This wine was removed.".
 - From review: the photo's buttons and drops wait (disabled, not busy) while the form saves, as Publish and Unpublish do. `wine.md` says so.
-- **Open, for you:** the reverse case, pressing Save while the photo's last `PUT .../photo` is in flight, can still give the form a stale alert. Publish and Unpublish have the same window today. Closing it would mean the form's Save waiting on the photo, which is the form pattern's own button, so I left it out of this task.
+- **The wine's changes go one at a time** (agreed with you after the first review). Pressing Save while the photo's last `PUT .../photo` was out gave one of the two a 409, though both changes were yours, and the same held both ways and for Publish and Unpublish. Now Save, Publish, Unpublish and the photo's change and removal each wait for the one before on the same wine (`inTurn` in `platform/api/`, keyed by the wine's query key), then read the version it answered. The form reads its version when its turn comes, not when Save is pressed. The photo's turn is only its last request, after the file is in storage. Removing the wine, and the logo with the account details form, are left as they were. Tests: `in-turn.test.ts`, `use-lume-form.test.tsx` "waits its turn, then sends the version the page moved on to meanwhile", and `photo-field.test.tsx` "waits to save the form until the photo's change has answered" and "waits to change the photo until the form's save has answered", and the same wait behind Publish and Unpublish (`wine-page.test.tsx`) and behind Remove photo while the lists reload (`photo-field.test.tsx`). One cost: a request that gets no answer holds the wine's later changes until the client gives up on it, at worst about 2.5 minutes (each attempt times out at 30 s, with up to 4 retries). Docs: `data.md` (Versions), `forms.md`, `features.md`, `wine.md`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/52
+<!-- SECTION:FINAL_SUMMARY:END -->
