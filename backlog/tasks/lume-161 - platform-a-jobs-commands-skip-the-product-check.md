@@ -1,10 +1,10 @@
 ---
 id: LUME-161
 title: 'platform: a job''s commands skip the product check'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:37Z'
-updated_date: '2026-12-12T16:53:00Z'
+updated_date: '2026-12-12T17:05:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A command a job sends runs in an account with its product off. The same command from a request is refused with `product.off`.
-- [ ] #2 A request that sends the same command is still checked for the product, whatever it sends: only a scheduled job's run is exempt.
+- [x] #1 A command a job sends runs in an account with its product off. The same command from a request is refused with `product.off`.
+- [x] #2 A request that sends the same command is still checked for the product, whatever it sends: only a scheduled job's run is exempt.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ Built from `command/dispatcher.md`, `security/actors.md` (`CurrentCall.job`), `j
   - The reviewer conceded the empty first commit: the workflow requires it, and the squash drops it.
 - Out of scope, noticed in passing: `dispatcher.md` says a product's use case that isn't `ForAccount` (Cellar's public queries) skips the product check. `Admission` still refuses one with `product.off`. No task covers it yet.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/85
+<!-- SECTION:FINAL_SUMMARY:END -->
