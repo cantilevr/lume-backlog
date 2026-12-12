@@ -1,10 +1,10 @@
 ---
 id: LUME-154
 title: 'A wine: the photo'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:20Z'
-updated_date: '2026-12-12T01:44:00Z'
+updated_date: '2026-12-12T02:17:00Z'
 labels:
   - cellar
   - console
@@ -55,7 +55,18 @@ Built from `docs/pages/wine.md` (The photo, the button-409 toast), `docs/pages/w
 - **Hooks**, in `features/cellar/api/`: `usePreparePhotoUpload` with `checkedPhoto` and `acceptedPhotoTypes` from `PreparePhotoUploadBody`, as the logo's; `useChangePhoto` and `useRemovePhoto`, each sending the cache's version, putting the answer in the cache, loading the wine lists and counts again, and on a refusal recovering through `reloadAfterRefusal` (a 409 reloads the wine, a 404 the lists and the wine), as Publish does. Each tells the page the version it sent and the wine it got, so the form takes the new version.
 - **`ImageFrame`** takes an optional `icon`, shown in place of the initials (agreed; same 80px square). `features.md`'s row says so.
 - **`PhotoField`**, in `features/cellar/components/`, built as `LogoField` is: the bottle when there's none, Upload a photo / Change and Remove with `cellar:photos:upload` and `:change` / `:remove`, the picked file checked before sending, the preview dimmed with a spinner while uploading, "Saved" for 3 seconds, the file refusals under the photo with the file's size, a failure with its reference, the remove dialog and its failure. A 409 refetches the wine and shows the `changedElsewhere` toast, as the header's buttons do; a 404 shows "This wine was removed.". The wine's page shows it in the editor, between `MissingAlert` and the separator. The header's `WineThumbnail` and Wines show the photo from the cache.
-- **"Saved" after Add a wine** (agreed): Add a wine navigates with router history state saying the photo's hint shows "Saved", and `PhotoField` starts its 3 seconds from it. A reload or a shared address never shows it. `add-wine.md`'s note goes, and `routing.md` says it.
+- **"Saved" after Add a wine** (agreed): Add a wine navigates with router history state carrying when the wine was saved, and `PhotoField` shows "Saved" for what's left of the 3 seconds. A shared address never shows it, nor a reload after the 3 seconds. `add-wine.md`'s note goes, and `routing.md` says it.
 - **Locales:** the photo's keys in `cellar`, and the `listing.photo.*` codes in `listing`'s namespace, in both languages.
 - **Tests:** the hooks' (permission, cache, recoveries), `ImageFrame`'s icon, `PhotoField`'s states, the wine page's 409 and Add a wine's "Saved", and an end-to-end test that uploads a PNG and sees it in Wines.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Browser history state survives a reload, so Add a wine passes the save's time (`wineSavedAt`), not a flag. `useSavedFor` takes it as `savedSince` and shows "Saved" for what's left of its time. It sets it in an effect after the first render, so the polite status region starts empty and then changes, and a screen reader announces it.
+- Typing `HistoryState` needs `declare module "@tanstack/history"`. pnpm only resolves it as a direct dependency, so `@tanstack/history` 1.162.5 (the router's own version) is added (agreed). The augmentation lives in `photo-field.tsx`, the one place that reads it, and needs the same `consistent-type-definitions` disable as `app/router.tsx`'s.
+- `useFocusAfterRemoving` moved from `LogoField` to `platform/document/`, since `PhotoField` needs it too. The one-pixel PNG for end-to-end tests moved to `e2e/support/files.ts`, since two specs use it now.
+- Unlike the logo, a 409 on the photo doesn't show a `FormAlert`. Following `wine.md`, the wine refetches through `reloadAfterRefusal` and the `changedElsewhere` toast shows. A 404 shows "This wine was removed.".
+- From review: the photo's buttons and drops wait (disabled, not busy) while the form saves, as Publish and Unpublish do. `wine.md` says so.
+- **Open, for you:** the reverse case, pressing Save while the photo's last `PUT .../photo` is in flight, can still give the form a stale alert. Publish and Unpublish have the same window today. Closing it would mean the form's Save waiting on the photo, which is the form pattern's own button, so I left it out of this task.
+<!-- SECTION:NOTES:END -->
