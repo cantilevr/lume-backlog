@@ -1,10 +1,10 @@
 ---
 id: LUME-159
 title: 'Wines: the filters'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:32Z'
-updated_date: '2026-12-12T17:23:00Z'
+updated_date: '2026-12-12T17:24:00Z'
 labels:
   - cellar
   - console
@@ -31,16 +31,16 @@ Docs to update: doc-4, the seller's flow: wines: the filters.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Picking a producer, region or grape narrows the list, sending the exact value picked. Clearing it widens the list again.
-- [ ] #2 Filters that match nothing show "No wines match", with a way to clear them.
-- [ ] #3 An end-to-end test filters by a producer.
+- [x] #1 Picking a producer, region or grape narrows the list, sending the exact value picked. Clearing it widens the list again.
+- [x] #2 Filters that match nothing show "No wines match", with a way to clear them.
+- [x] #3 An end-to-end test filters by a producer.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -83,3 +83,9 @@ Agreed with the user:
 - Left out: marking the suggestions stale when a wine changes. No doc asks for it, and the 30 s staleTime covers it.
 - Not in this PR: the popover's animations, like those of the other existing `ui/` components, lack the `motion-safe:` prefix that accessibility.md asks for. That's existing drift across `ui/`; it would be a separate draft.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/54
+<!-- SECTION:FINAL_SUMMARY:END -->
