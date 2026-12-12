@@ -1,10 +1,10 @@
 ---
 id: LUME-158
 title: 'cellar: suggestions'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:30Z'
-updated_date: '2026-12-12T13:19:00Z'
+updated_date: '2026-12-12T13:31:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -44,22 +44,34 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 Built from `docs/modules/cellar/use-cases/suggest.md`, with the layer files it touches.
 
-- **`SuggestionField`** (`core/application/port/`): `PRODUCER`, `REGION`, `GRAPE`, each with a lowercase `key` and `of(raw)`, as `Language` does.
-- **Web:** `SuggestionFieldConverter`, a `Converter<String, SuggestionField>` bean that calls `of`. An unknown value fails Spring's binding, and the existing handler answers 400 `request.malformed` with field `field`. A missing `field` or `prefix` is a missing parameter, so it gets the same 400. `WineController` gets `GET /accounts/{accountId}/cellar/suggestions`. Its `field` lists the three keys in the spec, and it answers `SuggestionsResponse { values }`.
+- **`SuggestionField`** (`core/application/port/`): `PRODUCER`, `REGION`, `GRAPE`, each with a lowercase `key` and `of(key)`, as `Language` does.
+- **Web:** `WineController` gets `GET /accounts/{accountId}/cellar/suggestions`.
+  - Its `field` is a `SuggestionField`, bound by its key with `SuggestionFieldEditor`, which the controller registers in an `@InitBinder`. An unknown or missing value fails Spring's binding, and the existing handlers answer 400 `request.malformed` on `field`. A missing `prefix` gets the same 400 on `prefix`.
+  - The spec lists the three keys, and the endpoint answers `SuggestionsResponse { values }`.
 - **`Suggest`** query use case: `Suggest.Query(account, field, prefix) : Query<List<String>>, ForAccount`, permission `cellar:wines:list`. It trims the prefix. A blank prefix, or one over 120 characters, answers no values without reading. Otherwise it calls `WineReader.suggest`.
 - **`WineReader.suggest(@InAccount account, field, prefix)`**, read-only, calls `WineRepository.suggest(field, prefix)`.
-- **`JooqWineRepository.suggest`**: it escapes `\`, `%` and `_`, then matches `like 'prefix%' collate cellar.pt_primary` on `wine.producer`, `wine.region` or `wine_grape.grape`. It returns distinct values the collation holds equal, one spelling each: the spelling of the most recently created wine. They come in `pt_primary` order, at most 10. Row-level security keeps it to the account's wines.
-- **Tests:**
-  - The repository's own test: prefix, case and accents, one spelling, order, limit 10, the escaped `%` `_` `\`, and drafts and published both counting.
-  - `SuggestTest`: each field, a blank prefix, one over 120 characters, a trimmed prefix, and another account's values left out.
-  - `SuggestWebTest`: 200 with the values, 403 without `cellar:wines:list`, 400 for an unknown or missing `field` and a missing `prefix`.
-  - The OpenAPI spec is regenerated.
-- **Docs:** `suggest.md`, `web.md` and `application.md`, for the trimmed prefix, `SuggestionField` and the converter. `persistence.md` if the query differs from what it says.
+- **`JooqWineRepository.suggest`**: one query over `wine.producer`, `wine.region` or `wine_grape.grape` (joined to `wine`).
+  - It matches the value collated in `cellar.pt_primary` with jOOQ's `startsWith`, which escapes `%`, `_` and the escape character.
+  - `distinct on` that value, ordered by the value, then `created_at desc`, then `id desc`, limit 10. That keeps the newest wine's spelling and answers in `pt_primary` order.
+  - Row-level security keeps it to the account's wines.
+- **Tests:** `SuggestTest` covers the use case end to end, through the database. `SuggestWebTest` covers the endpoint. The OpenAPI spec is regenerated.
+- **Docs:** `suggest.md`, `web.md` and `application.md`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Agreed: `field` is an enum with a lowercase key, bound through a Spring `Converter` so that Spring's binding failure gives the 400. `platform`'s `Malformed` has no field errors.
+- Agreed: `field` is an enum with a lowercase key, bound by Spring, so that Spring's binding failure gives the 400. `platform`'s `Malformed` carries no field errors.
 - Agreed: the prefix is trimmed before the blank check, the length check and the match.
+- A `Converter<String, SuggestionField>` was the agreed binding, but it let `?field=PRODUCER` through. When a converter fails, Spring's `TypeConverterDelegate` falls back to `Enum.valueOf`. A `PropertyEditor` registered with `@InitBinder` has no fallback, so `SuggestionFieldEditor` binds instead. It is the same approach (Spring's binding fails, the existing handler answers), with a stricter mechanism. `web.md` says why.
+- The like-escaping happens in the repository, through jOOQ's `startsWith`, since it is SQL's concern. The flow in `suggest.md` now says so: the old arrow read as if the reader escaped.
+- The 10-value limit is a constant in `JooqWineRepository`, beside the query that applies it. The 120-character limit is `Suggest.PREFIX_MAX = Producer.MAX`, where the check is.
+- `WineReader.suggest`'s `account` carries `@Suppress("UnusedParameter")`: only `@InAccount`'s aspect reads it, for row-level security, and Konsist requires it.
+- Review: a fresh reviewer raised 7 findings, and all are settled and fixed in `a9b9822`.
+  - The clock test is isolated.
+  - The query is one `distinct on` with no outer select.
+  - The matching uses `startsWith`.
+  - The over-120 test now fails without the guard: 120 `ß` stored, 122 `s` asked.
+  - `persistence.md` and `application.md` are fixed, and the prefix limit is tied to `Producer.MAX`.
+- The reviewer noted that `persistence.md` already says the future public filters (`filters()`) use the same `distinct on` form. Whoever builds them keeps that true, or updates it.
 <!-- SECTION:NOTES:END -->
