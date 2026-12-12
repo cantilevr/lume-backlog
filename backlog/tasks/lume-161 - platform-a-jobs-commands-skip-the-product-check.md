@@ -1,10 +1,10 @@
 ---
 id: LUME-161
 title: 'platform: a job''s commands skip the product check'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:37Z'
-updated_date: '2026-12-12T16:47:00Z'
+updated_date: '2026-12-12T16:53:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -46,11 +46,21 @@ Built from `command/dispatcher.md`, `security/actors.md` (`CurrentCall.job`), `j
 - **`CurrentCall`** gets `job: String? = null`, the job's lock name. Only `Jobs` sets it.
 - **`Jobs`** binds `CurrentCall(SystemActor, null, now, job = lock.name)` around a job's body.
 - **`Admission`** skips the product check when `CurrentCall.job` is set. The permission check is unchanged, so System still needs each command's permission.
-- `CallFilter` and `Listening` are unchanged, so a request's or a listener's call has no `job`, whatever the request sends.
+- `CallFilter` and `Listening` are unchanged, so a request's or a listener's call has no `job`.
 - **Tests:**
   - `TestJobs` gets a job that sends `TestProductCommand`.
   - `JobsTest`: a job's product command runs in an account with the product off.
   - `DispatcherTest`: the same command from System outside a job is refused with `product.off`.
-  - `CallFilterTest`: a request's call has no job, even when it sends a header naming one.
-- **Docs:** they already say all of this. They're checked against the code and left as they are, unless the code shows they're wrong.
+- **Docs:** they already say all of this, and they match the code, so they're unchanged.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- detekt's `ComplexCondition` limit moved the account and product part of the check into `Admission.hasProduct`.
+- The dispatcher copies `CurrentCall` with only a new `commandId`, so `job` carries through to the use case. `Listening` and `CallFilter` build a new call without `job`, so neither a listener's command nor a request's inherits the exemption.
+- Review: a fresh reviewer raised two findings, and both are settled.
+  - A `CallFilterTest` test sent invented headers to show a request is never a job's. No code reads those headers, so the test couldn't fail. It was removed in `063dde0`. AC2 rests on the `DispatcherTest` System test.
+  - The reviewer conceded the empty first commit: the workflow requires it, and the squash drops it.
+- Out of scope, noticed in passing: `dispatcher.md` says a product's use case that isn't `ForAccount` (Cellar's public queries) skips the product check. `Admission` still refuses one with `product.off`. No task covers it yet.
+<!-- SECTION:NOTES:END -->
