@@ -68,8 +68,8 @@ jobs:
           STAGE: ${{ github.event.client_payload.stage }}
           URL: ${{ steps.pr.outputs.url }}
   # A merged task pull request's "Docs to update", applied by an agent in a lume-backlog pull request for
-  # the user to review (doc-6, Doc updates). lume-backlog's own tasks change their docs in their own pull
-  # request.
+  # the user to review, stacked on the doc pull requests still open (doc-6, Doc updates). lume-backlog's
+  # own tasks change their docs in their own pull request.
   docs:
     if: github.event.client_payload.stage == 'merged' && github.event.client_payload.repo != 'lume-backlog'
     runs-on: ubuntu-latest
@@ -110,6 +110,18 @@ jobs:
           TASK: ${{ github.event.client_payload.task }}
           REPO: ${{ github.event.client_payload.repo }}
           PR: ${{ github.event.client_payload.pr }}
+      - name: Stack on the open doc pull requests
+        id: stack
+        if: steps.pr.outputs.apply == 'true'
+        run: |
+          scripts/wait-docs-runs.sh
+          top=$(scripts/docs-top.sh)
+          git fetch --quiet origin "+refs/heads/$top:refs/remotes/origin/$top"
+          git switch --quiet --force -C "$BRANCH" "origin/$top"
+          echo "base=$top" >>"$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
       - if: steps.pr.outputs.apply == 'true'
         run: npm install --global backlog.md@1.55.3
       # The agent only edits files and writes the description; the next step commits, pushes and opens.
@@ -151,15 +163,15 @@ jobs:
           id=$(gh api "/users/${SLUG}[bot]" --jq .id)
           git config user.name "${SLUG}[bot]"
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
-          git switch --quiet -c "$BRANCH"
           git add --all
           git commit --quiet --no-verify --allow-empty -m "$TITLE"
           git push --quiet --force origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          gh pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
         env:
           GH_TOKEN: ${{ steps.late-token.outputs.token }}
           SLUG: ${{ steps.late-token.outputs.app-slug }}
           BRANCH: ${{ steps.pr.outputs.branch }}
+          BASE: ${{ steps.stack.outputs.base }}
           TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
       # Whatever failed, a draft pull request names the docs still to apply, so landing waits for them.
       - name: Ask for the docs by hand
@@ -169,8 +181,9 @@ jobs:
           id=$(gh api "/users/${SLUG}[bot]" --jq .id)
           git config user.name "${SLUG}[bot]"
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
-          git fetch --quiet origin main
-          git switch --quiet --force -C "$BRANCH" origin/main
+          base=${BASE:-$(scripts/docs-top.sh)}
+          git fetch --quiet origin "+refs/heads/$base:refs/remotes/origin/$base"
+          git switch --quiet --force -C "$BRANCH" "origin/$base"
           git commit --quiet --no-verify --allow-empty -m "$TITLE"
           git push --quiet --force origin "$BRANCH"
           {
@@ -180,11 +193,12 @@ jobs:
             echo
             cat "$RUNNER_TEMP/docs.md"
           } >"$RUNNER_TEMP/failed.md"
-          gh pr create --draft --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/failed.md"
+          gh pr create --draft --base "$base" --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/failed.md"
         env:
           GH_TOKEN: ${{ steps.late-token.outputs.token }}
           SLUG: ${{ steps.late-token.outputs.app-slug }}
           BRANCH: ${{ steps.pr.outputs.branch }}
+          BASE: ${{ steps.stack.outputs.base }}
           URL: ${{ steps.pr.outputs.url }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"

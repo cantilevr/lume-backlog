@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-11T00:22:56Z'
+updated_date: '2026-12-12T16:59:31Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -136,13 +136,28 @@ flowchart LR
   pr -->|the user merges| main[lume-backlog main]
 ```
 
+The doc pull requests form one stack: each new one is based on the newest open one that no other is
+based on, or on `main` when none is open.
+
+```mermaid
+flowchart BT
+  a[docs/lume-api-12] --> main[main]
+  b[docs/lume-console-40] --> a
+  c[docs/lume-api-13] --> b
+```
+
 1. It reads the section; "none" ends here.
 2. An agent (Claude Code's GitHub Action, on the user's subscription token) applies it, following
    `plugin/skills/doc-updates/SKILL.md`.
 3. The result is a pull request in `lume-backlog`, `LUME-<n>: apply the docs of <repo>#<pr>`, from the
-   branch `docs/<repo>-<pr>`. Its description lists what was applied, and asks about any item it could
-   not settle, or that concerns another code repo's docs. If the agent fails, a draft pull request on
-   the same branch lists the items to apply by hand.
+   branch `docs/<repo>-<pr>`, on top of the stack. Its description lists what was applied, and asks
+   about any item it could not settle, or that concerns another code repo's docs. If the agent fails, a
+   draft pull request on the same branch, also on top of the stack, lists the items to apply by hand.
+
+Runs that stack or restack doc pull requests go one at a time, oldest first. The user merges the stack
+from the bottom, each pull request squashed. When one merges or closes, the "restack docs" workflow
+moves the pull requests above it onto its base, each keeping only its own commits; one that conflicts
+gets a comment asking to restack it by hand.
 
 The documents describe `main` plus every integration branch not yet landed. The "land milestone"
 workflow refuses to land while a doc pull request is open, or while a task status run is still going,

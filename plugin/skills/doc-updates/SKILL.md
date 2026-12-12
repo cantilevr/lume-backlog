@@ -30,5 +30,7 @@ documents. When it merges into its integration branch, the task status workflow 
 
 - In CI, write the pull request's description; the workflow opens the pull request,
   `LUME-<n>: apply the docs of <repo>#<pr>`, with every change. It lists what was applied, in which
-  document, and any item you could not settle, as a question. Never guess.
+  document, and any item you could not settle, as a question. Never guess. The pull request is stacked
+  on the doc pull requests still open (doc-6, Doc updates), so their changes are already in the files
+  you edit.
 - Locally, show the same in chat and commit after the user signs off, with the same subject.

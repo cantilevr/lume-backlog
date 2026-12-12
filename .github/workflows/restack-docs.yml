@@ -1,0 +1,42 @@
+name: restack docs
+# When a doc pull request merges or closes, the doc pull requests stacked on it move onto its base
+# (doc-6, Doc updates).
+on:
+  pull_request:
+    types: [closed]
+jobs:
+  restack:
+    if: startsWith(github.event.pull_request.head.ref, 'docs/')
+    runs-on: ubuntu-latest
+    steps:
+      - id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ steps.token.outputs.token }}
+      - name: Identify as lume-bot
+        run: |
+          id=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SLUG: ${{ steps.token.outputs.app-slug }}
+      - name: Restack
+        run: |
+          scripts/wait-docs-runs.sh
+          git fetch --quiet origin "refs/pull/$NUMBER/head"
+          scripts/restack-docs.sh "$BRANCH" "$TIP" "$BASE"
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          TIP: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
