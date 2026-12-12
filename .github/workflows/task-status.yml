@@ -167,6 +167,7 @@ jobs:
           git commit --quiet --no-verify --allow-empty -m "$TITLE"
           git push --quiet --force origin "$BRANCH"
           gh pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          scripts/stack-docs.sh "$BASE" "$BRANCH"
         env:
           GH_TOKEN: ${{ steps.late-token.outputs.token }}
           SLUG: ${{ steps.late-token.outputs.app-slug }}
@@ -194,6 +195,7 @@ jobs:
             cat "$RUNNER_TEMP/docs.md"
           } >"$RUNNER_TEMP/failed.md"
           gh pr create --draft --base "$base" --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/failed.md"
+          scripts/stack-docs.sh "$base" "$BRANCH"
         env:
           GH_TOKEN: ${{ steps.late-token.outputs.token }}
           SLUG: ${{ steps.late-token.outputs.app-slug }}

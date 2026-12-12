@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-12T16:59:31Z'
+updated_date: '2026-12-12T17:14:17Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -136,8 +136,8 @@ flowchart LR
   pr -->|the user merges| main[lume-backlog main]
 ```
 
-The doc pull requests form one stack: each new one is based on the newest open one that no other is
-based on, or on `main` when none is open.
+The doc pull requests form one GitHub stack: each new one is based on the newest open one that no
+other is based on, and joins its stack, or is based on `main` when none is open.
 
 ```mermaid
 flowchart BT
@@ -154,10 +154,8 @@ flowchart BT
    about any item it could not settle, or that concerns another code repo's docs. If the agent fails, a
    draft pull request on the same branch, also on top of the stack, lists the items to apply by hand.
 
-Runs that stack or restack doc pull requests go one at a time, oldest first. The user merges the stack
-from the bottom, each pull request squashed. When one merges or closes, the "restack docs" workflow
-moves the pull requests above it onto its base, each keeping only its own commits; one that conflicts
-gets a comment asking to restack it by hand.
+Task status runs stack doc pull requests one at a time, oldest first. The user merges the stack from
+the bottom, each pull request squashed, and GitHub rebases the ones above onto `main`.
 
 The documents describe `main` plus every integration branch not yet landed. The "land milestone"
 workflow refuses to land while a doc pull request is open, or while a task status run is still going,

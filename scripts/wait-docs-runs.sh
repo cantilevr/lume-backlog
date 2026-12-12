@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Waits until every task status and restack docs run that started before this one has finished, so doc
-# pull requests are stacked and restacked one at a time, oldest first.
+# Waits until every task status run that started before this one has finished, so doc pull requests are
+# stacked one at a time, oldest first.
 # Usage: wait-docs-runs.sh
 set -euo pipefail
 
@@ -9,13 +9,11 @@ run=${GITHUB_RUN_ID:?}
 started=$(gh api "repos/$repo/actions/runs/$run" --jq .created_at)
 
 older() {
-  for workflow in task-status.yml restack-docs.yml; do
-    gh api "repos/$repo/actions/workflows/$workflow/runs?per_page=100" --jq "
-      .workflow_runs[]
-      | select(.status != \"completed\" and .id != $run)
-      | select(.created_at < \"$started\" or (.created_at == \"$started\" and .id < $run))
-      | .html_url"
-  done
+  gh api "repos/$repo/actions/workflows/task-status.yml/runs?per_page=100" --jq "
+    .workflow_runs[]
+    | select(.status != \"completed\" and .id != $run)
+    | select(.created_at < \"$started\" or (.created_at == \"$started\" and .id < $run))
+    | .html_url"
 }
 
 for _ in $(seq 1 600); do
