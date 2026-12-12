@@ -1,10 +1,10 @@
 ---
 id: LUME-158
 title: 'cellar: suggestions'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:30Z'
-updated_date: '2026-12-12T13:31:00Z'
+updated_date: '2026-12-12T16:44:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `GET .../cellar/suggestions?field=producer&prefix=quin` answers the account's producers starting with it, ignoring case and accents, at most 10. Regions and grapes work the same way.
-- [ ] #2 It needs `cellar:wines:list`. An unknown `?field=` is 400 `request.field.malformed`.
-- [ ] #3 A blank prefix, or one over 120 characters, answers nothing, and `%`, `_` and `\` match as themselves.
+- [x] #1 `GET .../cellar/suggestions?field=producer&prefix=quin` answers the account's producers starting with it, ignoring case and accents, at most 10. Regions and grapes work the same way.
+- [x] #2 It needs `cellar:wines:list`. An unknown `?field=` is 400 `request.field.malformed`.
+- [x] #3 A blank prefix, or one over 120 characters, answers nothing, and `%`, `_` and `\` match as themselves.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Built from `docs/modules/cellar/use-cases/suggest.md`, with the layer files it t
   - `persistence.md` and `application.md` are fixed, and the prefix limit is tied to `Producer.MAX`.
 - The reviewer noted that `persistence.md` already says the future public filters (`filters()`) use the same `distinct on` form. Whoever builds them keeps that true, or updates it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/84
+<!-- SECTION:FINAL_SUMMARY:END -->
