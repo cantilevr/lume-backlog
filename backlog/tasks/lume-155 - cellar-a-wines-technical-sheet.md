@@ -1,10 +1,10 @@
 ---
 id: LUME-155
 title: 'cellar: a wine''s technical sheet'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:22Z'
-updated_date: '2026-12-12T01:42:00Z'
+updated_date: '2026-12-12T02:06:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A PDF up to 10 MB is uploaded, set and removed as the docs say. Anything else is refused on its field.
-- [ ] #2 Every `WineResponse` answers the sheet's URL in `sheetUrl`, which was `null` until now.
-- [ ] #3 A stale version is refused with `conflict.stale`, an unknown wine with 404 `cellar.wine.not_found`, and when R2 doesn't answer it's 503 `server.unavailable`.
+- [x] #1 A PDF up to 10 MB is uploaded, set and removed as the docs say. Anything else is refused on its field.
+- [x] #2 Every `WineResponse` answers the sheet's URL in `sheetUrl`, which was `null` until now.
+- [x] #3 A stale version is refused with `conflict.stale`, an unknown wine with 404 `cellar.wine.not_found`, and when R2 doesn't answer it's 503 `server.unavailable`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +70,9 @@ Built from `cellar/use-cases/prepare-sheet-upload.md`, `change-sheet.md`, `remov
 - Docs: the sheet's three use-case files get the `Wine.SHEET_RULES` name, `ChangeSheet`'s class diagram, and the store's `ListingApi.get` in their flows; the flows of every other use case answering a wine show `FileIntake.publicUrl`; `add-wine.md`'s "until the sheet's task" note goes; `domain.md`, `application.md`, `web.md` and `testing.md` describe `SHEET_RULES`, the store's two methods, where the sheet's URL is made, the schemas and `WineBuilder`'s `sheet`.
 - Review (fresh-context reviewer, two rounds, all points settled): added `FileIntake.publicUrl` to the flows of `remove-sheet.md`, `change-wine.md` and `add-wine.md`. The one-line `sheetUrl` expression stays in each use case, as `application.md` and the use-case diagrams settle; a shared helper would be a docs change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/82
+<!-- SECTION:FINAL_SUMMARY:END -->
