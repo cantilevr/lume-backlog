@@ -1,10 +1,10 @@
 ---
 id: LUME-163
 title: 'cellar: sweep unused files'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:42Z'
-updated_date: '2026-12-12T17:33:00Z'
+updated_date: '2026-12-12T17:40:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -52,3 +52,14 @@ Built from `cellar/use-cases/sweep-unused-files.md` and `cellar/jobs.md`, sheets
 - Docs: configuration, `cellar/jobs.md`, `platform/jobs/jobs.md`, the use case's file; `openapi.json` regenerated; `MetricsTest`'s jobs.
 - Tests: the job deleting old unused sheets in every account (Cellar off included) and keeping current sheets, recent files, `listing`'s photos and pending files; `sheetKeys`; the permissions.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The schedule is read from `lume.cellar-files.sweep-unused-cron`, as the user chose, like the other daily jobs; it's named in `docs/configuration.md`, `cellar/jobs.md` and `platform/jobs/jobs.md`.
+- `sheetKeys` takes the account and filters by it, `sheetKeys(account)`, per `patterns/tenancy.md`, as `photoKeys(account)` does since LUME-162; `cellar/application.md` and `persistence.md` show it. `persistence.md`'s list of what exists now names `suggest` and `sheetKeys` too.
+- Until Import, files are public only: `filesInUse` is the sheets, and `unused` lists the public prefix alone. The use case's file says so; the layer files keep describing the design with imports, as the rest of cellar's docs do.
+- The test account with Cellar off has a wine with a sheet, so the sweep runs there and keeps what is in use.
+- `openapi.json` is regenerated: its `Permission` enum gains `cellar:files:sweep`. `MetricsTest`'s daily jobs include `sweep-unused-cellar-files`.
+- Reviewed by a fresh-context reviewer: no code findings. Its two points (the branch's empty opening commit, and the layer files describing imports) were argued and withdrawn.
+<!-- SECTION:NOTES:END -->
