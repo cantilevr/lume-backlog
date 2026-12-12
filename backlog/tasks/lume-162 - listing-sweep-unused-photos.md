@@ -1,10 +1,10 @@
 ---
 id: LUME-162
 title: 'listing: sweep unused photos'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-08T15:26:40Z'
-updated_date: '2026-12-12T17:13:00Z'
+updated_date: '2026-12-12T17:30:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -44,7 +44,7 @@ Docs to update: none.
 Built from `docs/modules/listing/use-cases/sweep-unused-photos.md`, `listing/jobs.md` and `listing/application.md`, as a copy of `account`'s logo sweep that uses `platform`'s `FileIntake` in place of `LogoFiles`.
 
 - `ListingPermissions`, an `object` of `DeclaredPermissions` with `PHOTOS_SWEEP` (`listing:photos:sweep`) held only by the system, and a `ListingPermissionsConfig` bean, as `account`'s are.
-- `ListingRepository.photoKeys()`: every listing's `photo_key` in the transaction's account, distinct and non-null, held to the account by the policy. `JooqListingRepository` implements it.
+- `ListingRepository.photoKeys(account)`: every listing's `photo_key` in the account, once each and none empty, filtered by the account and held to it by the policy. `JooqListingRepository` implements it.
 - `ListingReader.photosInUse(@InAccount account)`: the repository's `photoKeys()`, read-only.
 - `SweepUnusedPhotos`, a `CommandUseCase` with `Command(account) : Command<Unit>, ForAccount`: it runs `FileIntake.delete(FileIntake.unused(account, Module.LISTING, reader.photosInUse(account)))`.
 - `UnusedPhotoSweep`, in `adapter/job`: `@Scheduled(cron = "${lume.photos.sweep-unused-cron:0 30 4 * * *}", zone = "UTC")`, `@SchedulerLock(name = "sweep-unused-photos")`, which sends one `SweepUnusedPhotos` for each of `AccountDirectory.openAccounts()`. The tests set the cron to `-`.
@@ -55,3 +55,13 @@ Built from `docs/modules/listing/use-cases/sweep-unused-photos.md`, `listing/job
   - `MetricsTest`'s daily jobs include `sweep-unused-photos`.
 - Docs: `docs/configuration.md` gains `lume.photos.sweep-unused-cron`, and `listing/jobs.md` names it, as agreed. The use case, application and persistence files are checked against the code, and `patterns/logging.md` is checked for the job's lock list.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The schedule is read from `lume.photos.sweep-unused-cron`, as the user agreed, like every other daily job. It's named in `docs/configuration.md`, `listing/jobs.md` and `platform/jobs/jobs.md`.
+- The design showed `photoKeys()` with no account, relying on the policy alone. `patterns/tenancy.md` says every query filters by its account too, and the user chose `tenancy.md`, so it's `photoKeys(account)`, and `listing/application.md` and `persistence.md` now show it. `cellar`'s suggest, page and count still rely on the policy alone; that's for the user to take up separately.
+- `openapi.json` is regenerated: its `Permission` enum gains `listing:photos:sweep`.
+- `MetricsTest`'s daily jobs include `sweep-unused-photos`.
+- Reviewed by a fresh-context reviewer: its three findings (the platform jobs table, the account filter, and duplicates removed twice) are fixed and settled.
+<!-- SECTION:NOTES:END -->
