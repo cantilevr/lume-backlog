@@ -1,10 +1,10 @@
 ---
 id: LUME-156
 title: 'A wine: the technical sheet'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:25Z'
-updated_date: '2026-12-12T13:45:00Z'
+updated_date: '2026-12-12T16:44:00Z'
 labels:
   - cellar
   - console
@@ -33,16 +33,16 @@ Docs to update: doc-4, the seller's flow: a wine: the technical sheet.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner uploads a PDF, opens it from the page, and removes it.
-- [ ] #2 Every sheet state shows as designed, in both languages, the read-only row with a sheet included. A 409 on the sheet's buttons reloads the wine and shows the toast.
-- [ ] #3 An end-to-end test uploads a PDF and opens it.
+- [x] #1 An owner uploads a PDF, opens it from the page, and removes it.
+- [x] #2 Every sheet state shows as designed, in both languages, the read-only row with a sheet included. A 409 on the sheet's buttons reloads the wine and shows the toast.
+- [x] #3 An end-to-end test uploads a PDF and opens it.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +74,9 @@ Built from `docs/pages/wine.md` (A wine: The technical sheet, Calls, States, Tex
 - The 120-second upload limit is `uploadToStorage`'s new third argument; the photo and logo keep the 60-second default.
 - Once, in a full local run, `wine-page.test.tsx`'s "holds the dialog open, with a spinner, until the removal…" ran past its 3-second wait under load. It passed in three runs on its own and in the next full run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/53
+<!-- SECTION:FINAL_SUMMARY:END -->
