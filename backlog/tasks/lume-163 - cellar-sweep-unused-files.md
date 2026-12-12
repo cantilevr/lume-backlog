@@ -1,10 +1,10 @@
 ---
 id: LUME-163
 title: 'cellar: sweep unused files'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:42Z'
-updated_date: '2026-12-12T17:40:00Z'
+updated_date: '2026-12-12T18:38:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -29,14 +29,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every day, in every account, Cellar on or off, sheet files no wine points to, written a day or more ago, are deleted.
+- [x] #1 Every day, in every account, Cellar on or off, sheet files no wine points to, written a day or more ago, are deleted.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Built from `cellar/use-cases/sweep-unused-files.md` and `cellar/jobs.md`, sheets
 - `openapi.json` is regenerated: its `Permission` enum gains `cellar:files:sweep`. `MetricsTest`'s daily jobs include `sweep-unused-cellar-files`.
 - Reviewed by a fresh-context reviewer: no code findings. Its two points (the branch's empty opening commit, and the layer files describing imports) were argued and withdrawn.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/87
+<!-- SECTION:FINAL_SUMMARY:END -->
