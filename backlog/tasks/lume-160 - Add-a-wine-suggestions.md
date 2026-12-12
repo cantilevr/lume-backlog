@@ -1,10 +1,10 @@
 ---
 id: LUME-160
 title: 'Add a wine: suggestions'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:35Z'
-updated_date: '2026-12-12T18:50:00Z'
+updated_date: '2026-12-12T18:51:00Z'
 labels:
   - cellar
   - console
@@ -31,16 +31,16 @@ Docs to update: doc-4, the seller's flow: add a wine: suggestions.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Typing in producer, region or grapes offers the account's values, and the field still takes one that isn't suggested.
-- [ ] #2 The wine's own form shows the same suggestions. Without `cellar:wines:list` the fields offer none.
-- [ ] #3 An end-to-end test picks a suggested producer.
+- [x] #1 Typing in producer, region or grapes offers the account's values, and the field still takes one that isn't suggested.
+- [x] #2 The wine's own form shows the same suggestions. Without `cellar:wines:list` the fields offer none.
+- [x] #3 An end-to-end test picks a suggested producer.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +71,9 @@ Built from `docs/pages/add-wine.md` (suggestions in `ComboboxField` and `TagsFie
 - Agreed with the user: grapes already on the wine aren't suggested (add-wine.md, forms.md).
 - Agreed with the user: `noSuggestions` ("Nothing typed before") is dropped from add-wine.md's text, since the list just closes. The `#add-wine-no-suggestions` design in `lume-designs` is still out of date.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/55
+<!-- SECTION:FINAL_SUMMARY:END -->
