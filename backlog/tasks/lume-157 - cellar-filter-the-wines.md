@@ -1,10 +1,10 @@
 ---
 id: LUME-157
 title: 'cellar: filter the wines'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-08T15:26:27Z'
-updated_date: '2026-12-12T10:53:00Z'
+updated_date: '2026-12-12T11:09:00Z'
 labels:
   - cellar
 milestone: m-1
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `?producer=`, `?region=` and `?grape=` match a whole value, ignoring case and accents (the `pt_primary` collation), and combine with `?status=`.
-- [ ] #2 A cursor made with other filters is refused with `paging.cursor.invalid`.
+- [x] #1 `?producer=`, `?region=` and `?grape=` match a whole value, ignoring case and accents (the `pt_primary` collation), and combine with `?status=`.
+- [x] #2 A cursor made with other filters is refused with `paging.cursor.invalid`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ Built from `docs/modules/cellar/use-cases/list-wines.md` (filters) and `patterns
 - From review: a padded filter (`?region=Douro%20`) matched nothing, because stored values are trimmed and `pt_primary` doesn't ignore spaces. The user chose to trim the filters.
 - The grape filter is an `exists` over `wine_grape` in `cellar.pt_primary`. No new index: an account has hundreds of wines at most (`persistence.md`).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/83
+<!-- SECTION:FINAL_SUMMARY:END -->
