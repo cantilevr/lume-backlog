@@ -1,10 +1,10 @@
 ---
 id: LUME-154
 title: 'A wine: the photo'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T15:26:20Z'
-updated_date: '2026-12-08T15:26:58Z'
+updated_date: '2026-12-12T01:44:00Z'
 labels:
   - cellar
   - console
@@ -44,3 +44,18 @@ Docs to update: doc-4, the seller's flow: a wine: the photo.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `docs/pages/wine.md` (The photo, the button-409 toast), `docs/pages/wines.md` (`WineThumbnail`) and `docs/pages/add-wine.md` ("Saved" after saving), and their designs: `#wine-photo-none`, `#wine-photo-uploading`, `#wine-photo-done`, `#wine-photo-wrong-type`, `#wine-photo-too-large`, `#wine-photo-failed`, `#wine-photo-remove`, `#wine-photo-remove-failed`, `#wine-photo-no-permission`.
+
+- **Client:** `@cantilevr/lume-api-client` 4.1.0, which carries LUME-153 (`preparePhotoUpload`, `changePhoto`, `removePhoto`, `cellar:photos:*`, and `listing.photo.wrong_type`, `too_large`, `not_uploaded`).
+- **`uploadToStorage`** moves from `features/account/api` to `platform/api/` (agreed), since `cellar` can't import another feature's `api/`. `LogoField` imports it from there. `features.md` follows.
+- **Hooks**, in `features/cellar/api/`: `usePreparePhotoUpload` with `checkedPhoto` and `acceptedPhotoTypes` from `PreparePhotoUploadBody`, as the logo's; `useChangePhoto` and `useRemovePhoto`, each sending the cache's version, putting the answer in the cache, loading the wine lists and counts again, and on a refusal recovering through `reloadAfterRefusal` (a 409 reloads the wine, a 404 the lists and the wine), as Publish does. Each tells the page the version it sent and the wine it got, so the form takes the new version.
+- **`ImageFrame`** takes an optional `icon`, shown in place of the initials (agreed; same 80px square). `features.md`'s row says so.
+- **`PhotoField`**, in `features/cellar/components/`, built as `LogoField` is: the bottle when there's none, Upload a photo / Change and Remove with `cellar:photos:upload` and `:change` / `:remove`, the picked file checked before sending, the preview dimmed with a spinner while uploading, "Saved" for 3 seconds, the file refusals under the photo with the file's size, a failure with its reference, the remove dialog and its failure. A 409 refetches the wine and shows the `changedElsewhere` toast, as the header's buttons do; a 404 shows "This wine was removed.". The wine's page shows it in the editor, between `MissingAlert` and the separator. The header's `WineThumbnail` and Wines show the photo from the cache.
+- **"Saved" after Add a wine** (agreed): Add a wine navigates with router history state saying the photo's hint shows "Saved", and `PhotoField` starts its 3 seconds from it. A reload or a shared address never shows it. `add-wine.md`'s note goes, and `routing.md` says it.
+- **Locales:** the photo's keys in `cellar`, and the `listing.photo.*` codes in `listing`'s namespace, in both languages.
+- **Tests:** the hooks' (permission, cache, recoveries), `ImageFrame`'s icon, `PhotoField`'s states, the wine page's 409 and Add a wine's "Saved", and an end-to-end test that uploads a PNG and sees it in Wines.
+<!-- SECTION:PLAN:END -->
