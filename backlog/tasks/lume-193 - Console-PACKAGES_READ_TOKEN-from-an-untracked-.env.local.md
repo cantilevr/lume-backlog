@@ -1,0 +1,47 @@
+---
+id: LUME-193
+title: 'Console: PACKAGES_READ_TOKEN from an untracked .env.local'
+status: To Do
+assignee: []
+created_date: '2026-12-12T17:42:21Z'
+updated_date: '2026-12-13T17:06:44Z'
+labels:
+  - console
+dependencies: []
+type: chore
+project: lume-console
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+`pnpm e2e:up` needs `PACKAGES_READ_TOKEN` in the environment: `e2e/api-version.sh` reads it to find lume-api's latest image on GHCR. Today a developer exports it by hand in each shell. The user wants it kept in a local file instead.
+
+Decided with the user (2026-12-13):
+- `.env` stays committed, with `VITE_API_URL=/api` only, so CI (`check.yml`, which builds with it) doesn't change. The token goes in `.env.local`, which `.gitignore` already ignores (`*.local`). Vite loads `.env.local` too, but only `VITE_` variables reach the bundle, so the token never does. A committed `.env.local.example` lists it, empty.
+- `e2e:up` loads `.env.local` when there is one, before running `api-version.sh` (for example `set -a; . ./.env.local; set +a`). A token already exported, as in CI, still works.
+- `docker login ghcr.io` and `pnpm install` (the developer's own `~/.npmrc`) are one-time setups that persist, and stay as they are.
+
+Type: chore, no change in behaviour.
+
+Docs to update in lume-console: README (Setup), `docs/conventions.md` (Locally), `docs/patterns/testing.md` (how the token is given locally).
+
+Built from: lume-console `package.json` (`e2e:up`), `e2e/api-version.sh`, `.env`, `.gitignore`, README (Setup)
+
+Integration branch: chore/console-upkeep
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 With .env.local copied from .env.local.example and the token filled in, pnpm e2e:up starts the services with no PACKAGES_READ_TOKEN exported in the shell
+- [ ] #2 With the token exported and no .env.local, pnpm e2e:up works as before
+- [ ] #3 Git ignores .env.local, and the committed .env.local.example lists an empty PACKAGES_READ_TOKEN
+- [ ] #4 The README's Setup tells a new developer to copy .env.local.example to .env.local and fill in the token
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->
