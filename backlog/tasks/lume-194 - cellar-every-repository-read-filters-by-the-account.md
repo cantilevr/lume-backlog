@@ -1,10 +1,10 @@
 ---
 id: LUME-194
 title: 'cellar: every repository read filters by the account'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-12T17:27:20Z'
-updated_date: '2026-12-13T17:11:00Z'
+updated_date: '2026-12-13T17:29:00Z'
 labels:
   - cellar
 dependencies: []
@@ -89,3 +89,14 @@ Integration branch: bug/api-fixes
 - The existing list, count and suggestion tests run unchanged (AC #4).
 - Docs: `docs/patterns/tenancy.md` names the rule under Row-level security. In `docs/modules/cellar/persistence.md` and `application.md`, `page`, `count`, `suggest`, `findAll`, `filters` and every `ImportRepository` method take the account, in both the diagrams and the text. `use-cases/list-wines.md`, `suggest.md`, `get-import.md` and `delete-finished-imports.md` follow.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- In `suggest`, every field filters on `cellar.wine.account_id`. For grapes, the join to `cellar.wine` also filters `cellar.wine_grape.account_id`.
+- The tests call the repository through two `@Transactional` helpers in `WineBuilder`, `pageAndCount` and `suggest`. Each opens a transaction in one account (`@InAccount`) and asks for another, so the query's own filter is what gets tested, not the policy. Without the filter, all four new tests fail; I checked this by removing it.
+- The rule, `StructuralRules.repositoryMethodsWithoutAnAccount`, checks every interface named `*Repository` in a module's `internal.core.application.port`, except in `account` and `identity`. A parameter carries the account when its type resolves (through Konsist's source declaration) to `com.lumeserve.api.shared.AccountId`, or to a class with a property of that type. Konsist's `properties()` includes constructor `val`s.
+- Konsist reads only files inside the project and outside `build/`, so the rule's fixtures are checked-in sources under `src/test/resources/architecture/repository-account/`. They aren't compiled, and `RepositoryAccountRuleTest` scans them as a directory.
+- Six use-case diagrams still showed `lock(wine)`, though the built `lock` takes the account, as `change-wine.md` and `remove-wine.md` already showed. They now read `lock(account, wine)`.
+- Review: one round. I agreed with all four findings and fixed them. (1) The rule doesn't check constructor parameters separately, since `properties()` covers them. (2) The new tests are named as rules. (3) `suggest`'s per-field `Source` class went in favour of one filter. (4) The edited doc lines are rewrapped.
+<!-- SECTION:NOTES:END -->
