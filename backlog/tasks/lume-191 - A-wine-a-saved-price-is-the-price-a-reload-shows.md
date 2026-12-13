@@ -1,10 +1,10 @@
 ---
 id: LUME-191
 title: 'A wine: a saved price is the price a reload shows'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T16:56:59Z'
-updated_date: '2026-12-13T17:06:43Z'
+updated_date: '2026-12-13T17:41:00Z'
 labels:
   - cellar
 dependencies: []
@@ -40,3 +40,23 @@ Integration branch: bug/wine-page-fixes
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The cause is found (see Implementation notes): it's the test, not the app. The app never loses a typed price.
+
+- In `e2e/cellar.spec.ts`, "opens a wine by its address, changes its price, and finds it changed after a reload" waits for `getByText("Saved", { exact: true })`, like every other end-to-end test that waits for "Saved", instead of `getByText("Saved")`.
+- Verify with `--repeat-each` locally in Chromium and WebKit, then 100 repeats in Chromium on CI.
+- No page test: the app doesn't lose a typed value, so the decision of 2026-12-13 doesn't call for one.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Reproduced locally: 3 failures in 400 runs in Chromium (`--repeat-each=400 --workers=16`), each one reading 12.50 after the reload.
+- In a failing trace, the `PUT` started at 6533 ms, the wait for "Saved" passed at 6574 ms and the reload began at 6580 ms. The `PUT` had no answer yet (`net::ERR_ABORTED`), so the reload aborted the save before the API applied it.
+- The wait passed early because `getByText("Saved")` is a case-insensitive substring match. Once the price changes, Discard appears beside Save, and their group's text is "SaveDiscard", which contains "saved". So the locator matched the buttons' group as soon as Save was clicked, before the form's own "Saved" status appeared. Logging every run showed the wait passing before the `PUT` answered in all of them. The test only failed when the reload also beat the save to the API, which made it rare and timing-dependent.
+- The form shows "Saved" only after the `PUT` answers (`useLumeForm`'s `save`), so a wait on that exact text can't pass before the price is stored.
+- Ruled out along the way: the browser's HTTP cache (the API answers `Cache-Control: no-store`, and the change is a `PUT` to the wine's own address) and the form resetting before Save (Save stays disabled until a change).
+<!-- SECTION:NOTES:END -->
