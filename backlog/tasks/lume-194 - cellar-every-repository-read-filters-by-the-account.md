@@ -1,10 +1,10 @@
 ---
 id: LUME-194
 title: 'cellar: every repository read filters by the account'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-12T17:27:20Z'
-updated_date: '2026-12-13T17:29:00Z'
+updated_date: '2026-12-13T17:30:00Z'
 labels:
   - cellar
 dependencies: []
@@ -67,17 +67,17 @@ Integration branch: bug/api-fixes
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 In a transaction set to one account, page and count given another account find none of the first account's wines, and the totals agree
-- [ ] #2 In a transaction set to one account, suggest given another account offers none of the first account's producers, regions or grapes
-- [ ] #3 The architecture tests fail on a repository port method, in any module but account and identity, that takes neither an AccountId nor a type carrying one
-- [ ] #4 Every existing list, count and suggestion test passes unchanged
+- [x] #1 In a transaction set to one account, page and count given another account find none of the first account's wines, and the totals agree
+- [x] #2 In a transaction set to one account, suggest given another account offers none of the first account's producers, regions or grapes
+- [x] #3 The architecture tests fail on a repository port method, in any module but account and identity, that takes neither an AccountId nor a type carrying one
+- [x] #4 Every existing list, count and suggestion test passes unchanged
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -100,3 +100,9 @@ Integration branch: bug/api-fixes
 - Six use-case diagrams still showed `lock(wine)`, though the built `lock` takes the account, as `change-wine.md` and `remove-wine.md` already showed. They now read `lock(account, wine)`.
 - Review: one round. I agreed with all four findings and fixed them. (1) The rule doesn't check constructor parameters separately, since `properties()` covers them. (2) The new tests are named as rules. (3) `suggest`'s per-field `Source` class went in favour of one filter. (4) The edited doc lines are rewrapped.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/88
+<!-- SECTION:FINAL_SUMMARY:END -->
