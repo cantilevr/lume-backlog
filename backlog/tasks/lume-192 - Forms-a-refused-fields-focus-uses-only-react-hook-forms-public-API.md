@@ -1,10 +1,10 @@
 ---
 id: LUME-192
 title: 'Forms: a refused field''s focus uses only react-hook-form''s public API'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T16:56:59Z'
-updated_date: '2026-12-13T18:08:00Z'
+updated_date: '2026-12-13T18:09:00Z'
 labels:
   - console
 dependencies: []
@@ -30,15 +30,15 @@ Integration branch: chore/console-upkeep
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A refusal of offers.2.price focuses that field, and a refusal of grapes[2] focuses grapes, with useLumeForm's existing tests of a refused field's focus passing unchanged
-- [ ] #2 use-lume-form.ts reads nothing from react-hook-form's control
+- [x] #1 A refusal of offers.2.price focuses that field, and a refusal of grapes[2] focuses grapes, with useLumeForm's existing tests of a refused field's focus passing unchanged
+- [x] #2 use-lume-form.ts reads nothing from react-hook-form's control
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ Integration branch: chore/console-upkeep
 - Behaviour change, beyond the chore: on a refused Save and publish, Publish no longer takes focus for a moment before the refused field does.
 - The same check applies to the dialogs with no `focusOnClose` (leaving with changes, removing the logo, a photo or a sheet). If something else has focus when the dialog closes, such as the upload button `useFocusAfterRemoving` focuses, it keeps focus instead of the opener taking it back. When nothing has focus, the opener gets it back, as before.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/58
+<!-- SECTION:FINAL_SUMMARY:END -->
