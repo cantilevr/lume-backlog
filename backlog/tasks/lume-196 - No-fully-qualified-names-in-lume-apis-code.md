@@ -1,10 +1,10 @@
 ---
 id: LUME-196
 title: No fully qualified names in lume-api's code
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-12T13:41:00Z'
-updated_date: '2026-12-13T18:14:00Z'
+updated_date: '2026-12-13T18:17:00Z'
 labels: []
 dependencies:
   - LUME-194
@@ -41,16 +41,16 @@ Integration branch: chore/no-qualified-names
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No Kotlin file under src names a type by its qualified name outside its package and import lines, string literals and comments
-- [ ] #2 A file with such a name fails the architecture tests
-- [ ] #3 Every existing test passes unchanged
+- [x] #1 No Kotlin file under src names a type by its qualified name outside its package and import lines, string literals and comments
+- [x] #2 A file with such a name fails the architecture tests
+- [x] #3 Every existing test passes unchanged
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Integration branch: chore/no-qualified-names
 - The rule also catches `kotlin.X`, a qualifier with a single segment, which is the one most likely to shadow a local type. It doesn't handle nested block comments, backticked package segments, or a jOOQ path property read as `alias.path.COLUMN`, which it would report wrongly. None of these occurs today, and handling them would need a real lexer (agreed in review).
 - The integration branch `chore/no-qualified-names` was cut from `main`, as the task skill says. `bug/api-fixes` adds no qualified names. When this branch lands after it, the only conflict is in `StructuralRules.kt` and `StructuralRulesTest.kt`, where both add a rule.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/90
+<!-- SECTION:FINAL_SUMMARY:END -->
