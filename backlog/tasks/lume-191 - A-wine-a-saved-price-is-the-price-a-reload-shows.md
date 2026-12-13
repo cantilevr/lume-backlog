@@ -1,10 +1,10 @@
 ---
 id: LUME-191
 title: 'A wine: a saved price is the price a reload shows'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-11T16:56:59Z'
-updated_date: '2026-12-13T17:41:00Z'
+updated_date: '2026-12-13T17:49:00Z'
 labels:
   - cellar
 dependencies: []
