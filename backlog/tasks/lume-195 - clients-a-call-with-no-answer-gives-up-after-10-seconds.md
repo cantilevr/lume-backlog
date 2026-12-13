@@ -1,10 +1,10 @@
 ---
 id: LUME-195
 title: 'clients: a call with no answer gives up after 10 seconds'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-12T13:18:53Z'
-updated_date: '2026-12-13T17:33:00Z'
+updated_date: '2026-12-13T17:45:00Z'
 labels:
   - console
 dependencies: []
@@ -53,7 +53,7 @@ Integration branch: bug/api-fixes
 In `clients/mutator/src/fetch.ts`:
 
 - Settings: `timeoutMs` becomes `attemptTimeoutMs`, default 5 000 (was 30 000), and a new `callTimeoutMs`, default 10 000, limits the call as a whole. No app sets `timeoutMs` today (Console sets `baseUrl` and `retries`, lume-cli `baseUrl` and `headers`), so the rename breaks nothing.
-- `lumeFetch` makes one deadline signal for the call (`AbortSignal.timeout(callTimeoutMs)`). Each attempt is aborted by the caller's signal, its own attempt timeout, or the deadline, whichever comes first; each wait between retries is cut off by the caller's signal or the deadline.
+- `lumeFetch` makes one deadline signal for the call. Each attempt is aborted by the caller's signal, its own attempt timeout, or the deadline, whichever comes first; each wait between retries is cut off by the caller's signal or the deadline.
 - When the deadline fires, the call throws the last attempt's error: `client.api.unreachable` for no answer or a 502/503/504, or the 409 in-progress refusal if that was the last answer. A retry still runs while time is left, its attempt cut to what remains.
 - A cancel through the caller's signal still throws its reason at once, during an attempt or a wait.
 - The retries, their waits and the reused `Idempotency-Key` are unchanged.
@@ -67,4 +67,7 @@ Docs: `docs/modules/platform/web/openapi.md`, the setup row and the retry lines 
 
 <!-- SECTION:NOTES:BEGIN -->
 - Decided with the user (2026-12-13): both limits are settings, `attemptTimeoutMs` and `callTimeoutMs`; `timeoutMs` goes. When the 10 s run out during a wait, the call fails at the deadline with the last attempt's error, not early.
+- The timeouts are `setTimeout`-backed `AbortController`s, cleared when the attempt or call ends, rather than `AbortSignal.timeout`: fake timers drive them in tests, and a finished call leaves no timer behind in lume-cli.
+- Running out of time is handled in one place, the wait's catch: once the deadline fires, the wait rejects at once and the call throws the last attempt's error.
+- Found in review: `docs/modules/platform/files/files.md` said a logo change (three R2 calls, up to about 24 s) answers before the client's 30-second attempt gives up. Decided with the user (2026-12-13): keep the 10 s; such a change reaches the app as 409 `command.in_progress` and may still land. files.md and openapi.md say so; the earlier rationale (one R2 call capped at 8 s) is dropped from the docs.
 <!-- SECTION:NOTES:END -->
