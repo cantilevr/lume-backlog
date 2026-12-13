@@ -1,10 +1,10 @@
 ---
 id: LUME-190
 title: 'A wine: the Remove dialog waits until Wines has loaded'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T16:56:59Z'
-updated_date: '2026-12-13T17:16:00Z'
+updated_date: '2026-12-13T17:29:00Z'
 labels:
   - cellar
 dependencies: []
@@ -30,15 +30,15 @@ Integration branch: bug/wine-page-fixes
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 When a wine opened from its own address is removed, the Remove dialog stays open with its spinner until Wines has loaded its list, however long that takes, and Wines then shows without the wine
-- [ ] #2 The page test of the dialog waiting passes every time, including with a pause longer than the router's pending delay before its checks
+- [x] #1 When a wine opened from its own address is removed, the Remove dialog stays open with its spinner until Wines has loaded its list, however long that takes, and Wines then shows without the wine
+- [x] #2 The page test of the dialog waiting passes every time, including with a pause longer than the router's pending delay before its checks
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -55,8 +55,14 @@ Page doc: `docs/pages/wine.md`, "Removing, waiting" (https://claude.ai/artifact/
 
 <!-- SECTION:NOTES:BEGIN -->
 - Entering Wines after the preload runs its loader again (`shouldReload` on "enter"), but `loadWines`' `ensureInfiniteQueryData` returns the list just loaded, with no second request.
-- If Wines' list fails, `preloadRoute` doesn't throw; the navigation then asks for it once more before Wines shows its error, so a failed list is asked for twice, with the spinner through both. Kept: avoiding it needs special-case code for a rare failure, and the second request is a real retry. **Open for the user:** should `wine.md` say so?
-- Without the fix, the updated test fails every time; with it, it passed 20 runs in a row.
-- **Open for the user:** the test pauses `pendingMs` and then checks Wines' skeleton didn't replace the dialog. `docs/patterns/testing.md` says a check that something didn't happen waits for the work to settle, "never after a fixed sleep"; AC #2 asks for exactly this pause. Should `testing.md` name it as an exception (a pause of `pendingMs` to show the router's pending state never came)?
-- Found in review, not fixed here: while the dialog waits, coming back to the tab refetches the wine, which now 404s, so the page becomes "This wine was removed." before Wines opens. That's older than this change (`wine.md` already says so for any reload); the change only lengthens the window. Offered to the user as a draft: stop refetching the wine once its removal has answered.
+- If Wines' list fails, `preloadRoute` doesn't throw; entering Wines asks for it once more before Wines shows its error, the dialog waiting through both. Kept, with the user's agreement; `wine.md` says so.
+- Found in review, fixed here at the user's request: while the dialog waited, coming back to the tab refetched the wine, which 404s once removed, so the page became "This wine was removed." under the dialog. `stopReloadingWine` (`use-wine.ts`), called first in `onDone`, marks the cached wine query so `refetchOnWindowFocus` and `refetchOnReconnect` skip it, and cancels a fetch in flight. The mark goes with the query when `removeQueries` drops it. `data.md`'s "You come back to the tab" row names the exception.
+- The dialog test pauses `pendingMs` before checking Wines' skeleton never came; the user agreed `testing.md` names this as the one exception to "never after a fixed sleep".
+- Without the fix, the dialog test fails every time; with it, it passed 20 runs in a row.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/56
+<!-- SECTION:FINAL_SUMMARY:END -->
