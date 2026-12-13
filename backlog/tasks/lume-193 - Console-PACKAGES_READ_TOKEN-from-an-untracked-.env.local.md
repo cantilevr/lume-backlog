@@ -1,10 +1,10 @@
 ---
 id: LUME-193
 title: 'Console: PACKAGES_READ_TOKEN from an untracked .env.local'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-12T17:42:21Z'
-updated_date: '2026-12-13T17:06:44Z'
+updated_date: '2026-12-13T18:10:00Z'
 labels:
   - console
 dependencies: []
@@ -45,3 +45,13 @@ Integration branch: chore/console-upkeep
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add a committed `.env.local.example` with an empty `PACKAGES_READ_TOKEN=`. `.gitignore`'s `*.local` already ignores `.env.local`, and does not match the example.
+- `e2e:up` sources `.env.local`, when there is one, with `set -a; . ./.env.local; set +a`, before running `e2e/api-version.sh`. With no `.env.local` nothing changes, so an exported token (CI) still works.
+- `.env` stays as it is (`VITE_API_URL=/api`); Vite loads `.env.local` too but only exposes `VITE_` variables, so the token never reaches the bundle.
+- Docs: README (Setup), `docs/conventions.md` (Locally), `docs/patterns/testing.md` (how the token is given locally).
+- Check #1 and #2 by hand, running `pnpm e2e:up` both ways.
+<!-- SECTION:PLAN:END -->
