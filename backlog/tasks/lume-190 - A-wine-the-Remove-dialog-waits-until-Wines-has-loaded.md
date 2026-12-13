@@ -1,10 +1,10 @@
 ---
 id: LUME-190
 title: 'A wine: the Remove dialog waits until Wines has loaded'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T16:56:59Z'
-updated_date: '2026-12-13T17:06:43Z'
+updated_date: '2026-12-13T17:11:00Z'
 labels:
   - cellar
 dependencies: []
@@ -40,3 +40,13 @@ Integration branch: bug/wine-page-fixes
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `useRemoveWine`'s `onDone` (`src/features/cellar/api/use-remove-wine.ts`): after `reloadWineLists`, run Wines' loader with `router.preloadRoute` (same `to`, `params` and empty `search` as the navigation), and only then `router.navigate`. The dialog's action stays pending through the preload, so the dialog keeps its spinner until Wines' list has loaded, cached or not; the navigation then finds the list fresh and Wines shows without its skeleton.
+- `test/features/cellar/pages/wine-page.test.tsx`, "holds the dialog open, with a spinner, …": once the spinner shows, wait past the router's pending delay (`pendingMs`) with the list still held, then check the dialog is still open with its spinner; release the list and Wines shows without the wine.
+- `docs/pages/wine.md` (Remove): say `useRemoveWine` loads Wines' list before going to it, so the dialog waits for it.
+
+Page doc: `docs/pages/wine.md`, "Removing, waiting" (https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#wine-removing).
+<!-- SECTION:PLAN:END -->
