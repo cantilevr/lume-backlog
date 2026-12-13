@@ -1,10 +1,10 @@
 ---
 id: LUME-195
 title: 'clients: a call with no answer gives up after 10 seconds'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-12T13:18:53Z'
-updated_date: '2026-12-13T17:06:44Z'
+updated_date: '2026-12-13T17:33:00Z'
 labels:
   - console
 dependencies: []
@@ -46,3 +46,25 @@ Integration branch: bug/api-fixes
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+In `clients/mutator/src/fetch.ts`:
+
+- Settings: `timeoutMs` becomes `attemptTimeoutMs`, default 5 000 (was 30 000), and a new `callTimeoutMs`, default 10 000, limits the call as a whole. No app sets `timeoutMs` today (Console sets `baseUrl` and `retries`, lume-cli `baseUrl` and `headers`), so the rename breaks nothing.
+- `lumeFetch` makes one deadline signal for the call (`AbortSignal.timeout(callTimeoutMs)`). Each attempt is aborted by the caller's signal, its own attempt timeout, or the deadline, whichever comes first; each wait between retries is cut off by the caller's signal or the deadline.
+- When the deadline fires, the call throws the last attempt's error: `client.api.unreachable` for no answer or a 502/503/504, or the 409 in-progress refusal if that was the last answer. A retry still runs while time is left, its attempt cut to what remains.
+- A cancel through the caller's signal still throws its reason at once, during an attempt or a wait.
+- The retries, their waits and the reused `Idempotency-Key` are unchanged.
+
+Tests in `clients/test/mutator.test.ts`, with fake timers: one per criterion below, and the existing timeout tests moved to the new settings.
+
+Docs: `docs/modules/platform/web/openapi.md`, the setup row and the retry lines (the two timeouts and the deadline).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Decided with the user (2026-12-13): both limits are settings, `attemptTimeoutMs` and `callTimeoutMs`; `timeoutMs` goes. When the 10 s run out during a wait, the call fails at the deadline with the last attempt's error, not early.
+<!-- SECTION:NOTES:END -->
