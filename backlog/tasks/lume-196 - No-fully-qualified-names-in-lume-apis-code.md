@@ -1,10 +1,10 @@
 ---
 id: LUME-196
 title: No fully qualified names in lume-api's code
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-12T13:41:00Z'
-updated_date: '2026-12-13T17:06:44Z'
+updated_date: '2026-12-13T17:59:00Z'
 labels: []
 dependencies:
   - LUME-194
@@ -52,3 +52,23 @@ Integration branch: chore/no-qualified-names
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Replace every qualified type name outside generated code with an import:
+  - In the 32 use cases whose nested `Command` or `Query` implements the platform type of the same name, import `com.lumeserve.api.platform.command.Command as PlatformCommand` (and `Query as PlatformQuery`). The nested types keep their names.
+  - In `JsonConfig`, alias Jackson's class as `tools.jackson.databind.KeyDeserializer as JacksonKeyDeserializer`, because the file's own private `KeyDeserializer` uses that name.
+  - In `PublishWineTest`, `ChangeWineTest` and `ListingRulesTest`, use plain imports (`Refused`, `java.lang.reflect.Modifier`).
+- Add `StructuralRules.qualifiedNames`. For each file, it blanks out string literals (including raw and char literals) and comments, keeping line numbers. It then skips the `package` and `import` lines and reports every `a.b.Type` with its file and line. Files under `**/jooq/**` are skipped, as Spotless and detekt skip them. The rule runs on both the production scope and the test scope.
+- Add a test that runs the rule on a fixture file with one qualified name in code, plus one in each allowed place (a string literal, a comment, an import), and expects only the first. This covers AC #2.
+- In `docs/conventions.md`, add the rule to "Code style", with the `PlatformCommand` / `PlatformQuery` aliases, enforced by Konsist.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user (2026-12-13): the generated jOOQ code is under `src`, in every `**/jooq/**` folder, not outside it as the task says. The rule skips those folders, as Spotless and detekt do.
+- Agreed with the user (2026-12-13): `JsonConfig` aliases Jackson's `KeyDeserializer` as `JacksonKeyDeserializer`, in the same way as `PlatformCommand`.
+- The integration branch `chore/no-qualified-names` was cut from `main`, as the task skill says. `bug/api-fixes` adds no qualified names. When this branch lands after it, the only conflict is in `StructuralRules.kt` and `StructuralRulesTest.kt`, where both add a rule.
+<!-- SECTION:NOTES:END -->
