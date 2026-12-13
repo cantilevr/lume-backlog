@@ -1,10 +1,10 @@
 ---
 id: LUME-193
 title: 'Console: PACKAGES_READ_TOKEN from an untracked .env.local'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-12T17:42:21Z'
-updated_date: '2026-12-13T18:10:00Z'
+updated_date: '2026-12-13T18:16:00Z'
 labels:
   - console
 dependencies: []
@@ -55,3 +55,11 @@ Integration branch: chore/console-upkeep
 - Docs: README (Setup), `docs/conventions.md` (Locally), `docs/patterns/testing.md` (how the token is given locally).
 - Check #1 and #2 by hand, running `pnpm e2e:up` both ways.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- An exported token wins over `.env.local`: `e2e:up` loads the file only when `PACKAGES_READ_TOKEN` is empty or unset. Otherwise copying the example without filling it in, or leaving a stale token there, would silently override an exported one, breaking "a token already exported still works" (found in review).
+- `api-version.sh`'s message for a missing token now names both places: "in .env.local or exported".
+- Review: settled, no open points.
+<!-- SECTION:NOTES:END -->
