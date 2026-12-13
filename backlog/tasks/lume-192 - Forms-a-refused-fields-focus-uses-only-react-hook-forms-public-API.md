@@ -1,10 +1,10 @@
 ---
 id: LUME-192
 title: 'Forms: a refused field''s focus uses only react-hook-form''s public API'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T16:56:59Z'
-updated_date: '2026-12-13T17:06:43Z'
+updated_date: '2026-12-13T17:54:00Z'
 labels:
   - console
 dependencies: []
@@ -40,3 +40,13 @@ Integration branch: chore/console-upkeep
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `src/platform/forms/use-lume-form.ts`, move `focusFirstError`'s focusing into one function, `focusDeepest(methods, path)`: it calls `methods.setFocus` on the path, then on each shorter one (`pathsUp`), until `document.activeElement` changes, and answers whether it did.
+- `focusFirstError` and `showUnderFields` both call it; `showUnderFields` passes `pathOf` of the first refusal's field.
+- Delete `registeredOn` and the `fieldOf` import, so the file reads nothing from `methods.control` but `control` itself (for `useWatch`).
+- No change in behaviour, so no doc changes: `docs/patterns/forms.md` ("A refusal tied to a field") already says what happens.
+- Tests: the existing focus tests stay unchanged; add a focus check to the `grapes[1]` refusal test, since no test checks that focus yet.
+<!-- SECTION:PLAN:END -->
