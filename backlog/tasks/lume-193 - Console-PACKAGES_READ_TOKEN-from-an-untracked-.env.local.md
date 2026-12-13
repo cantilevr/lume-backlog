@@ -1,10 +1,10 @@
 ---
 id: LUME-193
 title: 'Console: PACKAGES_READ_TOKEN from an untracked .env.local'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-12T17:42:21Z'
-updated_date: '2026-12-13T18:16:00Z'
+updated_date: '2026-12-13T18:19:00Z'
 labels:
   - console
 dependencies: []
@@ -33,17 +33,17 @@ Integration branch: chore/console-upkeep
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With .env.local copied from .env.local.example and the token filled in, pnpm e2e:up starts the services with no PACKAGES_READ_TOKEN exported in the shell
-- [ ] #2 With the token exported and no .env.local, pnpm e2e:up works as before
-- [ ] #3 Git ignores .env.local, and the committed .env.local.example lists an empty PACKAGES_READ_TOKEN
-- [ ] #4 The README's Setup tells a new developer to copy .env.local.example to .env.local and fill in the token
+- [x] #1 With .env.local copied from .env.local.example and the token filled in, pnpm e2e:up starts the services with no PACKAGES_READ_TOKEN exported in the shell
+- [x] #2 With the token exported and no .env.local, pnpm e2e:up works as before
+- [x] #3 Git ignores .env.local, and the committed .env.local.example lists an empty PACKAGES_READ_TOKEN
+- [x] #4 The README's Setup tells a new developer to copy .env.local.example to .env.local and fill in the token
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Integration branch: chore/console-upkeep
 - `api-version.sh`'s message for a missing token now names both places: "in .env.local or exported".
 - Review: settled, no open points.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/59
+<!-- SECTION:FINAL_SUMMARY:END -->
