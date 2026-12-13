@@ -1,10 +1,10 @@
 ---
 id: LUME-194
 title: 'cellar: every repository read filters by the account'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-12T17:27:20Z'
-updated_date: '2026-12-13T17:06:44Z'
+updated_date: '2026-12-13T17:11:00Z'
 labels:
   - cellar
 dependencies: []
@@ -79,3 +79,13 @@ Integration branch: bug/api-fixes
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `WineRepository.page`, `count` and `suggest` take the account first. `JooqWineRepository` filters `cellar.wine` by `account_id` in each. In `suggest`, the grapes source also filters `cellar.wine_grape.account_id`. `WineReader.page` and `suggest` pass the account they already have, and `suggest`'s `@Suppress("UnusedParameter")` and its comment go.
+- `WineRepositoryTest` gets `Page`, `Count` and `Suggest` nests. Each test opens a transaction in one account, `@InAccount`, and calls the repository with another account. It checks that `page` and `count` find none of the first account's wines and that `count` agrees with the page (AC #1). It also checks that `suggest` offers none of the first account's producers, regions or grapes (AC #2). Both go through a small test-only `@Transactional` helper, so the call really runs under the first account's row-level security.
+- A Konsist rule `repositoryMethodsWithoutAnAccount`, in `architecture/StructuralRules.kt`, registered in `StructuralRulesTest`. It checks every function of an interface named `*Repository` in a module's `internal.core.application.port` package, for every module but `account` and `identity`. Such a function must have a parameter whose type is `AccountId`, or whose type's class declares a property of type `AccountId` (resolved through Konsist's source declaration). A unit test runs the rule on a small Kotlin source scope, to show that it fails on a method without an account and passes the two allowed forms (AC #3).
+- The existing list, count and suggestion tests run unchanged (AC #4).
+- Docs: `docs/patterns/tenancy.md` names the rule under Row-level security. In `docs/modules/cellar/persistence.md` and `application.md`, `page`, `count`, `suggest`, `findAll`, `filters` and every `ImportRepository` method take the account, in both the diagrams and the text. `use-cases/list-wines.md`, `suggest.md`, `get-import.md` and `delete-finished-imports.md` follow.
+<!-- SECTION:PLAN:END -->
