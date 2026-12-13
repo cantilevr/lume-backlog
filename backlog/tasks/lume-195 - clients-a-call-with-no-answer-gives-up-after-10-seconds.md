@@ -1,10 +1,10 @@
 ---
 id: LUME-195
 title: 'clients: a call with no answer gives up after 10 seconds'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-12T13:18:53Z'
-updated_date: '2026-12-13T17:45:00Z'
+updated_date: '2026-12-13T17:54:00Z'
 labels:
   - console
 dependencies: []
@@ -34,17 +34,17 @@ Integration branch: bug/api-fixes
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A call the API never answers fails with client.api.unreachable after at most 10 seconds, for reads and writes alike
-- [ ] #2 An attempt with no answer is abandoned after 5 seconds and retried with the same Idempotency-Key while time is left
-- [ ] #3 A call that gets a 503 is still retried with backoff, and succeeds when a retry gets an answer within the 10 seconds
-- [ ] #4 Cancelling a call through its signal still stops it at once
+- [x] #1 A call the API never answers fails with client.api.unreachable after at most 10 seconds, for reads and writes alike
+- [x] #2 An attempt with no answer is abandoned after 5 seconds and retried with the same Idempotency-Key while time is left
+- [x] #3 A call that gets a 503 is still retried with backoff, and succeeds when a retry gets an answer within the 10 seconds
+- [x] #4 Cancelling a call through its signal still stops it at once
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +71,9 @@ Docs: `docs/modules/platform/web/openapi.md`, the setup row and the retry lines 
 - Running out of time is handled in one place, the wait's catch: once the deadline fires, the wait rejects at once and the call throws the last attempt's error.
 - Found in review: `docs/modules/platform/files/files.md` said a logo change (three R2 calls, up to about 24 s) answers before the client's 30-second attempt gives up. Decided with the user (2026-12-13): keep the 10 s; such a change reaches the app as 409 `command.in_progress` and may still land. files.md and openapi.md say so; the earlier rationale (one R2 call capped at 8 s) is dropped from the docs.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/89
+<!-- SECTION:FINAL_SUMMARY:END -->
