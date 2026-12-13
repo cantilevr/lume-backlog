@@ -1,10 +1,10 @@
 ---
 id: LUME-191
 title: 'A wine: a saved price is the price a reload shows'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-11T16:56:59Z'
-updated_date: '2026-12-13T17:49:00Z'
+updated_date: '2026-12-13T17:52:00Z'
 labels:
   - cellar
 dependencies: []
@@ -30,15 +30,15 @@ Integration branch: bug/wine-page-fixes
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A price typed on a wine's page and saved is the price a reload shows, every time, in Chromium and WebKit
-- [ ] #2 The end-to-end test that changes a wine's price and reloads passes 100 repeats in Chromium on CI
+- [x] #1 A price typed on a wine's page and saved is the price a reload shows, every time, in Chromium and WebKit
+- [x] #2 The end-to-end test that changes a wine's price and reloads passes 100 repeats in Chromium on CI
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ The cause is found (see Implementation notes): it's the test, not the app. The a
 - The form shows "Saved" only after the `PUT` answers (`useLumeForm`'s `save`), so a wait on that exact text can't pass before the price is stored.
 - Ruled out along the way: the browser's HTTP cache (the API answers `Cache-Control: no-store`, and the change is a `PUT` to the wine's own address) and the form resetting before Save (Save stays disabled until a change).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/57
+<!-- SECTION:FINAL_SUMMARY:END -->
