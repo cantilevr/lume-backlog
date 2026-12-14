@@ -1,10 +1,10 @@
 ---
 id: LUME-203
 title: A wine's texts in a removed language
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T19:53:57Z'
-updated_date: '2026-12-14T21:40:00Z'
+updated_date: '2026-12-14T21:49:00Z'
 labels:
   - cellar
   - console
@@ -66,3 +66,12 @@ Tests:
   - Add a wine refused with `listing.language.unused`: the switch goes and the sentence shows under Name.
   - Two formats that differ only in a removed language are refused before sending.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The hook is `useWineLanguages`, in `features/cellar/api/use-wine-languages.ts`; the plan only described it as "a cellar helper".
+- `afterRefusal` reloads the account with `refetchQueries`, not `useReloadAccount`. `refetchQueries` never throws, so a failed reload can't replace the `listing.language.unused` refusal. This is how `reloadAfterRefusal` already works. Settled in review.
+- `textsIn` keeps `undefined` as `undefined`, so a format with no label is still sent without one rather than as `label: null`.
+- `add-wine.md` said "saving keeps it" of a text in a removed language. That's true of a change; on Add, the text isn't sent. The user agreed the new wording: "saving a change keeps it; on Add, a text in a removed language isn't sent."
+<!-- SECTION:NOTES:END -->
