@@ -1,10 +1,10 @@
 ---
 id: LUME-197
 title: 'account: change the languages'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T19:53:41Z'
-updated_date: '2026-12-14T19:58:00Z'
+updated_date: '2026-12-14T20:08:00Z'
 labels:
   - console
 milestone: m-2
@@ -113,3 +113,15 @@ Built from account `use-cases/change-languages.md`, `domain.md`, `application.md
 - **Tests**: `AccountTest` (`changeLanguages`), `AccountRepositoryTest` (the rows replaced, with the version), `ChangeLanguagesTest` (the owner, the event, no change, stale, refused), `ChangeLanguagesWebTest` (200, 403, the 422 codes), `AccountPermissionsTest`, and a client test for `codeOf`.
 - **Docs**: `web/openapi.md`'s paragraph on the clients' list codes, and the account docs where the code says more than they do.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `Account.removedLanguages` names what `LanguagesChanged` carries, like `turnedOn`/`turnedOff` for products: the languages it had when loaded that it no longer has. `domain.md` now lists it.
+- The repository counts a change of languages as a change to the account's row, so the version rises, and then deletes the account's `account_language` rows and inserts the new ones from position 1. `persistence.md` already said this.
+- The controller builds each item at `languages[i]` and then, only when every item is valid, the list at `languages`. Otherwise `["fr"]` would also give `languages.required`. A blank item is `language.invalid`, as in `WineForm`, since the endpoint never answers `language.required`.
+- **Clients:** `extras.ts` replaces a unique list's `.max(<const>)` in `api.zod.ts` with the uniqueness refinement. The list's items are an enum no longer than its `maxItems`, so uniqueness already keeps it within that maximum. Keeping `max` would give `languages.too_many` for three items. The script throws if a unique list's items aren't such an enum, or if it can't find the `max` to replace. `openapi.md` describes this.
+- `AccountRepositoryTest`'s nested `Languages` class is now `` `Its languages` ``, since it shadowed `shared.Languages`, which its new test uses.
+- Review: `openapi.md` now says that only a request body's unique lists are rewritten, and `web.md` says the list's own codes are checked only when every item is a language. The reviewer pointed out that `languageOf` (a blank key gives `language.invalid`) also exists in `WineForm`. It stays duplicated here: merging the two would change cellar, outside this task, and each endpoint decides whether a blank language is `required` or `invalid`. It is a possible follow-up draft.
+- `LanguagesChanged` has no `Subject` yet, as the task says. `application.md`'s `Subject` and the account stream in `README.md` arrive with Cellar's Import milestone.
+<!-- SECTION:NOTES:END -->
