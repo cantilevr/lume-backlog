@@ -1,10 +1,10 @@
 ---
 id: LUME-206
 title: 'Console: pnpm e2e:down without LUME_API_VERSION'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T22:28:40Z'
-updated_date: '2026-12-14T22:36:00Z'
+updated_date: '2026-12-14T22:37:00Z'
 labels:
   - console
 dependencies: []
@@ -26,11 +26,17 @@ Type: chore, no change in behaviour.
 Integration branch: chore/console-e2e-down
 <!-- SECTION:DESCRIPTION:END -->
 
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 With no LUME_API_VERSION set, pnpm e2e:down stops the end-to-end services and drops their data
+- [x] #2 pnpm e2e:up then pnpm e2e run as before
+<!-- AC:END -->
+
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -48,8 +54,8 @@ Built from the task, `docs/patterns/testing.md` (`pnpm e2e:down` stops the servi
 - At the user's request this PR goes into `cellar/languages`, the ongoing integration branch, not the `chore/console-e2e-down` the task names.
 <!-- SECTION:NOTES:END -->
 
-## Acceptance Criteria
-<!-- AC:BEGIN -->
-- [ ] #1 With no LUME_API_VERSION set, pnpm e2e:down stops the end-to-end services and drops their data
-- [ ] #2 pnpm e2e:up then pnpm e2e run as before
-<!-- AC:END -->
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/64
+<!-- SECTION:FINAL_SUMMARY:END -->
