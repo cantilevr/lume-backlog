@@ -1,9 +1,10 @@
 ---
 id: LUME-204
 title: 'cellar: count the wines a language''s removal unpublishes'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T19:54:00Z'
+updated_date: '2026-12-14T21:41:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -99,3 +100,20 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from the task's design, cellar `web.md`, `application.md`, `persistence.md`, `use-cases/suggest.md` (the editor pattern) and `use-cases/unpublish-unnamed.md` (`nameOnlyIn`).
+
+- **Web.** `GET /accounts/{accountId}/cellar/named-only-in` on `WineController`, `@Sends(CountNamedOnlyIn.Query)`, answering `NamedOnlyInResponse(total: Long)`. `language` is a required `@RequestParam Language`, bound by a new `LanguageEditor` (`shared`'s `Language`, by its `key`, `pt` or `en` as written; any other text is a final failure, so Spring answers `request.malformed` with `request.field.malformed` on `language`). It is registered in the existing `@InitBinder` beside `SuggestionFieldEditor`. The parameter's schema refers to `#/components/schemas/language`.
+- **Application.** `query/CountNamedOnlyIn`: `QueryUseCase<Query, Long>`, permission `CellarPermissions.WINES_LIST`; `Query(account, language) : Query<Long>, ForAccount`; it calls `WineReader.countNamedOnlyIn`.
+- **Service.** `WineReader.countNamedOnlyIn(@InAccount account, language): Long`, `@Transactional(readOnly = true)`: `listings.nameOnlyIn(account, Languages.of(listOf(language)))`, then `wines.countPublished(account, ids)`.
+- **Persistence.** `WineRepository.countPublished(account, ids): Long`; `JooqWineRepository` counts `WINE` rows of the account with status `PUBLISHED` and id in the ids (an empty list answers 0 without asking the database).
+- **Spec.** `openapi.json` regenerated with `-PwriteOpenApi`.
+- **Docs.** New `use-cases/count-named-only-in.md` with the task's class and sequence diagrams; cellar `README.md` (the use case's row; `nameOnlyIn` also counts), `web.md` (endpoint, `NamedOnlyInResponse`, `LanguageEditor`), `application.md` (`WineReader`, its `ListingApi` line), `persistence.md` (`countPublished`); listing `README.md` (`nameOnlyIn` also counts).
+- **Tests.**
+  - `CountNamedOnlyInTest` (use case): it counts the published wines named only in English, leaving out drafts, wines also named in Portuguese, and another account's; it answers 0 when there are none; it refuses someone without `cellar:wines:list` with `access.denied` and an account with Cellar off with `product.off`.
+  - `CountNamedOnlyInWebTest`: 200 with `total`; `language` left out, or `EN`, `fr` or empty, is malformed on `language`; a stranger gets 403.
+  - `WineRepositoryTest`: `countPublished` counts only the published wines among the ids, of the account.
+<!-- SECTION:PLAN:END -->
