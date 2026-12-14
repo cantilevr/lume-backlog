@@ -1,10 +1,10 @@
 ---
 id: LUME-199
 title: 'platform: a listener''s command for a product that''s off is skipped'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T19:53:46Z'
-updated_date: '2026-12-14T20:31:00Z'
+updated_date: '2026-12-14T20:35:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -80,12 +80,15 @@ From platform `command/dispatcher.md` ("skipping a listener's command quietly"),
 - `Admission` doesn't change: it still refuses a product's command with `product.off` when the account has the product off, whoever sends it, a job excepted.
 - `Listening` adds `product.off` to `ALREADY_HANDLED`, beside `command.already_done` and `command.id_reused`, so on the first attempt it is written at INFO, not WARN. It is already `skipped` and completed, like any final refusal.
 - Test, in `EventsTest`: the test module's `WidgetListener` sends a new `HearWidgetInCellarCommand`, whose use case's permission is in `cellar`, for the names marked `inCellar`. The account doesn't have Cellar on, so the use case never runs, the delivery is `COMPLETED`, and its line is INFO, `skipped`, `product.off`, attempt 1. A second listener on `WidgetAdded` would have broken the tests that read a single delivery per event, so the existing listener does both.
-- Docs: `events.md` names `product.off` among the refusals written at INFO.
+- Docs: `events.md` names `product.off` among the refusals written at INFO; `patterns/logging.md` defers to it.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 - Without the change in `Listening`, the new test fails on the level (WARN).
+- `Listening`'s set is renamed `ALREADY_HANDLED` → `QUIET_ON_FIRST_ATTEMPT`: `product.off` doesn't mean its command was already handled, so the set is named for what it decides. `events.md` gives `product.off` its own reason, the tenancy rule, rather than "the same answer forever", since turning Cellar on changes the answer.
+- `patterns/logging.md`'s two lines saying a listener's first refusal is a WARN now defer to the exceptions `events.md` lists.
+- Review: three points (the set's name, `events.md`'s reason, `logging.md`), all agreed and fixed in a new commit; settled.
 - `dispatcher.md` and `patterns/tenancy.md` already say a listener's command is skipped quietly, so they don't change. `patterns/commands.md`'s list of refusals that mean "already handled" stays as it is: `product.off` isn't one of those.
 <!-- SECTION:NOTES:END -->
