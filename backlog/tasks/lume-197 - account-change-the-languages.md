@@ -1,9 +1,10 @@
 ---
 id: LUME-197
 title: 'account: change the languages'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T19:53:41Z'
+updated_date: '2026-12-14T19:58:00Z'
 labels:
   - console
 milestone: m-2
@@ -97,3 +98,18 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from account `use-cases/change-languages.md`, `domain.md`, `application.md`, `persistence.md`, `web.md` and `README.md`, and platform `web/openapi.md`.
+
+- **Domain**: `Account.languages` becomes mutable; `changeLanguages(languages)` sets them, order included, and answers whether they changed. `Account` also answers the languages removed since it was loaded (`removedLanguages`), as `turnedOff` does for products.
+- **Persistence**: `JooqAccountRepository.update` treats changed languages as a change to the row (raising the version where it matches), and replaces the account's `account_language` rows, deleting them and inserting the new ones from position 1.
+- **Application**: `AccountPermissions.LANGUAGES_CHANGE` (`account:languages:change`), a role permission held by `OWNER`. `AccountStore.changeLanguages(@InAccount id, version, languages)` reads and checks the version as `changeDetails` does, saves only when they changed, and then publishes `LanguagesChanged` with the languages removed. The `ChangeLanguages` command use case answers `AccountView`, as `ChangeAccountDetails` does.
+- **Event**: `account/events/` gets `AccountEvents`, the `events` named interface, and `LanguagesChanged : AccountEvent` with `removed: List<Language>`. It carries no `Subject` yet: that comes with Cellar's Import milestone.
+- **Web**: `PUT /accounts/{accountId}/languages` takes `ChangeLanguagesRequest(version, languages)`, with `languages` referring to the `languages` schema. Each item is built with `Language.of` at `languages[i]`, a blank one giving `language.invalid` as `WineForm` does, then the list with `Languages.of` at `languages`. It answers 200 with `AccountResponse`.
+- **Clients**: `codeOf` reads the list as the API does. `extras.ts` rewrites `api.zod.ts` so that every array whose schema has `uniqueItems` gets a refinement raising a custom issue with `params.rule: "duplicate"`, and `ruleOf` maps that rule to `duplicate`. A list's `maxItems` (2) is dropped from what `codeOf` can answer: two of pt and en twice, or three, is `languages.duplicate`, never `too_many`. An unknown item at `languages[]` resolves to `language.invalid` through `fieldsOf`.
+- **Tests**: `AccountTest` (`changeLanguages`), `AccountRepositoryTest` (the rows replaced, with the version), `ChangeLanguagesTest` (the owner, the event, no change, stale, refused), `ChangeLanguagesWebTest` (200, 403, the 422 codes), `AccountPermissionsTest`, and a client test for `codeOf`.
+- **Docs**: `web/openapi.md`'s paragraph on the clients' list codes, and the account docs where the code says more than they do.
+<!-- SECTION:PLAN:END -->
