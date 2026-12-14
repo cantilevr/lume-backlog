@@ -1,10 +1,10 @@
 ---
 id: LUME-199
 title: 'platform: a listener''s command for a product that''s off is skipped'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:53:46Z'
-updated_date: '2026-12-14T20:35:00Z'
+updated_date: '2026-12-14T21:07:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -61,15 +61,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A listener's command for a product the account has off runs nothing, and its delivery completes, written at INFO with `product.off`, never WARN.
-- [ ] #2 A request's command for a product that's off is still refused with 403 `product.off`.
+- [x] #1 A listener's command for a product the account has off runs nothing, and its delivery completes, written at INFO with `product.off`, never WARN.
+- [x] #2 A request's command for a product that's off is still refused with 403 `product.off`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -92,3 +92,9 @@ From platform `command/dispatcher.md` ("skipping a listener's command quietly"),
 - Review: three points (the set's name, `events.md`'s reason, `logging.md`), all agreed and fixed in a new commit; settled.
 - `dispatcher.md` and `patterns/tenancy.md` already say a listener's command is skipped quietly, so they don't change. `patterns/commands.md`'s list of refusals that mean "already handled" stays as it is: `product.off` isn't one of those.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/93
+<!-- SECTION:FINAL_SUMMARY:END -->
