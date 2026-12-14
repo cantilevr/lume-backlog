@@ -1,10 +1,10 @@
 ---
 id: LUME-205
 title: 'Languages: the wines a removal sends back to drafts'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:54:02Z'
-updated_date: '2026-12-14T22:26:00Z'
+updated_date: '2026-12-14T22:27:00Z'
 labels:
   - cellar
   - console
@@ -35,16 +35,16 @@ Docs to update: doc-8, the new section: the count before removing.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Removing English, with Cellar on and `cellar:wines:list`, shows Save's spinner while it counts, then "3 published wines are named only in English and go back to drafts." in the dialog; with none, the dialog has no such sentence.
-- [ ] #2 If the count can't load, the dialog says "Published wines named only in English go back to drafts." Without Cellar, or without `cellar:wines:list`, nothing is counted and the dialog has no sentence about wines.
-- [ ] #3 An end-to-end test publishes a wine named only in English, removes English, sees the count in the dialog, and then sees the wine a draft in Wines.
+- [x] #1 Removing English, with Cellar on and `cellar:wines:list`, shows Save's spinner while it counts, then "3 published wines are named only in English and go back to drafts." in the dialog; with none, the dialog has no such sentence.
+- [x] #2 If the count can't load, the dialog says "Published wines named only in English go back to drafts." Without Cellar, or without `cellar:wines:list`, nothing is counted and the dialog has no sentence about wines.
+- [x] #3 An end-to-end test publishes a wine named only in English, removes English, sees the count in the dialog, and then sees the wine a draft in Wines.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,3 +72,9 @@ Built from `docs/pages/languages.md` (the wines' sentence, its Calls row), `patt
 - `ConfirmDialog`'s description is now a `div` holding the body's paragraph and its lines, so the one `aria-describedby` covers them all; two `AlertDialogDescription`s, as the design draws, would share one id.
 - The end-to-end test needs a fresh `pnpm build` locally, since `pnpm preview` serves the last build.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/63
+<!-- SECTION:FINAL_SUMMARY:END -->
