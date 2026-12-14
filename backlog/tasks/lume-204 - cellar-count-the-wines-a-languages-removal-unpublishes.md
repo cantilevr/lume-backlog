@@ -1,0 +1,101 @@
+---
+id: LUME-204
+title: 'cellar: count the wines a language''s removal unpublishes'
+status: To Do
+assignee: []
+created_date: '2026-12-14T19:54:00Z'
+labels:
+  - cellar
+milestone: m-2
+dependencies:
+  - LUME-200
+type: feature
+project: lume-api
+ordinal: 163000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Slice 2 of Cellar: Languages, The count before removing.
+
+New design, signed off with this task:
+
+- `GET /accounts/{accountId}/cellar/named-only-in?language=en`, `CountNamedOnlyIn`, a query use case (`ForAccount`, never claimed), `cellar:wines:list`, held by `OWNER`. Answers `NamedOnlyInResponse`, `{ "total": 3 }`, a `Long`, named and typed as `patterns/paging.md`'s total: how many published wines have their name only in that language, the wines LUME-200 would unpublish if it were removed. Console asks only about a language the account has.
+- `language` is bound by a `LanguageEditor`, registered in `WineController`'s `@InitBinder` beside `SuggestionFieldEditor` (cellar `web.md` lines 139-142), whose failure is final: left out, or not `pt` or `en` as written, is refused with 400 `request.malformed`, field `language`: `request.field.malformed`, as `suggest.md` does for `field`. The spec's parameter refers to `language`.
+- `WineReader.countNamedOnlyIn(@InAccount account, language) Long`: one read-only transaction, `ListingApi.nameOnlyIn(account, [language])`, then `WineRepository.countPublished(account, ids) Long`. Its own method, not `count(account, WineQuery)`: `WineQuery`'s ids are a cart's, 50 at most, and a removal may name any number of wines.
+- New file `use-cases/count-named-only-in.md`, with these diagrams.
+
+```mermaid
+classDiagram
+  class WineController {
+    +GET /accounts/[accountId]/cellar/named-only-in
+  }
+  class NamedOnlyInResponse {
+    +Long total
+  }
+  class LanguageEditor {
+    <<PropertyEditor>>
+    +setAsText(text)  request.field.malformed
+  }
+  class CountNamedOnlyIn {
+    <<QueryUseCase>>
+    +permission WINES_LIST
+    +execute(Query) Long
+  }
+  class CountNamedOnlyIn_Query {
+    <<ForAccount>>
+    +AccountId account
+    +Language language
+  }
+  class WineReader {
+    <<ReadOnly>>
+    +countNamedOnlyIn(@InAccount account, language) Long
+  }
+  class WineRepository {
+    +countPublished(account, ids) Long
+  }
+  WineController ..> CountNamedOnlyIn_Query
+  WineController ..> NamedOnlyInResponse
+  WineController ..> LanguageEditor : @InitBinder
+  CountNamedOnlyIn ..> CountNamedOnlyIn_Query
+  CountNamedOnlyIn --> WineReader
+  WineReader ..> ListingApi : nameOnlyIn
+  WineReader --> WineRepository
+```
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as Console
+  participant D as Dispatcher
+  participant UC as CountNamedOnlyIn
+  participant Rd as WineReader
+  participant LA as ListingApi
+  participant Repo as WineRepository
+  C->>D: GET /accounts/[accountId]/cellar/named-only-in?language=en, through WineController
+  D->>D: cellar:wines:list, Cellar on, never claimed
+  D->>UC: execute(query)
+  UC->>Rd: countNamedOnlyIn(account, en)
+  Rd->>LA: nameOnlyIn(account, [en]), in one read-only transaction
+  Rd->>Repo: countPublished(account, those ids)
+  UC-->>C: 200, total
+```
+
+Docs: lume-api cellar `use-cases/count-named-only-in.md` (new), `README.md` (the use case's row; line 62, `nameOnlyIn` also counts), `web.md` (the endpoint, `NamedOnlyInResponse`, `LanguageEditor`), `application.md` (the `WineReader` class and its `ListingApi` line with `nameOnlyIn`), `persistence.md` (`countPublished`); listing `README.md` line 33 (`nameOnlyIn` also counts). lume-console's `pages/languages.md` Calls row is rewritten by C3.
+
+Docs to update: none.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 `GET .../cellar/named-only-in?language=en` answers how many published wines are named only in English: not drafts, not wines also named in Portuguese.
+- [ ] #2 A `language` left out, or other than pt or en, is refused with `request.field.malformed` on `language`; a member without `cellar:wines:list` gets 403; Cellar off gives the product-off refusal.
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->
