@@ -1,10 +1,10 @@
 ---
 id: LUME-203
 title: A wine's texts in a removed language
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:53:57Z'
-updated_date: '2026-12-14T21:49:00Z'
+updated_date: '2026-12-14T21:54:00Z'
 labels:
   - cellar
   - console
@@ -35,16 +35,16 @@ Docs to update: doc-4, Cellar's module: a wine back to drafts when its only name
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A wine named in English, after English is removed, doesn't show its English name and saves without a refusal; adding English back shows it again.
-- [ ] #2 `listing.language.unused` (another owner removed a language while the form was open) reloads the account, the fields drop that language, and the sentence shows under the field it was on.
-- [ ] #3 Two formats whose labels differ only in a removed language are refused as alike before sending.
+- [x] #1 A wine named in English, after English is removed, doesn't show its English name and saves without a refusal; adding English back shows it again.
+- [x] #2 `listing.language.unused` (another owner removed a language while the form was open) reloads the account, the fields drop that language, and the sentence shows under the field it was on.
+- [x] #3 Two formats whose labels differ only in a removed language are refused as alike before sending.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Tests:
 - `textsIn` keeps `undefined` as `undefined`, so a format with no label is still sent without one rather than as `label: null`.
 - `add-wine.md` said "saving keeps it" of a text in a removed language. That's true of a change; on Add, the text isn't sent. The user agreed the new wording: "saving a change keeps it; on Add, a text in a removed language isn't sent."
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/62
+<!-- SECTION:FINAL_SUMMARY:END -->
