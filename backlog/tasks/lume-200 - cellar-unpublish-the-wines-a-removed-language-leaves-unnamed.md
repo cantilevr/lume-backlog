@@ -1,10 +1,10 @@
 ---
 id: LUME-200
 title: 'cellar: unpublish the wines a removed language leaves unnamed'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T19:53:49Z'
-updated_date: '2026-12-14T21:10:00Z'
+updated_date: '2026-12-14T21:31:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -92,3 +92,15 @@ Built from cellar `use-cases/unpublish-unnamed.md`, `application.md` (`unpublish
   - `UnpublishUnnamedListenerTest`: through `ChangeLanguages`, removing English sends those wines back to drafts; adding a language or swapping the main one leaves them published once the delivery completes; delivering the same `LanguagesChanged` again doesn't run the command again.
 - Docs: the use case file gets its class diagram and the race beside the Cellar-off note; `application.md` gets the listener's class, and its public views' "one exception" becomes two.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `@Listener` is `@Async`, so a test calling the listener directly returns before the delivery runs. The "delivered twice" test waits for the second delivery's own log line from `Listening`, then checks the wine, so the class is `@Isolated` with captured output. Checked by mutation: with `Listening.commandIdFor` made random, that test fails.
+- To show that a second delivery doesn't run again, the test puts the unpublished wine back to published between the two deliveries. A second run would unpublish it again; the claim keeps it published.
+- A listing `nameOnlyIn` answers that has no wine fails loudly (`checkNotNull`) rather than being skipped: during the Cellar release only `cellar` creates listings (listing's README, "One listing, one product, for now"), so it would be a bug, as `getAll` treats an id with no listing.
+- The `Permission` enum in `openapi.json` gains `cellar:wines:unpublish-unnamed`.
+- Review: the flow's loop now locks each wine and writes only the published ones, as the code does; `testing.md` names the new use of `WineBuilder.update()`.
+- Agreed with the user: the race the other way round is accepted, not fixed. `nameOnlyIn` reads names before any wine is locked, so a change that names a wine in a kept language, committing while this command waits on its lock, is unpublished anyway; the seller publishes it again. Documented in the use case file.
+- Docs: the use case file gains its class diagram and both accepted races; `application.md` gains the listener's class, and its public views now name two exceptions.
+<!-- SECTION:NOTES:END -->
