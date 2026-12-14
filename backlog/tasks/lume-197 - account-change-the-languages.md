@@ -1,10 +1,10 @@
 ---
 id: LUME-197
 title: 'account: change the languages'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:53:41Z'
-updated_date: '2026-12-14T20:08:00Z'
+updated_date: '2026-12-14T20:16:00Z'
 labels:
   - console
 milestone: m-2
@@ -86,17 +86,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner's `PUT /accounts/{accountId}/languages` with the account's version sets its languages, order included, and answers the account; `GET /accounts/{accountId}` then answers them. A member without `account:languages:change` gets 403.
-- [ ] #2 An empty list gives `languages.required`, a language twice `languages.duplicate`, one other than pt or en `language.invalid` on `languages[i]`, and another version `conflict.stale`.
-- [ ] #3 A change publishes `LanguagesChanged` naming the languages removed, none when it only adds one or swaps the main one; sending the same languages changes nothing and publishes nothing.
-- [ ] #4 The clients' `codeOf` gives, for the request's list, what the API gives: `languages.required` for none, `languages.duplicate` for a language twice (three of pt and en included), and `language.invalid` on an item that isn't pt or en; never `languages.too_many` or `request.field.malformed`.
+- [x] #1 An owner's `PUT /accounts/{accountId}/languages` with the account's version sets its languages, order included, and answers the account; `GET /accounts/{accountId}` then answers them. A member without `account:languages:change` gets 403.
+- [x] #2 An empty list gives `languages.required`, a language twice `languages.duplicate`, one other than pt or en `language.invalid` on `languages[i]`, and another version `conflict.stale`.
+- [x] #3 A change publishes `LanguagesChanged` naming the languages removed, none when it only adds one or swaps the main one; sending the same languages changes nothing and publishes nothing.
+- [x] #4 The clients' `codeOf` gives, for the request's list, what the API gives: `languages.required` for none, `languages.duplicate` for a language twice (three of pt and en included), and `language.invalid` on an item that isn't pt or en; never `languages.too_many` or `request.field.malformed`.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -125,3 +125,9 @@ Built from account `use-cases/change-languages.md`, `domain.md`, `application.md
 - Review: `openapi.md` now says that only a request body's unique lists are rewritten, and `web.md` says the list's own codes are checked only when every item is a language. The reviewer pointed out that `languageOf` (a blank key gives `language.invalid`) also exists in `WineForm`. It stays duplicated here: merging the two would change cellar, outside this task, and each endpoint decides whether a blank language is `required` or `invalid`. It is a possible follow-up draft.
 - `LanguagesChanged` has no `Subject` yet, as the task says. `application.md`'s `Subject` and the account stream in `README.md` arrive with Cellar's Import milestone.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/91
+<!-- SECTION:FINAL_SUMMARY:END -->
