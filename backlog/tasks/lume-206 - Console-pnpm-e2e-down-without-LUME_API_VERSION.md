@@ -1,9 +1,10 @@
 ---
 id: LUME-206
 title: 'Console: pnpm e2e:down without LUME_API_VERSION'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T22:28:40Z'
+updated_date: '2026-12-14T22:31:00Z'
 labels:
   - console
 dependencies: []
@@ -31,6 +32,21 @@ Integration branch: chore/console-e2e-down
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from the task, `docs/patterns/testing.md` (`pnpm e2e:down` stops the services and drops their data) and `e2e/compose.yaml`, whose API image requires `LUME_API_VERSION`.
+
+- `package.json`'s `e2e:down` gives Compose a placeholder when no version is set: `LUME_API_VERSION=${LUME_API_VERSION:-unused} docker compose -f e2e/compose.yaml down -v`. Stopping and removing containers never pulls the image, so its version doesn't matter. CI already does the same for `compose logs` (`check.yml`, `LUME_API_VERSION: unused`).
+- No doc changes: `testing.md` and the README already say `e2e:down` stops the services and drops their data, which is what it now does.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- At the user's request this PR goes into `cellar/languages`, the ongoing integration branch, not the `chore/console-e2e-down` the task names.
+<!-- SECTION:NOTES:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
