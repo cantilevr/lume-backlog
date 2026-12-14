@@ -10,11 +10,11 @@ jobs:
         with:
           fetch-depth: 0
       - name: Commits
-        run: npx --yes --package @commitlint/cli@21.2.4 commitlint --from "$BASE" --to "$HEAD" --verbose
+        run: npx --yes --package @commitlint/cli@21.3.0 commitlint --from "$BASE" --to "$HEAD" --verbose
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
       - name: Title
-        run: printf '%s\n' "$TITLE" | npx --yes --package @commitlint/cli@21.2.4 commitlint --verbose
+        run: printf '%s\n' "$TITLE" | npx --yes --package @commitlint/cli@21.3.0 commitlint --verbose
         env:
           TITLE: ${{ github.event.pull_request.title }}
