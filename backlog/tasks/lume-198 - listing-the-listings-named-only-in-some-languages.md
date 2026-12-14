@@ -1,10 +1,10 @@
 ---
 id: LUME-198
 title: 'listing: the listings named only in some languages'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:53:44Z'
-updated_date: '2026-12-14T20:22:00Z'
+updated_date: '2026-12-14T20:28:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -29,15 +29,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `ListingApi.nameOnlyIn(account, [en])` answers the listings whose name has an English text and none in another language, and not those also named in Portuguese or with no name.
-- [ ] #2 It answers only the account's listings.
+- [x] #1 `ListingApi.nameOnlyIn(account, [en])` answers the listings whose name has an English text and none in another language, and not those also named in Portuguese or with no name.
+- [x] #2 It answers only the account's listings.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ From listing's `application.md` and `persistence.md`, and `patterns/tenancy.md`:
 - One repository test asks with both languages. `cellar` can't make that call today, but it is the only test that puts more than one language into the `in`, which matters once a third language exists. The reviewer agreed.
 - Review: no blocking findings. The one point, the KDoc naming the account, was fixed in a new commit.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/92
+<!-- SECTION:FINAL_SUMMARY:END -->
