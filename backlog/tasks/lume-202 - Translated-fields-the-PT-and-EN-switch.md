@@ -1,10 +1,10 @@
 ---
 id: LUME-202
 title: 'Translated fields: the PT and EN switch'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T19:53:55Z'
-updated_date: '2026-12-14T21:15:00Z'
+updated_date: '2026-12-14T21:27:00Z'
 labels:
   - cellar
   - console
@@ -58,7 +58,7 @@ Built from `docs/pages/add-wine.md` (The account's languages), `docs/pages/wine.
    - Screen readers also hear ", has text" or ", has an error" on a marked toggle.
    - The group is named "Language of {{field}}".
    - `add-wine.md`'s `languagePt` and `languageEn` keys go; the new keys go into `forms.md`'s text table.
-4. **`FormatsField`** passes its label's `TranslatedField` the hidden-label layout, so the switch sits inside the input.
+4. **`FormatsField`**: its label's `TranslatedField` already hides its label, so the switch sits after the input (agreed: not inside it, see notes).
 5. **e2e:**
    - `e2e/support/account.ts` gets `changeLanguages(page, accountId, languages)`: it reads the account's version, then `PUT /accounts/{id}/languages`.
    - `cellar.spec.ts` gets a test that adds English, makes it the main language, and sees Add a wine's switch with English first.
@@ -73,7 +73,17 @@ Built from `docs/pages/add-wine.md` (The account's languages), `docs/pages/wine.
 
 <!-- SECTION:NOTES:BEGIN -->
 - **Agreed with the user:**
-  - The switch's text is platform's, not Cellar's.
-  - Screen readers hear a mark as hidden text.
+  - The switch's text is platform's, not Cellar's. `languagePt` and `languageEn` move from `add-wine.md` to `forms.md`'s text table.
+  - Screen readers hear a mark as hidden text: "English, has text", "English, has an error".
   - The group is named "Language of {{field}}".
+  - **A format's label keeps the 36/44px rule:** the design draws 24px toggles inside the input, which `features.md` forbids. The switch sits after the input instead, as a full-height `LanguageSwitch`.
+- **Layout:** `FieldFrame` takes an `aside`. It goes beside the label in `ui/`'s new `FieldLabelRow`, or after the control in `FieldControlRow` when the label is hidden.
+- **The language shown after a refusal:** `TranslatedField` watches react-hook-form's `isSubmitting`. When it turns false, it switches to the first language with an error, in the account's order. That covers the schema's refusals and the API's alike, since `useLumeForm` saves inside `handleSubmit`. Typing, leaving the field and the re-check as you type never move it. The control stays one element, so `focusDeepest`'s focus on `name` lands in the language shown.
+- **Agreed with the user, from the review: the other language's error.** It shows on its toggle only, never under the text shown, so valid Portuguese never reads as invalid. `forms.md` used to say the field shows another language's error; it now says this.
+- **Kept until LUME-203: an error in a language the account no longer has.** It still shows under the field. A wine's page sends the whole wine, so after English is removed, Save still sends `name.en`, and the API can refuse it with `listing.language.unused`. With one language, nothing else would show that refusal. LUME-203 stops sending a removed language's text.
+- **From the review:**
+  - The ui test asserts the marks as drawn: each dot exists and has its colour, and the error code is destructive.
+  - `FieldFrame`'s two placements are tested.
+  - `testing.md`'s end-to-end list names the new test.
+- **e2e:** `changeLanguages` needs an `Idempotency-Key`, as `addWine` does. The e2e serves `dist/`, so a local run needs `pnpm build` first.
 <!-- SECTION:NOTES:END -->
