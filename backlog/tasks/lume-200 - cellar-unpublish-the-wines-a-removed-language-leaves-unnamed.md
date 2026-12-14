@@ -1,9 +1,10 @@
 ---
 id: LUME-200
 title: 'cellar: unpublish the wines a removed language leaves unnamed'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T19:53:49Z'
+updated_date: '2026-12-14T21:10:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -76,3 +77,18 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from cellar `use-cases/unpublish-unnamed.md`, `application.md` (`unpublishUnnamed`) and `README.md`, following `notification`'s `SignInLinkListener`.
+
+- `CellarPermissions.WINES_UNPUBLISH_UNNAMED` (`cellar:wines:unpublish-unnamed`), in `system` only.
+- `UnpublishUnnamed` (`CommandUseCase<Command, Int>`), its `Command(account, removed: List<Language>) : ForAccount`, calling `WineStore.unpublishUnnamed`.
+- `WineStore.unpublishUnnamed(@InAccount account, removed): Int`, one writing transaction: `ListingApi.nameOnlyIn(account, Languages.of(removed))`, then for each wine: `lock`, `wine.unpublish()`, and only when it was published, `update` and `WineUnpublished`. Answers how many.
+- `UnpublishUnnamedListener` in `cellar/internal/adapter/event/`, `@Listener("cellar:unpublish-unnamed")` on `account`'s `LanguagesChanged`, sending the command only when `removed` isn't empty. The command id from the event and listener, and the skip when Cellar is off, are `Listening`'s (LUME-199).
+- Tests:
+  - `UnpublishUnnamedTest`: the command sent as the `SystemActor` unpublishes the published wines named only in the removed language, logged under its name, answering how many, with a `WineUnpublished` each; drafts and wines also named in Portuguese stay as they were.
+  - `UnpublishUnnamedListenerTest`: through `ChangeLanguages`, removing English sends those wines back to drafts; adding a language or swapping the main one leaves them published once the delivery completes; delivering the same `LanguagesChanged` again doesn't run the command again.
+- Docs: the use case file gets its class diagram and the race beside the Cellar-off note; `application.md` gets the listener's class, and its public views' "one exception" becomes two.
+<!-- SECTION:PLAN:END -->
