@@ -1,7 +1,7 @@
 ---
 id: LUME-201
 title: 'Languages: the page'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:53:52Z'
 updated_date: '2026-12-14T21:11:00Z'
@@ -31,18 +31,18 @@ Docs to update: doc-8, a new section in the shape of doc-4's "Where it's used": 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner ticks English, chooses the main language and saves; the account has both, the main one first, and the page shows them after a reload.
-- [ ] #2 The last language ticked can't be unticked; ticking a second makes the first the main one until one is chosen.
-- [ ] #3 Unticking a language asks "Remove English?" on Save; Cancel keeps it and saves nothing; Remove saves, and the account then has Portuguese alone. A stale version shows the form's stale alert.
-- [ ] #4 Without `account:languages:change`, the page shows the languages as a value, the main one first.
-- [ ] #5 An end-to-end test adds English and sees both after a reload.
+- [x] #1 An owner ticks English, chooses the main language and saves; the account has both, the main one first, and the page shows them after a reload.
+- [x] #2 The last language ticked can't be unticked; ticking a second makes the first the main one until one is chosen.
+- [x] #3 Unticking a language asks "Remove English?" on Save; Cancel keeps it and saves nothing; Remove saves, and the account then has Portuguese alone. A stale version shows the form's stale alert.
+- [x] #4 Without `account:languages:change`, the page shows the languages as a value, the main one first.
+- [x] #5 An end-to-end test adds English and sees both after a reload.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -84,3 +84,9 @@ Built from `docs/pages/languages.md` (without the wines' sentence and its count,
   - `everyLanguage` is exported from `platform/i18n/language.ts` and used by the person menu as well.
 - **The account list:** `useChangeLanguages` doesn't invalidate your accounts, since nothing reads their languages there.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/60
+<!-- SECTION:FINAL_SUMMARY:END -->
