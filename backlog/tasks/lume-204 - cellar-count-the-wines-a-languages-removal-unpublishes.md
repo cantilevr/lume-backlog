@@ -1,10 +1,10 @@
 ---
 id: LUME-204
 title: 'cellar: count the wines a language''s removal unpublishes'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:54:00Z'
-updated_date: '2026-12-14T21:55:00Z'
+updated_date: '2026-12-14T21:59:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -90,15 +90,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `GET .../cellar/named-only-in?language=en` answers how many published wines are named only in English: not drafts, not wines also named in Portuguese.
-- [ ] #2 A `language` left out, or other than pt or en, is refused with `request.field.malformed` on `language`; a member without `cellar:wines:list` gets 403; Cellar off gives the product-off refusal.
+- [x] #1 `GET .../cellar/named-only-in?language=en` answers how many published wines are named only in English: not drafts, not wines also named in Portuguese.
+- [x] #2 A `language` left out, or other than pt or en, is refused with `request.field.malformed` on `language`; a member without `cellar:wines:list` gets 403; Cellar off gives the product-off refusal.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -126,3 +126,9 @@ Built from the task's design, cellar `web.md`, `application.md`, `persistence.md
 - `count-named-only-in.md` notes that the count is read before the removal, so a wine changed between the two is counted as it was then. The flow follows from the design; nothing new is decided.
 - `WineBuilder.countPublished(inAccount, given, ids)` was added for the repository test, as `pageAndCount` and `suggest` are, to show the repository filters by the account it's given and not only by the transaction's.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/95
+<!-- SECTION:FINAL_SUMMARY:END -->
