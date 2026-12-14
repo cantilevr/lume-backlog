@@ -3,7 +3,7 @@ id: doc-8
 title: Console
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-12-08T10:39:10Z'
+updated_date: '2026-12-14T22:27:00Z'
 ---
 The web app where lume customers manage their whole operation from one place.
 
@@ -30,6 +30,16 @@ targets on the same screens. Every screen is checked at both.
 ## Language
 
 Portuguese and English.
+
+## The count before removing
+
+Removing a language is asked of the owner in Settings, in a dialog. When the account has Cellar on and
+the person may list wines, saving the removal first counts the published wines named only in that
+language and says how many go back to drafts before anything is removed: "3 published wines are named
+only in English and go back to drafts.", in the singular for one, and nothing when none would. While it
+counts, the form is held as when saving. If the count can't load, the dialog says "Published wines named
+only in English go back to drafts." without a number. Without Cellar, or without the right to list
+wines, the dialog says nothing about wines. Each product that a removal affects adds its own sentence.
 
 ## Capabilities
 
