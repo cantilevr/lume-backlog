@@ -1,10 +1,10 @@
 ---
 id: LUME-204
 title: 'cellar: count the wines a language''s removal unpublishes'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T19:54:00Z'
-updated_date: '2026-12-14T21:41:00Z'
+updated_date: '2026-12-14T21:55:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -109,7 +109,7 @@ Built from the task's design, cellar `web.md`, `application.md`, `persistence.md
 - **Web.** `GET /accounts/{accountId}/cellar/named-only-in` on `WineController`, `@Sends(CountNamedOnlyIn.Query)`, answering `NamedOnlyInResponse(total: Long)`. `language` is a required `@RequestParam Language`, bound by a new `LanguageEditor` (`shared`'s `Language`, by its `key`, `pt` or `en` as written; any other text is a final failure, so Spring answers `request.malformed` with `request.field.malformed` on `language`). It is registered in the existing `@InitBinder` beside `SuggestionFieldEditor`. The parameter's schema refers to `#/components/schemas/language`.
 - **Application.** `query/CountNamedOnlyIn`: `QueryUseCase<Query, Long>`, permission `CellarPermissions.WINES_LIST`; `Query(account, language) : Query<Long>, ForAccount`; it calls `WineReader.countNamedOnlyIn`.
 - **Service.** `WineReader.countNamedOnlyIn(@InAccount account, language): Long`, `@Transactional(readOnly = true)`: `listings.nameOnlyIn(account, Languages.of(listOf(language)))`, then `wines.countPublished(account, ids)`.
-- **Persistence.** `WineRepository.countPublished(account, ids): Long`; `JooqWineRepository` counts `WINE` rows of the account with status `PUBLISHED` and id in the ids (an empty list answers 0 without asking the database).
+- **Persistence.** `WineRepository.countPublished(account, ids): Long`; `JooqWineRepository` counts `WINE` rows of the account with status `PUBLISHED` and id in the ids (jOOQ renders an empty id list as a false condition, so none answers 0).
 - **Spec.** `openapi.json` regenerated with `-PwriteOpenApi`.
 - **Docs.** New `use-cases/count-named-only-in.md` with the task's class and sequence diagrams; cellar `README.md` (the use case's row; `nameOnlyIn` also counts), `web.md` (endpoint, `NamedOnlyInResponse`, `LanguageEditor`), `application.md` (`WineReader`, its `ListingApi` line), `persistence.md` (`countPublished`); listing `README.md` (`nameOnlyIn` also counts).
 - **Tests.**
@@ -117,3 +117,12 @@ Built from the task's design, cellar `web.md`, `application.md`, `persistence.md
   - `CountNamedOnlyInWebTest`: 200 with `total`; `language` left out, or `EN`, `fr` or empty, is malformed on `language`; a stranger gets 403.
   - `WineRepositoryTest`: `countPublished` counts only the published wines among the ids, of the account.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `LanguageEditor` matches `Language.entries` by `key` itself rather than calling `Language.of`: `of` throws `InvalidValue` (a 422 field code), while the editor must fail as a binding failure for Spring's `request.field.malformed`, as `SuggestionFieldEditor` does.
+- `WineController`'s `@InitBinder` method is renamed `bindQueryValues`, since it now binds two types.
+- `count-named-only-in.md` notes that the count is read before the removal, so a wine changed between the two is counted as it was then. The flow follows from the design; nothing new is decided.
+- `WineBuilder.countPublished(inAccount, given, ids)` was added for the repository test, as `pageAndCount` and `suggest` are, to show the repository filters by the account it's given and not only by the transaction's.
+<!-- SECTION:NOTES:END -->
