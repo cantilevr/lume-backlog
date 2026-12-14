@@ -1,10 +1,10 @@
 ---
 id: LUME-205
 title: 'Languages: the wines a removal sends back to drafts'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T19:54:02Z'
-updated_date: '2026-12-14T22:15:00Z'
+updated_date: '2026-12-14T22:26:00Z'
 labels:
   - cellar
   - console
@@ -68,4 +68,7 @@ Built from `docs/pages/languages.md` (the wines' sentence, its Calls row), `patt
 - Counting holds the form as saving (fields and Discard disabled), a departure from `#languages-counting`, where only Save is busy: agreed, so nothing can change between Save and the dialog.
 - `namedOnlyIn` is optional on `HomeModule`: agreed.
 - The sentence is carried by `ConfirmDialog`'s `children` and a new `ConfirmDialogLine`: agreed.
+- `countNamedOnlyIn` uses `queryClient.query`, not the `fetchQuery` the task names: lint refuses `fetchQuery` as deprecated, and `query` with `staleTime: 0` does the same (it throws on failure, and fetches afresh each time), as `loadWineCounts` already does.
+- `ConfirmDialog`'s description is now a `div` holding the body's paragraph and its lines, so the one `aria-describedby` covers them all; two `AlertDialogDescription`s, as the design draws, would share one id.
+- The end-to-end test needs a fresh `pnpm build` locally, since `pnpm preview` serves the last build.
 <!-- SECTION:NOTES:END -->
