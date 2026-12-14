@@ -1,10 +1,10 @@
 ---
 id: LUME-206
 title: 'Console: pnpm e2e:down without LUME_API_VERSION'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-14T22:28:40Z'
-updated_date: '2026-12-14T22:31:00Z'
+updated_date: '2026-12-14T22:36:00Z'
 labels:
   - console
 dependencies: []
