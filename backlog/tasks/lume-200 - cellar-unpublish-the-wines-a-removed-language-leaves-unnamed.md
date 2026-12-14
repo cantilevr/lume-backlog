@@ -1,10 +1,10 @@
 ---
 id: LUME-200
 title: 'cellar: unpublish the wines a removed language leaves unnamed'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-14T19:53:49Z'
-updated_date: '2026-12-14T21:31:00Z'
+updated_date: '2026-12-14T21:39:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -65,17 +65,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Removing English takes back to drafts the published wines named only in English, each with a `WineUnpublished`; drafts, and wines also named in Portuguese, stay as they were.
-- [ ] #2 Adding a language or swapping the main one unpublishes nothing, and `LanguagesChanged` delivered twice unpublishes once.
-- [ ] #3 An account with Cellar off: its wines stay as they were, and the delivery completes.
-- [ ] #4 After English is added back, such a wine's `missing` no longer lists `name`, and it stays a draft.
+- [x] #1 Removing English takes back to drafts the published wines named only in English, each with a `WineUnpublished`; drafts, and wines also named in Portuguese, stay as they were.
+- [x] #2 Adding a language or swapping the main one unpublishes nothing, and `LanguagesChanged` delivered twice unpublishes once.
+- [x] #3 An account with Cellar off: its wines stay as they were, and the delivery completes.
+- [x] #4 After English is added back, such a wine's `missing` no longer lists `name`, and it stays a draft.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -104,3 +104,9 @@ Built from cellar `use-cases/unpublish-unnamed.md`, `application.md` (`unpublish
 - Agreed with the user: the race the other way round is accepted, not fixed. `nameOnlyIn` reads names before any wine is locked, so a change that names a wine in a kept language, committing while this command waits on its lock, is unpublished anyway; the seller publishes it again. Documented in the use case file.
 - Docs: the use case file gains its class diagram and both accepted races; `application.md` gains the listener's class, and its public views now name two exceptions.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/94
+<!-- SECTION:FINAL_SUMMARY:END -->
