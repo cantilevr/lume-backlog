@@ -1,9 +1,10 @@
 ---
 id: LUME-198
 title: 'listing: the listings named only in some languages'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T19:53:44Z'
+updated_date: '2026-12-14T20:17:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -38,3 +39,15 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From listing's `application.md` and `persistence.md`, and `patterns/tenancy.md`:
+
+- `ListingRepository.nameOnlyIn(account, languages): List<ListingId>`, taking the account as every repository method outside `account` and `identity` does. `JooqListingRepository` answers it in one query: the account's listings joined to their name's translations, grouped by listing, kept where every translation's language is one of those given (`bool_and`). A listing with no name has no translation to join, so it's left out. Ordered by id, so the answer is stable.
+- `ListingReader.nameOnlyIn(@InAccount account, languages)`, read-only, and `ListingApi.nameOnlyIn(account, languages)` through `ListingApiImpl`.
+- `languages` is `Languages`, as `create` and `change` take: the account's languages that remain.
+- Tests: `ListingRepositoryTest` (only English, English and Portuguese, no name, another account's), and `ListingApiTest` for the acceptance criteria through the front door.
+- Docs: `persistence.md` and `application.md` draw the repository's `nameOnlyIn` with the account; persistence's line saying it comes with the languages' removal goes.
+<!-- SECTION:PLAN:END -->
