@@ -1,9 +1,10 @@
 ---
 id: LUME-199
 title: 'platform: a listener''s command for a product that''s off is skipped'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-14T19:53:46Z'
+updated_date: '2026-12-14T20:31:00Z'
 labels:
   - cellar
 milestone: m-2
@@ -70,3 +71,21 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From platform `command/dispatcher.md` ("skipping a listener's command quietly"), `event/events.md` (Listening's outcomes) and `patterns/tenancy.md` (Products):
+
+- `Admission` doesn't change: it still refuses a product's command with `product.off` when the account has the product off, whoever sends it, a job excepted.
+- `Listening` adds `product.off` to `ALREADY_HANDLED`, beside `command.already_done` and `command.id_reused`, so on the first attempt it is written at INFO, not WARN. It is already `skipped` and completed, like any final refusal.
+- Test, in `EventsTest`: the test module's `WidgetListener` sends a new `HearWidgetInCellarCommand`, whose use case's permission is in `cellar`, for the names marked `inCellar`. The account doesn't have Cellar on, so the use case never runs, the delivery is `COMPLETED`, and its line is INFO, `skipped`, `product.off`, attempt 1. A second listener on `WidgetAdded` would have broken the tests that read a single delivery per event, so the existing listener does both.
+- Docs: `events.md` names `product.off` among the refusals written at INFO.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Without the change in `Listening`, the new test fails on the level (WARN).
+- `dispatcher.md` and `patterns/tenancy.md` already say a listener's command is skipped quietly, so they don't change. `patterns/commands.md`'s list of refusals that mean "already handled" stays as it is: `product.off` isn't one of those.
+<!-- SECTION:NOTES:END -->
