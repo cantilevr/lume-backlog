@@ -1,10 +1,10 @@
 ---
 id: LUME-222
 title: Security headers
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:00Z'
-updated_date: '2026-12-15T15:07:00Z'
+updated_date: '2026-12-15T15:10:00Z'
 labels:
   - site
 milestone: m-3
@@ -53,3 +53,12 @@ From lume-site `docs/conventions.md` (Security headers) and `docs/patterns/testi
 - e2e, against `wrangler pages dev` over the build, in Chromium and WebKit: for every page (`/pt/`, `/en/`) and an unknown address, the answer carries each header with its value; and every page loads with no CSP violation, caught by a `securitypolicyviolation` listener the test adds before the page loads (Playwright's init scripts aren't subject to the page's CSP), with the styles and the font checked to have actually applied, so a blocked stylesheet can't pass unnoticed.
 - The production check, once lume-infra's "The site at lumeserve.com" has landed: `curl -sI https://lumeserve.com/pt/` shows the headers, and the page loads with no CSP violation in the browser's console.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Before this task Astro inlined the site's only stylesheet (2.3 kB, under its default threshold), which `style-src 'self'` would block; `build.inlineStylesheets: "never"` writes it to `/_astro/`.
+- The CSP test catches a violation through a `securitypolicyviolation` listener added by `page.addInitScript`, which the page's CSP doesn't apply to. Checked that it fails both with the styles inlined (`style-src-elem inline`) and with `font-src 'none'`. It also waits for the stylesheet to apply (body's font is Geist) and for the fonts to load before reading the violations.
+- Under `wrangler pages dev` the unknown address answers 404 with the headers; it's checked for the headers only, since the not-found page is its own task.
+- `docs/patterns/testing.md`'s end-to-end row now also names the CSP check.
+<!-- SECTION:NOTES:END -->
