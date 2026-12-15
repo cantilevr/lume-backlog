@@ -3,7 +3,7 @@ id: doc-8
 title: Console
 type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-12-14T22:27:00Z'
+updated_date: '2026-12-15T19:03:00Z'
 ---
 The web app where lume customers manage their whole operation from one place.
 
@@ -30,6 +30,15 @@ targets on the same screens. Every screen is checked at both.
 ## Language
 
 Portuguese and English.
+
+## The legal texts
+
+Console links lume's Terms of service, Privacy policy and Data processing agreement in two places:
+
+- Under the sign-in card, in a line saying that signing in accepts the terms and the DPA.
+- In the person menu.
+
+Each opens on lumeserve.com, in a new tab, in Console's language.
 
 ## The count before removing
 
