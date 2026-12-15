@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-15T15:43:00Z'
+updated_date: '2026-12-15T15:50:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -81,7 +81,7 @@ flowchart LR
 | Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
 | Errors | Sentry, free tier, EU region: the API, Console, lume-cellar and the restaurant apps report their errors |
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
-| Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry projects with their rate limit, as Terraform |
+| Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime checks and contact points, and the Sentry projects with their rate limit, as Terraform |
 
 There is one environment, production. There is no redundancy: one server, one database instance.
 
@@ -93,8 +93,8 @@ of every pod, the node's figures, and the database's from CloudNativePG's export
 them to Grafana Cloud with the traces. Each app sends its errors straight to Sentry, with a cap on
 how often it reports.
 
-Grafana's synthetic monitoring calls the API's health address every minute from two places in
-Europe. The health address checks the database too.
+Grafana's synthetic monitoring runs two uptime checks, lume-api's and lume-cellar's, each every 2
+minutes from Frankfurt and London. The API's health address checks the database too.
 
 ```mermaid
 flowchart LR
@@ -107,7 +107,8 @@ flowchart LR
   cellar -->|logs| alloy
   db[(Postgres)] -->|metrics| alloy
   alloy --> grafana[Grafana Cloud<br/>logs, metrics, alerts]
-  grafana -->|health check every minute| api
+  grafana -->|health check every 2 minutes| api
+  grafana -->|health check every 2 minutes| cellar
   api -->|errors| sentry[Sentry]
   cellar -->|errors| sentry
   console[lume-console] -->|errors| sentry
@@ -120,7 +121,8 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 
 | Alert | Fires when | Level |
 |---|---|---|
-| API unreachable | The uptime check fails from both places, 2 minutes in a row | Urgent |
+| API unreachable | The uptime check's latest run fails from both places | Urgent |
+| lume-cellar unreachable | lume-cellar's uptime check's latest run fails from both places | Urgent |
 | API keeps restarting | The API's pod restarts 3 times in 15 minutes | Urgent |
 | lume-cellar keeps restarting | lume-cellar's pod restarts 3 times in 15 minutes | Email |
 | Node out of memory | Above 90% for 10 minutes | Urgent |
@@ -132,5 +134,5 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 | A job stopped running | A job hasn't succeeded in twice its interval | Email |
 | Database getting full | The server's disk, which holds the database, above 80% | Email |
 | Database busy | Postgres uses more than 80% of the server's CPUs for 30 minutes | Email |
-| A free tier running out | Grafana's metrics, logs or traces pass 80% of the free tier; synthetic monitoring is left out, its use being fixed at about 89%. Sentry sends its own quota emails | Email |
+| A free tier running out | Grafana's metrics, logs or traces pass 80% of the free tier; synthetic monitoring is left out, its use being fixed at about 86% (86,400 of 100,000 runs a month). Sentry sends its own quota emails | Email |
 | Telemetry stopped | No node metrics for 10 minutes, so Alloy may have stopped | Email |
