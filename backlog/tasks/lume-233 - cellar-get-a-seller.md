@@ -1,10 +1,10 @@
 ---
 id: LUME-233
 title: 'cellar: get a seller'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:35Z'
-updated_date: '2026-12-15T18:47:00Z'
+updated_date: '2026-12-15T19:02:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -103,16 +103,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Anyone's `GET /cellar/sellers/{address}` answers the seller's name, logo, WhatsApp, languages, and the producers, regions and grapes of their published wines
-- [ ] #2 An address in another case finds the seller
-- [ ] #3 An unknown or invalid address, or an account with Cellar off, answers 404 `cellar.seller.not_found`
+- [x] #1 Anyone's `GET /cellar/sellers/{address}` answers the seller's name, logo, WhatsApp, languages, and the producers, regions and grapes of their published wines
+- [x] #2 An address in another case finds the seller
+- [x] #3 An unknown or invalid address, or an account with Cellar off, answers 404 `cellar.seller.not_found`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -149,6 +149,12 @@ Built from cellar `use-cases/get-seller.md`, `application.md`, `web.md`, `persis
 - `AccountApi.byAddress` didn't exist yet: this task adds it through the account layers (`AccountRepository.findByAddress`, `AccountReader.byAddress` `@OutsideAccount`), as account's `application.md` and `persistence.md` already describe. The `across_accounts` select policy on `account.public_address` was already in V4.
 - `WineRepository.filters` shares `suggest`'s query (`distinctValues`): `select distinct on` the value in `cellar.pt_primary`, newest `created_at` then `id`, with the condition (prefix, or published) and an optional limit. It also leaves out null values, which only matters for regions, since a published wine may have none; `suggest` already excluded them through its non-empty prefix.
 - detekt's 20-function cap: `JooqWineRepository.sourceOf` and `JooqAccountRepository`'s `productOf`/`languagesOf(keys)` (pure, no database) moved into their companion objects.
-- No `Accept-Language`/`Content-Language` on this endpoint: `get-seller.md` names none (the wine endpoints' docs do), and nothing in `SellerResponse` is translated. **Open, for you:** `web.md`'s "The public endpoints answer in one language … `Content-Language` … `Vary: Accept-Language`" reads as covering this endpoint too, so the doc and code disagree on paper. The reviewer and I propose rewording it to "The public wine endpoints …" in this PR; say if you'd rather this endpoint sent the headers.
+- No `Accept-Language`/`Content-Language` on this endpoint: `get-seller.md` names none (the wine endpoints' docs do), and nothing in `SellerResponse` is translated. `web.md`'s "The public endpoints answer in one language" now reads "The public wine endpoints": getting a seller sends no `Content-Language`, as agreed.
 - The task waits for the published texts (LUME-227, the home page, in lume-site, is still To Do): this pull request shouldn't merge until it's done.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/100
+<!-- SECTION:FINAL_SUMMARY:END -->
