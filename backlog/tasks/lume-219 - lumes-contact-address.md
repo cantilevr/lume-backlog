@@ -1,10 +1,10 @@
 ---
 id: LUME-219
 title: lume's contact address
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:43:52Z'
-updated_date: '2026-12-15T15:18:00Z'
+updated_date: '2026-12-15T15:22:00Z'
 labels:
   - site
 milestone: m-3
@@ -46,3 +46,12 @@ Docs to update: doc-5, the Email row; doc-20's services table (Cloudflare Email 
   - `cloudflare_email_routing_rule` `lume-privacidade`: mail to `privacidade@lumeserve.com` is forwarded to that destination. No catch-all, so other addresses bounce.
 - `docs/README.md`: the zone section describes Email Routing; Credentials adds the token's new permissions (Email Routing Addresses, account; Email Routing Rules, zone); One-time steps add adding them and clicking the verification link.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `cloudflare_email_routing_dns` alone turns Email Routing on and makes its records; `cloudflare_email_routing_settings` would only repeat the enabling, so it isn't used. Cloudflare's MX and SPF records are locked by Email Routing and live outside Terraform, which the README now says.
+- The rule forwards to `cloudflare_email_routing_address.inbox.email`, so the address exists before the rule; it stays sensitive in the plan, as the plan shows.
+- The rule waits for `cloudflare_email_routing_dns`, so it isn't created on a zone without Email Routing.
+- `CLOUDFLARE_API_TOKEN` needs Email Routing Rules (zone) and Email Routing Addresses (account), edit, **before this reaches `main`**: the PR's plan only reads, so it can't show a missing permission. README One-time steps, step 7.
+<!-- SECTION:NOTES:END -->
