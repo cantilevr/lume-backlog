@@ -1,9 +1,10 @@
 ---
 id: LUME-229
 title: 'account: the public address'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:24Z'
+updated_date: '2026-12-15T15:09:00Z'
 labels:
   - console
 milestone: m-3
@@ -74,3 +75,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- **Domain**: `PublicAddress`, a value class in `account/internal/core/domain/`. `of(raw)` trims and lowercases, then accepts 3 to 40 lowercase letters, digits and single hyphens, not starting or ending with one, else `account.address.invalid` (blank and `null` included); a word in `RESERVED` (every `Module`'s key, and `www`, `api`, `admin`, `app`, `console`, `files`, `help`, `status`, `mail`, `static`, `assets`) is `account.address.reserved`. `parse(raw)` answers none instead of refusing. `SPEC_PATTERN` is the same rule with uppercase and surrounding spaces allowed. `AccountErrors` gains `ADDRESS_INVALID`, `ADDRESS_RESERVED`, `ADDRESS_TAKEN`.
+- `Account` gains `address: PublicAddress?`; `Account.open` opens without one. `claimAddress` is LUME-230's.
+- **Persistence**: account migration `V4__create_public_address.sql`: `account.public_address` (`account_id` unique, referencing `account.account`; `id` default `uuidv7()`; `address` unique as `public_address_address_key`; `claimed_at`), primary key `(account_id, id)`, standard policy and history trigger from `afterMigrate.sql`, plus `across_accounts` for select. jOOQ classes regenerated. `find`, `lock` and `page` read the address (`page` through a sub-select, as products and languages); `insert` writes it when the account has one, claimed when the account opened.
+- **Application/web**: `AccountView.address` and `AccountResponse.address` (required, nullable, referring to `account.address`); `AccountValueSchemas` declares `account.address` with `SPEC_PATTERN`, `minLength`/`maxLength` 3/40 and every code `account.address.invalid`, checked in `AccountValueSchemasTest`. Spec regenerated.
+- **Fixtures**: `anAccount(address = ...)`.
+- **Tests**: `PublicAddressTest` (AC #3), `AccountValueSchemasTest` and the spec (AC #2), `AccountRepositoryTest` reading the address back through `find`, `lock` and `page`, a policy test that another account's address is readable but not writable, and `AccountWebTest` / `GetAccountTest` answering the address or `null` (AC #1).
+<!-- SECTION:PLAN:END -->
