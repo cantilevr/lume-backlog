@@ -1,7 +1,7 @@
 ---
 id: LUME-238
 title: Cloudflare keeps resized photos
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:48Z'
 updated_date: '2026-12-15T15:59:00Z'
@@ -28,14 +28,14 @@ Docs to update: doc-5, Edge: the `/_next/image` cache rule.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Resized photos, `/_next/image` on `cellar.lumeserve.com`, are cached at Cloudflare for 30 days
+- [x] #1 Resized photos, `/_next/image` on `cellar.lumeserve.com`, are cached at Cloudflare for 30 days
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -57,3 +57,9 @@ Docs to update: doc-5, Edge: the `/_next/image` cache rule.
 - The README's section on it went into "lume-cellar's configuration", next to Next.js's own image cache on the pod.
 - The plan shows `cloudflare_ruleset.cache` created; everything else in it is the milestone's other tasks, not yet on `main`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/45
+<!-- SECTION:FINAL_SUMMARY:END -->
