@@ -69,7 +69,9 @@ jobs:
           URL: ${{ steps.pr.outputs.url }}
   # A merged task pull request's "Docs to update", applied by an agent in a lume-backlog pull request for
   # the user to review, stacked on the doc pull requests still open (doc-6, Doc updates). lume-backlog's
-  # own tasks change their docs in their own pull request.
+  # own tasks change their docs in their own pull request. When the agent changes nothing, its
+  # description goes on the task pull request as a comment instead, so no empty pull request joins the
+  # stack.
   docs:
     if: github.event.client_payload.stage == 'merged' && github.event.client_payload.repo != 'lume-backlog'
     runs-on: ubuntu-latest
@@ -93,6 +95,10 @@ jobs:
           echo "branch=$branch" >>"$GITHUB_OUTPUT"
           if [ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[]')" ]; then
             echo "$branch already has a pull request"
+            exit 0
+          fi
+          if grep -qxF "<!-- $branch -->" <<<"$(gh api --paginate "repos/$OWNER/$REPO/issues/$PR/comments" --jq '.[].body')"; then
+            echo "$REPO#$PR already has a comment saying its docs needed no change"
             exit 0
           fi
           gh api "repos/$OWNER/$REPO/pulls/$PR" >"$RUNNER_TEMP/pr.json"
@@ -156,10 +162,15 @@ jobs:
           client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-      - name: Open the pull request
+      - name: Open the pull request, or comment when nothing changed
         if: steps.pr.outputs.apply == 'true'
         run: |
           [ -s "$RUNNER_TEMP/body.md" ] || { echo "the agent wrote no description" >&2; exit 1; }
+          if [ -z "$(git status --porcelain)" ]; then
+            { cat "$RUNNER_TEMP/body.md"; echo; echo "<!-- $BRANCH -->"; } >"$RUNNER_TEMP/comment.md"
+            gh pr comment "$URL" --body-file "$RUNNER_TEMP/comment.md"
+            exit 0
+          fi
           id=$(gh api "/users/${SLUG}[bot]" --jq .id)
           git config user.name "${SLUG}[bot]"
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
@@ -173,6 +184,7 @@ jobs:
           SLUG: ${{ steps.late-token.outputs.app-slug }}
           BRANCH: ${{ steps.pr.outputs.branch }}
           BASE: ${{ steps.stack.outputs.base }}
+          URL: ${{ steps.pr.outputs.url }}
           TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
       # Whatever failed, a draft pull request names the docs still to apply, so landing waits for them.
       - name: Ask for the docs by hand

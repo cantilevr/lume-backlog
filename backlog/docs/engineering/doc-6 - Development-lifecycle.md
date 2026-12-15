@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-15T00:39:34Z'
+updated_date: '2026-12-15T19:05:34Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -132,7 +132,8 @@ flowchart LR
   merged[Task pull request merged] --> docs{Docs to update}
   docs -->|none| stop[Nothing]
   docs -->|items| agent[Agent applies them]
-  agent --> pr[Pull request in lume-backlog]
+  agent -->|files changed| pr[Pull request in lume-backlog]
+  agent -->|nothing changed| comment[Comment on the task pull request]
   pr -->|the user merges| main[lume-backlog main]
 ```
 
@@ -153,6 +154,8 @@ flowchart BT
    branch `docs/<repo>-<pr>`, on top of the stack. Its description lists what was applied, and asks
    about any item it could not settle, or that concerns another code repo's docs. If the agent fails, a
    draft pull request on the same branch, also on top of the stack, lists the items to apply by hand.
+   When the agent changes no file, there is no pull request: its description, saying why each item
+   already holds, goes on the task pull request as a comment.
 
 Task status runs stack doc pull requests one at a time, oldest first. The user merges the stack from
 the bottom, each pull request squashed, and GitHub rebases the ones above onto `main`.

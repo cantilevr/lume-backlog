@@ -33,4 +33,6 @@ documents. When it merges into its integration branch, the task status workflow 
   document, and any item you could not settle, as a question. Never guess. The pull request is stacked
   on the doc pull requests still open (doc-6, Doc updates), so their changes are already in the files
   you edit.
+- When no item needs a change, write the description all the same, saying why each one already holds:
+  the workflow posts it as a comment on the task pull request instead of opening a pull request.
 - Locally, show the same in chat and commit after the user signs off, with the same subject.
