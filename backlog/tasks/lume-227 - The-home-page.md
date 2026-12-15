@@ -1,10 +1,10 @@
 ---
 id: LUME-227
 title: The home page
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:19Z'
-updated_date: '2026-12-15T18:34:00Z'
+updated_date: '2026-12-15T18:40:00Z'
 labels:
   - site
 milestone: m-3
