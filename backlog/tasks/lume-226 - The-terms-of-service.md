@@ -1,10 +1,10 @@
 ---
 id: LUME-226
 title: The terms of service
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:16Z'
-updated_date: '2026-12-15T18:24:00Z'
+updated_date: '2026-12-15T18:30:00Z'
 labels:
   - site
 milestone: m-3
@@ -30,16 +30,16 @@ Docs to update: doc-20, "Before the first customer": the terms are done, at thei
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/pt/terms` and `/en/terms` say what lume provides and the customer's obligations: lawful content, alcohol never sold to minors (Decree-Law 50/2013), and the Advertising Code's rules on alcohol (article 17)
-- [ ] #2 They say lume's liability; how an account ends: closed and its data returned on request within 30 days, then deleted 30 days after closing; and the law that applies
-- [ ] #3 They link the privacy policy and the DPA; the English page says the Portuguese text prevails, and each shows the date it last changed
+- [x] #1 `/pt/terms` and `/en/terms` say what lume provides and the customer's obligations: lawful content, alcohol never sold to minors (Decree-Law 50/2013), and the Advertising Code's rules on alcohol (article 17)
+- [x] #2 They say lume's liability; how an account ends: closed and its data returned on request within 30 days, then deleted 30 days after closing; and the law that applies
+- [x] #3 They link the privacy policy and the DPA; the English page says the Portuguese text prevails, and each shows the date it last changed
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -84,3 +84,9 @@ Built from `docs/pages/terms.md`, `docs/patterns/texts.md`, `layout.md`, `testin
 - **The court.** The terms send disputes to "the courts of the provider's domicile", as the task says. A natural person's address isn't published, so a customer can't tell from the terms which court that is. Naming the comarca (court district) may be needed for the clause to hold (Civil Procedure Code art. 95; Decree-Law 446/85 art. 19(g)).
 - **Changes during the 30 days.** Nothing says whether the page shows the new terms as soon as the email goes out, or only on the day they apply. If it shows them early, the page and its `updated` date show terms that don't bind yet.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/9
+<!-- SECTION:FINAL_SUMMARY:END -->
