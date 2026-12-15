@@ -1,10 +1,10 @@
 ---
 id: LUME-221
 title: The site at lumeserve.com
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:43:57Z'
-updated_date: '2026-12-15T15:01:00Z'
+updated_date: '2026-12-15T15:04:00Z'
 labels:
   - site
 milestone: m-3
@@ -49,3 +49,13 @@ From lume-site `docs/conventions.md` (Deploys), with Console's Pages project in 
 - `www.lumeserve.com`: a proxied CNAME to `lumeserve.com`, and a `cloudflare_ruleset` in the zone's `http_request_dynamic_redirect` phase, `lume-redirects`: host `www.lumeserve.com` → `concat("https://lumeserve.com", http.request.uri.path)`, 301, query string kept. Agreed with the user: the CNAME to the apex, and keeping the query string.
 - lume-infra's README: a "Site" section next to "Console", the zone's SSL row naming the site, the Layout/one-time steps where Pages' GitHub app is mentioned, and the token's permissions in Credentials (Single Redirect, given in LUME-207).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Before this task the apex and `www` had no DNS records, so neither new record replaces one.
+- Console's `pnpm_config__auth` moved into `local.pnpm_auth`, which both projects use; the plan shows no change to `lume-console`'s project.
+- The plan also updates `cloudflare_r2_bucket_lifecycle.files` in place: LUME-114's known rule-order drift, not this task.
+- Cloudflare allows one zone ruleset per phase: if a redirect rule was ever made for the zone in the dashboard, creating `lume-redirects` fails at apply. The plan can't show it; none is known.
+- The README's token row names only the permission this task uses (Single Redirect); the others LUME-207 gave are documented by the tasks that use them.
+<!-- SECTION:NOTES:END -->
