@@ -1,10 +1,10 @@
 ---
 id: LUME-229
 title: 'account: the public address'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:24Z'
-updated_date: '2026-12-15T15:09:00Z'
+updated_date: '2026-12-15T15:26:00Z'
 labels:
   - console
 milestone: m-3
@@ -86,3 +86,14 @@ Docs to update: none.
 - **Fixtures**: `anAccount(address = ...)`.
 - **Tests**: `PublicAddressTest` (AC #3), `AccountValueSchemasTest` and the spec (AC #2), `AccountRepositoryTest` reading the address back through `find`, `lock` and `page`, a policy test that another account's address is readable but not writable, and `AccountWebTest` / `GetAccountTest` answering the address or `null` (AC #1).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `AccountResponse.address` is a plain required, nullable string, not a `$ref` to `account.address`: springdoc writes a `$ref` as is, so a nullable field referring to the schema would come out non-nullable in the generated client (see `platform/web/openapi.md`). `ClaimAddressRequest.address` (LUME-230) is the field that refers to it.
+- The spec carries the length inside `SPEC_PATTERN` (a lookahead built from `PublicAddress.MIN` and `MAX`), as web.md says, not as `minLength`/`maxLength`: those would count the surrounding spaces the pattern allows and the API trims, so `"ab "` would pass the client and fail the API. The codes are `required` and `invalid`, both `account.address.invalid`.
+- The repository reads the address with one scalar sub-select, shared by `find`, `lock` and `page`; `for update` locks only the account's row, since a sub-select in the select list isn't locked. This kept `JooqAccountRepository` within detekt's 20 functions.
+- `insert` writes the address claimed when the account opened; only the fixture inserts an account with one until claiming comes.
+- **Open, for the user (from review):** a stored address is read back through `PublicAddress.of`, as names and WhatsApp numbers are. If a word is later added to `RESERVED` (a new `Module`'s key, say) while an account holds it, `find`, `lock` and `page` throw for that account: its `GET`, every command on it, and the admin page holding it fail. Nothing can reach that state yet, since only `claimAddress` (LUME-230) gives a real account an address. Options: read stored rows without the reserved check (a wrap-only factory), or make adding a reserved word come with a migration that frees its holders. The docs don't settle it, so it needs deciding before LUME-230 lands.
+- Added `AccountBuilder.lock` so the repository test reads through `lock` too.
+<!-- SECTION:NOTES:END -->
