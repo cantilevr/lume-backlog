@@ -1,10 +1,10 @@
 ---
 id: LUME-213
 title: lume-cellar at cellar.lumeserve.com
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:36Z'
-updated_date: '2026-12-15T15:40:00Z'
+updated_date: '2026-12-15T15:42:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -27,15 +27,15 @@ Docs to update: doc-5, Ingress and Edge (`cellar.lumeserve.com`), and the restar
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `https://cellar.lumeserve.com` reaches lume-cellar through the Cloudflare Tunnel
-- [ ] #2 A lume-cellar that keeps restarting emails you, at level `email`
+- [x] #1 `https://cellar.lumeserve.com` reaches lume-cellar through the Cloudflare Tunnel
+- [x] #2 A lume-cellar that keeps restarting emails you, at level `email`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -53,4 +53,11 @@ From lume-infra's README (The tunnel, Alerts) and the task:
 <!-- SECTION:NOTES:BEGIN -->
 - The restart rule copies "API keeps restarting"'s threshold (3 restarts in 15 minutes); the task names only its level.
 - The plan also shows the integration branch's earlier, unapplied changes (site, email routing, lume-cellar's Sentry project and Secret), since `main` is behind it.
+- The README's Sentry table still said lume-cellar's DSN reached no Secret, left over from LUME-212; it now names `SENTRY_DSN` in `lume-cellar-terraform`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/43
+<!-- SECTION:FINAL_SUMMARY:END -->
