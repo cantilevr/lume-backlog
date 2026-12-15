@@ -1,10 +1,10 @@
 ---
 id: LUME-218
 title: The site and its lint rules
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:49Z'
-updated_date: '2026-12-15T14:21:00Z'
+updated_date: '2026-12-15T14:23:00Z'
 labels:
   - site
 milestone: m-3
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Its pull requests move their task's status, as LUME-4 does for the other repos, run commitlint, and use the PR template
-- [ ] #2 The production build serves a page in Portuguese at `/pt/` and in English at `/en/`, drawn with lume-tokens, with no JavaScript
-- [ ] #3 Each rule lume-site's conventions name fails on a violation (checked by hand in the PR)
+- [x] #1 Its pull requests move their task's status, as LUME-4 does for the other repos, run commitlint, and use the PR template
+- [x] #2 The production build serves a page in Portuguese at `/pt/` and in English at `/en/`, drawn with lume-tokens, with no JavaScript
+- [x] #3 Each rule lume-site's conventions name fails on a violation (checked by hand in the PR)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,3 +72,9 @@ Docs to update: none.
 
   The user chose to add these tokens to lume-tokens, rather than allow exceptions or change the docs. That is lume-tokens work, outside this task, and the header, footer and home page tasks need it first.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/2
+<!-- SECTION:FINAL_SUMMARY:END -->
