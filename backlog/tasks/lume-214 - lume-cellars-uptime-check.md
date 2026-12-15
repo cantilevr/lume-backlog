@@ -1,10 +1,10 @@
 ---
 id: LUME-214
 title: lume-cellar's uptime check
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:43:39Z'
-updated_date: '2026-12-15T15:45:00Z'
+updated_date: '2026-12-15T15:48:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -44,6 +44,15 @@ Docs to update: doc-5, the uptime checks; lume-infra's Alerts table in this task
 
 <!-- SECTION:PLAN:BEGIN -->
 - In `terraform/grafana.tf`, turn the one check `api_health` into a check per app from a map of the two: `lume-api-health` (`https://api.lumeserve.com/health`) and `lume-cellar-health` (`https://cellar.lumeserve.com/_health`, lume-cellar's health path), each every 2 minutes from Frankfurt (22) and London (21), failing on anything but a 2xx over TLS. A `moved` block keeps lume-api's check, so its history stays.
-- Make the urgent unreachable rule per check from the same map: "API unreachable" stays, "lume-cellar unreachable" is added. Each fires when its check's latest run fails from both places (`max(probe_success)` below 1, with no pending time), so one run failing from both alerts.
+- Make the urgent unreachable rule per check from the same map: "API unreachable" stays, "lume-cellar unreachable" is added. Each fires when its check's latest run fails from both places, with no pending time, so one run failing from both alerts.
 - Update the README's Alerts section: the uptime checks (two, every 2 minutes, 86,400 of the free 100,000 runs a month), the rules table, and synthetic monitoring's fixed use in "A free tier running out".
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- An unreachable rule counts the probes whose latest run failed, `count(max by (probe) (probe_success{job="…"}) < 1) > 1`, instead of `max(probe_success) < 1`. With `max`, a probe that stops reporting drops out of the query after 5 minutes, and one failed run from the other would page alone. Found in review.
+- lume-api's rule used to wait 2 minutes (`for = 2m`); it now fires on one run, as criterion 2 asks.
+- The new rule is named "lume-cellar unreachable", after "lume-cellar keeps restarting".
+- The plan shows `grafana_synthetic_monitoring_check.health["API"]` moved from `api_health` and updated in place (frequency only), and `health["lume-cellar"]` created; 0 to destroy.
+<!-- SECTION:NOTES:END -->
