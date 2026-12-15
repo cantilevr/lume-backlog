@@ -1,10 +1,10 @@
 ---
 id: LUME-259
 title: The control height on touch, without JavaScript
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T18:13:22Z'
-updated_date: '2026-12-15T18:18:00Z'
+updated_date: '2026-12-15T18:19:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -29,15 +29,15 @@ Docs to update: lume-cellar `docs/patterns/layout.md`, the 44px on touch needs n
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tokens.css sets `--control-height` to 44px under `@media (pointer: coarse)`, with no attribute on `<html>`, and still under `[data-pointer="touch"]`
-- [ ] #2 With a mouse, and in Console, controls are as before: 36px with a mouse, 44px on touch
+- [x] #1 tokens.css sets `--control-height` to 44px under `@media (pointer: coarse)`, with no attribute on `<html>`, and still under `[data-pointer="touch"]`
+- [x] #2 With a mouse, and in Console, controls are as before: 36px with a mouse, 44px on touch
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -55,3 +55,9 @@ Docs to update: lume-cellar `docs/patterns/layout.md`, the 44px on touch needs n
 - The key's name, `query`, was agreed with the user: `"media": true` keeps meaning the breakpoint's `@custom-media`.
 - Console sets `data-pointer="touch"` from `matchMedia('(pointer: coarse)')` (lume-console `src/platform/document/watch-pointer.ts`), so the new rule agrees with the attribute in Console.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-tokens/pull/7
+<!-- SECTION:FINAL_SUMMARY:END -->
