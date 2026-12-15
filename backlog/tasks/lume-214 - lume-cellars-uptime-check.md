@@ -1,10 +1,10 @@
 ---
 id: LUME-214
 title: lume-cellar's uptime check
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:39Z'
-updated_date: '2026-12-15T15:48:00Z'
+updated_date: '2026-12-15T15:49:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -29,15 +29,15 @@ Docs to update: doc-5, the uptime checks; lume-infra's Alerts table in this task
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-cellar's health path is checked every 2 minutes from Frankfurt and London, and lume-api's moves to the same interval, both together within the free tier
-- [ ] #2 One run failing from both places alerts at level `urgent`, for lume-cellar and for lume-api
+- [x] #1 lume-cellar's health path is checked every 2 minutes from Frankfurt and London, and lume-api's moves to the same interval, both together within the free tier
+- [x] #2 One run failing from both places alerts at level `urgent`, for lume-cellar and for lume-api
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Docs to update: doc-5, the uptime checks; lume-infra's Alerts table in this task
 - The new rule is named "lume-cellar unreachable", after "lume-cellar keeps restarting".
 - The plan shows `grafana_synthetic_monitoring_check.health["API"]` moved from `api_health` and updated in place (frequency only), and `health["lume-cellar"]` created; 0 to destroy.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/44
+<!-- SECTION:FINAL_SUMMARY:END -->
