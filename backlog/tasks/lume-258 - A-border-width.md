@@ -1,10 +1,10 @@
 ---
 id: LUME-258
 title: A border width
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T15:41:41Z'
-updated_date: '2026-12-15T15:46:00Z'
+updated_date: '2026-12-15T15:47:00Z'
 labels:
   - site
 milestone: m-3
@@ -28,15 +28,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tokens.css and the TypeScript module carry a 1px border width
-- [ ] #2 Its value is the one Tailwind gives its default border, so Console and Cellar look the same with this version as before
+- [x] #1 tokens.css and the TypeScript module carry a 1px border width
+- [x] #2 Its value is the one Tailwind gives its default border, so Console and Cellar look the same with this version as before
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Docs to update: none.
 - Tailwind reads `--default-border-width` from its `@theme` at build time, not from the `:root` variable in tokens.css. The docs say only that the token is the width Tailwind's plain `border`/`divide` take, not that Tailwind reads the variable.
 - Review: the docs bullet was narrowed and the new prose rewrapped at 100 characters. The empty opening commit stays, since the PR is squash-merged.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-tokens/pull/6
+<!-- SECTION:FINAL_SUMMARY:END -->
