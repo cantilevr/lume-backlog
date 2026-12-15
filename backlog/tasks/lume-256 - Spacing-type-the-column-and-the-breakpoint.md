@@ -1,10 +1,10 @@
 ---
 id: LUME-256
 title: Spacing, type, the column and the breakpoint
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T14:27:59Z'
-updated_date: '2026-12-15T15:16:00Z'
+updated_date: '2026-12-15T15:23:00Z'
 labels:
   - site
 milestone: m-3
@@ -55,7 +55,7 @@ Docs to update: none.
   - `text.json`: xs, sm, base, lg, xl, 2xl, 3xl (12–30px) → `--text-<size>`, each with `--text-<size>--line-height` in Tailwind's ratio form (`calc(1 / 0.75)`).
   - `font-weight.json` (`fontWeight.semibold` 600), `leading.json` (`leading.relaxed` 1.625), `tracking.json` (`tracking.tight` -0.025em), `container.json` (`container.3xl` 768px).
   - `breakpoint.json`: `breakpoint.md` 768px → `--breakpoint-md` on `:root`, and `@custom-media --breakpoint-md (min-width: 768px)`.
-- `build.ts`: a `media` in the token's CSS extension writes a `@custom-media`; group names in camelCase (`fontWeight`); keys that aren't identifiers quoted in the `.d.ts` (`"1.5"`, `"3xl"`).
+- `build.ts`: `"media": true` in the token's CSS extension writes a `@custom-media`; group names in camelCase (`fontWeight`); keys that aren't identifiers quoted in the `.d.ts` (`"1.5"`, `"3xl"`).
 - `docs/README.md`: the tokens table, the TypeScript exports, the CSS name extension.
 - Release label `minor`.
 <!-- SECTION:PLAN:END -->
@@ -64,5 +64,9 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: groups follow Tailwind's namespaces; line heights, tracking and leading keep Tailwind's exact forms (ratio, em, unitless); the breakpoint is both a `:root` variable and a custom media query.
+- Style Dictionary warned that token names collided (`base`, `3xl`): its default name is the last segment of the path. Our formats don't use it, but the platform now takes `name/kebab` so names are unique and the warning is gone.
+- The line-height ratios and `tracking.tight` (em) have no `$type`: the W3C `number` and `dimension` types don't allow a `calc()` string or em. Nothing reads `$type` yet; the build output is the same either way.
+- A token's CSS extension takes `"media": true` to also be declared as `@custom-media <name> (min-width: <value>)`.
+- Values in the TypeScript module are all strings, numbers included (`"600"`, `"1.625"`), as the `.d.ts` declares and the README says.
 - Tailwind 4.3.5 resolves `px-1.5` to `var(--spacing-1\.5)` when that variable is in the theme (checked by compiling it), so that is the CSS name.
 <!-- SECTION:NOTES:END -->
