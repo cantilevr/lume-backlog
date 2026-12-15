@@ -1,9 +1,10 @@
 ---
 id: LUME-220
 title: CI and versions
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:43:55Z'
+updated_date: '2026-12-15T14:31:00Z'
 labels:
   - site
 milestone: m-3
@@ -37,3 +38,23 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From lume-site `docs/conventions.md` (CI, Renovate, Versions, Locally), `patterns/testing.md` and doc-6 (Versions, Rebuilds), following lume-console's workflows:
+
+- Tests: Vitest (`pnpm test`, `vitest run --passWithNoTests` until LUME-227 brings the redirect and its test); Playwright with `@axe-core/playwright` against `wrangler pages dev` over the build (`pnpm preview`), in Chromium and WebKit, with the first tests: `/pt/` and `/en/` open, and no `axe` violations on either.
+- `check.yml`: a `check` job (format, lint, `astro check`, Vitest, build) and an `e2e` job (build, then Playwright), installing `@cantilevr` packages with `PACKAGES_READ_TOKEN`. commitlint stays in `commitlint.yml`.
+- `renovate.json` as Console's (weekly group, a pull request per `@cantilevr` version, the workflows' and hooks' pinned `--package` versions), and `renovate-config.yml` validating it.
+- `scripts/version.sh`, `version.yml` (comments the computed version on a pull request into an integration branch) and `release.yml` (tags a merge into an integration branch `v<version>`, 0.1.0 then a patch; run by hand on an integration branch, releases its head; never on `main`), as Console's.
+- `.env.local.example` with `PACKAGES_READ_TOKEN`, as Conventions' Locally names.
+
+The required checks in lume-site's ruleset (#2) are set by the user.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Vitest runs with `--passWithNoTests` until LUME-227 adds the redirect's test (agreed with the user).
+<!-- SECTION:NOTES:END -->
