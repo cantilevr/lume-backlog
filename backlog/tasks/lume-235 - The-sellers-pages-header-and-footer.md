@@ -1,10 +1,10 @@
 ---
 id: LUME-235
 title: 'The seller''s pages: header and footer'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:40Z'
-updated_date: '2026-12-15T19:22:00Z'
+updated_date: '2026-12-15T19:28:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -31,15 +31,15 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A seller's address shows the header, with their logo or initials and name, and the footer: "Made with lume", "Privacy" and the notice on minors, linking lumeserve.com
-- [ ] #2 Pages are in the seller's main language and send `Cache-Control: private, no-store`
+- [x] #1 A seller's address shows the header, with their logo or initials and name, and the footer: "Made with lume", "Privacy" and the notice on minors, linking lumeserve.com
+- [x] #2 Pages are in the seller's main language and send `Cache-Control: private, no-store`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -85,3 +85,9 @@ From the review (a fresh reviewer, two rounds, every point settled):
 - The address is encoded in the API's URL: Next.js decodes params, so `/..%2Fadmin` would have called another of the API's paths. Tested.
 - The proxy passes `x-lume-address` only for a segment shaped as the API's addresses (`schemas.claimAddressBodyAddressRegExp`): `/_fail` or `/favicon.ico` cost `app/i18n.ts` no call, and a matching segment has nothing to decode, so `app/i18n.ts` and the layout share one call. Playwright went from 36s to 14s.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/9
+<!-- SECTION:FINAL_SUMMARY:END -->
