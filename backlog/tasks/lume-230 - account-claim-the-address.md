@@ -1,10 +1,10 @@
 ---
 id: LUME-230
 title: 'account: claim the address'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:27Z'
-updated_date: '2026-12-15T15:56:00Z'
+updated_date: '2026-12-15T16:02:00Z'
 labels:
   - console
 milestone: m-3
@@ -71,16 +71,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner's `PUT /accounts/{accountId}/address` sets the address and answers the account with it; someone who isn't a member is refused
-- [ ] #2 An invalid address is refused on `address` with `account.address.invalid`, one of lume's own words with `account.address.reserved`, and another account's with `account.address.taken`
-- [ ] #3 Claiming a new address frees the old one at once: another account can claim it straight after
+- [x] #1 An owner's `PUT /accounts/{accountId}/address` sets the address and answers the account with it; someone who isn't a member is refused
+- [x] #2 An invalid address is refused on `address` with `account.address.invalid`, one of lume's own words with `account.address.reserved`, and another account's with `account.address.taken`
+- [x] #3 Claiming a new address frees the old one at once: another account can claim it straight after
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -104,3 +104,9 @@ Docs to update: none.
 - The taken refusal is `Invalid` on `address`, with the `DuplicateKeyException` as its cause, as `JooqWineRepository` does for grapes.
 - `persistence.md`'s `lock` bullet now names claiming an address (from review).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/99
+<!-- SECTION:FINAL_SUMMARY:END -->
