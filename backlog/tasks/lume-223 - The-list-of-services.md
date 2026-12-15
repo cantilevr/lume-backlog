@@ -1,10 +1,10 @@
 ---
 id: LUME-223
 title: The list of services
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:02Z'
-updated_date: '2026-12-15T16:03:00Z'
+updated_date: '2026-12-15T16:04:00Z'
 labels:
   - site
 milestone: m-3
@@ -31,15 +31,15 @@ Docs to update: doc-20, "Before the first customer": the list of services is don
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/pt/services` and `/en/services` list each service that receives personal data today: what it receives and where, in each language
-- [ ] #2 Each language's page has no `axe` violations
+- [x] #1 `/pt/services` and `/en/services` list each service that receives personal data today: what it receives and where, in each language
+- [x] #2 Each language's page has no `axe` violations
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,3 +79,9 @@ Steps:
 - **The homes' `axe` check** waits for the home page task (LUME-227): today they're the "lume" placeholder with no `h1` (`page-has-heading-one`). The `axe` check covers both services pages, on a phone and a desktop.
 - **The services' rows** are doc-20's "Services that receive personal data", limited to today's services. Import's private bucket for sellers' files is left out of Cloudflare's row until Import brings it. The text is for the user to review.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/6
+<!-- SECTION:FINAL_SUMMARY:END -->
