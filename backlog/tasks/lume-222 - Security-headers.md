@@ -1,10 +1,10 @@
 ---
 id: LUME-222
 title: Security headers
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:00Z'
-updated_date: '2026-12-15T15:10:00Z'
+updated_date: '2026-12-15T15:12:00Z'
 labels:
   - site
 milestone: m-3
@@ -29,14 +29,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every page sends the security headers lume-site's conventions name, its Content-Security-Policy included, and loads with no CSP violation
+- [x] #1 Every page sends the security headers lume-site's conventions name, its Content-Security-Policy included, and loads with no CSP violation
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +62,9 @@ From lume-site `docs/conventions.md` (Security headers) and `docs/patterns/testi
 - Under `wrangler pages dev` the unknown address answers 404 with the headers; it's checked for the headers only, since the not-found page is its own task.
 - `docs/patterns/testing.md`'s end-to-end row now also names the CSP check.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/4
+<!-- SECTION:FINAL_SUMMARY:END -->
