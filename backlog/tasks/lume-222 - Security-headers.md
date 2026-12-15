@@ -1,9 +1,10 @@
 ---
 id: LUME-222
 title: Security headers
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:00Z'
+updated_date: '2026-12-15T15:07:00Z'
 labels:
   - site
 milestone: m-3
@@ -37,3 +38,18 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From lume-site `docs/conventions.md` (Security headers) and `docs/patterns/testing.md` (end to end: every answer carries the security headers).
+
+- `public/_headers`, Cloudflare Pages' own file, with one `/*` rule sending to every address:
+  - `Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+  - `X-Content-Type-Options: nosniff`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`
+- `astro.config.ts`: `build.inlineStylesheets: 'never'`, so every style, the Geist `@font-face` rules included, is a file under `/_astro/` that `style-src 'self'` allows. Today Astro inlines it, which the policy would block.
+- e2e, against `wrangler pages dev` over the build, in Chromium and WebKit: for every page (`/pt/`, `/en/`) and an unknown address, the answer carries each header with its value; and every page loads with no CSP violation, caught by a `securitypolicyviolation` listener the test adds before the page loads (Playwright's init scripts aren't subject to the page's CSP), with the styles and the font checked to have actually applied, so a blocked stylesheet can't pass unnoticed.
+- The production check, once lume-infra's "The site at lumeserve.com" has landed: `curl -sI https://lumeserve.com/pt/` shows the headers, and the page loads with no CSP violation in the browser's console.
+<!-- SECTION:PLAN:END -->
