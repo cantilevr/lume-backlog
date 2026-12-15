@@ -1,10 +1,10 @@
 ---
 id: LUME-217
 title: The error page, logs and Sentry
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:47Z'
-updated_date: '2026-12-15T18:44:00Z'
+updated_date: '2026-12-15T18:45:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -32,16 +32,16 @@ Docs to update: doc-5, lume-cellar's logs go to Grafana and its errors to Sentry
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each page request logs one JSON line (id, method, path, language), with no cookie and no IP; a failed request logs its error; the health path and Next.js's static files and images log none
-- [ ] #2 A failure shows the error page, with "Try again" and noindex, with no `axe` violations; its controls are 44px on touch and 36px with a mouse
-- [ ] #3 An error reaches Sentry with the environment, the release and the request's id, from the server and from the browser, with no IP
+- [x] #1 Each page request logs one JSON line (id, method, path, language), with no cookie and no IP; a failed request logs its error; the health path and Next.js's static files and images log none
+- [x] #2 A failure shows the error page, with "Try again" and noindex, with no `axe` violations; its controls are 44px on touch and 36px with a mouse
+- [x] #3 An error reaches Sentry with the environment, the release and the request's id, from the server and from the browser, with no IP
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -92,3 +92,9 @@ From the review (a fresh reviewer, four rounds, every point settled):
 - A Client Component that fails on the server and again in the browser sends two events: two failures, in two runtimes. The docs say so.
 - The tests now prove the matcher keeps static files and images out of the proxy (`unstable_doesMiddlewareMatch`), and that "Try again" makes an RSC request without reloading.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/8
+<!-- SECTION:FINAL_SUMMARY:END -->
