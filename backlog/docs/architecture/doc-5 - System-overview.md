@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-15T15:25:00Z'
+updated_date: '2026-12-15T15:43:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -68,8 +68,8 @@ flowchart LR
 | Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.lumeserve.com`, and a private one for the files sellers import, never served |
 | Console and site hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
-| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api` and `files` and terminates TLS; `www` redirects to `lumeserve.com` |
-| Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API; nothing in the cluster is reachable from outside except the Kubernetes API |
+| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api`, `cellar` and `files` and terminates TLS; `www` redirects to `lumeserve.com` |
+| Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API and `cellar.lumeserve.com` to lume-cellar; nothing in the cluster is reachable from outside except the Kubernetes API |
 | AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
 | Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend. lume also receives mail, through Cloudflare Email Routing: `privacidade@lumeserve.com` is forwarded to your Gmail inbox (`ALERT_EMAIL`) |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
@@ -122,6 +122,7 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 |---|---|---|
 | API unreachable | The uptime check fails from both places, 2 minutes in a row | Urgent |
 | API keeps restarting | The API's pod restarts 3 times in 15 minutes | Urgent |
+| lume-cellar keeps restarting | lume-cellar's pod restarts 3 times in 15 minutes | Email |
 | Node out of memory | Above 90% for 10 minutes | Urgent |
 | Node out of disk | Above 90% | Urgent |
 | A new error | A Sentry project's error monitor sees a new issue | Email |
