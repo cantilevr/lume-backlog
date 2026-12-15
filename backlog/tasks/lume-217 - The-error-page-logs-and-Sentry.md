@@ -4,11 +4,13 @@ title: The error page, logs and Sentry
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:43:47Z'
+updated_date: '2026-12-15T18:13:31Z'
 labels:
   - cellar
 milestone: m-3
 dependencies:
   - LUME-216
+  - LUME-259
 type: feature
 project: lume-cellar
 ordinal: 175000
