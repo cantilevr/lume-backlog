@@ -1,10 +1,10 @@
 ---
 id: LUME-232
 title: 'platform: a product''s query without an account skips the product check'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:32Z'
-updated_date: '2026-12-15T15:39:00Z'
+updated_date: '2026-12-15T15:45:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -69,15 +69,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A query of a product's permission whose input names no account reaches its use case, which checks the product itself
-- [ ] #2 A product's command or query that names an account is still refused with `PRODUCT_OFF` when the product is off
+- [x] #1 A query of a product's permission whose input names no account reaches its use case, which checks the product itself
+- [x] #2 A product's command or query that names an account is still refused with `PRODUCT_OFF` when the product is off
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -95,3 +95,9 @@ Docs to update: none.
 - Review: removed `dispatcher.md`'s sentence about this change (it described history, and claimed `DispatcherTest` covered both); added the account-named product query test; flattened `Admission`'s product check.
 - Rebased onto `cellar/shared-catalogue` after LUME-229 merged into it; no conflicts.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/98
+<!-- SECTION:FINAL_SUMMARY:END -->
