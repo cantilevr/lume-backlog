@@ -1,10 +1,10 @@
 ---
 id: LUME-208
 title: The app and its lint rules
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:23Z'
-updated_date: '2026-12-15T14:35:00Z'
+updated_date: '2026-12-15T14:37:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -29,18 +29,18 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Its pull requests move their task's status, as LUME-4 does for the other repos
-- [ ] #2 The production build serves a page drawn with lume-tokens, with its text in Portuguese and in English
-- [ ] #3 A message missing in one language fails the type check (checked by hand in the PR)
-- [ ] #4 The health path answers 200
-- [ ] #5 Console's lint rules apply, with its rule that pages and components are made only of `ui/`'s components; each rule fails on a violation (checked by hand in the PR)
+- [x] #1 Its pull requests move their task's status, as LUME-4 does for the other repos
+- [x] #2 The production build serves a page drawn with lume-tokens, with its text in Portuguese and in English
+- [x] #3 A message missing in one language fails the type check (checked by hand in the PR)
+- [x] #4 The health path answers 200
+- [x] #5 Console's lint rules apply, with its rule that pages and components are made only of `ui/`'s components; each rule fails on a violation (checked by hand in the PR)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,3 +72,9 @@ Built from `docs/conventions.md` (Tools, Running), `patterns/layout.md` (the tre
 - **Review:** a fresh-context reviewer raised 10 findings; all settled (lint holes closed, docs aligned, unneeded code dropped, `q` parsed case-insensitively). One, where to gather messages, was settled by the user.
 - Out of scope, raised by the user, to become drafts: a shared UI package for Console and lume-cellar; restructuring Console to match this layout.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
