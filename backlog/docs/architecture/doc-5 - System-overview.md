@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-15T00:39:34Z'
+updated_date: '2026-12-15T15:06:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -15,6 +15,7 @@ changes. A deployable's own internals are documented in its repo.
 | API | `lume-api` | Every product's business rules and data | Kotlin, Spring Boot | Kubernetes |
 | Console | `lume-console` | The app customers manage their products from | React, Vite, TanStack Router, TanStack Query | Cloudflare Pages |
 | Cellar | `lume-cellar` | Cellar's public catalogue, the link a seller shares | React, Next.js | Kubernetes |
+| Site | `lume-site` | lume's public site and legal texts | Astro | Cloudflare Pages |
 
 Public apps are named for their audience: `lume-cellar` for wine buyers, `lume-guest` for restaurant
 guests, shared by every product that faces them.
@@ -28,6 +29,7 @@ on. It is built with TypeScript and oclif, runs on your machine, and calls the A
 flowchart LR
   staff([Customers]) --> console[lume-console<br/>Cloudflare Pages]
   buyers([Wine buyers]) --> cellar[lume-cellar<br/>Next.js]
+  visitors([Visitors]) --> site[lume-site<br/>Cloudflare Pages]
   console -->|lume-api-client| api[lume-api<br/>Spring Boot]
   cellar -->|lume-api-client| api
   cli([lume-cli]) -->|lume-api-admin-client| api
@@ -43,6 +45,7 @@ flowchart LR
 
 | What | Address |
 |---|---|
+| Site | `lumeserve.com`, with `www.lumeserve.com` redirecting to it |
 | Console | `console.lumeserve.com` |
 | API | `api.lumeserve.com` |
 | Cellar catalogues | `cellar.lumeserve.com/<seller>` |
@@ -63,9 +66,9 @@ flowchart LR
 | Cluster | Hetzner Cloud, Nuremberg: one `cax21` server (4 Arm vCPUs, 8 GB) running k3s, with no load balancer |
 | Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`lume-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
 | Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.lumeserve.com`, and a private one for the files sellers import, never served |
-| Console hosting | Cloudflare Pages |
+| Console and site hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
-| Edge | Cloudflare proxies `console`, `api` and `files` and terminates TLS |
+| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api` and `files` and terminates TLS; `www` redirects to `lumeserve.com` |
 | Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API; nothing in the cluster is reachable from outside except the Kubernetes API |
 | AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
 | Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend |
