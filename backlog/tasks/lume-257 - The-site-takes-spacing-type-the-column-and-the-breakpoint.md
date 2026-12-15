@@ -1,10 +1,10 @@
 ---
 id: LUME-257
 title: The site takes spacing, type, the column and the breakpoint
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T14:28:02Z'
-updated_date: '2026-12-15T15:27:00Z'
+updated_date: '2026-12-15T15:33:00Z'
 labels:
   - site
 milestone: m-3
@@ -45,10 +45,21 @@ Docs to update: none.
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- Upgrade `@cantilevr/lume-tokens` to 0.2.0, which LUME-256 released: spacing, text, weight, leading, tracking, `--container-3xl` and `@custom-media --breakpoint-md`.
-- Add `postcss-custom-media` in `postcss.config.js`, which Vite runs on `src/styles/` and on every `.astro` `<style>`. Its `importFrom` points at the tokens' `tokens.css`, so a component's `@media (--breakpoint-md)` compiles to `(min-width: 768px)` even when the component doesn't import the tokens itself.
-- Stylelint: `unit-allowed-list` stays empty. A media query naming a custom media query passes, and a literal width such as `(min-width: 40em)` fails, because `em` is a unit. Any other rule that refuses the custom media query gets adjusted.
-- The real use, as agreed: the layout's `<main>` gets the design's column (`Pages.tsx`), in `Page.astro`'s scoped `<style>`, with no class. That is `max-width: var(--container-3xl)`, centred, as a flex column with `gap` of `--spacing-5` and padding of `--spacing-6` / `--spacing-4` on phones. From `@media (--breakpoint-md)` it is `--spacing-10` / `--spacing-8` with `gap` of `--spacing-6`. The body gets `margin: 0`, since the design has no browser margin.
-- Tests: a Playwright test checks `<main>`'s padding at 767px and 768px wide (AC #2). AC #1 is the column itself passing lint. For AC #3 the PR describes a check: adding `@media (min-width: 40em)` makes `pnpm lint` fail.
-- Docs: `patterns/layout.md` says the text's width is the column token (768px), not "72 characters". `conventions.md` gets the breakpoint and `postcss-custom-media`. `patterns/testing.md` gets the breakpoint test.
+- Upgrade `@cantilevr/lume-tokens` to 0.2.0, which LUME-256 released.
+- Add `postcss-custom-media` in `postcss.config.js`, with `@csstools/postcss-global-data` feeding it the tokens' `tokens.css`. That way `@media (--breakpoint-md)` compiles to its width in `src/styles/` and in every `.astro` `<style>`, without each one importing the tokens.
+- Stylelint: `unit-allowed-list` stays empty, so a literal width such as `(min-width: 40em)` still fails.
+- The real use, as agreed: the layout's `<main>` gets the design's column (lume-designs `src/site/Pages.tsx`), in `Page.astro`'s scoped `<style>`, with no class. Phones get padding `--spacing-6` / `--spacing-4` and gap `--spacing-5`. From the breakpoint it is `--spacing-10` / `--spacing-8` with gap `--spacing-6`, at most `--container-3xl`. The body gets `margin: 0`.
+- Tests: Playwright checks the column's padding at 767px and 768px.
+- Docs: `patterns/layout.md` (the column replaces "72 characters"), `conventions.md` (the breakpoint, the PostCSS plugins, the media query rule), `patterns/testing.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `postcss-custom-media` resolves each file on its own, and every Astro `<style>` is a separate file, so it needs `@csstools/postcss-global-data` to know the tokens' `@custom-media`. Nothing from `tokens.css` is copied into the output.
+- Two Stylelint rules beyond what the task names:
+  - `no-unknown-custom-media`, with `tokens.css` as a `referenceFiles` entry, so a name such as `(--breakpoint-lg)` fails instead of the browser silently ignoring it.
+  - `at-rule-disallowed-list: custom-media`, so the breakpoint comes only from the tokens, as custom properties already do.
+- `box-sizing: border-box` on `<main>` and `margin: 0` on the body stand in for Tailwind's preflight, so the column is the design's 768px with its padding included.
+- The design's footer-to-the-bottom (`min-h` on the page, `flex: 1` on `<main>`) is left to the task that adds `SiteFooter`. Until there is a footer, it makes no difference.
+<!-- SECTION:NOTES:END -->
