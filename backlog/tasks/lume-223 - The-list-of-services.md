@@ -4,13 +4,14 @@ title: The list of services
 status: To Do
 assignee: []
 created_date: '2026-12-15T00:44:02Z'
-updated_date: '2026-12-15T14:28:13Z'
+updated_date: '2026-12-15T15:41:50Z'
 labels:
   - site
 milestone: m-3
 dependencies:
   - LUME-221
   - LUME-257
+  - LUME-258
 type: feature
 project: lume-site
 ordinal: 181000
