@@ -1,10 +1,10 @@
 ---
 id: LUME-234
 title: 'cellar: list a seller''s wines'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:38Z'
-updated_date: '2026-12-15T19:08:00Z'
+updated_date: '2026-12-15T19:24:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -150,4 +150,15 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed before building: the chosen language reaches the controller in a generic `InLanguage<T>` wrapper; `shownIn` is added to listing's front-door `TranslatedText`; a malformed `Accept-Language` is treated as absent, never refused.
+- `Locale.LanguageRange.parse` keeps `q=0` ranges, which mean "not acceptable", so `AcceptedLanguages` drops them. A wildcard `*` matches none of our languages, so it counts as no preference.
+- The controller returns a `ResponseEntity` that adds `Vary: Accept-Language` to the `Vary` the CORS filter already writes (`Origin`, …), rather than overwriting it. That also keeps the method to detekt's five parameters.
+- `PublicWineFiltersRequest` is the catalogue's own filters, without `status`, so `?status=` is ignored there. It trims them itself, as `WineFiltersRequest` does.
+- A published wine whose name is left only in a removed language still shows that name, as `application.md` says for the two race exceptions. The other texts follow `shownIn` strictly.
+- `get-seller-wine.md` now says its query answers `InLanguage<PublicWineView>`, as agreed, so LUME-240 starts from it.
+- Review, all settled in one round. The changes:
+  - The query has no defaults, so a caller can't leave out `accepted`.
+  - `PublicWineFiltersRequest.trimmed()` replaces the shared `internal` helper.
+  - The use case passes the seller's languages into `PublicWineView.from`, so the language chosen and the texts' fallback read the same languages, and `Content-Language` can't disagree with the texts.
+  - `page.total` is passed through.
+  - A web test checks that `?status=` is ignored.
 <!-- SECTION:NOTES:END -->
