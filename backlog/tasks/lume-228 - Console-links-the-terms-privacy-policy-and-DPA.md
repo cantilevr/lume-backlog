@@ -1,10 +1,10 @@
 ---
 id: LUME-228
 title: Console links the terms, privacy policy and DPA
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:21Z'
-updated_date: '2026-12-15T18:53:00Z'
+updated_date: '2026-12-15T19:02:00Z'
 labels:
   - console
 milestone: m-3
@@ -29,16 +29,16 @@ Docs to update: doc-8, where the legal texts are linked.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Under the sign-in card, a line says signing in accepts the terms and the DPA, and links them and the privacy policy
-- [ ] #2 The person menu links the terms, the privacy policy and the DPA, between the language and Sign out
-- [ ] #3 Each link opens its text on lumeserve.com, in a new tab, in Console's language
+- [x] #1 Under the sign-in card, a line says signing in accepts the terms and the DPA, and links them and the privacy policy
+- [x] #2 The person menu links the terms, the privacy policy and the DPA, between the language and Sign out
+- [x] #3 Each link opens its text on lumeserve.com, in a new tab, in Console's language
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ From `pages/sign-in.md` (`acceptTerms`, `legalUrl`) and `patterns/shell.md` (the
 - The menu's three items are a group between two separators, with the external-link icon, as `#shell-person-menu` draws them.
 - Review: four points (an optional `href`, an optional `finePrint`, missing `ui/` tests, a shadowed `language`) and one follow-up (a stale test name), all agreed and fixed. Left out as outside the task: `CardPage`'s `smallPrint` has the same optional-plus-guard shape, though every caller passes it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/68
+<!-- SECTION:FINAL_SUMMARY:END -->
