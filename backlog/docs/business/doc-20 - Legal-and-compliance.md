@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-15T18:18:00Z'
+updated_date: '2026-12-15T18:31:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -108,7 +108,7 @@ a catalogue's place in the tab's storage.
 Before the Cellar release's Shared catalogue deliverable, when the first seller's catalogue goes
 public:
 
-- Terms of service.
+- Terms of service: done, at `/pt/terms` and `/en/terms`.
 - A privacy policy, linked from `lume-cellar`'s footer: done, at `/pt/privacy` and `/en/privacy`.
 - A data processing agreement for every customer: done, at `/pt/data-processing-agreement` and `/en/data-processing-agreement`.
 - A published list of the services above: done, at `/pt/services` and `/en/services`.
