@@ -1,10 +1,10 @@
 ---
 id: LUME-238
 title: Cloudflare keeps resized photos
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:48Z'
-updated_date: '2026-12-15T15:53:00Z'
+updated_date: '2026-12-15T15:59:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -50,4 +50,10 @@ Docs to update: doc-5, Edge: the `/_next/image` cache rule.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Decided with the user: the rule sets the 30 days (`override_origin`, 2xx only) instead of following Next.js's `Cache-Control`, so the edge TTL doesn't change with lume-cellar's configuration.
+- The no-store range is 400–599, not 300–599: a 304 from revalidating a stale photo keeps the photo's own TTL. Found in review.
+- "Up to 30 days": the edge TTL is how long a copy stays fresh; Cloudflare evicts a photo seldom asked for sooner. Found in review.
+- Before landing: LUME-207 records that the CI token gained Cache Rules edit on `lumeserve.com`, unverified; without it, the apply on `main` fails with a 403 creating `lume-cache`.
+- lume-cellar's `next.config.ts` doesn't yet set `minimumCacheTTL` or `images`; that's lume-cellar's own tasks, from `patterns/rendering.md`.
+- The README's section on it went into "lume-cellar's configuration", next to Next.js's own image cache on the pod.
+- The plan shows `cloudflare_ruleset.cache` created; everything else in it is the milestone's other tasks, not yet on `main`.
 <!-- SECTION:NOTES:END -->
