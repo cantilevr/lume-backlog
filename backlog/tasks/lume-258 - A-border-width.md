@@ -1,9 +1,10 @@
 ---
 id: LUME-258
 title: A border width
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T15:41:41Z'
+updated_date: '2026-12-15T15:44:00Z'
 labels:
   - site
 milestone: m-3
@@ -37,3 +38,19 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add `tokens/border-width.json` with one token, `border-width.default`: `1px`, `$type: dimension`, on the CSS variable `--default-border-width`. That is Tailwind v4's own theme name for it: Tailwind's bare `border`, `border-b`, `divide-x`/`divide-y` utilities read `--default-border-width` and fall back to `1px` (tailwindcss 4.3.5). So declaring it at 1px changes nothing in Console and Cellar.
+- The TypeScript module gets it as `borderWidth.default`, with no change to the build: the existing formats already handle a new group.
+- `docs/README.md`: add a row to the tokens table, add `borderWidth` to the module's exports, and say what the token is for.
+- Verify by running `pnpm build` and reading `dist/tokens.css`, `dist/index.js` and `dist/index.d.ts`. Label the PR `minor`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Tailwind v4's default `theme.css` doesn't declare `--default-border-width`. The utilities read it with `1px` as their fallback, so it is still Tailwind's theme name for the default border.
+- The token path, `border-width.default` (TS `borderWidth.default`), was agreed with the user.
+<!-- SECTION:NOTES:END -->
