@@ -1,10 +1,10 @@
 ---
 id: LUME-225
 title: The data processing agreement
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:13Z'
-updated_date: '2026-12-15T18:13:00Z'
+updated_date: '2026-12-15T18:17:00Z'
 labels:
   - site
 milestone: m-3
@@ -30,16 +30,16 @@ Docs to update: doc-20, "Before the first customer": the DPA is done, at its add
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/pt/data-processing-agreement` and `/en/data-processing-agreement` set lume as processor of what customers hold about others, with the services it uses (linking the list), its security, and breaches told within 48 hours
-- [ ] #2 They say a new service is announced 30 days before it's used, and that the data is deleted or returned when the customer leaves
-- [ ] #3 The English page says the Portuguese text prevails, and each shows the date it last changed
+- [x] #1 `/pt/data-processing-agreement` and `/en/data-processing-agreement` set lume as processor of what customers hold about others, with the services it uses (linking the list), its security, and breaches told within 48 hours
+- [x] #2 They say a new service is announced 30 days before it's used, and that the data is deleted or returned when the customer leaves
+- [x] #3 The English page says the Portuguese text prevails, and each shows the date it last changed
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -85,3 +85,9 @@ Built from `docs/pages/data-processing-agreement.md`, `docs/patterns/texts.md`, 
   - One stray "you".
   - An ambiguous "its administration".
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/8
+<!-- SECTION:FINAL_SUMMARY:END -->
