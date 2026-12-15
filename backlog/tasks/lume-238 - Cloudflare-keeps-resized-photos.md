@@ -1,9 +1,10 @@
 ---
 id: LUME-238
 title: Cloudflare keeps resized photos
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:48Z'
+updated_date: '2026-12-15T15:53:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -36,3 +37,17 @@ Docs to update: doc-5, Edge: the `/_next/image` cache rule.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `terraform/cloudflare.tf`, add a zone ruleset `lume-cache` in the `http_request_cache_settings` phase (a zone holds one ruleset per phase, so it's the zone's only cache ruleset and a new cache rule is a new rule there), next to `lume-redirects`. Its one rule matches `http.host eq "cellar.lumeserve.com" and http.request.uri.path eq "/_next/image"` and sets `cache = true`, since Cloudflare doesn't cache a path with no file extension by default. Its edge TTL is `override_origin`, 30 days (2,592,000 s), for 2xx only: `status_code_ttl` marks 300–599 as no-store (`-1`), so an error or a 404 is never kept. Browser TTL stays at its default (the origin's header). The cache key stays the default, so `url`, `w` and `q` in the query string each get their own entry.
+- Update the README: the `CLOUDFLARE_API_TOKEN` row in Credentials (Cache Rules, edit, on `lumeserve.com`); the Layout row for `terraform/` (cache rules); and a short section on the cache rule after the site's redirect rules.
+- Check the plan: one `cloudflare_ruleset` created, nothing else changed.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Decided with the user: the rule sets the 30 days (`override_origin`, 2xx only) instead of following Next.js's `Cache-Control`, so the edge TTL doesn't change with lume-cellar's configuration.
+<!-- SECTION:NOTES:END -->
