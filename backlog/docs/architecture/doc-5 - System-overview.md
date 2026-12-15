@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-15T15:50:00Z'
+updated_date: '2026-12-15T16:00:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -68,7 +68,7 @@ flowchart LR
 | Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.lumeserve.com`, and a private one for the files sellers import, never served |
 | Console and site hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
-| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api`, `cellar` and `files` and terminates TLS; `www` redirects to `lumeserve.com` |
+| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api`, `cellar` and `files` and terminates TLS; `www` redirects to `lumeserve.com`. Cloudflare keeps lume-cellar's resized photos, `/_next/image` on `cellar.lumeserve.com`, for 30 days, through the cache rule in `lume-infra` |
 | Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API and `cellar.lumeserve.com` to lume-cellar; nothing in the cluster is reachable from outside except the Kubernetes API |
 | AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
 | Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend. lume also receives mail, through Cloudflare Email Routing: `privacidade@lumeserve.com` is forwarded to your Gmail inbox (`ALERT_EMAIL`) |
