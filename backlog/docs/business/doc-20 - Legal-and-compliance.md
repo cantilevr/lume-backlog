@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-15T18:31:00Z'
+updated_date: '2026-12-15T18:45:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -112,6 +112,8 @@ public:
 - A privacy policy, linked from `lume-cellar`'s footer: done, at `/pt/privacy` and `/en/privacy`.
 - A data processing agreement for every customer: done, at `/pt/data-processing-agreement` and `/en/data-processing-agreement`.
 - A published list of the services above: done, at `/pt/services` and `/en/services`.
+- The texts linked from lumeserve.com: done, on its home (`/pt/` and `/en/`) and in the footer of every
+  page.
 
 ## Before the POS
 
