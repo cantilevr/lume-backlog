@@ -1,10 +1,10 @@
 ---
 id: LUME-226
 title: The terms of service
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:16Z'
-updated_date: '2026-12-15T18:19:00Z'
+updated_date: '2026-12-15T18:24:00Z'
 labels:
   - site
 milestone: m-3
@@ -69,4 +69,18 @@ Built from `docs/pages/terms.md`, `docs/patterns/texts.md`, `layout.md`, `testin
 - **Agreed with the user:**
   - "What we provide" names the products turned on for the account, such as Cellar, each by what it does, with no link. The page doc said "as each product's page describes", but no such page exists.
   - lume may end the contract if the customer breaks these terms, telling them by email. The account then closes on the same terms as when the customer leaves.
+- **The description is mine, for your review.** EN: "The contract between lume and each business or sole trader that uses it." PT: "O contrato entre o lume e cada empresa ou empresário em nome individual que o usa."
+- **Sole traders are named alongside businesses** in both languages. In Portuguese, "empresa" alone may read as companies only, and the privacy policy already counts sole traders among customers.
+- **Deletion on closing** says what the DPA says: gone from backups within 7 days more, keeping only what the law requires. The two texts are one contract.
+- **Decree-Law 50/2013** is cited "as amended" ("na sua redação atual"). The age of 18 came with Decree-Law 106/2015.
+- **Liability's exception** is written generally ("where the law doesn't allow liability to be limited"), with no examples such as wilful misconduct.
+- **The DPA and the privacy policy don't link the terms yet.** That's outside this task's outcome, so I offered it as a draft rather than doing it here.
+- **Review:** a fresh reviewer raised eight points, then five more on the fixes. All are settled:
+  - The empty first commit: the reviewer conceded, since the task process requires it.
+  - The rest are fixed in the review commits: deletion matching the DPA, Portuguese wording, sole traders, the Changes sentence, and the contact test.
+
+### Open, for you and the lawyer
+
+- **The court.** The terms send disputes to "the courts of the provider's domicile", as the task says. A natural person's address isn't published, so a customer can't tell from the terms which court that is. Naming the comarca (court district) may be needed for the clause to hold (Civil Procedure Code art. 95; Decree-Law 446/85 art. 19(g)).
+- **Changes during the 30 days.** Nothing says whether the page shows the new terms as soon as the email goes out, or only on the day they apply. If it shows them early, the page and its `updated` date show terms that don't bind yet.
 <!-- SECTION:NOTES:END -->
