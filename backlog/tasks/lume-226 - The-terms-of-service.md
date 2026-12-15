@@ -1,9 +1,10 @@
 ---
 id: LUME-226
 title: The terms of service
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:16Z'
+updated_date: '2026-12-15T18:19:00Z'
 labels:
   - site
 milestone: m-3
@@ -40,3 +41,32 @@ Docs to update: doc-20, "Before the first customer": the terms are done, at thei
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `docs/pages/terms.md`, `docs/patterns/texts.md`, `layout.md`, `testing.md`, doc-20, and the designs `#site-text`, `#site-text-en` and `#site-text-phone`, which the privacy policy already built.
+
+1. **The text:** `src/content/legal/{pt,en}/terms.md`, with the same `updated` in both. `legalPaths` picks it up, so it's served at `/pt/terms` and `/en/terms` with no new code. An introduction says who the terms bind, that using lume accepts them, and that Console's sign-in links them. Its `##` sections follow the page doc:
+   - Who we are.
+   - Who may use lume.
+   - What we provide.
+   - The customer's obligations.
+   - Personal data.
+   - Liability.
+   - Ending the contract.
+   - Changes.
+   - The law that applies.
+
+   The party is "the customer" / "o cliente", as in the data processing agreement, which is part of the terms.
+2. **Tests (Playwright):** `e2e/site.ts` adds both pages, so the shared checks cover them (date, the note that the Portuguese text prevails, links, language links, headers, axe). A new `e2e/terms.spec.ts` checks, in each language, the sections' headings and the links to the privacy policy and the data processing agreement.
+3. **Docs:** `pages/terms.md` gets the sections' names in both languages and its "Text" table (title, description), as the other texts have. It also gets the two changes agreed below. `testing.md` names what's checked.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Agreed with the user:**
+  - "What we provide" names the products turned on for the account, such as Cellar, each by what it does, with no link. The page doc said "as each product's page describes", but no such page exists.
+  - lume may end the contract if the customer breaks these terms, telling them by email. The account then closes on the same terms as when the customer leaves.
+<!-- SECTION:NOTES:END -->
