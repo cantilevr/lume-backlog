@@ -1,10 +1,10 @@
 ---
 id: LUME-228
 title: Console links the terms, privacy policy and DPA
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:21Z'
-updated_date: '2026-12-15T18:48:00Z'
+updated_date: '2026-12-15T18:53:00Z'
 labels:
   - console
 milestone: m-3
@@ -53,3 +53,13 @@ From `pages/sign-in.md` (`acceptTerms`, `legalUrl`) and `patterns/shell.md` (the
 - Tests: sign-in page (the line, its three links, their addresses in each language, new tab, on each state); person menu (the three links, their order between Language and Sign out, their addresses in Console's language).
 - Docs: `features.md` (the new `ui/` parts, `CardPage`'s fine print, `legalUrl` in `platform/i18n`).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The legal texts' slugs are lume-site's: `terms`, `privacy`, `data-processing-agreement` (`src/content/legal/<lang>/`).
+- `lumeserve.com` is written in `legalUrl` itself, as `cellar.lumeserve.com/` is in `AddressField`: there's no staging site to point at.
+- The terms' line is `text-xs text-balance`, as the design draws it, so it's `CardPage`'s own `finePrint` slot above `smallPrint` (the languages, `text-sm`). After review, `finePrint` is required (every caller has it) and `NewTabLink`'s `href` too.
+- The menu's three items are a group between two separators, with the external-link icon, as `#shell-person-menu` draws them.
+- Review: four points (an optional `href`, an optional `finePrint`, missing `ui/` tests, a shadowed `language`) and one follow-up (a stale test name), all agreed and fixed. Left out as outside the task: `CardPage`'s `smallPrint` has the same optional-plus-guard shape, though every caller passes it.
+<!-- SECTION:NOTES:END -->
