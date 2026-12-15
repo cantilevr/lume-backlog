@@ -1,10 +1,10 @@
 ---
 id: LUME-212
 title: lume-cellar on the cluster
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:33Z'
-updated_date: '2026-12-15T15:32:00Z'
+updated_date: '2026-12-15T15:34:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -28,16 +28,16 @@ Docs to update: doc-5, Deployables and the cluster: lume-cellar runs on k3s, its
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-cellar runs the version lume-infra's values name, one replica, and is restarted when its health check fails
-- [ ] #2 Every setting lume-cellar's conventions name reaches the pod: `LUME_API_URL` (the API inside the cluster), Sentry's DSN and environment, and the public base address
-- [ ] #3 lume-cellar's logs reach Grafana, as lume-api's do
+- [x] #1 lume-cellar runs the version lume-infra's values name, one replica, and is restarted when its health check fails
+- [x] #2 Every setting lume-cellar's conventions name reaches the pod: `LUME_API_URL` (the API inside the cluster), Sentry's DSN and environment, and the public base address
+- [x] #3 lume-cellar's logs reach Grafana, as lume-api's do
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ Docs to update: doc-5, Deployables and the cluster: lume-cellar runs on k3s, its
 - 0.1.0 doesn't read its settings yet (lume-cellar's `process.env` reads come in later tasks); they reach the pod now, which is what AC #2 asks.
 - The plan also updates `kubernetes_secret_v1.lume_api` in place: that comes from LUME-211, already on the integration branch, which changed the API's Sentry key rate limit. It isn't from this task.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/42
+<!-- SECTION:FINAL_SUMMARY:END -->
