@@ -1,9 +1,10 @@
 ---
 id: LUME-228
 title: Console links the terms, privacy policy and DPA
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:21Z'
+updated_date: '2026-12-15T18:48:00Z'
 labels:
   - console
 milestone: m-3
@@ -39,3 +40,16 @@ Docs to update: doc-8, where the legal texts are linked.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `pages/sign-in.md` (`acceptTerms`, `legalUrl`) and `patterns/shell.md` (the person menu); designs `#sign-in` and `#shell-person-menu`.
+
+- `platform/i18n/legal-url.ts`: `legalUrl(text, language)`, `https://lumeserve.com/<language>/<text>`, for `terms`, `privacy` and `data-processing-agreement` (lume-site's slugs).
+- `ui/`: `NewTabLink`, a link in running text, underlined, opening in a new tab; `ShellMenuExternalLink`, a menu item with the external-link icon opening its address in a new tab; `CardPage` gets `finePrint`, a line in extra-small text between the card and its small print, as the design draws it.
+- `identity`: `AcceptTerms`, `acceptTerms` through react-i18next's `Trans`, its three names as `NewTabLink`s in the page's language; passed as `finePrint` on every state of the sign-in page (asking, checking your email, signing in, failed).
+- `app/shell/person-menu.tsx`: a group between the language and Sign out with Terms of service, Privacy policy and Data processing agreement, in Console's language; their keys in `shell`'s locales.
+- Tests: sign-in page (the line, its three links, their addresses in each language, new tab, on each state); person menu (the three links, their order between Language and Sign out, their addresses in Console's language).
+- Docs: `features.md` (the new `ui/` parts, `CardPage`'s fine print, `legalUrl` in `platform/i18n`).
+<!-- SECTION:PLAN:END -->
