@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-15T15:25:00Z'
+updated_date: '2026-12-15T16:05:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -48,7 +48,7 @@ terms and policies themselves get a legal review before launch.
 | Apple, Google | Guests' sign-in; notifications sent to their phones | Global |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
-| Google (Gmail) | The mailbox `privacidade@lumeserve.com` is forwarded to: the mail's sender and content | To check where Gmail stores it |
+| Google (Gmail) | The mailbox `privacidade@lumeserve.com` is forwarded to: the mail's sender and content | Global |
 | OpenRouter, and the provider of the model it routes to | The files a seller imports: price lists, PDFs, photos of labels | United States (OpenRouter, Inc.); the model provider's own. Import uses a free model while Cellar is tested: free providers may keep and train on what's sent, and OpenRouter signs a data processing agreement only with enterprise customers |
 | The AI model behind translation | Translated text | Not chosen yet |
 
@@ -106,7 +106,7 @@ public:
 - Terms of service.
 - A privacy policy, linked from `lume-cellar`'s footer.
 - A data processing agreement for every customer.
-- A published list of the services above.
+- A published list of the services above: done, at `/pt/services` and `/en/services`.
 
 ## Before the POS
 
