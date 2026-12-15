@@ -1,10 +1,10 @@
 ---
 id: LUME-240
 title: 'cellar: get a seller''s wine'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:53Z'
-updated_date: '2026-12-15T19:37:00Z'
+updated_date: '2026-12-15T19:49:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -91,5 +91,18 @@ Docs to update: none.
 - `WineReaderTest`: `published` answers a published wine, refuses a draft and a missing one.
 - `CellarPermissionsTest`: `CATALOGUE_VIEW` is anonymous.
 
-**Docs**: none expected; the cellar docs already describe the endpoint, the reader and the permission. Any change the code forces goes in the same pull request.
+**Docs**: `application.md` (`Seller.languageFor`; the flow "A buyer opens a wine on the shared link") and `use-cases/get-seller-wine.md` (the query and its class diagram). The rest already describes the endpoint, the reader and the permission.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `WineReader.published` reuses `WineRepository.find` and checks the status in the reader, so no new repository method. It is `@InAccount`, so another seller's wine is not found, as a missing one and a draft are.
+- The language rule moved from `ListSellerWines` onto `Seller.languageFor(accepted)`, so both public wine use cases choose the same way; `application.md` names it.
+- A wine id that isn't a UUID is the platform's 400 `request.malformed` on `wineId`, as on the other wine paths; the use case's refusals table doesn't list it, like `get-wine.md`.
+- `get-seller-wine.md` gained the class diagram the task carries, and a fuller account of the query, like `list-seller-wines.md`.
+- Review, all settled in one round:
+  - The flow in `application.md` now shows the language step, `get(account)` after `byAddress`, and the headers; it said "the buyer's language", wrong for a seller with one language. Fixed.
+  - The empty first commit stays: the workflow opens the draft from it, and the squash merge drops it.
+  - No second unreadable-`Accept-Language` web test: the header is read as in listing, and `AcceptedLanguagesTest` covers the parsing.
+<!-- SECTION:NOTES:END -->
