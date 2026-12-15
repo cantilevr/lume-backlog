@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-15T15:17:00Z'
+updated_date: '2026-12-15T15:25:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -71,7 +71,7 @@ flowchart LR
 | Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api` and `files` and terminates TLS; `www` redirects to `lumeserve.com` |
 | Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API; nothing in the cluster is reachable from outside except the Kubernetes API |
 | AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
-| Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend |
+| Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend. lume also receives mail, through Cloudflare Email Routing: `privacidade@lumeserve.com` is forwarded to your Gmail inbox (`ALERT_EMAIL`) |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
 | Payments | Stripe, each restaurant with its own connected account |
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
