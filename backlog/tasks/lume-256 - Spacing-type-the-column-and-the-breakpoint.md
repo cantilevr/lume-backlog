@@ -1,10 +1,10 @@
 ---
 id: LUME-256
 title: Spacing, type, the column and the breakpoint
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T14:27:59Z'
-updated_date: '2026-12-15T15:23:00Z'
+updated_date: '2026-12-15T15:24:00Z'
 labels:
   - site
 milestone: m-3
@@ -34,17 +34,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tokens.css and the TypeScript module carry a 4px spacing base and the spacing steps the site designs use: 4, 6, 8, 12, 16, 20, 24, 32 and 40px
-- [ ] #2 They carry the text sizes the site designs use (xs, sm, base, lg, xl, 2xl and 3xl), each with its line height, a semibold weight, a relaxed line height and a tight letter spacing
-- [ ] #3 They carry a 768px column, and tokens.css declares a 768px breakpoint as a custom media query
-- [ ] #4 Each value is the one Tailwind's default theme gives, so Console and Cellar look the same with this version as before
+- [x] #1 tokens.css and the TypeScript module carry a 4px spacing base and the spacing steps the site designs use: 4, 6, 8, 12, 16, 20, 24, 32 and 40px
+- [x] #2 They carry the text sizes the site designs use (xs, sm, base, lg, xl, 2xl and 3xl), each with its line height, a semibold weight, a relaxed line height and a tight letter spacing
+- [x] #3 They carry a 768px column, and tokens.css declares a 768px breakpoint as a custom media query
+- [x] #4 Each value is the one Tailwind's default theme gives, so Console and Cellar look the same with this version as before
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +70,9 @@ Docs to update: none.
 - Values in the TypeScript module are all strings, numbers included (`"600"`, `"1.625"`), as the `.d.ts` declares and the README says.
 - Tailwind 4.3.5 resolves `px-1.5` to `var(--spacing-1\.5)` when that variable is in the theme (checked by compiling it), so that is the CSS name.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-tokens/pull/5
+<!-- SECTION:FINAL_SUMMARY:END -->
