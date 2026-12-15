@@ -1,9 +1,10 @@
 ---
 id: LUME-210
 title: Versions and images
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:43:28Z'
+updated_date: '2026-12-15T15:00:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -37,3 +38,21 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From lume-cellar `docs/conventions.md` (CI and versions, Deploys, Running), doc-6 (Versions, Rebuilds), Console's `version.yml`, `release.yml` and `scripts/version.sh`, and lume-api's `release.yml` for the image.
+
+- `scripts/version.sh`, as Console's: a patch on the latest `v*` release, 0.1.0 with none.
+- `version.yml`, as Console's: on every pull request into an integration branch (never `main`), comments "Merging this releases **lume-cellar v<version>**". Its job, `version`, is the check the ruleset requires (added by you).
+- `release.yml`: on a merge into an integration branch, or run by hand with `branch` (Console's checks: `<a>/<b>`, never `main`, `refs/…`, `lume-…`, `renovate/…`; a head already tagged `v…` is refused). On `ubuntu-24.04-arm`, it builds the image and pushes it to `ghcr.io/cantilevr/lume-cellar:<version>` and `:<sha>`, then creates the `v<version>` release on that commit. The image is pushed first, so a failed build leaves no tag and "Re-run failed jobs" recovers it. Nothing runs on `main`.
+- `Dockerfile`, multi-stage, on `node:24-slim`: `pnpm install --frozen-lockfile` with `PACKAGES_READ_TOKEN` as a BuildKit secret (never in a layer), `pnpm build`, then the `standalone` output in a runtime stage run as a non-root user, `HOSTNAME=0.0.0.0`, port 3000, and `SENTRY_RELEASE` set from the version build argument. Plus `.dockerignore`.
+- Docs: `docs/conventions.md` (Deploys: the image, the Dockerfile, rebuilds as Console's, with the `gh workflow run` command), and the README (building the image locally).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: the image installs and builds inside Docker, with the token as a build secret; `SENTRY_RELEASE` is set in this task, from the version.
+<!-- SECTION:NOTES:END -->
