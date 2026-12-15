@@ -1,10 +1,10 @@
 ---
 id: LUME-258
 title: A border width
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T15:41:41Z'
-updated_date: '2026-12-15T15:44:00Z'
+updated_date: '2026-12-15T15:46:00Z'
 labels:
   - site
 milestone: m-3
@@ -53,4 +53,6 @@ Docs to update: none.
 <!-- SECTION:NOTES:BEGIN -->
 - Tailwind v4's default `theme.css` doesn't declare `--default-border-width`. The utilities read it with `1px` as their fallback, so it is still Tailwind's theme name for the default border.
 - The token path, `border-width.default` (TS `borderWidth.default`), was agreed with the user.
+- Tailwind reads `--default-border-width` from its `@theme` at build time, not from the `:root` variable in tokens.css. The docs say only that the token is the width Tailwind's plain `border`/`divide` take, not that Tailwind reads the variable.
+- Review: the docs bullet was narrowed and the new prose rewrapped at 100 characters. The empty opening commit stays, since the PR is squash-merged.
 <!-- SECTION:NOTES:END -->
