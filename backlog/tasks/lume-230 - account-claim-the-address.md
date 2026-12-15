@@ -1,10 +1,10 @@
 ---
 id: LUME-230
 title: 'account: claim the address'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:27Z'
-updated_date: '2026-12-15T15:46:00Z'
+updated_date: '2026-12-15T15:56:00Z'
 labels:
   - console
 milestone: m-3
@@ -94,3 +94,13 @@ Docs to update: none.
 - **Docs**: account `README.md`, layer files and `use-cases/claim-address.md` checked against the code.
 - **Tests**: `AccountTest` (`claimAddress` changes or not), `ClaimAddressTest` (claims, unchanged writes nothing, taken), `AccountRepositoryTest` (upsert replaces the row; the constraint becomes `account.address.taken`; the version stays), `ClaimAddressWebTest` (AC #1, #2, #3), `AccountPermissionsTest`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `ClaimAddress` also takes `LogoFiles`, as changing the details does: `AccountView.from` needs the logo's URL. `use-cases/claim-address.md` named `logoUrl` but its diagram and flow left out where it comes from; both now show `LogoFiles` and `AccountAccess`, and the flow shows the repository turning the violation into `account.address.taken`.
+- Adding `upsertAddress` took `JooqAccountRepository` to 21 functions, past detekt's 20, so `rowChanged` became a local `val` in `update`.
+- `AccountStore`'s lock-or-not-found is now `locked(id)`, shared by `claimAddress` and turning products on and off.
+- The taken refusal is `Invalid` on `address`, with the `DuplicateKeyException` as its cause, as `JooqWineRepository` does for grapes.
+- `persistence.md`'s `lock` bullet now names claiming an address (from review).
+<!-- SECTION:NOTES:END -->
