@@ -1,10 +1,10 @@
 ---
 id: LUME-216
 title: Headers and "Page not found"
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:43:44Z'
-updated_date: '2026-12-15T16:05:00Z'
+updated_date: '2026-12-15T16:18:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -47,9 +47,21 @@ Docs to update: doc-20, the buyers row: lume-cellar's logs hold no IP.
 <!-- SECTION:PLAN:BEGIN -->
 Built from `docs/conventions.md` (Security headers), `docs/pages/not-found.md`, `docs/patterns/rendering.md` and `docs/patterns/layout.md`. Design: [#page-not-found](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#page-not-found).
 
-- **`src/proxy.ts`** (Next.js 16's middleware): makes a nonce for each request (random bytes, base64) and builds the Content-Security-Policy from `conventions.md`'s table: `default-src 'self'`; `script-src 'self' 'nonce-…' 'strict-dynamic'`; `style-src 'self' 'nonce-…'`; `style-src-attr 'unsafe-inline'`; `img-src 'self'`; `connect-src 'self'`; `frame-ancestors 'none'`; `base-uri 'none'`; `form-action 'self'`. It sets the policy on the response, and passes it and the nonce to Next.js in the request's headers, so Next.js puts the nonce on its scripts. The matcher leaves out `/_next/static`, `/_next/image` and `/_health`. Under `next dev` only, `script-src` also gets `'unsafe-eval'`, which React's dev build needs (agreed). LUME-217 adds Sentry's ingest to `connect-src`, along with Sentry.
-- The policy is built by a pure function in `platform/` and unit-tested in Vitest.
-- **`next.config.ts`'s `headers()`**: `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`, on every path.
-- **"Page not found"**: `app/not-found.tsx` already answers `/` and any other address with a 404 in `Accept-Language`'s language. This adds `noindex`.
-- **Tests** (agreed): Playwright, against the built app, checks the headers on a page and on `/_health`, that the nonce is new on each request and is on Next.js's scripts, that the 404 has `noindex` in both languages, and runs `axe` on "Page not found" with `@axe-core/playwright`. `patterns/testing.md` gains the rows for the headers and for where `axe` runs.
+- **`src/proxy.ts`** (Next.js 16's middleware): makes a nonce for each request (16 random bytes, base64) and builds the Content-Security-Policy from `conventions.md`'s table. It sets the policy on the response, and passes it to Next.js in the request's headers, so Next.js puts the nonce on its scripts. It runs on every path except `/_next/static` and `/_next/image`. Under `next dev` only, `script-src` also gets `'unsafe-eval'`, and `style-src` is `'self' 'unsafe-inline'` with no nonce, since Next.js's dev overlay writes `<style>` without one (both agreed). LUME-217 adds Sentry's ingest to `connect-src`, along with Sentry.
+- The policy is built by `platform/security/`'s `contentSecurityPolicy`, unit-tested in Vitest.
+- **`next.config.ts`'s `headers()`**: `Referrer-Policy`, `X-Content-Type-Options`, `Permissions-Policy`, on every path.
+- **"Page not found"** (`app/not-found.tsx`, from LUME-208) answers `/` and any other address with a 404 in `Accept-Language`'s language. Next.js adds `noindex` to every 404 by itself. This adds the `<title>`, which is the heading (agreed).
+- **Tests** (agreed): Playwright against the built app; `axe` through `@axe-core/playwright`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Lint boundaries:** `src/proxy.ts` and `src/instrumentation.ts` have to be at `src/`'s root, which boundaries refused. They're a boundaries *file* category, `entry` (v7's file descriptors; element `mode: "file"` is deprecated), and may import only `platform/`. Any other file at the root is still refused. `conventions.md`'s table says so.
+- **noindex:** Next.js 16 injects `<meta name="robots" content="noindex">` on every 404, so `not-found.tsx` sets nothing; the e2e test checks it.
+- **Title:** `axe` found no `<title>` (`document-title`). `not-found.tsx`'s `generateMetadata` sets it from `pageNotFound`. Next.js 16 streams metadata, so the `<title>` comes after `<head>` in the HTML; browsers, with or without JavaScript, read it.
+- **Lint:** only `src/proxy.ts` is allowed at `src/`'s root for now; the Sentry task adds `instrumentation.ts`.
+- **AGENTS.md:** `next dev` writes and keeps current an `AGENTS.md` for agents (read the installed Next.js's bundled docs; heed its upgrade reminders). As agreed, it's committed and `CLAUDE.md` imports it (`@AGENTS.md`), so Next.js's updates to it reach every session. `CLAUDE.md` adds that an upgrade reminder is told to the user, not acted on inside a task, since upgrades come from Renovate. `conventions.md` records it.
+- **Review:** a fresh reviewer raised 8 points; all are settled. Fixed: the dev overlay's styles, a check on the `<title>`, the not-found doc scoped to the not-found pages, lint narrowed to the proxy, `page.spec.ts` trimmed. Kept: the empty first commit (the task process needs it; the squash removes it), and no CSP on `/_next/static` and `/_next/image` (confirmed).
+- **The proxy on `/_health`:** the CSP is on every answer, as AC #1 says, `/_health` included. Next.js's static files and images are left out: a policy governs documents, not scripts or images (as Next.js's CSP guide does).
+<!-- SECTION:NOTES:END -->
