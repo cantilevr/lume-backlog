@@ -1,10 +1,10 @@
 ---
 id: LUME-227
 title: The home page
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:19Z'
-updated_date: '2026-12-15T18:40:00Z'
+updated_date: '2026-12-15T18:44:00Z'
 labels:
   - site
 milestone: m-3
@@ -31,16 +31,16 @@ Docs to update: doc-20, "Before the first customer": the texts are linked from l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/pt/` and `/en/` show what lume is, the contact address, and links to the four texts
-- [ ] #2 `/` redirects 302 to `/en/` for a browser that prefers English, and to `/pt/` otherwise
-- [ ] #3 Any other address answers 404, in both languages, and no page has `axe` violations
+- [x] #1 `/pt/` and `/en/` show what lume is, the contact address, and links to the four texts
+- [x] #2 `/` redirects 302 to `/en/` for a browser that prefers English, and to `/pt/` otherwise
+- [x] #3 Any other address answers 404, in both languages, and no page has `axe` violations
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,3 +73,9 @@ Built from `docs/pages/home.md`, `docs/pages/not-found.md`, `docs/patterns/langu
   - The not-found page is `<html lang="pt-PT">`, each block carries its own `lang`, and its "lume" links to `/`.
   - Cloudflare doesn't apply `_headers` to a Function's answer (checked under `wrangler pages dev`). So the 302 from `/` carries no security headers, and the docs say so rather than repeating the headers in the Function.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/10
+<!-- SECTION:FINAL_SUMMARY:END -->
