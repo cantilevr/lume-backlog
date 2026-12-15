@@ -1,9 +1,10 @@
 ---
 id: LUME-211
 title: lume-cellar's Sentry project
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:43:31Z'
+updated_date: '2026-12-15T15:09:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -38,3 +39,15 @@ Docs to update: doc-5, lume-cellar's errors go to Sentry.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+In `terraform/sentry.tf`, from lume-cellar's `docs/conventions.md` (Sentry: no IP, cookie or header):
+
+- A `sentry_project` `lume-cellar`, platform `javascript-nextjs`, team `cantilevr`, in the EU region (the provider's `de.sentry.io`), with `default_key = false`, `default_rules = false` (so Sentry makes no default alert) and `scrub_ip_addresses = true` (the provider has the setting, so no hand step).
+- A `sentry_key` `lume-cellar`, 20 events a day; `lume-api`'s key goes from 120 to 100, Console stays 40: 160 a day.
+- Its own `A new error in lume-cellar` `sentry_alert`, as the other two: the projects' map gains `cellar`, and the imports only cover the two alerts that were Sentry's defaults.
+- The DSN's way to the pod is LUME-212's; nothing here writes it.
+- `docs/README.md`'s Sentry section: the new row, the limits, the alert and the IP setting.
+<!-- SECTION:PLAN:END -->
