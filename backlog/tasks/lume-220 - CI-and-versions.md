@@ -1,10 +1,10 @@
 ---
 id: LUME-220
 title: CI and versions
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:55Z'
-updated_date: '2026-12-15T14:57:00Z'
+updated_date: '2026-12-15T14:58:00Z'
 labels:
   - site
 milestone: m-3
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every pull request runs format, lint, types, the tests and the build; Renovate opens its weekly group
-- [ ] #2 Its checks are required by lume-site's ruleset (by you)
-- [ ] #3 Every pull request shows its computed version; a merge into the integration branch tags 0.1.0, then a patch; a rebuild run by hand (`release.yml`) releases the branch's head; a push to main never releases
+- [x] #1 Every pull request runs format, lint, types, the tests and the build; Renovate opens its weekly group
+- [x] #2 Its checks are required by lume-site's ruleset (by you)
+- [x] #3 Every pull request shows its computed version; a merge into the integration branch tags 0.1.0, then a patch; a rebuild run by hand (`release.yml`) releases the branch's head; a push to main never releases
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ From lume-site `docs/conventions.md` (CI, Renovate, Versions, Locally), `pattern
 - The rebuild's target (refusing a branch that isn't an integration branch, a missing one, or an already-released head) is `scripts/rebuild-target.sh` rather than Console's inline shell, at the user's request; it reads `origin` through the job's checkout instead of a token URL. A refusal's reason is in the Target step's log, not an `::error::` annotation.
 - For LUME-227: `wrangler pages dev` warns no `compatibility_date` is set; once `functions/index.ts` lands, pin it in `pnpm preview` to the Pages project's date.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/3
+<!-- SECTION:FINAL_SUMMARY:END -->
