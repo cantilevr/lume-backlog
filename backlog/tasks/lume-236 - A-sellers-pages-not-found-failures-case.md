@@ -1,10 +1,10 @@
 ---
 id: LUME-236
 title: 'A seller''s pages: not found, failures, case'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:43Z'
-updated_date: '2026-12-15T19:49:00Z'
+updated_date: '2026-12-15T19:50:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An unknown address, or a seller with Cellar off, answers 404 "This catalogue doesn't exist" with noindex, with no `axe` violations
-- [ ] #2 No answer from the API within 10 seconds, a 5xx or a 429 shows the error page
-- [ ] #3 An address in another case redirects 308 to its lowercase form
+- [x] #1 An unknown address, or a seller with Cellar off, answers 404 "This catalogue doesn't exist" with noindex, with no `axe` violations
+- [x] #2 No answer from the API within 10 seconds, a 5xx or a 429 shows the error page
+- [x] #3 An address in another case redirects 308 to its lowercase form
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,3 +80,9 @@ From the review:
 - The unit test's "no seller's header" check was dropped: it rendered the not-found page alone, so it couldn't fail. The e2e test, which goes through the routing, keeps it.
 - `rendering.md`'s table and its paragraph on JavaScript name both not-found pages.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/10
+<!-- SECTION:FINAL_SUMMARY:END -->
