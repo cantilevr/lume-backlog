@@ -1,9 +1,10 @@
 ---
 id: LUME-232
 title: 'platform: a product''s query without an account skips the product check'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:32Z'
+updated_date: '2026-12-15T15:32:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -78,3 +79,11 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `Admission.admit` checks the product only when the input is `ForAccount`: a product's command or query that names no account (Cellar's public queries, which name an address) skips the product check, and its use case makes it itself, as `platform/security/actors.md` and `platform/command/dispatcher.md` already say. A job's call still skips it as before; one that names an account is still refused with `product.off`.
+- Test fixtures: a `TestPublicProductQuery` (not `ForAccount`) with its use case under a Cellar permission, `TestPermissions.WINES_READ`; listed in `platform/testing/testing.md`'s `TestUseCases`.
+- `DispatcherTest`: the anonymous actor's public product query runs with no product on; the existing product-off tests keep covering the account case (a query with an account added beside the command).
+<!-- SECTION:PLAN:END -->
