@@ -1,10 +1,10 @@
 ---
 id: LUME-229
 title: 'account: the public address'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:24Z'
-updated_date: '2026-12-15T15:26:00Z'
+updated_date: '2026-12-15T15:32:00Z'
 labels:
   - console
 milestone: m-3
@@ -64,16 +64,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Getting an account answers its `address`, or none when it has none
-- [ ] #2 The spec's `account.address` schema carries the address's pattern and its length, 3 to 40, and `account.address.invalid`
-- [ ] #3 `PublicAddress.of` trims and lowercases, refuses an invalid address with `account.address.invalid` and one of lume's own words with `account.address.reserved`; `parse` answers none instead of refusing
+- [x] #1 Getting an account answers its `address`, or none when it has none
+- [x] #2 The spec's `account.address` schema carries the address's pattern and its length, 3 to 40, and `account.address.invalid`
+- [x] #3 `PublicAddress.of` trims and lowercases, refuses an invalid address with `account.address.invalid` and one of lume's own words with `account.address.reserved`; `parse` answers none instead of refusing
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -94,6 +94,12 @@ Docs to update: none.
 - The spec carries the length inside `SPEC_PATTERN` (a lookahead built from `PublicAddress.MIN` and `MAX`), as web.md says, not as `minLength`/`maxLength`: those would count the surrounding spaces the pattern allows and the API trims, so `"ab "` would pass the client and fail the API. The codes are `required` and `invalid`, both `account.address.invalid`.
 - The repository reads the address with one scalar sub-select, shared by `find`, `lock` and `page`; `for update` locks only the account's row, since a sub-select in the select list isn't locked. This kept `JooqAccountRepository` within detekt's 20 functions.
 - `insert` writes the address claimed when the account opened; only the fixture inserts an account with one until claiming comes.
-- **Open, for the user (from review):** a stored address is read back through `PublicAddress.of`, as names and WhatsApp numbers are. If a word is later added to `RESERVED` (a new `Module`'s key, say) while an account holds it, `find`, `lock` and `page` throw for that account: its `GET`, every command on it, and the admin page holding it fail. Nothing can reach that state yet, since only `claimAddress` (LUME-230) gives a real account an address. Options: read stored rows without the reserved check (a wrap-only factory), or make adding a reserved word come with a migration that frees its holders. The docs don't settle it, so it needs deciding before LUME-230 lands.
+- A stored address is read back through `PublicAddress.of`, as names and WhatsApp numbers are, so a word later added to `RESERVED` while an account holds it would stop that account loading. Settled with the user: not handled, since lume won't reserve a word an account already holds; were it ever needed, stored addresses would be read without the reserved check.
 - Added `AccountBuilder.lock` so the repository test reads through `lock` too.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/97
+<!-- SECTION:FINAL_SUMMARY:END -->
