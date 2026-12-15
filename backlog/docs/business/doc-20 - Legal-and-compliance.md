@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-15T00:39:34Z'
+updated_date: '2026-12-15T15:25:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -37,7 +37,7 @@ terms and policies themselves get a legal review before launch.
 | Service | Receives | Where |
 |---|---|---|
 | Hetzner | Everything lume stores, on its server | Germany (Nuremberg) |
-| Cloudflare | Traffic to Console, the API and `lume-cellar`, DNS; in R2, public files (logos, photos, technical sheets), sellers' imported files in a private bucket, and the database's backups | Global; R2 in its EU jurisdiction |
+| Cloudflare | Traffic to Console, the API and `lume-cellar`, DNS; in R2, public files (logos, photos, technical sheets), sellers' imported files in a private bucket, and the database's backups; the mail sent to `privacidade@lumeserve.com` (Email Routing, which forwards it) | Global; R2 in its EU jurisdiction |
 | Resend | Email addresses, email content | United States, under the EU Standard Contractual Clauses and the EU-US Data Privacy Framework |
 | Twilio | Phone numbers, message content | SMS: Ireland (Twilio's IE1 region). WhatsApp: United States. Transfers under Twilio's Binding Corporate Rules, with the Standard Contractual Clauses as fallback |
 | Grafana Cloud | Logs, metrics and alert history, with whatever personal data reaches a log line | EU |
@@ -48,6 +48,7 @@ terms and policies themselves get a legal review before launch.
 | Apple, Google | Guests' sign-in; notifications sent to their phones | Global |
 | TheFork | Bookings made there, which it sends to lume | To check |
 | Google | Bookings made there, which it sends to lume; the restaurant's reviews, which lume reads | To check |
+| Google (Gmail) | The mailbox `privacidade@lumeserve.com` is forwarded to: the mail's sender and content | To check where Gmail stores it |
 | OpenRouter, and the provider of the model it routes to | The files a seller imports: price lists, PDFs, photos of labels | United States (OpenRouter, Inc.); the model provider's own. Import uses a free model while Cellar is tested: free providers may keep and train on what's sent, and OpenRouter signs a data processing agreement only with enterprise customers |
 | The AI model behind translation | Translated text | Not chosen yet |
 
