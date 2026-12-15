@@ -1,10 +1,10 @@
 ---
 id: LUME-219
 title: lume's contact address
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:52Z'
-updated_date: '2026-12-15T15:22:00Z'
+updated_date: '2026-12-15T15:24:00Z'
 labels:
   - site
 milestone: m-3
@@ -27,14 +27,14 @@ Docs to update: doc-5, the Email row; doc-20's services table (Cloudflare Email 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Mail to `privacidade@lumeserve.com` reaches your inbox once you verify the destination: Cloudflare Email Routing, in Terraform, with its destination read from the `ALERT_EMAIL` secret
+- [x] #1 Mail to `privacidade@lumeserve.com` reaches your inbox once you verify the destination: Cloudflare Email Routing, in Terraform, with its destination read from the `ALERT_EMAIL` secret
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -55,3 +55,9 @@ Docs to update: doc-5, the Email row; doc-20's services table (Cloudflare Email 
 - The rule waits for `cloudflare_email_routing_dns`, so it isn't created on a zone without Email Routing.
 - `CLOUDFLARE_API_TOKEN` needs Email Routing Rules (zone) and Email Routing Addresses (account), edit, **before this reaches `main`**: the PR's plan only reads, so it can't show a missing permission. README One-time steps, step 7.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/41
+<!-- SECTION:FINAL_SUMMARY:END -->
