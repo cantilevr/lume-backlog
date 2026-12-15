@@ -1,10 +1,10 @@
 ---
 id: LUME-231
 title: 'Shared link: the page'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:29Z'
-updated_date: '2026-12-15T16:22:00Z'
+updated_date: '2026-12-15T18:00:00Z'
 labels:
   - console
 milestone: m-3
@@ -31,17 +31,17 @@ Docs to update: doc-8, capability 16: Settings > Shared link.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Settings shows "Shared link" after Details: the address after the fixed prefix, lowercased as typed, checked by the request's schema before sending
-- [ ] #2 A first address saves at once; changing a set one asks "Change the shared link?" first; a refusal shows under the field
-- [ ] #3 Without `account:address:claim`, the address shows as a value, or "Not set"
-- [ ] #4 An end-to-end test claims an address and sees it after a reload
+- [x] #1 Settings shows "Shared link" after Details: the address after the fixed prefix, lowercased as typed, checked by the request's schema before sending
+- [x] #2 A first address saves at once; changing a set one asks "Change the shared link?" first; a refusal shows under the field
+- [x] #3 Without `account:address:claim`, the address shows as a value, or "Not set"
+- [x] #4 An end-to-end test claims an address and sees it after a reload
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,3 +72,9 @@ The product lines under the form (`linkLine`) are LUME-243's, not this task's.
 - The claim's answer isn't put in the list of your accounts: nothing there shows the address.
 - From review: `AddressField` lowercases the input's value itself and puts the caret back, so a capital typed inside the address doesn't send the caret to the end. It's typed to its request, as `LanguagesField` is, reads its own label, and picks its hint from `hasAddress`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/67
+<!-- SECTION:FINAL_SUMMARY:END -->
