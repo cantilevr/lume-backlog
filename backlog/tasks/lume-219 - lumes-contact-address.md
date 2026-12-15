@@ -1,9 +1,10 @@
 ---
 id: LUME-219
 title: lume's contact address
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:43:52Z'
+updated_date: '2026-12-15T15:18:00Z'
 labels:
   - site
 milestone: m-3
@@ -35,3 +36,13 @@ Docs to update: doc-5, the Email row; doc-20's services table (Cloudflare Email 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `terraform/cloudflare.tf`, Cloudflare Email Routing for `lumeserve.com`:
+  - `cloudflare_email_routing_dns`: turns Email Routing on for the zone. Cloudflare adds and locks its own MX records and SPF TXT at the apex, next to the site's flattened CNAME. Resend's records (`send`, `rsend`, `resend._domainkey`) and DMARC are unchanged.
+  - `cloudflare_email_routing_address`: the destination, `var.alert_email` (the `ALERT_EMAIL` secret, already given to Terraform as `TF_VAR_alert_email`). Cloudflare emails it a verification link; nothing is forwarded until you click it.
+  - `cloudflare_email_routing_rule` `lume-privacidade`: mail to `privacidade@lumeserve.com` is forwarded to that destination. No catch-all, so other addresses bounce.
+- `docs/README.md`: the zone section describes Email Routing; Credentials adds the token's new permissions (Email Routing Addresses, account; Email Routing Rules, zone); One-time steps add adding them and clicking the verification link.
+<!-- SECTION:PLAN:END -->
