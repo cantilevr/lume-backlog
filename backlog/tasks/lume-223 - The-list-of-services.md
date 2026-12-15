@@ -1,10 +1,10 @@
 ---
 id: LUME-223
 title: The list of services
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:02Z'
-updated_date: '2026-12-15T15:41:50Z'
+updated_date: '2026-12-15T15:48:00Z'
 labels:
   - site
 milestone: m-3
@@ -41,3 +41,27 @@ Docs to update: doc-20, "Before the first customer": the list of services is don
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `docs/pages/services.md`, `docs/patterns/texts.md`, `layout.md`, `language.md`, `testing.md`, and the designs `#site-services` and `#site-services-phone` (lume-designs `src/site/Pages.tsx`).
+
+Agreed with the user before building:
+- **Header now, footer later.** This task adds `SiteHeader` with `LanguageLinks`. `SiteFooter` comes with the home page (LUME-227), once all four texts exist and the provider is known.
+- **Three columns, as designed:** Service, Receives, Where. `docs/pages/services.md` follows.
+- **The head, the sitemap and `robots.txt`**, as `language.md` describes them.
+- **Borders come from LUME-258's `--default-border-width`**, in lume-tokens' new minor version.
+
+Steps:
+1. **Tokens:** take the lume-tokens release that carries `--default-border-width`.
+2. **The `legal` collection:** `src/content.config.ts` loads `src/content/legal/{pt,en}/*.md` with the schema `title`, `description`, `updated`. `src/content/legal/{pt,en}/services.md` hold the introduction and the table, with the rows from doc-20's "Services that receive personal data", limited to the services that receive personal data today: Hetzner, Cloudflare (Email Routing included), Resend, Grafana Cloud, Sentry, and Google for the contact's mailbox.
+3. **Pages:** `src/pages/{pt,en}/[text].astro` take one page per entry of the collection in their language, and refuse a text missing in the other language.
+4. **`LegalText` layout:** the title; "Last updated {date}" through `Intl.DateTimeFormat`; in English, the note that the Portuguese text prevails; then the body. The body's styles are scoped to the layout and take every value from the tokens. A table sits in a wrapper that scrolls sideways within itself and is focusable, so it's reachable by keyboard and `axe` passes on a phone.
+5. **`Page` layout:** takes the description and writes the canonical address and the `pt`/`en` hreflang alternates; the `x-default` is `/` for the home and the Portuguese address for a text. It renders `SiteHeader`.
+6. **Components:** `SiteHeader` ("lume", linking to the home in the page's language) and `LanguageLinks` ("PT · EN": the page's language as text, the other as a link to the same page, `hreflang` set).
+7. **i18n:** `src/i18n/pt.ts` and `en.ts`, checked against each other by the type check, with the keys this task uses.
+8. **Search engines:** `@astrojs/sitemap` with both languages as alternates, the not-found page left out; `public/robots.txt` allows everything and names `/sitemap-index.xml`.
+9. **Tests (Playwright):** both services pages open in their language and list each service with what it receives and where; an `axe` check on every page in each language (`@axe-core/playwright`); every link reaches a page that answers 200; the language links reach the same page; the security headers and no CSP violation on the new pages; on a phone the table scrolls within itself and the page doesn't; the head carries the canonical address and the alternates.
+10. **Docs:** `pages/services.md`, `patterns/layout.md`, `patterns/testing.md` and `README.md` follow the code.
+<!-- SECTION:PLAN:END -->
