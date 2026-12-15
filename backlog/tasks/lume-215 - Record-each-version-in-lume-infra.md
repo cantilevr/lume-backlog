@@ -1,10 +1,10 @@
 ---
 id: LUME-215
 title: Record each version in lume-infra
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:41Z'
-updated_date: '2026-12-15T16:00:00Z'
+updated_date: '2026-12-15T16:01:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -27,14 +27,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge into the integration branch, or a rebuild, commits its version to lume-infra's lume-cellar values on lume-infra's branch of the same name, as lume-bot
+- [x] #1 A merge into the integration branch, or a rebuild, commits its version to lume-infra's lume-cellar values on lume-infra's branch of the same name, as lume-bot
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Built from doc-6 (Until staging exists) and lume-api's `release.yml`, whose `rec
 - actionlint reports `client-id` as unknown for `actions/create-github-app-token@v3`: its bundled metadata is stale, v3's `action.yml` has it, and lume-api's record job uses it.
 - doc-6's Rebuilds table names recording only in lume-api's row; lume-cellar's says "Nothing" differs from a merge, and merges record ("Until staging exists"), so they agree. The wording could be clearer; not changed here.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/6
+<!-- SECTION:FINAL_SUMMARY:END -->
