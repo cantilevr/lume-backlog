@@ -1,10 +1,10 @@
 ---
 id: LUME-221
 title: The site at lumeserve.com
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:57Z'
-updated_date: '2026-12-15T15:04:00Z'
+updated_date: '2026-12-15T15:05:00Z'
 labels:
   - site
 milestone: m-3
@@ -27,15 +27,15 @@ Docs to update: doc-5, the Deployables table and diagram, Addresses, Edge (`lume
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A Cloudflare Pages project in Terraform builds lume-site and serves it at `https://lumeserve.com`
-- [ ] #2 `www.lumeserve.com` redirects 301 to the same path on `lumeserve.com`
+- [x] #1 A Cloudflare Pages project in Terraform builds lume-site and serves it at `https://lumeserve.com`
+- [x] #2 `www.lumeserve.com` redirects 301 to the same path on `lumeserve.com`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ From lume-site `docs/conventions.md` (Deploys), with Console's Pages project in 
 - Cloudflare allows one zone ruleset per phase: if a redirect rule was ever made for the zone in the dashboard, creating `lume-redirects` fails at apply. The plan can't show it; none is known.
 - The README's token row names only the permission this task uses (Single Redirect); the others LUME-207 gave are documented by the tasks that use them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/39
+<!-- SECTION:FINAL_SUMMARY:END -->
