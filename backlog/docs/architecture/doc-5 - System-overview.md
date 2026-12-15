@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-15T15:06:00Z'
+updated_date: '2026-12-15T15:17:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -79,7 +79,7 @@ flowchart LR
 | Secrets | SOPS with age in `lume-infra`, decrypted by Argo CD with ksops; what Terraform generates, it writes into the cluster itself |
 | Deploys | Argo CD syncs the cluster from `lume-infra` |
 | Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
-| Errors | Sentry, free tier, EU region: the API, Console and the restaurant apps report their errors |
+| Errors | Sentry, free tier, EU region: the API, Console, lume-cellar and the restaurant apps report their errors |
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
 | Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime check and contact points, and the Sentry projects with their rate limit, as Terraform |
 
@@ -109,6 +109,7 @@ flowchart LR
   alloy --> grafana[Grafana Cloud<br/>logs, metrics, alerts]
   grafana -->|health check every minute| api
   api -->|errors| sentry[Sentry]
+  cellar -->|errors| sentry
   console[lume-console] -->|errors| sentry
   grafana -->|urgent| phone([Phone, Grafana IRM app])
   grafana -->|the rest| mail([Email])
