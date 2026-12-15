@@ -1,9 +1,10 @@
 ---
 id: LUME-221
 title: The site at lumeserve.com
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:43:57Z'
+updated_date: '2026-12-15T15:01:00Z'
 labels:
   - site
 milestone: m-3
@@ -36,3 +37,15 @@ Docs to update: doc-5, the Deployables table and diagram, Addresses, Edge (`lume
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From lume-site `docs/conventions.md` (Deploys), with Console's Pages project in `terraform/cloudflare.tf` as the model.
+
+- `cloudflare_pages_project.site`, `lume-site`, from `cantilevr/lume-site` through Cloudflare's GitHub app, production branch `main`, previews for every branch and pull request, PR comments on. Build: `pnpm run build` into `dist`, root `""` (so `functions/` is picked up), build image v3.
+- Build variables, the same in production and preview: `NODE_VERSION` `24`, and `pnpm_config__auth` as a secret from `packages_read_token`, built the same way as Console's (shared in one local rather than written twice). No Sentry variables: the site has none.
+- `lumeserve.com` as the project's custom domain (`cloudflare_pages_domain`), with a proxied CNAME at the apex to the project's `pages.dev` address (Cloudflare flattens it).
+- `www.lumeserve.com`: a proxied CNAME to `lumeserve.com`, and a `cloudflare_ruleset` in the zone's `http_request_dynamic_redirect` phase, `lume-redirects`: host `www.lumeserve.com` → `concat("https://lumeserve.com", http.request.uri.path)`, 301, query string kept. Agreed with the user: the CNAME to the apex, and keeping the query string.
+- lume-infra's README: a "Site" section next to "Console", the zone's SSL row naming the site, the Layout/one-time steps where Pages' GitHub app is mentioned, and the token's permissions in Credentials (Single Redirect, given in LUME-207).
+<!-- SECTION:PLAN:END -->
