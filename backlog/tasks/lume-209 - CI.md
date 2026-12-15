@@ -1,9 +1,10 @@
 ---
 id: LUME-209
 title: CI
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:43:25Z'
+updated_date: '2026-12-15T14:42:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -37,3 +38,17 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Copy Console's CI and Renovate setup (lume-console `docs/conventions.md`, CI and Renovate), changed only where lume-cellar differs:
+
+- `.github/workflows/check.yml`, two jobs, on every pull request:
+  - `check`: install (`@cantilevr` from GitHub Packages with `PACKAGES_READ_TOKEN`), `format:check`, `lint`, `typecheck`, `test`, `build`. No browsers: lume-cellar's Vitest runs in Node.
+  - `e2e`: install, Chromium, `build`, `e2e`, on the arm64 runner as Console's, so it's ready for the API's arm64 image in "End-to-end tests against the API". Until then Playwright runs against the built app alone (`patterns/testing.md`).
+- `.github/workflows/commitlint.yml`: every commit and the pull request's title, with the same commitlint version `.githooks/commit-msg` pins.
+- `renovate.json`: Console's: the weekly group of minor and patch updates, `@cantilevr` packages outside it (each its own pull request, as soon as published; `pnpm-workspace.yaml` already exempts them from the release-age wait), `hostRules` for GitHub Packages, and the regex manager for the commitlint version pinned in `.githooks/` and the workflows.
+- `.github/workflows/renovate-config.yml`: validates `renovate.json` when it changes.
+- `docs/conventions.md`: CI's jobs and a Renovate section.
+<!-- SECTION:PLAN:END -->
