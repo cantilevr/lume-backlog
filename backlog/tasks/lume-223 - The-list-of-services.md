@@ -1,10 +1,10 @@
 ---
 id: LUME-223
 title: The list of services
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:02Z'
-updated_date: '2026-12-15T15:48:00Z'
+updated_date: '2026-12-15T16:03:00Z'
 labels:
   - site
 milestone: m-3
@@ -65,3 +65,17 @@ Steps:
 9. **Tests (Playwright):** both services pages open in their language and list each service with what it receives and where; an `axe` check on every page in each language (`@axe-core/playwright`); every link reaches a page that answers 200; the language links reach the same page; the security headers and no CSP violation on the new pages; on a phone the table scrolls within itself and the page doesn't; the head carries the canonical address and the alternates.
 10. **Docs:** `pages/services.md`, `patterns/layout.md`, `patterns/testing.md` and `README.md` follow the code.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Markdown processor:** Astro 7's default Markdown processor, Sätteri, runs no rehype plugins. The site takes `unified()` from `@astrojs/markdown-remark`, which `texts.md`'s remark plugin for the provider needs too. `conventions.md` says so.
+- **Addresses:** `build.format: 'preserve'` builds a text as `pt/services.html`, which Pages serves at `/pt/services`, and keeps a home as `pt/index.html`, at `/pt/`. `Astro.url.pathname` then carries `.html`, so `restOf()` strips it. The sitemap would write a home as `/pt`, so its `serialize` adds the slash.
+- **A text missing in one language:** `texts.md` said the type check refuses it, but `astro check` can't see which entries exist. `src/content/legal.ts` refuses it at build time instead, along with a different `updated` in each language. `texts.md` now says so. **This departs from the doc and is for the user to confirm.**
+- **The table on a phone:** its cells wrap, so at 320–375px it fits the column. It scrolls sideways within its own focusable box only when it's still wider, as the design's own table does. The phone test checks the box scrolls by itself and the page never overflows. The `services.md` phone state says so.
+- **The translation note** is a site word, `translation`, written by `LegalText` (`TextHeading`), as the design draws it under the date. It isn't repeated in each English Markdown file.
+- **The table's head** is semibold: lume-tokens has no medium weight, which the design's shadcn table uses. Cells are aligned middle and the head is 40px tall, as the design's.
+- **Language links:** the page's language is text, per `layout.md`. The design draws both as links with `aria-current`, but the doc settles it.
+- **The homes' `axe` check** waits for the home page task (LUME-227): today they're the "lume" placeholder with no `h1` (`page-has-heading-one`). The `axe` check covers both services pages, on a phone and a desktop.
+- **The services' rows** are doc-20's "Services that receive personal data", limited to today's services. Import's private bucket for sellers' files is left out of Cloudflare's row until Import brings it. The text is for the user to review.
+<!-- SECTION:NOTES:END -->
