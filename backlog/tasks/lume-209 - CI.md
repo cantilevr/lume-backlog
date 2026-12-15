@@ -1,10 +1,10 @@
 ---
 id: LUME-209
 title: CI
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:25Z'
-updated_date: '2026-12-15T14:49:00Z'
+updated_date: '2026-12-15T14:58:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every pull request runs format, lint, types, Vitest, the build, commitlint, and Playwright against the built app; `@cantilevr` packages install in CI
-- [ ] #2 Renovate opens its weekly group of minor and patch updates, and a pull request of its own for each new `@cantilevr` package version
-- [ ] #3 Its `check`, `e2e` and `commitlint` checks are required by lume-cellar's ruleset (by you)
+- [x] #1 Every pull request runs format, lint, types, Vitest, the build, commitlint, and Playwright against the built app; `@cantilevr` packages install in CI
+- [x] #2 Renovate opens its weekly group of minor and patch updates, and a pull request of its own for each new `@cantilevr` package version
+- [x] #3 Its `check`, `e2e` and `commitlint` checks are required by lume-cellar's ruleset (by you)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ Copy Console's CI and Renovate setup (lume-console `docs/conventions.md`, CI and
 - `e2e` runs on the arm64 runner already, as Console's, so it needs no change when it starts running against the API's arm64 image.
 - Renovate reads `renovate.json` only from `main`, so criterion #2 can only be checked once the milestone lands, and only if Mend's app covers lume-cellar.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/4
+<!-- SECTION:FINAL_SUMMARY:END -->
