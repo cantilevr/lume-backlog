@@ -1,7 +1,7 @@
 ---
 id: LUME-211
 title: lume-cellar's Sentry project
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:31Z'
 updated_date: '2026-12-15T15:16:00Z'
@@ -28,16 +28,16 @@ Docs to update: doc-5, lume-cellar's errors go to Sentry.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Terraform makes lume-cellar's Sentry project in the EU region, and a new error in it sends one email
-- [ ] #2 The daily error limits are lume-api 100, Console 40 and lume-cellar 20
-- [ ] #3 The project keeps no IP address: Sentry's own setting if the provider has it, otherwise a step by you, noted in the PR
+- [x] #1 Terraform makes lume-cellar's Sentry project in the EU region, and a new error in it sends one email
+- [x] #2 The daily error limits are lume-api 100, Console 40 and lume-cellar 20
+- [x] #3 The project keeps no IP address: Sentry's own setting if the provider has it, otherwise a step by you, noted in the PR
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ In `terraform/sentry.tf`, from lume-cellar's `docs/conventions.md` (Sentry: no I
 - `data.sentry_project_error_monitor` was read at plan, because the project's slug is known from config, and the plan failed with a 404 before the project existed. It now reads the project's `id`. The id is the slug, but it is unknown until the project exists, so only a new project's monitor is read at apply. `depends_on` would have deferred all three and made the other two alerts show as changing (raised in review).
 - The plan also shows Cloudflare, R2 and `lume-api`'s Secret changing. Those come from other work already on the integration branch, not from this task.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/40
+<!-- SECTION:FINAL_SUMMARY:END -->
