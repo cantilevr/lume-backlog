@@ -1,10 +1,10 @@
 ---
 id: LUME-240
 title: 'cellar: get a seller''s wine'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:53Z'
-updated_date: '2026-12-15T19:49:00Z'
+updated_date: '2026-12-15T19:51:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -60,15 +60,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Anyone reads one published wine in one language, chosen as listing does, with `Content-Language` and `Vary: Accept-Language`
-- [ ] #2 A draft, another seller's wine or a missing one answers 404 `cellar.wine.not_found`; an unknown seller answers 404 `cellar.seller.not_found`
+- [x] #1 Anyone reads one published wine in one language, chosen as listing does, with `Content-Language` and `Vary: Accept-Language`
+- [x] #2 A draft, another seller's wine or a missing one answers 404 `cellar.wine.not_found`; an unknown seller answers 404 `cellar.seller.not_found`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -106,3 +106,9 @@ Docs to update: none.
   - The empty first commit stays: the workflow opens the draft from it, and the squash merge drops it.
   - No second unreadable-`Accept-Language` web test: the header is read as in listing, and `AcceptedLanguagesTest` covers the parsing.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/102
+<!-- SECTION:FINAL_SUMMARY:END -->
