@@ -1,10 +1,10 @@
 ---
 id: LUME-234
 title: 'cellar: list a seller''s wines'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:38Z'
-updated_date: '2026-12-15T19:24:00Z'
+updated_date: '2026-12-15T19:34:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -108,16 +108,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Anyone reads a seller's published wines a page at a time, in the list's order, filtered by producer, region or grape, case and accents ignored; drafts never show
-- [ ] #2 Each wine is in the first of the seller's languages `Accept-Language` accepts, else the main one, said by `Content-Language` with `Vary: Accept-Language`
-- [ ] #3 A text missing in that language falls back to the seller's other language, and a text in a language the seller removed never shows
+- [x] #1 Anyone reads a seller's published wines a page at a time, in the list's order, filtered by producer, region or grape, case and accents ignored; drafts never show
+- [x] #2 Each wine is in the first of the seller's languages `Accept-Language` accepts, else the main one, said by `Content-Language` with `Vary: Accept-Language`
+- [x] #3 A text missing in that language falls back to the seller's other language, and a text in a language the seller removed never shows
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -162,3 +162,9 @@ Docs to update: none.
   - `page.total` is passed through.
   - A web test checks that `?status=` is ignored.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/101
+<!-- SECTION:FINAL_SUMMARY:END -->
