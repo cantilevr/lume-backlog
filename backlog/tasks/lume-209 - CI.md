@@ -1,10 +1,10 @@
 ---
 id: LUME-209
 title: CI
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:43:25Z'
-updated_date: '2026-12-15T14:42:00Z'
+updated_date: '2026-12-15T14:49:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -52,3 +52,12 @@ Copy Console's CI and Renovate setup (lume-console `docs/conventions.md`, CI and
 - `.github/workflows/renovate-config.yml`: validates `renovate.json` when it changes.
 - `docs/conventions.md`: CI's jobs and a Renovate section.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- CI ran Node 26: `engines.node` was `">=24"`, and setup-node takes the newest match. Agreed with the user: `engines.node` is `"24.x"`, as the docs say; both jobs now run Node 24. Console has the same gap: DRAFT-5.
+- `check` installs no browsers, unlike Console's: lume-cellar's Vitest runs in Node, and `playwright.config.ts` names no projects, so `e2e` installs Chromium alone.
+- `e2e` runs on the arm64 runner already, as Console's, so it needs no change when it starts running against the API's arm64 image.
+- Renovate reads `renovate.json` only from `main`, so criterion #2 can only be checked once the milestone lands, and only if Mend's app covers lume-cellar.
+<!-- SECTION:NOTES:END -->
