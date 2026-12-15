@@ -1,10 +1,10 @@
 ---
 id: LUME-217
 title: The error page, logs and Sentry
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:43:47Z'
-updated_date: '2026-12-15T18:21:00Z'
+updated_date: '2026-12-15T18:44:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -71,4 +71,24 @@ Agreed with the user before starting:
 - `@sentry/nextjs`, without its build wrapper.
 - "Try again" calls `retry()`, not a full reload.
 - The 44px on touch comes from lume-tokens (LUME-259, 0.4.0), installed here as doc-6 says, since Renovate watches only `main`.
+
+Found while building:
+
+- `lucide-react`'s newest version (1.92.0) was too new for pnpm's release-age wait, and `pnpm add` wrote an exemption for it into `pnpm-workspace.yaml`. That was reverted; 1.91.0 is installed instead.
+- `@sentry/nextjs`'s `captureRequestError` puts every request header, cookies included, on the event. `onRequestError` calls `captureException` instead, with the tag `request_id` and the route as context.
+- Sentry 11 has no `sendDefaultPii`: its replacement, `dataCollection`, collects user info, cookies and headers by default, so the server sent `user.ip_address` and the browser asked Sentry to infer the IP (`infer_ip: "auto"`). Both SDKs get `dataCollection: { userInfo: false, cookies: false, httpHeaders: false }`, type-checked with `satisfies`, so an option that doesn't exist fails the type check. The e2e tests check that nothing sent carries an IP or asks for one.
+- Sentry's `Dedupe` drops an event identical to the one before it, so `/_fail` puts the request's id in its error's message, and each test failure is its own.
+- On a server failure, Next.js answers 500 with a bare document (`<html id="__next_error__">`, no `lang`, no text), and the browser draws `error.tsx` from the RSC payload. So the error page needs JavaScript, unlike the docs' "each page works without JavaScript"; the docs now say so. `axe` runs on the drawn page.
+- `global-error.tsx` has no request to read, so it uses the browser's languages, chosen as `Accept-Language` is. Its own messages come from `platform/i18n/messages.ts`, which `app/i18n.ts` now imports too.
+- Next.js also writes its own non-JSON line on standard error for a failure, beside our JSON line.
+- `error.tsx` and `global-error.tsx` share `app/error-message.tsx`.
+
+From the review (a fresh reviewer, four rounds, every point settled):
+
+- `SENTRY_DSN` is read once by each server bundle, and validated as Sentry reads a DSN (a key, and a project id last in its path). A malformed one no longer fails every request in the proxy: Sentry stays off, and `register` writes one error line.
+- The browser's SDK loads lazily, only with a DSN and after the page, from `platform/observability/sentry-browser.ts`: the first load carries none of it (the lazy chunk is about 83 KB gzipped). It has an explicit list of integrations: errors only, no tracing, replay or sessions, since a session asked Sentry to keep the IP. Its chunk has no nonce and is trusted through `'strict-dynamic'`, so the nonce test now reads the scripts the server writes.
+- The root layout's `NextIntlClientProvider` passes only the error page's three messages.
+- The browser's `request_id` is the id of the request that loaded the document, and stays that one after a navigation inside the app. The user chose this; the docs say so.
+- A Client Component that fails on the server and again in the browser sends two events: two failures, in two runtimes. The docs say so.
+- The tests now prove the matcher keeps static files and images out of the proxy (`unstable_doesMiddlewareMatch`), and that "Try again" makes an RSC request without reloading.
 <!-- SECTION:NOTES:END -->
