@@ -1,9 +1,10 @@
 ---
 id: LUME-233
 title: 'cellar: get a seller'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:35Z'
+updated_date: '2026-12-15T18:35:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -113,3 +114,31 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from cellar `use-cases/get-seller.md`, `application.md`, `web.md`, `persistence.md`, and account `application.md` and `persistence.md`.
+
+**account**
+- `AccountRepository.findByAddress(address: PublicAddress): AccountId?`, in `JooqAccountRepository`, over `account.public_address` (its `across_accounts` select policy already exists).
+- `AccountReader.byAddress(address: PublicAddress)`, read-only, `@OutsideAccount`.
+- `AccountApi.byAddress(address: String): AccountId?`, in `AccountApiImpl`: `PublicAddress.parse(address)`, none for an invalid one, else the reader.
+
+**cellar**
+- `CellarPermissions.SELLERS_VIEW` (`cellar:sellers:view`), held by the anonymous actor.
+- `CellarErrors.SELLER_NOT_FOUND`, `cellar.seller.not_found`.
+- `WineFilters` (producers, regions, grapes) in `application/port`; `WineRepository.filters(account)` in `JooqWineRepository`: `select distinct on` the value in `cellar.pt_primary` over the account's published wines (and their grapes), ordered by that value, newest `created_at`, `id`, as `suggest` is, with no prefix and no limit.
+- `WineReader.filters(@InAccount account)`, read-only.
+- `SellerReader.resolve(address: String): Seller?` in `application/service`, no transaction of its own: `AccountApi.byAddress`, then `AccountApi.get`; none without an account or with Cellar off. `Seller(account, details: AccountSummary)`.
+- `GetSeller` query use case, `Query(address: String)`, not `ForAccount`: resolve, else `NotFound(SELLER_NOT_FOUND)`; then `WineReader.filters`; answers `SellerView(name, logoUrl, whatsapp, languages, filters)` in `application/view`.
+- `SellerController` with `GET /cellar/sellers/{address}`, answering `SellerResponse` with `FiltersResponse`; refuses `cellar.seller.not_found`. OpenAPI spec regenerated.
+
+**Tests**
+- `GetSellerTest`: anonymous reads name, logo, WhatsApp, languages (main first) and filters from published wines only, deduplicated in `pt_primary` order; a mixed-case address finds the seller; unknown, invalid, and Cellar off are each `cellar.seller.not_found`; a seller with no published wines answers empty filters.
+- `WineRepositoryTest` for `filters`; account test for `byAddress` (found, other case, unknown, invalid).
+- `GetSellerWebTest`: 200 with the body with no session; 404 `cellar.seller.not_found`.
+- `CellarPermissionsTest` updated for the anonymous permission.
+
+**Docs**: cellar README/use-case already describe it; `persistence.md`'s list of repository methods that exist gains `filters`; account `persistence.md` likewise for `findByAddress` if it lists them.
+<!-- SECTION:PLAN:END -->
