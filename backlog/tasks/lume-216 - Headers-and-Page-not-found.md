@@ -1,10 +1,10 @@
 ---
 id: LUME-216
 title: Headers and "Page not found"
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:43:44Z'
-updated_date: '2026-12-15T16:18:00Z'
+updated_date: '2026-12-15T18:00:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -30,16 +30,16 @@ Docs to update: doc-20, the buyers row: lume-cellar's logs hold no IP.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every answer carries a Content-Security-Policy with a nonce new on each request, and the Referrer-Policy, X-Content-Type-Options and Permissions-Policy that conventions.md names
-- [ ] #2 `/`, and any address that isn't a catalogue, answers 404 "Page not found" with noindex, in `Accept-Language`'s language
-- [ ] #3 "Page not found" has no `axe` violations
+- [x] #1 Every answer carries a Content-Security-Policy with a nonce new on each request, and the Referrer-Policy, X-Content-Type-Options and Permissions-Policy that conventions.md names
+- [x] #2 `/`, and any address that isn't a catalogue, answers 404 "Page not found" with noindex, in `Accept-Language`'s language
+- [x] #3 "Page not found" has no `axe` violations
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ Built from `docs/conventions.md` (Security headers), `docs/pages/not-found.md`, 
 - **Review:** a fresh reviewer raised 8 points; all are settled. Fixed: the dev overlay's styles, a check on the `<title>`, the not-found doc scoped to the not-found pages, lint narrowed to the proxy, `page.spec.ts` trimmed. Kept: the empty first commit (the task process needs it; the squash removes it), and no CSP on `/_next/static` and `/_next/image` (confirmed).
 - **The proxy on `/_health`:** the CSP is on every answer, as AC #1 says, `/_health` included. Next.js's static files and images are left out: a policy governs documents, not scripts or images (as Next.js's CSP guide does).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/7
+<!-- SECTION:FINAL_SUMMARY:END -->
