@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-09T00:55:00Z'
+updated_date: '2026-12-15T00:39:34Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -101,7 +101,7 @@ flowchart LR
     alloy[Grafana Alloy]
   end
   api -->|logs, metrics, traces| alloy
-  cellar -->|logs, metrics| alloy
+  cellar -->|logs| alloy
   db[(Postgres)] -->|metrics| alloy
   alloy --> grafana[Grafana Cloud<br/>logs, metrics, alerts]
   grafana -->|health check every minute| api

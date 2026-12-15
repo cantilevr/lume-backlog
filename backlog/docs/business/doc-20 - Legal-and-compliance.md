@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-08T10:39:09Z'
+updated_date: '2026-12-15T00:39:34Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -130,6 +130,8 @@ public:
 
 - **The import model once Cellar is paid for:** keep a free model, or move to a paid one whose terms
   rule out keeping and training on what's sent?
-- **The company:** the legal entity that sells lume, set up after the first demo.
+- **The company:** the legal entity that sells lume, set up after the first demo. Until it exists, the
+  legal texts name Diogo Gonçalves as a natural person (a sole trader once registered), with
+  `privacidade@lumeserve.com` as the contact.
 - **Tracking what guests do in `lume-guest`** (dishes opened, filters used) for Analytics needs their
   consent; whether anonymous, aggregated measures need it too is open.

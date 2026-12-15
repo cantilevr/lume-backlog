@@ -123,14 +123,15 @@ commit and commitlint checks every commit message. The task check needs `backlog
 
 ## Code repos
 
-Created so far, each on GitHub under `cantilevr`: `lume-api`, `lume-cli`, `lume-console`, `lume-designs`,
-`lume-infra`, `lume-tokens`.
+Created so far, each on GitHub under `cantilevr`: `lume-api`, `lume-cellar`, `lume-cli`, `lume-console`,
+`lume-designs`, `lume-infra`, `lume-site`, `lume-tokens`.
 
 | Repo | Holds |
 |---|---|
 | `lume-api` | The API (Kotlin + Spring Boot) |
 | `lume-console` | Console (Vite + React) |
 | `lume-cellar` | Cellar's public catalogue (Next.js) |
+| `lume-site` | lume's own site at lumeserve.com: what lume is, the contact, the legal texts (Astro, static) |
 | `lume-tokens` | The design tokens every app, email and native app takes its look from |
 | `lume-infra` | Terraform, Helm charts, Argo CD |
 | `lume-cli` | The internal command-line tool (TypeScript) |
