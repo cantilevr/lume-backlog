@@ -1,7 +1,7 @@
 ---
 id: LUME-257
 title: The site takes spacing, type, the column and the breakpoint
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T14:28:02Z'
 updated_date: '2026-12-15T15:33:00Z'
@@ -30,16 +30,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A component that takes its spacing, text size, weight, line height, letter spacing and width from lume-tokens passes lint
-- [ ] #2 A style under @media (--breakpoint-md) applies at 768px and wider in the built site, and not below
-- [ ] #3 A media query with a literal width, such as @media (min-width: 40em), fails lint
+- [x] #1 A component that takes its spacing, text size, weight, line height, letter spacing and width from lume-tokens passes lint
+- [x] #2 A style under @media (--breakpoint-md) applies at 768px and wider in the built site, and not below
+- [x] #3 A media query with a literal width, such as @media (min-width: 40em), fails lint
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Docs to update: none.
 - `box-sizing: border-box` on `<main>` and `margin: 0` on the body stand in for Tailwind's preflight, so the column is the design's 768px with its padding included.
 - The design's footer-to-the-bottom (`min-h` on the page, `flex: 1` on `<main>`) is left to the task that adds `SiteFooter`. Until there is a footer, it makes no difference.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/5
+<!-- SECTION:FINAL_SUMMARY:END -->
