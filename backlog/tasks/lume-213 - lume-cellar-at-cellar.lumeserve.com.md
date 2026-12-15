@@ -1,10 +1,10 @@
 ---
 id: LUME-213
 title: lume-cellar at cellar.lumeserve.com
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:43:36Z'
-updated_date: '2026-12-15T15:35:00Z'
+updated_date: '2026-12-15T15:40:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -47,3 +47,10 @@ From lume-infra's README (The tunnel, Alerts) and the task:
 - **The restart alert** (`terraform/grafana.tf`): a rule "lume-cellar keeps restarting" in `email_rules` (level `email`), reading `kube_pod_container_status_restarts_total{namespace="lume", container="lume-cellar"}`, firing at 3 restarts in 15 minutes, as "API keeps restarting" does.
 - **Docs**: the README's tunnel, Hetzner Cloud and zone sections name `cellar` next to `api`; the Alerts table gets the new rule.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The restart rule copies "API keeps restarting"'s threshold (3 restarts in 15 minutes); the task names only its level.
+- The plan also shows the integration branch's earlier, unapplied changes (site, email routing, lume-cellar's Sentry project and Secret), since `main` is behind it.
+<!-- SECTION:NOTES:END -->
