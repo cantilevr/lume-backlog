@@ -1,9 +1,10 @@
 ---
 id: LUME-256
 title: Spacing, type, the column and the breakpoint
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T14:27:59Z'
+updated_date: '2026-12-15T15:16:00Z'
 labels:
   - site
 milestone: m-3
@@ -45,3 +46,23 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- New sources in `tokens/`, one per Tailwind namespace, values from Tailwind 4's default theme, sizes in px:
+  - `spacing.json`: `spacing.base` 4px → `--spacing`; steps 1, 1.5, 2, 3, 4, 5, 6, 8, 10 (4–40px) → `--spacing-<n>`, 1.5 as `--spacing-1\.5`, Tailwind's own name for it.
+  - `text.json`: xs, sm, base, lg, xl, 2xl, 3xl (12–30px) → `--text-<size>`, each with `--text-<size>--line-height` in Tailwind's ratio form (`calc(1 / 0.75)`).
+  - `font-weight.json` (`fontWeight.semibold` 600), `leading.json` (`leading.relaxed` 1.625), `tracking.json` (`tracking.tight` -0.025em), `container.json` (`container.3xl` 768px).
+  - `breakpoint.json`: `breakpoint.md` 768px → `--breakpoint-md` on `:root`, and `@custom-media --breakpoint-md (min-width: 768px)`.
+- `build.ts`: a `media` in the token's CSS extension writes a `@custom-media`; group names in camelCase (`fontWeight`); keys that aren't identifiers quoted in the `.d.ts` (`"1.5"`, `"3xl"`).
+- `docs/README.md`: the tokens table, the TypeScript exports, the CSS name extension.
+- Release label `minor`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: groups follow Tailwind's namespaces; line heights, tracking and leading keep Tailwind's exact forms (ratio, em, unitless); the breakpoint is both a `:root` variable and a custom media query.
+- Tailwind 4.3.5 resolves `px-1.5` to `var(--spacing-1\.5)` when that variable is in the theme (checked by compiling it), so that is the CSS name.
+<!-- SECTION:NOTES:END -->
