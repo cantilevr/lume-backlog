@@ -1,10 +1,10 @@
 ---
 id: LUME-225
 title: The data processing agreement
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:13Z'
-updated_date: '2026-12-15T18:07:00Z'
+updated_date: '2026-12-15T18:13:00Z'
 labels:
   - site
 milestone: m-3
@@ -48,14 +48,40 @@ Docs to update: doc-20, "Before the first customer": the DPA is done, at its add
 Built from `docs/pages/data-processing-agreement.md`, `docs/patterns/texts.md`, `layout.md`, `testing.md`, doc-20, doc-5 (for the security facts), and the designs `#site-text`, `#site-text-en` and `#site-text-phone`, which the privacy policy already built.
 
 1. **The text:** `src/content/legal/{pt,en}/data-processing-agreement.md`, with the same `updated` in both. `legalPaths` picks it up, so it's served at `/pt/data-processing-agreement` and `/en/data-processing-agreement` with no new code. An introduction says it's part of the terms of service and is accepted with them. Its `##` sections follow the page doc:
-   - The parties: the customer is the controller, and lume (`{provider.name}`) is the processor.
-   - What we process: only what the customer's products hold, only to provide them, and on the customer's instructions, which are the products' own behaviour.
-   - Confidentiality and security: who at lume can reach the data, and how it's protected. From doc-5: TLS on every connection, nothing in the server reachable from outside except through a key, and backups in R2's EU jurisdiction, kept 7 days.
-   - Other services: `[list of services](services)`. A new service is emailed 30 days before it's used, and a customer who objects may end the contract (art. 28(2)).
-   - Breaches: told to the customer within 48 hours of lume learning of one (art. 33(2)).
-   - Helping you: with the rights of the people whose data it is, and with arts. 32 to 36.
-   - Leaving: the data is returned on request within 30 days, then deleted, keeping only what the law makes lume keep.
-   - Audits: the information you need to show compliance, on request.
-2. **Tests (Playwright):** `e2e/site.ts` adds both pages, so the shared checks cover them: they open, links answer 200, the language links work, the date shows, the translation note appears in English only, the headers and CSP are checked, `axe` passes on a phone and a desktop, and the head is checked. A new `e2e/data-processing-agreement.spec.ts` checks, in each language, the sections' headings and that the link to the list of services reaches it in the same language.
-3. **Docs:** `pages/data-processing-agreement.md` gets its "Text" table (title, description), as the other texts have. `testing.md` names the agreement's sections as content to check.
+   - The parties.
+   - What we process.
+   - Confidentiality and security: a table of measures from doc-5.
+   - Other services: the linked list, and the 30 days' notice with the right to end the contract (art. 28(2)).
+   - Breaches: within 48 hours (art. 33(2)).
+   - Helping the customer.
+   - When the customer leaves.
+   - Audits.
+2. **Tests (Playwright):** `e2e/site.ts` adds both pages, so the shared checks cover them. A new `e2e/data-processing-agreement.spec.ts` checks, in each language, the sections' headings and the link to the list of services.
+3. **Docs:** `pages/data-processing-agreement.md` gets the sections' names in both languages and its "Text" table (title, description), as the other texts have. `testing.md` names what's checked.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Agreed with the user:**
+  - The description. EN: "How lume handles, as processor, the personal data its customers hold about their own customers and staff." PT: "Como o lume trata, como subcontratante, os dados pessoais que os seus clientes guardam sobre os seus próprios clientes e equipa."
+  - **The privacy policy now links the agreement** from its introduction. `e2e/privacy.spec.ts` tests the link. Its `updated` is already 2026-12-15, today, so it stays.
+  - **No claim that each service is bound to protect the data as lume does** (GDPR art. 28(4)). Nothing yet records a DPA with each service, and doc-20 says OpenRouter signs one only with enterprise customers. The sentence waits until each service's DPA is confirmed.
+- **The security table says only what doc-5 holds:**
+  - TLS 1.2 at least on every connection.
+  - The server takes only two kinds of connection from outside: Cloudflare's tunnel, and the one used to administer it, which needs a key.
+  - Backups are continuous (WAL, plus a nightly base backup), in R2's EU jurisdiction, kept 7 days.
+
+  Nothing is said about encryption at rest.
+- **Leaving:** the customer may ask for their data within 30 days of leaving. The data is deleted after those 30 days and gone from the backups within 7 more. This matches doc-20 ("offered as an export, then deleted after 30 days"), the privacy policy and the terms' page doc.
+- **The GDPR's Portuguese terms:** subcontratante, responsável pelo tratamento, cifragem, autoridade de controlo, and the authority is "notificar" while the people affected are "comunicar". The articles are 28.º, and 32.º to 36.º, with all five named.
+- **No link to the terms of service yet:** their page doesn't exist until LUME-226, and the link test needs every link to answer 200.
+- **Review:** a fresh reviewer raised seven points; all are settled and fixed in the review commits:
+  - An overstated security claim.
+  - The leaving period was unclear.
+  - The services sentence above.
+  - The Portuguese GDPR terms.
+  - Article 36 was missing.
+  - One stray "you".
+  - An ambiguous "its administration".
+<!-- SECTION:NOTES:END -->
