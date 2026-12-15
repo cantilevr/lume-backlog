@@ -1,9 +1,10 @@
 ---
 id: LUME-213
 title: lume-cellar at cellar.lumeserve.com
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:43:36Z'
+updated_date: '2026-12-15T15:35:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -36,3 +37,13 @@ Docs to update: doc-5, Ingress and Edge (`cellar.lumeserve.com`), and the restar
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From lume-infra's README (The tunnel, Alerts) and the task:
+
+- **The tunnel** (`terraform/cloudflare.tf`): a new ingress rule in `cloudflare_zero_trust_tunnel_cloudflared_config.lume`, before the 404, sending `cellar.lumeserve.com` to lume-cellar's Service, `http://lume-cellar.lume.svc.cluster.local:3000`; and a proxied CNAME `cellar` to `<tunnel id>.cfargotunnel.com`, as the README says a new public hostname is added.
+- **The restart alert** (`terraform/grafana.tf`): a rule "lume-cellar keeps restarting" in `email_rules` (level `email`), reading `kube_pod_container_status_restarts_total{namespace="lume", container="lume-cellar"}`, firing at 3 restarts in 15 minutes, as "API keeps restarting" does.
+- **Docs**: the README's tunnel, Hetzner Cloud and zone sections name `cellar` next to `api`; the Alerts table gets the new rule.
+<!-- SECTION:PLAN:END -->
