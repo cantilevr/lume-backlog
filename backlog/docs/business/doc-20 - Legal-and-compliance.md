@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-15T16:05:00Z'
+updated_date: '2026-12-15T18:00:00Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -18,9 +18,10 @@ terms and policies themselves get a legal review before launch.
 
 | Data | Whose | Why | Product | lume is |
 |---|---|---|---|---|
-| Name, email, Google account | Customers | Signing in, invitations | Console | Controller |
+| Name, email | Customers | Signing in, invitations | Console | Controller |
+| Email and message | Whoever writes to `privacidade@lumeserve.com` | Answering them | All | Controller |
 | Business details: name, logo, address, WhatsApp contact | Customers | Shown to buyers and guests; personal data when the customer is a sole trader | Console, Cellar | Controller |
-| IP address, browser | Buyers on a seller's shared link | Serving the pages; kept only in Cloudflare's and the logs' own retention. `lume-cellar` sends Sentry no IP | Cellar | Controller |
+| IP address, browser | Buyers on a seller's shared link | Serving the pages; kept only in Cloudflare's own retention, never in lume's logs or error reports. `lume-cellar` sends Sentry no IP | Cellar | Controller |
 | Name, email, role, PIN, shifts, clock-in times | Staff | Accounts, schedules, working-time records | Team | Processor |
 | Name, phone, party size | Guests on the waiting list | The text message when a table frees up | Floor | Processor |
 | Name, phone, party size, date and time, allergies, notes | Guests who book | Bookings, confirmations, reminders, cancellations | Reservations | Processor |
@@ -60,6 +61,7 @@ Where lume is a processor, the restaurant decides; these are lume's defaults and
 |---|---|---|
 | Customer accounts and business details | While the account is open; deleted 30 days after it closes | lume's choice |
 | Sign-in sessions, with the browser each was started from | 30 days after the session ends | lume's choice |
+| Mail to `privacidade@lumeserve.com` | As long as it's needed to answer | lume's choice |
 | Sign-in links | A day after being used, cancelled or expired | lume's choice |
 | Cellar's imports | 30 days after they finish; the uploaded files until the first daily sweep after the import finishes, once they're a day old. In every account, with Cellar on or off | lume's choice |
 | lume's invoices to its customers | 10 years | IRC Code, article 123(4) |
@@ -83,10 +85,13 @@ No page asks for consent: every cookie lume sets is needed for what the person a
 
 | Cookie | App | Kept | Why it needs no consent |
 |---|---|---|---|
-| The sign-in session | Console | Until the session ends | Signing in, which the person asked for |
-| The sidebar's state | Console | 7 days | Remembers a choice the person made |
+| `lume_session` | Console, set for every `lumeserve.com` address | Until the session ends, or 30 days unused | Signing in, which the person asked for |
+| `sidebar_state` | Console | 7 days | Remembers a choice the person made |
 | `lume_cart` | `lume-cellar` | 30 days from the last change, for one seller's address | The cart the buyer is filling in |
 | `lume_lang` | `lume-cellar` | 6 months | Set only when the buyer picks a language, remembering that choice |
+
+The browser's storage also keeps Console's `lume.lastAccount` (until sign-out) and `lume.language`, and
+a catalogue's place in the tab's storage.
 
 ## Alcohol
 
@@ -104,7 +109,7 @@ Before the Cellar release's Shared catalogue deliverable, when the first seller'
 public:
 
 - Terms of service.
-- A privacy policy, linked from `lume-cellar`'s footer.
+- A privacy policy, linked from `lume-cellar`'s footer: done, at `/pt/privacy` and `/en/privacy`.
 - A data processing agreement for every customer.
 - A published list of the services above: done, at `/pt/services` and `/en/services`.
 
@@ -132,7 +137,6 @@ public:
 - **The import model once Cellar is paid for:** keep a free model, or move to a paid one whose terms
   rule out keeping and training on what's sent?
 - **The company:** the legal entity that sells lume, set up after the first demo. Until it exists, the
-  legal texts name Diogo Gonçalves as a natural person (a sole trader once registered), with
-  `privacidade@lumeserve.com` as the contact.
+  legal texts name the provider and the contact, without a NIF or postal address.
 - **Tracking what guests do in `lume-guest`** (dishes opened, filters used) for Analytics needs their
   consent; whether anonymous, aggregated measures need it too is open.
