@@ -1,10 +1,10 @@
 ---
 id: LUME-249
 title: 'Catalogue: more wines as the buyer scrolls'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:45:18Z'
-updated_date: '2026-12-16T14:17:00Z'
+updated_date: '2026-12-16T14:32:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -58,7 +58,25 @@ Built from `pages/catalogue.md` (more wines, without JavaScript), `patterns/sear
 - **Tests.**
   - `test/app/catalogue.test.tsx`: "More wines"'s address with the filters, `lang` and the cursor, and none at the end; the `?after=` page asks the API with `after`, and says `noindex, follow`; the first page doesn't; a refused cursor and an empty later page redirect to the first page with the filters.
   - `test/features/catalogue/more-wines.test.tsx`: `MoreWines` with the action mocked and a fake `IntersectionObserver`: it appends the next wines, calls once at a time, stops at the end, the spinner after 300 ms and not before, the failure with "Try again", which loads them.
-  - `test/features/catalogue/list-wines.test.ts`: `after` and `next`, and the refused cursor.
+  - `test/features/catalogue/more-wines-action.test.ts`: the action's answer, its arguments read as the page reads its own, and each failure thrown.
+  - `test/features/catalogue/address.test.ts`: "More wines"'s address and the first page's.
   - `e2e/catalogue.spec.ts`: a seller with more than 24 wines; scrolling loads the rest; without JavaScript, "More wines" opens the next page.
 - **Docs.** `pages/catalogue.md` (MoreWines owns the grid, its words as props, the `?after=` page, the empty later page), `patterns/rendering.md` (the empty later page, the action's failure), `patterns/layout.md` (`LoadMore`, `Spinner`), `patterns/testing.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **`MoreWines` reaches the action through a prop.** Lint lets a feature's `components/` import neither its `api/` nor its root, so the page imports `moreWines` from the feature's `index.ts` and passes it to `Catalogue`, which passes it to `MoreWines`.
+- **The links' `?lang=` in the client.** `sellerPath` lives in `shop`'s index, which also exports `getSeller` and the API client, too much for the browser's bundle. `catalogue`'s model gets `winePath` and `cataloguePath`, taking the `lang` that `langParam` gives on the server, used by the first 24 cards too, so both follow one rule.
+- **Still near after a load, it loads again; otherwise it waits.** An `IntersectionObserver` only reports changes, so `MoreWines` keeps whether the end is near. After a load it sets that to not near, and `LoadMore` observes afresh for the new cursor: the new observer's first report says whether the end, moved by the new cards, is still within 600px.
+- **One call at a time** is the status: the effect loads only while it's `ready`, and "Try again" exists only while it's `failed`.
+- **The refused cursor's redirect** keeps the request's own query without `after`, `?lang=` as the address had it, as `rendering.md` says ("the same address without `after`").
+- **A refused cursor** is a 422 `request.invalid` whose field `after` is refused; `test/api.ts`'s `refuse` now takes the fields.
+- `ui/spinner.tsx` is shadcn's, added with its CLI, made decorative (`aria-hidden`): `LoadMore` says what's loading in a `status` region that's always there. The failure's line is `role="alert"`.
+- Review: the first version kept `near` from before the 24 cards were added, so each approach chained a second call; fixed as above, with a test.
+- Review: "Try again" unmounted itself and dropped focus to `<body>`. It now moves focus to `LoadMore`'s container (`tabIndex={-1}`), which stays mounted through every cursor and once the list is whole; tested after the answer, with more to come and at the end.
+- Review: the spinner, inserted as its own `role="status"` with only a label, would go unannounced; the always-present region fixes it.
+- Review: `test/features/catalogue/address.test.ts` covers the no-JavaScript link's address (filters, `lang`, cursor) and the redirect's.
+- The no-JavaScript "More wines" is an outline `ButtonLink`, centred under the grid; there's no design for it.
+<!-- SECTION:NOTES:END -->
