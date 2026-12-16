@@ -1,10 +1,10 @@
 ---
 id: LUME-242
 title: 'A wine: not found'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:59Z'
-updated_date: '2026-12-16T13:02:00Z'
+updated_date: '2026-12-16T13:09:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A wine no longer published answers 404 "This wine is no longer in the catalogue." under the seller's header, with "See the catalogue" and noindex
-- [ ] #2 A wineId that isn't a UUID answers 404 without calling the API
-- [ ] #3 An end-to-end test opens a wine from the catalogue, and an unpublished one answers 404
+- [x] #1 A wine no longer published answers 404 "This wine is no longer in the catalogue." under the seller's header, with "See the catalogue" and noindex
+- [x] #2 A wineId that isn't a UUID answers 404 without calling the API
+- [x] #3 An end-to-end test opens a wine from the catalogue, and an unpublished one answers 404
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,6 +60,12 @@ From `pages/wine.md` (No longer published), `pages/not-found.md` and `patterns/l
 - `PageMessage` is now `<main>` + `ui/`'s new `Message`. `Message` is used inside `ShopPage`'s own `<main>`, so mains aren't nested. `ButtonLink` is new: `next/link` with the outline button's classes. `layout.md`'s `ui/` table lists both.
 - Not-found pages get no params, so the route reads the address from the proxy's `x-lume-address`. The proxy sets it on every path whose first segment is shaped as an address, and a seller's wine always is one. `layout.md` says so.
 - The e2e fixture gained `unpublishWine` (`DELETE …/published?version=`). `testing.md` says so.
-- In review, `wineId` stopped being encoded: after the UUID check it can only hold hex digits and dashes. Two points were left to the user, outside this task: the proxy's `x-lume-address` is missing for a hand-made percent-encoded address (`/casa%2Dferreira/…`) that Next.js decodes into a real seller, which breaks the page's language and, here, "See the catalogue"'s link; and `layout.md` says `EmptyState` takes an action, which the code doesn't.
+- In review, `wineId` stopped being encoded: after the UUID check it can only hold hex digits and dashes. One point is left for its own task: the proxy's `x-lume-address` is missing for a hand-made percent-encoded address (`/casa%2Dferreira/…`) that Next.js decodes into a real seller, which breaks the page's language and, here, "See the catalogue"'s link. The fix is a 308 to the address's normal form, as for capitals.
 - The e2e tests couldn't run locally (no `PACKAGES_READ_TOKEN` here). They ran in CI, where both new tests passed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/14
+<!-- SECTION:FINAL_SUMMARY:END -->
