@@ -1,10 +1,10 @@
 ---
 id: LUME-239
 title: End-to-end tests against the API
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:51Z'
-updated_date: '2026-12-16T01:24:00Z'
+updated_date: '2026-12-16T12:13:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -31,15 +31,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An end-to-end test: a seller with Cellar on, an address, a published wine and a draft has a catalogue showing the published wine and not the draft
-- [ ] #2 CI's `e2e` runs it against the API on every pull request
+- [x] #1 An end-to-end test: a seller with Cellar on, an address, a published wine and a draft has a catalogue showing the published wine and not the draft
+- [x] #2 CI's `e2e` runs it against the API on every pull request
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ From LUME-239, lume-cellar `docs/patterns/testing.md` (End to end; the stub, unt
 - **lume-api's own doc:** `docs/configuration.md`'s last paragraph describes the end-to-end tests' settings, which are Console's stack (RustFS, Console's origin), not lume-cellar's. That's lume-api's doc, outside this repo.
 - **Review:** a reviewer with a fresh context checked the PR. It raised five points: the axe check had lost the main state, the compose project name was shared with Console, the file storage was unneeded, the CI-logs wording was wrong, and some small `seed.ts` items. All five are fixed, re-reviewed and settled, as are its last small leftovers.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/12
+<!-- SECTION:FINAL_SUMMARY:END -->
