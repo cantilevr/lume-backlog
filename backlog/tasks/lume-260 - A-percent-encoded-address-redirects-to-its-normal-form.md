@@ -1,10 +1,10 @@
 ---
 id: LUME-260
 title: A percent-encoded address redirects to its normal form
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-16T13:07:41Z'
-updated_date: '2026-12-16T13:39:00Z'
+updated_date: '2026-12-16T13:41:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An address with percent-encoded characters redirects 308 to its decoded form, keeping the rest of the path and the query: `/casa%2Dferreira/x?lang=en` goes to `/casa-ferreira/x?lang=en`
-- [ ] #2 An address with both capitals and encoding reaches its normal form in one redirect: `/Casa%2DFerreira` goes to `/casa-ferreira`
-- [ ] #3 A first segment whose encoding is not valid, such as `/%E0`, answers 404 "Page not found", not a 500
+- [x] #1 An address with percent-encoded characters redirects 308 to its decoded form, keeping the rest of the path and the query: `/casa%2Dferreira/x?lang=en` goes to `/casa-ferreira/x?lang=en`
+- [x] #2 An address with both capitals and encoding reaches its normal form in one redirect: `/Casa%2DFerreira` goes to `/casa-ferreira`
+- [x] #3 A first segment whose encoding is not valid, such as `/%E0`, answers 404 "Page not found", not a 500
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -96,3 +96,9 @@ Agreed with the user:
   pattern only allows spaces around an address, so trimming removes nothing else.
 - End-to-end: the whole suite passes locally against the API's image and the built app (42 tests).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/16
+<!-- SECTION:FINAL_SUMMARY:END -->
