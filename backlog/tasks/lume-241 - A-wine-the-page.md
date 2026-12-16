@@ -1,10 +1,10 @@
 ---
 id: LUME-241
 title: 'A wine: the page'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:56Z'
-updated_date: '2026-12-16T12:38:00Z'
+updated_date: '2026-12-16T12:51:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -30,16 +30,16 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A card opens its wine: photo, title, the facts (region, grapes and vintage, each when set, and alcohol, formatted in the page's language), the notes, each format with its price, "Prices include VAT.", and the sheet's link
-- [ ] #2 "Ask on WhatsApp" opens a message about the wine, in the seller's language; without WhatsApp it isn't there
-- [ ] #3 The wine's page has no `axe` violations
+- [x] #1 A card opens its wine: photo, title, the facts (region, grapes and vintage, each when set, and alcohol, formatted in the page's language), the notes, each format with its price, "Prices include VAT.", and the sheet's link
+- [x] #2 "Ask on WhatsApp" opens a message about the wine, in the seller's language; without WhatsApp it isn't there
+- [x] #3 The wine's page has no `axe` violations
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -86,3 +86,9 @@ From LUME-241, lume-cellar `docs/pages/wine.md`, `pages/catalogue.md` (a card op
 
   All six are settled.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/13
+<!-- SECTION:FINAL_SUMMARY:END -->
