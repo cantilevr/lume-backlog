@@ -1,10 +1,10 @@
 ---
 id: LUME-253
 title: Sitemaps
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:28Z'
-updated_date: '2026-12-16T18:46:00Z'
+updated_date: '2026-12-16T18:48:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -30,15 +30,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each seller's sitemap lists the catalogue and every published wine, with alternates for two languages
-- [ ] #2 `/sitemap.xml` lists every seller with a published wine, cached for an hour; robots.txt allows everything and names it
+- [x] #1 Each seller's sitemap lists the catalogue and every published wine, with alternates for two languages
+- [x] #2 `/sitemap.xml` lists every seller with a published wine, cached for an hour; robots.txt allows everything and names it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -77,3 +77,9 @@ From `patterns/search.md` (Indexed, Sitemaps), `patterns/layout.md` (`sitemap.xm
   - A seller that disappears between `getSeller` and the wines call answers 500, not 404: guarding that race wasn't worth the code.
   - The docs that said nothing is cached now name the index's calls.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/23
+<!-- SECTION:FINAL_SUMMARY:END -->
