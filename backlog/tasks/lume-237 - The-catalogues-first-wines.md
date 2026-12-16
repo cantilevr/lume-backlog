@@ -1,7 +1,7 @@
 ---
 id: LUME-237
 title: The catalogue's first wines
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:44:46Z'
 updated_date: '2026-12-16T01:09:00Z'
@@ -30,17 +30,17 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Under the header: the seller's name as the page's title, and "Contact on WhatsApp" with its message in the seller's language, none without WhatsApp
-- [ ] #2 The first 24 published wines show as cards (photo, producer, name and vintage, region), in the API's order
-- [ ] #3 Photos are resized WebP; a wine without one shows a bottle; a seller with none published shows "No wines here yet"
-- [ ] #4 The catalogue has no `axe` violations
+- [x] #1 Under the header: the seller's name as the page's title, and "Contact on WhatsApp" with its message in the seller's language, none without WhatsApp
+- [x] #2 The first 24 published wines show as cards (photo, producer, name and vintage, region), in the API's order
+- [x] #3 Photos are resized WebP; a wine without one shows a bottle; a seller with none published shows "No wines here yet"
+- [x] #4 The catalogue has no `axe` violations
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -99,3 +99,9 @@ From the review:
 - `SellerLanguage` isn't exported from `shop`; `layout.md`'s `shop/` line names `whatsAppLink`.
 - The English seller's test is named for what it checks: the message in the seller's language on a page in the other one waits for the language switch (LUME-246).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/11
+<!-- SECTION:FINAL_SUMMARY:END -->
