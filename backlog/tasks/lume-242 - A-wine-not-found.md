@@ -1,10 +1,10 @@
 ---
 id: LUME-242
 title: 'A wine: not found'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:59Z'
-updated_date: '2026-12-16T12:53:00Z'
+updated_date: '2026-12-16T13:02:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -51,3 +51,15 @@ From `pages/wine.md` (No longer published), `pages/not-found.md` and `patterns/l
 - **`ui/`**: `PageMessage` owns its own `<main>` and fills the screen, so it can't go inside `ShopPage`'s `<main>`. Its message part is split out for use inside a page, and a link styled as a button is added for "See the catalogue". The `ui/` table in `layout.md` gets updated to match.
 - **Tests**: a page test (Vitest, MSW) for the not-found's words, link and title in both languages, and for a non-UUID id answering 404 with no API call. In Playwright, an end-to-end test opens a wine from the seeded catalogue, unpublishes it, and checks the 404, its words, the header and `noindex`. axe checks the gone page too.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Until now a gone wine fell through to `[address]/not-found.tsx`, "This catalogue doesn't exist": `[wineId]/not-found.tsx` didn't exist.
+- The UUID rule is the API client's own zod schema, `schemas.GetSellerWineParams.shape.wineId`, checked in `getWine`. The page and `generateMetadata` both read through it, so neither calls the API for a non-UUID id.
+- `PageMessage` is now `<main>` + `ui/`'s new `Message`. `Message` is used inside `ShopPage`'s own `<main>`, so mains aren't nested. `ButtonLink` is new: `next/link` with the outline button's classes. `layout.md`'s `ui/` table lists both.
+- Not-found pages get no params, so the route reads the address from the proxy's `x-lume-address`. The proxy sets it on every path whose first segment is shaped as an address, and a seller's wine always is one. `layout.md` says so.
+- The e2e fixture gained `unpublishWine` (`DELETE …/published?version=`). `testing.md` says so.
+- In review, `wineId` stopped being encoded: after the UUID check it can only hold hex digits and dashes. Two points were left to the user, outside this task: the proxy's `x-lume-address` is missing for a hand-made percent-encoded address (`/casa%2Dferreira/…`) that Next.js decodes into a real seller, which breaks the page's language and, here, "See the catalogue"'s link; and `layout.md` says `EmptyState` takes an action, which the code doesn't.
+- The e2e tests couldn't run locally (no `PACKAGES_READ_TOKEN` here). They ran in CI, where both new tests passed.
+<!-- SECTION:NOTES:END -->
