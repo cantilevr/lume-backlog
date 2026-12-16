@@ -1,10 +1,10 @@
 ---
 id: LUME-247
 title: 'Language: the switch'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:12Z'
-updated_date: '2026-12-16T13:57:00Z'
+updated_date: '2026-12-16T13:59:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -29,15 +29,15 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With two languages, PT and EN show in the header, and a choice is kept for 6 months; with one, there's no switch
-- [ ] #2 Links carry `?lang=` when the page isn't in the seller's main language
+- [x] #1 With two languages, PT and EN show in the header, and a choice is kept for 6 months; with one, there's no switch
+- [x] #2 Links carry `?lang=` when the page isn't in the seller's main language
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ Built from `patterns/language.md` (the switch, links carrying `?lang=`), `patter
 - `WineCard` now takes its `href` instead of the seller's address, so the catalogue builds it with `sellerPath`.
 - The end-to-end suite runs `pnpm start` on the last build: run `pnpm build` before `pnpm e2e` locally.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/18
+<!-- SECTION:FINAL_SUMMARY:END -->
