@@ -1,10 +1,10 @@
 ---
 id: LUME-241
 title: 'A wine: the page'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:44:56Z'
-updated_date: '2026-12-16T12:19:00Z'
+updated_date: '2026-12-16T12:38:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -55,8 +55,34 @@ From LUME-241, lume-cellar `docs/pages/wine.md`, `pages/catalogue.md` (a card op
   - `components/`: `WinePage` (back link, `Gallery`, producer and title, `FactList`, notes, `OfferRow`s, "Prices include VAT.", the sheet's link, `WhatsAppButton`), `OfferRow` (label and size, "Case of {units} x {size}", the price; no stepper or Add until Cart).
   - `messages/`: the page's words in both languages, gathered in `app/i18n.ts`.
 - **Formats:** money, sizes and alcohol through `Intl.NumberFormat` in the page's language (`pt-PT`, `en-GB`), in `platform/i18n/`.
-- **`ui/`:** `Gallery` (`next/image`, sized for the column, at most 1080px; a bottle without a photo), `FactList`, `OfferRow`'s row, `TextLink` for the back and sheet links; `ProductCard` takes an `href`, so a card opens its wine.
+- **`ui/`:** `Gallery` (`next/image`, sized for the column; a bottle without a photo), `FactList`, `OfferRow`'s row, `TextLink` for the back and sheet links; `ProductCard` takes an `href`, so a card opens its wine.
 - **The route:** `app/[address]/(shop)/[wineId]/page.tsx`, with `generateMetadata`: "{producer} {name} {vintage} · {seller}", no "NV".
 - **Tests:** a page's test for each criterion's states (everything, no photo, no notes or sheet, no WhatsApp, the facts formatted in each language, the title, the API asked in the page's language, a failure thrown); the catalogue's test for the card's link; an end-to-end `axe` check on a seeded wine's page (#3).
-- **Docs:** `pages/wine.md` (the `region` key, `{wine}`'s content), `pages/catalogue.md` if needed, `patterns/layout.md` for the new `ui/` parts.
+- **Docs:** `pages/wine.md` (the `region` key, `{wine}`'s content), `patterns/layout.md` for the new `ui/` parts.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Agreed with the user:**
+  - `{wine}` in "Ask on WhatsApp"'s message is the producer, the name and the vintage when there is one, as the title has them.
+  - `rendering.md`'s "a card's at most 480px, a wine's at most 1080px" didn't match the code: Next.js's default sizes go up to 3840, and that gap predates this task. The user chose to reword the doc, not to cap the sizes in the config. Each photo is now as wide as the layout draws it, at the screen's density, through its `sizes`.
+- **`region`:** `wine.md`'s text table had no key for it, though the criterion and the design show it. Added: "Region" / "Região", as in the design.
+- **The title waits for the seller,** as the page does. CI's first run showed `generateMetadata`, reading both at once, sent the wine's call for an address no seller has, and logged the API's `request.malformed` for an id that isn't a UUID.
+- **`/quinta-x/a-wine` now matches the wine's route.** A missing seller there lands on the catalogue's not-found page, as `not-found.md` says. The stray-path test in `e2e/not-found.spec.ts` now uses `/quinta-x/a-wine/more`, which still matches no route.
+- **Until LUME-242:**
+  - An unpublished wine's `notFound()` lands in `[address]/not-found.tsx`.
+  - An id that isn't a UUID reaches the API, which refuses it, so the page answers 500.
+- **Formats:** `Intl` gives "18,50 €" with a no-break space, which keeps the amount and the € together.
+- **Page tests:** `test/app/request.tsx` now holds the request mocks the catalogue's and the wine's tests share, and loads `i18n.ts` lazily, since `i18n.ts` imports the mocks.
+- **Notes** keep their line breaks (`whitespace-pre-line`).
+- **Review:** a reviewer with a fresh context checked the PR and raised six points:
+  - the photo's width against `rendering.md` (taken to the user, who chose the doc);
+  - the title's call order (fixed);
+  - a test that sent an id that isn't a UUID to the API (fixed);
+  - `titleOf` duplicated (kept: each feature owns its model);
+  - an end-to-end test opening a wine from the catalogue (LUME-242's criterion #3);
+  - the bottle's size (now the design's).
+
+  All six are settled.
+<!-- SECTION:NOTES:END -->
