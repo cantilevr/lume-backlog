@@ -1,10 +1,10 @@
 ---
 id: LUME-252
 title: 'Search: canonical addresses'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:26Z'
-updated_date: '2026-12-16T18:12:00Z'
+updated_date: '2026-12-16T18:35:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each page's canonical address is its `?lang=` address, with `hreflang` alternates and `x-default` for a seller with two languages, and the plain address for one
-- [ ] #2 A filter or a cursor is never part of the canonical address
+- [x] #1 Each page's canonical address is its `?lang=` address, with `hreflang` alternates and `x-default` for a seller with two languages, and the plain address for one
+- [x] #2 A filter or a cursor is never part of the canonical address
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ From `patterns/search.md` ("One address per page and language") and `conventions
 - A catalogue's later page (`?after=`) names the first page as canonical, as AC #2 asks, and keeps its `noindex, follow`.
 - The page docs (`pages/catalogue.md`, `pages/wine.md`) now state each page's canonical address.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/22
+<!-- SECTION:FINAL_SUMMARY:END -->
