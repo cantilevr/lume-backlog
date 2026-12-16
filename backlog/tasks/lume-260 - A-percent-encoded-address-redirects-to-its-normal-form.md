@@ -1,10 +1,10 @@
 ---
 id: LUME-260
 title: A percent-encoded address redirects to its normal form
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-16T13:07:41Z'
-updated_date: '2026-12-16T13:33:00Z'
+updated_date: '2026-12-16T13:39:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -86,4 +86,13 @@ Agreed with the user:
 - On `next dev` (16.5.1) before the change: `/%E0` gives 400 "Bad Request", Next.js's own pages-router
   document, after the proxy has run. A rewrite to `/_not-found`, Next.js's internal route, gives a
   500. A rewrite to a path no route matches gives `app/not-found.tsx` with a 404.
+- `addressOf` now returns the segment as typed and its normal form, or `undecodable`. The proxy sets
+  `x-lume-address` to the normal form. The redirect replaces `lowercased()`.
+- `/%5Ffail` decodes to `_fail`, which isn't shaped as an address, so it isn't redirected. As before,
+  only addresses get a normal form.
+- From review: the address's pattern is checked on the decoded segment, before it's trimmed and
+  lowercased. Otherwise a segment that's no address would get a seller's: `/%E2%84%AAasa-x`, a Kelvin
+  sign that `toLowerCase()` makes `k`, and `/quinta-x%0A`, whose newline `trim()` removes. The
+  pattern only allows spaces around an address, so trimming removes nothing else.
+- End-to-end: the whole suite passes locally against the API's image and the built app (42 tests).
 <!-- SECTION:NOTES:END -->
