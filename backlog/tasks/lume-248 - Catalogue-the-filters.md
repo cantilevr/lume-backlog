@@ -1,10 +1,10 @@
 ---
 id: LUME-248
 title: 'Catalogue: the filters'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:15Z'
-updated_date: '2026-12-16T14:13:00Z'
+updated_date: '2026-12-16T14:14:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -27,16 +27,16 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Producer, region and grape are selects of the seller's values, "All" first; Apply works without JavaScript, and they apply at once with it
-- [ ] #2 A filter matching nothing shows "No wines match these filters." with "Clear filters"
-- [ ] #3 An end-to-end test applies a filter, with and without JavaScript
+- [x] #1 Producer, region and grape are selects of the seller's values, "All" first; Apply works without JavaScript, and they apply at once with it
+- [x] #2 A filter matching nothing shows "No wines match these filters." with "Clear filters"
+- [x] #3 An end-to-end test applies a filter, with and without JavaScript
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +68,9 @@ Built from `pages/catalogue.md` (the filters), `patterns/layout.md` (`FilterBar`
 - With JavaScript, the URL after a change carries the empty filters, `?producer=&region=D%C3%A3o&grape=`, as a plain GET form does. `catalogue.md` says an empty value is read as none.
 - On phones, the bar's ghost "Clear filters" sits at the start of its row. The design centres it across the row.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/19
+<!-- SECTION:FINAL_SUMMARY:END -->
