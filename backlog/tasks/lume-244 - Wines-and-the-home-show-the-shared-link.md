@@ -1,10 +1,10 @@
 ---
 id: LUME-244
 title: Wines and the home show the shared link
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:45:04Z'
-updated_date: '2026-12-16T13:27:00Z'
+updated_date: '2026-12-16T13:34:00Z'
 labels:
   - cellar
   - console
@@ -45,7 +45,7 @@ Docs to update: doc-4, "Where it's used": Console's shared link.
 From `pages/wines.md` (the line under the title, `SharedLinkLine`), `pages/home.md` (Cellar's card) and `patterns/features.md`; designs `#wines`, `#wines-no-address`, `#home-cellar`.
 
 - `ui/`: a new inline part for the line, as the designs draw it: the address without its scheme, muted, then Copy and Open as small ghost icon buttons named by their labels, Copy's label becoming "Copied" with a check for 2 seconds (`useCopied`, as `LinkRow` and `CopyableId`), Open a new tab. And an underlined same-tab text link for "Set the shared link…", the app's `Link` through `asChild`.
-- `PageHeader`: its line under the title takes a part, not only text, so Wines can put the line there (Details, Languages and Shared link keep passing text). `PageHeaderSkeleton` already has the line's bar (`hasDescription`).
+- `PageHeader`: its line under the title takes a part, not only text, so Wines can put the line there (Details, Languages and Shared link keep passing text). `PageHeaderSkeleton`'s line is `"text"` or `"control"`, a control tall for Wines'.
 - `ModuleCard`: an optional body between the figures and the link, for the card's line. `ModuleCardSkeleton` gets a bar for it when the card has one.
 - `cellar`: `SharedLinkLine`, in `components/`, given the `accountId`. It reads the account's address from `account`'s `useAccount` (through its `index.ts`). With one, the link `https://cellar.lumeserve.com/<address>`; without one, `sharedLinkNone` linking to `settings/shared-link`, or `sharedLinkNoneReadOnly` without `account:address:claim`. The link is built the same way as Shared link's: `account` exports the prefix it already has, so there's one place that knows Cellar's host.
 - Wines: `SharedLinkLine` under the title; `WinesSkeleton` gets the line's bar. Home: `CellarCard` draws `SharedLinkLine` in its body whatever the counts' state (the address is the account's, already loaded); its skeleton gets the line's bar.
@@ -58,4 +58,9 @@ From `pages/wines.md` (the line under the title, `SharedLinkLine`), `pages/home.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed: both skeletons show a bar for the line (Wines' header, the Cellar card), so nothing shifts when it loads.
+- `ModuleCardSkeleton` always has the line's bar: the home draws one skeleton per module and can't know which has a line; Cellar, the only module, does.
+- `PageHeader`'s actions sit level with the title when there's no image (Wines' design, `items-start`); beside an image (the home, a wine's page) they stay centred. Only Wines has actions and no image.
+- The home's one axe check runs without Cellar, so it doesn't cover the card's line; Wines' axe check covers `CopyableLink`.
+- `withoutScheme` moved to `ui/without-scheme.ts`, shared by `LinkRow` and `CopyableLink`; its test is theirs.
+- Review: four points, all agreed and fixed: Wines' skeleton line a control tall, not a text bar; the actions level with the title; the page test no longer checks the address, which `SharedLinkLine` owns; one Portuguese test for `SharedLinkLine`, not three.
 <!-- SECTION:NOTES:END -->
