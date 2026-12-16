@@ -1,9 +1,10 @@
 ---
 id: LUME-242
 title: 'A wine: not found'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:59Z'
+updated_date: '2026-12-16T12:53:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -39,3 +40,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `pages/wine.md` (No longer published), `pages/not-found.md` and `patterns/layout.md` (Where a 404 lands); design `#shop-wine-gone`.
+
+- **The UUID check** goes in `wine`'s `get-wine.ts`: a `wineId` the API's own schema (`schemas.GetSellerWineParams`'s `wineId`) refuses is no wine, answered without a call. The page and its title both read through `getWine`, so neither calls the API.
+- **`[wineId]/not-found.tsx`**, thin, renders `wine`'s new `WineNotFound`: lucide's `Wine` icon, "This wine is no longer in the catalogue." and "See the catalogue", a link to `/{address}`, as the design draws it. It sits under `(shop)/layout.tsx`, so it's under the seller's header, in the seller's language. Not-found pages take no params, so the route reads the address from the proxy's `x-lume-address` header. The `<title>` is its heading, through `PageHead`, without its own `noindex`, which Next.js's 404 already adds.
+- **`ui/`**: `PageMessage` owns its own `<main>` and fills the screen, so it can't go inside `ShopPage`'s `<main>`. Its message part is split out for use inside a page, and a link styled as a button is added for "See the catalogue". The `ui/` table in `layout.md` gets updated to match.
+- **Tests**: a page test (Vitest, MSW) for the not-found's words, link and title in both languages, and for a non-UUID id answering 404 with no API call. In Playwright, an end-to-end test opens a wine from the seeded catalogue, unpublishes it, and checks the 404, its words, the header and `noindex`. axe checks the gone page too.
+<!-- SECTION:PLAN:END -->
