@@ -1,9 +1,10 @@
 ---
 id: LUME-243
 title: 'Shared link: each product''s link'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:45:02Z'
+updated_date: '2026-12-16T13:12:00Z'
 labels:
   - cellar
   - console
@@ -39,3 +40,22 @@ Docs to update: doc-4, "Where it's used": Console's shared link.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `pages/shared-link.md` (the product lines, `noWhatsappLinkEarly`) and `patterns/features.md` (`linkLine`); designs `#shared-link`, `#shared-link-read-only`, `#shared-link-no-whatsapp`, `#shared-link-cellar-off`.
+
+- `account`: `HomeModule` gets `linkLine?: ComponentType<{ link: string; hasWhatsapp: boolean; asValue: boolean }>`. `SharedLinkPage` takes `modules`. Once the account has a saved address, under the form or the values, it draws each `linkLine` of a module you have (`hasModule`, as the home does), with `link` `https://cellar.lumeserve.com/<address>`, `hasWhatsapp` from the account's `whatsapp`, and `asValue` without `account:address:claim`.
+- The Shared link route passes `modules`, as Languages does; `app/modules.ts` gives Cellar's `linkLine: CellarLinkLine`.
+- `cellar`: `CellarLinkLine`, a bordered box as the design draws it: "Cellar" and the link without its scheme, with Copy (it says "Copied" for 2 seconds, as `CopyableId` does) and Open (a new tab), or, `asValue`, with no buttons. Without WhatsApp, an alert below it says `noWhatsappLinkEarly`, with "Add WhatsApp" to `settings/details`, hidden without `account:details:change` (as Wines does, and the access pattern's "hidden, never disabled"). Its keys (`copy`, `copied`, `open`, `addWhatsapp`, `noWhatsappLinkEarly`) are in `cellar`'s locales, since `account` never knows a product's text.
+- With Cellar off, no Cellar line; the address can still be set (the form doesn't change).
+- Tests: the page (no lines without an address; a line once there's one, and once it's claimed; `asValue` without `account:address:claim`; no line with Cellar off; axe); `CellarLinkLine` (the link, Copy writes it and says Copied, Open in a new tab, as a value with no buttons, the warning with and without Add WhatsApp).
+- Docs: `shared-link.md` (where the keys live, Add WhatsApp without `account:details:change`), `features.md` (`HomeModule`'s `linkLine` in the code).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `#shared-link-read-only` still draws Copy and Open on the Cellar line; the page doc, `features.md` and AC #2 say the link shows as a value, so it does.
+<!-- SECTION:NOTES:END -->
