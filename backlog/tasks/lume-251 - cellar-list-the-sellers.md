@@ -1,10 +1,10 @@
 ---
 id: LUME-251
 title: 'cellar: list the sellers'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:23Z'
-updated_date: '2026-12-16T13:15:00Z'
+updated_date: '2026-12-16T13:23:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -68,15 +68,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Anyone's `GET /cellar/sellers` pages the addresses of accounts with Cellar on and at least one published wine, sorted, up to 200 a page, never an account's id
-- [ ] #2 A cursor the list didn't make is refused on `after` with `paging.cursor.invalid`, and a limit over 200 on `limit`
+- [x] #1 Anyone's `GET /cellar/sellers` pages the addresses of accounts with Cellar on and at least one published wine, sorted, up to 200 a page, never an account's id
+- [x] #2 A cursor the list didn't make is refused on `after` with `paging.cursor.invalid`, and a limit over 200 on `limit`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -122,3 +122,9 @@ Agreed before building: `withPublished` reads `cellar.wine` in one query `@Every
   - Dropped the empty-set guard, its doc line and its test; dropped an assertion that couldn't fail; a diagram edge, wording and wrapping fixed.
   - Not added: an empty-last-page test, since a cursor past every address depends on the collation's order for characters outside `[a-z0-9-]`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/103
+<!-- SECTION:FINAL_SUMMARY:END -->
