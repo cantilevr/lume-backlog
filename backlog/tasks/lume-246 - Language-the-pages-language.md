@@ -1,10 +1,10 @@
 ---
 id: LUME-246
 title: 'Language: the page''s language'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:10Z'
-updated_date: '2026-12-16T13:27:00Z'
+updated_date: '2026-12-16T13:28:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -27,16 +27,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The language asked (`?lang=`, the `lume_lang` cookie, then `Accept-Language`) picks the page's among the seller's; `<html lang>` and the API's answers follow it; pages send `Vary: Accept-Language, Cookie`
-- [ ] #2 Pages without a seller (not found, the error page) are in the language asked
-- [ ] #3 `?lang=` for a language the seller lacks redirects 307 to the address without it
+- [x] #1 The language asked (`?lang=`, the `lume_lang` cookie, then `Accept-Language`) picks the page's among the seller's; `<html lang>` and the API's answers follow it; pages send `Vary: Accept-Language, Cookie`
+- [x] #2 Pages without a seller (not found, the error page) are in the language asked
+- [x] #3 `?lang=` for a language the seller lacks redirects 307 to the address without it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +70,9 @@ Built from `patterns/language.md`, and from `patterns/layout.md` (the proxy, `<h
 - The e2e seed fixture gained `changeLanguages` (`PUT /accounts/{id}/languages`).
 - In review: three tests were made to check the page's language against the seller's main one (`ask.ts`, the footer, the wine's formats), and `testing.md`'s rows were renamed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/15
+<!-- SECTION:FINAL_SUMMARY:END -->
