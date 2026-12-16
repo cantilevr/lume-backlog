@@ -1,10 +1,10 @@
 ---
 id: LUME-250
 title: 'Catalogue: back to the same place'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:20Z'
-updated_date: '2026-12-16T18:02:00Z'
+updated_date: '2026-12-16T18:04:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -29,15 +29,15 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Back from a wine shows the wines loaded before, scrolled to where the buyer was
-- [ ] #2 Any other arrival starts from the first 24
+- [x] #1 Back from a wine shows the wines loaded before, scrolled to where the buyer was
+- [x] #2 Any other arrival starts from the first 24
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Built from `docs/pages/catalogue.md` ("Back from a wine") and `docs/patterns/lay
 - StrictMode's second mount: the cleanup between the two mounts saves the restored place again (from a ref, with the `scrollY` not yet scrolled to), so the second mount restores it too. A test covers this.
 - The scroll waits until the restored wines are the rendered state (`restoring.current.wines === wines`), so it never runs against the shorter page.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/21
+<!-- SECTION:FINAL_SUMMARY:END -->
