@@ -1,10 +1,10 @@
 ---
 id: LUME-243
 title: 'Shared link: each product''s link'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:02Z'
-updated_date: '2026-12-16T13:23:00Z'
+updated_date: '2026-12-16T13:25:00Z'
 labels:
   - cellar
   - console
@@ -29,16 +29,16 @@ Docs to update: doc-4, "Where it's used": Console's shared link.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Once there's an address, the page shows a line per product that's on; Cellar's is the link, with Copy and Open
-- [ ] #2 Without `account:address:claim`, the links show as values
-- [ ] #3 Without WhatsApp, Cellar's line warns "Buyers can browse, but can't contact you until you add your WhatsApp.", with "Add WhatsApp"; with Cellar off, there's no Cellar line
+- [x] #1 Once there's an address, the page shows a line per product that's on; Cellar's is the link, with Copy and Open
+- [x] #2 Without `account:address:claim`, the links show as values
+- [x] #3 Without WhatsApp, Cellar's line warns "Buyers can browse, but can't contact you until you add your WhatsApp.", with "Add WhatsApp"; with Cellar off, there's no Cellar line
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ From `pages/shared-link.md` (the product lines, `noWhatsappLinkEarly`) and `patt
 - Review: five points, all agreed and fixed: the "No WhatsApp" state's owner is `CellarLinkLine`, not the page; Copy and Open tested once, in `LinkRow`, not again in the part and the page; the 2 seconds tested once, in `useCopied`, not again in `CopyableId`; `useParams({ from })` instead of a fallback `accountId`; `features.md`'s line on which modules draw a line.
 - Left out, pre-existing: `test/ui/initials.test.ts` never runs (the browser project takes only `.tsx` under `test/ui/`, and jsdom excludes `test/ui/`).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/69
+<!-- SECTION:FINAL_SUMMARY:END -->
