@@ -1,7 +1,7 @@
 ---
 id: LUME-249
 title: 'Catalogue: more wines as the buyer scrolls'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:18Z'
 updated_date: '2026-12-16T14:32:00Z'
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The next 24 wines load near the grid's end, one call at a time; a spinner shows after 300 ms; a failure says so, with "Try again"
-- [ ] #2 Without JavaScript, "More wines" opens the `?after=` address, noindex, follow; a refused cursor redirects to the first page with the filters
+- [x] #1 The next 24 wines load near the grid's end, one call at a time; a spinner shows after 300 ms; a failure says so, with "Try again"
+- [x] #2 Without JavaScript, "More wines" opens the `?after=` address, noindex, follow; a refused cursor redirects to the first page with the filters
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,3 +80,9 @@ Built from `pages/catalogue.md` (more wines, without JavaScript), `patterns/sear
 - Review: `test/features/catalogue/address.test.ts` covers the no-JavaScript link's address (filters, `lang`, cursor) and the redirect's.
 - The no-JavaScript "More wines" is an outline `ButtonLink`, centred under the grid; there's no design for it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/20
+<!-- SECTION:FINAL_SUMMARY:END -->
