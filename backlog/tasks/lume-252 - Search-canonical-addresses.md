@@ -1,9 +1,10 @@
 ---
 id: LUME-252
 title: 'Search: canonical addresses'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:45:26Z'
+updated_date: '2026-12-16T18:06:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -36,3 +37,17 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `patterns/search.md` ("One address per page and language") and `conventions.md` (Running, `SITE_URL`):
+
+- **The base:** the root layout's `generateMetadata` sets `metadataBase` from `SITE_URL`, read on the server when it renders, so every canonical and alternate address is absolute: `https://cellar.lumeserve.com/quinta-x?lang=pt`.
+- **The addresses:** a pure function in `shop`'s model, `alternatesOf(seller, language, path)`, beside `sellerPath`, gives Next.js's `alternates` for a seller's page at `path`:
+  - a seller with two languages: `canonical` is `path?lang=<the page's language>`, and `languages` names `pt` and `en` as `path?lang=pt` and `path?lang=en`, and `x-default` as the plain `path`;
+  - a seller with one language: `canonical` is the plain `path`, with no alternates.
+- **The pages:** the catalogue's and a wine's `generateMetadata` add `alternates: alternatesOf(seller, language, "/{address}")` and `"/{address}/{wineId}"`. The path is built from the params alone, never the query, so a filter or a cursor (`?after=`) is never part of it. A catalogue's later page keeps its `noindex, follow`, and names the first page as canonical. A missing seller or wine stays `{}`.
+- **Tests:** in the page tests (`test/app/catalogue.test.tsx`, `wine.test.tsx`), the `alternates` for a seller with one language and one with two, in each language, and for a catalogue with filters and `?after=`. In `e2e/language.spec.ts`, the `<link rel="canonical">` and `hreflang` links against the built app, absolute from `SITE_URL`, which `playwright.config.ts` gives as the app's own address.
+- **Docs:** `patterns/search.md` says where the addresses are made (`alternatesOf`, `metadataBase`); `layout.md`'s root layout line names `metadataBase`; `testing.md`'s page tests own the canonical address and its alternates.
+<!-- SECTION:PLAN:END -->
