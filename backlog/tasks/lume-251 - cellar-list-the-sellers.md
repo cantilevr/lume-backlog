@@ -1,10 +1,10 @@
 ---
 id: LUME-251
 title: 'cellar: list the sellers'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:45:23Z'
-updated_date: '2026-12-16T12:51:00Z'
+updated_date: '2026-12-16T13:15:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -84,7 +84,7 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 `GET /cellar/sellers`: anyone pages the public addresses of the accounts with Cellar on and at least one published wine, sorted, up to 200 a page, for lume-cellar's sitemap index. Built from cellar `use-cases/list-sellers.md` and `application.md` (`WineReader.withPublished`, `SELLERS_LIST`), account `application.md` (`addressesWith`) and `persistence.md`, `patterns/paging.md` and `patterns/tenancy.md`.
 
-Agreed before building: `withPublished` reads `cellar.wine` in one query `@EveryAccount`, as `application.md` says, so `cellar.wine` reads `app.admin`, for published rows only. Today only `account`, `account_product` and `account_language` read it, so tenancy, its policy test and the Konsist rule change with it. `AccountAddress`'s id is `account`, as the task's diagram has it.
+Agreed before building: `withPublished` reads `cellar.wine` in one query `@EveryAccount`, as `application.md` says, so `cellar.wine` reads `app.admin`, for published rows only. Until now only `account`, `account_product` and `account_language` read it, so tenancy, its policy tests and the Konsist rule change with it. `AccountAddress`'s id is `account`, as the task's diagram has it. The spec's schema is `StringPage`, as platform names every page.
 
 **account**
 - `AccountApi.addressesWith(product, page): Page<AccountAddress>`, with `AccountAddress(account, address)` beside `AccountSummary`.
@@ -93,20 +93,32 @@ Agreed before building: `withPublished` reads `cellar.wine` in one query `@Every
 
 **cellar**
 - Migration `V2__list_the_sellers.sql`: `cellar.wine`'s own `in_account`, `CASE WHEN app.admin = 'on' THEN status = 'PUBLISHED' ELSE <standard> END`, with the standard `with check` and the two restrictive policies on update and delete.
-- `WineRepository.withPublished(accounts): Set<AccountId>`, one query; `WineReader.withPublished(accounts)`, `@Transactional(readOnly = true) @EveryAccount`.
+- `SellerRepository.withPublished(accounts): Set<AccountId>` (its own port, see the open question below), one query; `WineReader.withPublished(accounts)`, `@Transactional(readOnly = true) @EveryAccount`.
 - `CellarPermissions.SELLERS_LIST`, `cellar:sellers:list`, anonymous.
 - `ListSellers : QueryUseCase<Query, Page<String>>`, not `ForAccount`: `addressesWith(CELLAR, page)`, then keeps the addresses of the accounts `withPublished` answers, with the account page's `next`.
 - `SellerController.listSellers`: `GET /cellar/sellers?after=&limit=`, `PageResponse<String>`; `openapi.json` regenerated.
 
 **Tenancy rules**
-- `TenancyRulesTest` accepts an `in_account` of the form `CASE WHEN app.admin THEN <read> ELSE <standard> END`, and still requires the two restrictive write policies for it.
-- The Konsist rule "a repository method takes the account" names `WineRepository.withPublished` as its one exemption outside account and identity.
-
-**Tests**
-- `ListSellersTest` (real database): sorted addresses of accounts with Cellar on and a published wine; leaves out Cellar off, no published wine (drafts only), no address; pages with `next`, a page that keeps fewer than its limit still has `next`; never an account id; a cursor from another list is refused on `after`; anyone, signed in or not.
-- `ListSellersWebTest`: 200 without a session, `after`/`limit` reach the query, a limit over 200 is refused on `limit`, a bad cursor on `after`.
-- `WineReaderTest`: `withPublished` across accounts, drafts don't count. A tenancy test that an `@EveryAccount` transaction sees only published wines and can write none.
-- `CellarPermissionsTest`: `SELLERS_LIST` is anonymous.
-
-**Docs**: `patterns/tenancy.md` (the exception names `cellar.wine`), `conventions.md` if it states the Konsist rule's scope, account `application.md` (`AccountAddress.account`) and `persistence.md` (`addressesWith`), cellar `application.md`, `persistence.md` (the policy, `withPublished`), `web.md` and `use-cases/list-sellers.md`.
+- `TenancyRulesTest` accepts an `in_account` of the form `CASE WHEN app.admin THEN <read> ELSE <standard> END`, still requires the two restrictive write policies for it, and pins exactly which policies read `app.admin` and what each `in_account` lets through.
+- The Konsist rule "a repository method takes the account" names `cellar`'s `SellerRepository.withPublished` as its one exception outside account and identity.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Open, for you: a port of its own, or suppress detekt.** `withPublished` first went on `WineRepository`, but detekt's `TooManyFunctions` refused it: the interface would hold 12 functions (limit 11), `JooqWineRepository` 21 (limit 20). So it's `SellerRepository`/`JooqSellerRepository`, one method, the one read in `cellar` that doesn't take the account.
+  - *For the port:* no suppression; the exception lives in one small file; the name reads as "which accounts are sellers" and keeps the `Repository` suffix the Konsist rule needs.
+  - *For suppression:* no extra port, class and bean beyond the task's design; `@Suppress("TooManyFunctions")` on `WineRepository` and `JooqWineRepository`, and the docs' detekt reason goes.
+  - The reviewer and I both lean to the port. If you pick suppression, it's a new commit.
+- Tests that read across every account can't rely on the list's contents, since the database is shared with tests running at once: each gives its sellers addresses under a prefix of its own and starts the list from a cursor just before it.
+- `ListSellers` answers the account page's `next` even when it kept fewer, or no, addresses; lume-cellar reads on until `next` is empty, as `list-sellers.md` says.
+- An empty set of accounts reaches `withPublished` only on an empty last page; jOOQ renders the empty `in` as false, so there's no guard.
+- The address needs no collation for its order: `PublicAddress` is lowercase ASCII.
+- Review, three rounds, all settled:
+  - `command-log.md` still said only the account tables read `app.admin`; fixed.
+  - The policy test's `THEN %` accepted any admin branch; added an exact map of what each `in_account` lets through, and the exact set of policies that read `app.admin`, whatever their name.
+  - The Konsist exemption is keyed by module and method, with fixtures for the exempt method, a non-exempt one beside it, and the same method in another module.
+  - `AccountApi.addressesWith` got its own tests in `AccountApiTest`.
+  - Dropped the empty-set guard, its doc line and its test; dropped an assertion that couldn't fail; a diagram edge, wording and wrapping fixed.
+  - Not added: an empty-last-page test, since a cursor past every address depends on the collation's order for characters outside `[a-z0-9-]`.
+<!-- SECTION:NOTES:END -->
