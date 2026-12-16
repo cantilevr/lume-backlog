@@ -1,10 +1,10 @@
 ---
 id: LUME-245
 title: Wines warns without WhatsApp; removing names the shared link
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:45:07Z'
-updated_date: '2026-12-16T13:44:00Z'
+updated_date: '2026-12-16T13:48:00Z'
 labels:
   - cellar
   - console
@@ -49,8 +49,16 @@ Docs to update: doc-4, "Where it's used": Console's shared link.
 From `pages/wines.md` (the WhatsApp notice, `noWhatsappContact`), `pages/wine.md` (the remove dialogs' text) and `patterns/features.md` (`NoticeAlert`); design `#wines-no-whatsapp`.
 
 - `ui/NoticeAlert`: besides the button it has (`action`, `onAction`, `isPending`), it takes a link instead: the app's `Link`, drawn as the same small outline button through `asChild` (agreed). `FormAlert` keeps the button.
-- Wines: reads the account's `whatsapp` from `account`'s `useAccount`; without one, a `NoticeAlert` above the table (under the filters) with `noWhatsappContact`, and "Add WhatsApp" linking to `settings/details` only with `account:details:change`. So `NoticeAlert`'s action becomes optional too.
+- Wines: reads the account's `whatsapp` from `account`'s `useAccount`; without one, a `NoticeAlert` with `noWhatsappContact`, and "Add WhatsApp" linking to `settings/details` only with `account:details:change`. So `NoticeAlert`'s action becomes optional too.
 - Keys: `noWhatsappContact` in `cellar`'s locales; `removeWineBody` and `removeSheetBody` replace `removeWineBodyEarly` and `removeSheetBodyEarly`, which go.
-- Tests: `NoticeAlert` with a link, and with no action; Wines: the notice with "Add WhatsApp" to Details, without the button for someone without `account:details:change`, and no notice with a WhatsApp; the wine page's and `SheetField`'s remove dialogs' new text.
+- Tests: `NoticeAlert` with a link, and with no action; Wines: the notice with "Add WhatsApp" to Details, without the link for someone without `account:details:change`, and no notice with a WhatsApp; the wine page's and `SheetField`'s remove dialogs' new text.
 - Docs: `wines.md`, `wine.md` (the early keys go, the milestone notes), `features.md` (`NoticeAlert`'s row).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed: `NoticeAlert` takes a link node (drawn as its outline button through `asChild`), not a button that navigates, so "Add WhatsApp" is a real link.
+- The notice sits under the header, above the filters, as the design `#wines-no-whatsapp` draws it; `wines.md` said "above the table" and now says where exactly. It also shows in "No wines yet", as the design has it outside the filters.
+- Review: no blocking findings. One wording nit in `wine.md`'s Milestones, fixed. `LinkRow`'s notice also draws a link as an outline button; left as is, as each part names its own action.
+<!-- SECTION:NOTES:END -->
