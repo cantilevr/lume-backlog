@@ -1,10 +1,10 @@
 ---
 id: LUME-244
 title: Wines and the home show the shared link
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T00:45:04Z'
-updated_date: '2026-12-16T13:34:00Z'
+updated_date: '2026-12-16T13:41:00Z'
 labels:
   - cellar
   - console
@@ -28,15 +28,15 @@ Docs to update: doc-4, "Where it's used": Console's shared link.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Under Wines' title and on the home's Cellar card: the link with Copy and Open
-- [ ] #2 With no address, "Set the shared link to show your published wines." linking Shared link, or "No shared link yet." for someone who can't set it
+- [x] #1 Under Wines' title and on the home's Cellar card: the link with Copy and Open
+- [x] #2 With no address, "Set the shared link to show your published wines." linking Shared link, or "No shared link yet." for someone who can't set it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,5 +62,12 @@ From `pages/wines.md` (the line under the title, `SharedLinkLine`), `pages/home.
 - `PageHeader`'s actions sit level with the title when there's no image (Wines' design, `items-start`); beside an image (the home, a wine's page) they stay centred. Only Wines has actions and no image.
 - The home's one axe check runs without Cellar, so it doesn't cover the card's line; Wines' axe check covers `CopyableLink`.
 - `withoutScheme` moved to `ui/without-scheme.ts`, shared by `LinkRow` and `CopyableLink`; its test is theirs.
+- `e2e/shared-link.spec.ts` now finds "Shared link" in the sidebar, as `cellar.spec.ts` finds Wines: the home's card line "Set the shared link…" also matched its name.
 - Review: four points, all agreed and fixed: Wines' skeleton line a control tall, not a text bar; the actions level with the title; the page test no longer checks the address, which `SharedLinkLine` owns; one Portuguese test for `SharedLinkLine`, not three.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/70
+<!-- SECTION:FINAL_SUMMARY:END -->
