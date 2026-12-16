@@ -1,9 +1,10 @@
 ---
 id: LUME-237
 title: The catalogue's first wines
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:44:46Z'
+updated_date: '2026-12-16T00:59:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -41,3 +42,42 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From LUME-237, lume-cellar `docs/pages/catalogue.md` (`SellerIntro`, the cards, none published), `docs/patterns/rendering.md` (images, the calls in parallel), `docs/patterns/layout.md`, `docs/patterns/language.md`, `docs/patterns/cart.md` (the `wa.me` link), `docs/patterns/testing.md`, the designs `#catalogue`, `#catalogue-none`, `#catalogue-no-photo` and `#catalogue-no-whatsapp` (lume-designs `src/cellar/Pages.tsx`, `Catalogue`), and lume-api's `list-seller-wines.md` and `web.md` (`SellerResponse`, `PublicWineResponse`).
+
+- **The client** goes to 4.13.0, the version with `listSellerWines`.
+- **`shop`:** `Seller` gains `whatsapp`. Its model gets `whatsAppLink(number, message)`: `https://wa.me/{digits only}?text={the message, URL-encoded}`, as `cart.md` says, for the catalogue now and the wine's page and the cart later.
+- **`catalogue`, a new feature:**
+  - `model/wine.ts`: `Wine`, what a card shows, `{ id, producer, name, vintage, region, photoUrl }`.
+  - `api/list-wines.ts`: `listWines(address, language)`, `limit=24`, with `Accept-Language` set to the page's language, uncached. It answers `{ wines, next }`, or none for 404 `cellar.seller.not_found`, after which the page calls `notFound()`. Anything else is thrown, for the error page.
+  - `components/`:
+    - `SellerIntro`: the seller's name as the page's `h1`, and "Contact on WhatsApp" with "Olá {seller}, vi os vossos vinhos no lume." in the seller's main language. Nothing when the seller has no WhatsApp.
+    - `WineCard`: photo, producer, name and vintage, region. Not a link yet.
+    - `CatalogueWines`: the `CardGrid`, or `EmptyState` "No wines here yet" / "{seller} hasn't published any wines yet."
+  - `messages/`: `wines`, `contact`, `contactMessage`, `emptyTitle`, `emptyBody`, gathered by `app/i18n.ts` under `catalogue`.
+- **`app/[address]/(shop)/page.tsx`:** reads the seller and the wines in parallel (the seller through `getSeller`'s per-request `cache`). Its `generateMetadata` gives the title "{seller} · Vinhos" / "{seller} · Wines".
+- **`ui/`:**
+  - `PageIntro`: a page's `h1` with an action beside it, or under it on phones.
+  - `WhatsAppButton`: an outline link-button with lucide's `MessageCircle`, opening in a new tab.
+  - `CardGrid`: 2 columns on phones, 4 from `md`.
+  - `ProductCard`: a 3:4 photo through `next/image`, fitted whole on a muted background, or lucide's `BottleWine` without one. `sizes` keeps a card's photo at most 480px wide; an `eager` option loads it eagerly.
+  - `EmptyState`, on shadcn's `Empty`.
+- **Images:** `next.config`'s `images.formats: ['image/webp']` and `minimumCacheTTL` of 30 days, as `rendering.md` says. The first 8 cards load their photo eagerly (one screen and one more), the rest lazily.
+- **Tests:**
+  - Vitest page tests with MSW: the intro and the contact link's `href`, with the message in the seller's main language even on an English page; no link without WhatsApp; the call asks `limit=24` in the page's language; the cards in the API's order, a wine without a vintage or region, a photo through `/_next/image` at most 480px wide, a bottle without one, the first 8 eager; none published; the title; 404 from the wines' call.
+  - Playwright: `e2e/api-stub.ts` also answers one seller, `casa-ferreira`, and its wines (photos left out, since the optimiser can't reach `files.lumeserve.com` in CI), and `/casa-ferreira` has no `axe` violations.
+- **Docs:** `patterns/layout.md` (the `ui/` rows: `PageIntro`, `WhatsAppButton`'s icon, `ProductCard`'s bottle and eager photos), `patterns/rendering.md` (the first 8 eager), `patterns/testing.md` (the stub's seller).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Agreed with the user before starting:
+
+- "Contact on WhatsApp" uses lucide's `MessageCircle`, as designed, not WhatsApp's mark: `layout.md`'s `WhatsAppButton` row changes.
+- A wine without a photo shows lucide's `BottleWine`, as `catalogue.md` says ("a bottle"); the design's `Wine` (a glass) is to change in lume-designs.
+- The first 8 cards' photos load eagerly: the first screen plus one more, two rows on a desktop and four on a phone; the rest lazily.
+<!-- SECTION:NOTES:END -->
