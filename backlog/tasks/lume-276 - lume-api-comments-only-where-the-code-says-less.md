@@ -1,10 +1,10 @@
 ---
 id: LUME-276
 title: 'lume-api: comments only where the code says less'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:45:37Z'
-updated_date: '2026-12-17T18:35:00Z'
+updated_date: '2026-12-17T18:41:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -59,4 +59,8 @@ Go through every hand-written comment in `src/`, `clients/`, `emails/` and `scri
 
 <!-- SECTION:NOTES:BEGIN -->
 - Branched from and merging into `cellar/shared-catalogue`, as asked, although the task names `chore/comments`.
+- Almost every hand-written comment already held a constraint, a reason, a pointer or a script's usage: the script headers, `clients/scripts/extras.ts`, the `V2__list_the_sellers.sql` header, and most KDoc. None narrated a value's origin or a change's history.
+- Removed, as restating their names: `AccountAddress`, `WineRepository.countPublished`, `WineReader.withPublished`, `PublicWineView`, `ListingApi.nameOnlyIn`, `PublicWineFiltersRequest.trimmed`. Trimmed to their constraint: `ListSellers`, `SellerReader`, `Seller.languageFor`, `WineRows.changeAndDeleteAsAdminIn`.
+- Everything the removed parts held is already in `docs/modules/` (account and cellar `application.md`, cellar `web.md`, `use-cases/list-sellers.md`, listing `application.md`), so no doc changed.
+- `emails/` has no comments, and the `src/test/resources/architecture/qualified-names/` comments are test data.
 <!-- SECTION:NOTES:END -->
