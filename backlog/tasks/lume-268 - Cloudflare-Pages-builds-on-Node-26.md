@@ -1,10 +1,10 @@
 ---
 id: LUME-268
 title: Cloudflare Pages builds on Node 26
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T14:48:27Z'
-updated_date: '2026-12-17T16:43:03Z'
+updated_date: '2026-12-17T18:29:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -39,3 +39,17 @@ Docs to update: none; lume-infra's README changes in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `terraform/cloudflare.tf`, set `NODE_VERSION` to `26` in `console_env_vars` and `site_env_vars`. Both locals feed the production and the preview deployment configs, so one change covers all four builds.
+- In `docs/README.md`, name Node 26 in Console's build-variable table (production and preview) and in the site's build variables.
+- After CI applies on merge, check one production and one preview build log per project to confirm they install Node 26. Cloudflare only says "any version" for `NODE_VERSION` and doesn't list 26, so the log is the proof.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Branched from and merging into `cellar/shared-catalogue`, as the user asked, instead of the `chore/node-26` the task names. The task description needs updating to match (see Docs to update).
+<!-- SECTION:NOTES:END -->
