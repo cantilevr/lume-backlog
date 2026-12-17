@@ -1,9 +1,10 @@
 ---
 id: LUME-281
 title: Production apply finishes, and lume-cellar and lume-site serve
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T20:01:12Z'
+updated_date: '2026-12-17T20:09:00Z'
 labels:
   - cellar
 dependencies: []
@@ -47,3 +48,16 @@ Integration branch: bug/production-apply
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The apply on `main` (run 50143131259) failed on five resources. Agreed with the user: drop Sentry's per-key rate limits, and halve the uptime checks' frequency.
+
+- **`sentry_project.cellar`, 403 removing the default key**: `SENTRY_AUTH_TOKEN` had `project:read` and `project:write`, not the `project:admin` the README (Credentials) asks for. The user is replacing it; no code change. This PR's plan shows whether the half-made `lume-cellar` project is in the state (tainted, so replaced) or not (then it is imported).
+- **`sentry_key.*`, "Rate limits are not available"**: the Developer plan has no per-key rate limits. Remove `rate_limit_window` and `rate_limit_count` from the three keys and the `one_day` local; update the README's Sentry section (the table's rate limit column and the paragraph on the limits) and Credentials ("and rate limits").
+- **`grafana_synthetic_monitoring_check.health`, quota**: `frequency` from 120000 to 240000, every 4 minutes; update the README's Alerts (the uptime checks' runs and their share of the free tier, and the note on synthetic monitoring's use).
+- **`cloudflare_email_routing_dns.lume`, 422 "must be a subdomains of lumeserve.com"**: cause not known yet; the resource matches the provider's example. Waiting on the user's look at Email Routing in Cloudflare's dashboard.
+- **`cloudflare_pages_project.console`, inconsistent result**: a provider bug; expected to clear on the next apply. If it doesn't, that is raised before changing anything.
+- **lumeserve.com answers 522**: `lume-site.pages.dev` serves, so the project has a production deployment; the custom domain's status is to be checked in the dashboard.
+<!-- SECTION:PLAN:END -->
