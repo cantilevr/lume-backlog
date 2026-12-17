@@ -1,10 +1,10 @@
 ---
 id: LUME-279
 title: 'lume-tokens: comments only where the code says less'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:45:57Z'
-updated_date: '2026-12-17T18:30:00Z'
+updated_date: '2026-12-17T18:32:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -55,5 +55,6 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 <!-- SECTION:NOTES:BEGIN -->
 - The task names `chore/comments` as its integration branch; on request it branches from and merges into `cellar/shared-catalogue` instead.
-- No workflow, config or TypeScript file holds a comment; `tokens/*.json` can't.
+- No workflow, config or TypeScript file holds a comment, and no token carries a `$description`. The pull request template's HTML comments are instructions for filling it in, so they stay.
+- The Comments section states doc-7's rule whole, credited to doc-7. LUME-279's agreed additions are listed apart, so the section doesn't credit doc-7 with more than it says.
 <!-- SECTION:NOTES:END -->
