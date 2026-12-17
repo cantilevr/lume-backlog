@@ -1,9 +1,10 @@
 ---
 id: LUME-269
 title: Console runs on Node 26
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:43:03Z'
+updated_date: '2026-12-17T19:24:00Z'
 labels:
   - console
 dependencies:
@@ -40,3 +41,16 @@ Docs to update: none; the repo's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Branched from and merging into `cellar/shared-catalogue`, as the user asked, instead of the `chore/node-26` the task names (as LUME-268 did).
+
+- `package.json`: `engines.node` to `26.x`, `@types/node` to the latest 26; refresh `pnpm-lock.yaml`.
+- `check.yml`'s `check` and `e2e` already read Node from `package.json` (`node-version-file`), so the pin moves them to 26.
+- `commitlint.yml` and `renovate-config.yml` run `npx` on the runner's own Node: add `actions/setup-node` with `node-version-file: package.json`, as lume-site (LUME-270) and lume-cellar (LUME-271) did.
+- `release.yml`, `version.yml` and `report-task-status.yml` run only bash and `gh`, never Node, so they need no setup-node.
+- `README.md` and `docs/conventions.md` name Node 26.
+- Run format, lint, type check, tests and build locally on Node 26, then check each job's setup-node log in CI.
+<!-- SECTION:PLAN:END -->
