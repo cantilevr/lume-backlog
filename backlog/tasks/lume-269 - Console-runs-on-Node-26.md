@@ -1,10 +1,10 @@
 ---
 id: LUME-269
 title: Console runs on Node 26
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:43:03Z'
-updated_date: '2026-12-17T19:31:00Z'
+updated_date: '2026-12-17T19:32:00Z'
 labels:
   - console
 dependencies:
@@ -30,16 +30,16 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
-- [ ] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
-- [ ] #3 The repo's docs name Node 26
+- [x] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
+- [x] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
+- [x] #3 The repo's docs name Node 26
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ Branched from and merging into `cellar/shared-catalogue`, as the user asked, ins
 - Lockfile: only `@types/node` 24.19.4 → 26.6.12 and its `undici-types` changed.
 - Review: one finding, the empty opening commit. It was settled as required by the process, and the squash merge drops it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/76
+<!-- SECTION:FINAL_SUMMARY:END -->
