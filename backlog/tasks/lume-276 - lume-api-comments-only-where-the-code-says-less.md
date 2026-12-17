@@ -1,9 +1,10 @@
 ---
 id: LUME-276
 title: 'lume-api: comments only where the code says less'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:45:37Z'
+updated_date: '2026-12-17T18:35:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -40,3 +41,22 @@ Docs to update: none; the repo's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Go through every hand-written comment in `src/`, `clients/`, `emails/` and `scripts/` (jOOQ's generated classes, `gradlew` and `*.gen.*` left as they are) against doc-7 (Comments) and the agreed rule:
+
+- A comment, doc comments included, that restates its name or narrates what the code does goes.
+- One that gives a constraint, a reason, a pointer to a doc or a script's usage stays, trimmed to that part where the rest narrates.
+- What a removed comment held that the docs lack, a reason or a constraint, moves into the module's docs.
+- The `// given`, `// when`, `// then` markers stay: `docs/patterns/testing.md` asks for them.
+
+`docs/conventions.md` already states the rule, enforced by review; it changes only if this pass finds it unclear.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Branched from and merging into `cellar/shared-catalogue`, as asked, although the task names `chore/comments`.
+<!-- SECTION:NOTES:END -->
