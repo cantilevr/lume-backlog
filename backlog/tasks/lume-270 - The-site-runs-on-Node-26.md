@@ -1,7 +1,7 @@
 ---
 id: LUME-270
 title: The site runs on Node 26
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:43:06Z'
 updated_date: '2026-12-17T18:27:00Z'
@@ -30,16 +30,16 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
-- [ ] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
-- [ ] #3 The repo's docs name Node 26
+- [x] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
+- [x] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
+- [x] #3 The repo's docs name Node 26
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -57,3 +57,9 @@ Docs to update: none; the repo's own docs change in its pull request.
 - The review found that `commitlint.yml` and `renovate-config.yml` had no setup-node step; both now set up Node from `package.json`.
 - On the user's instruction, this merges into `cellar/shared-catalogue`, not the `chore/node-26` that the task's description names.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/11
+<!-- SECTION:FINAL_SUMMARY:END -->
