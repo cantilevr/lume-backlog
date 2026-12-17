@@ -1,10 +1,10 @@
 ---
 id: LUME-266
 title: 'cellar: its own model'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:37:33Z'
-updated_date: '2026-12-17T18:46:00Z'
+updated_date: '2026-12-17T18:56:00Z'
 labels:
   - console
 dependencies:
@@ -54,11 +54,24 @@ Following LUME-265's shape for `account` (`docs/patterns/features.md`, `model/`;
   - `upload.ts`: `PhotoUpload`, `SheetUpload` (their content types as unions) and `UploadTarget` (`url`, `key`).
   - `suggestion.ts`: `SuggestField` (`"producer" | "region" | "grape"`).
 - **`api/`** maps the API's answers into the model, with the cache keeping the API's answer:
-  - `wineOf` in `use-wine.ts`. `useWine` and `useWineTitle` map through `select`, `useWines` maps each page's items through `select`, and `useReloadWine` maps what it reads afresh. `Wine.status` is cast from the API's string to `WineStatus`, since lume-api sends its enum's name (agreed).
+  - `wineOf` in `use-wine.ts`. `useWine` and `useWineTitle` map through `select`, `useWines` maps each page's items through `select`, and `useReloadWine` maps what it reads afresh. `Wine.status` is cast from the API's string to `WineStatus`, with no comment, since lume-api sends its enum's name (agreed).
   - Each change (`useAddWine`, `useChangeWine`, publish, unpublish, change and remove photo and sheet) still puts the raw answer in the cache, and gives `wineOf(answer)` to its caller and its `onChanged`.
   - The prepare-upload hooks take `PhotoUpload`/`SheetUpload` and give an `UploadTarget`.
   - `loadWines` gives nothing, as `loadAccount` does now. `index.ts` re-exports `WineFilterValues` from `model/`.
 - Every component and page takes its types from `model/`. `photo-field`, `sheet-field`, `wine-filters` and `wine-form` keep calling `api/`'s hooks.
 - **Tests:** the page tests and e2e stay unchanged. Each hook's test checks what it maps (the model it gives for the API's answer, with the cache keeping the answer), as `use-account.test.tsx` does. Component tests only change type imports where needed.
-- **Docs:** `docs/patterns/features.md`'s `model/` paragraph and the product bullet name cellar's model.
+- **Docs:** `docs/patterns/features.md`'s `model/` paragraph names cellar's model and the status cast.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Branched from and into `cellar/shared-catalogue`, as asked, though the task's description names `chore/feature-models`. LUME-265 (#73) merged into `cellar/shared-catalogue` too.
+- `wineOf` lives in `api/use-wine.ts`, and `use-wines.ts` imports it: the list and a wine share one mapping.
+- `useWines` maps each page's items through `select`, so the cache keeps the API's pages, as `platform/`'s handling expects.
+- `useWineTitle` and `wineTitleIn` map the cached wine with `wineOf` too. They still read the account's languages from the API's cached answer, in `api/`, which AC #2 allows.
+- `WineCounts` stays in `api/use-wine-counts.ts`: it's the hook's own loading state, not an API type.
+- The filters' helpers (`wineFiltersOf`, `hasFilters`, `wineStatusOf`, `filterTextOf`) stay in `api/use-wines.ts`. Only `WineFilterValues` moved to `model/`.
+- The test builder's `aWine` now gives a `BuiltWine` (`WineResponse` with `status: WineStatus`). It's still an API answer for the page tests, and it fits the model for the component tests. `photo-field` and `sheet-field`'s tests take that type for their overrides. No page test changed.
+- `loadWines` gives nothing now, as `loadAccount` does, so the routes get no API type from `index.ts`. Its two tests read the cache instead.
+<!-- SECTION:NOTES:END -->
