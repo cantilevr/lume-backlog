@@ -1,10 +1,10 @@
 ---
 id: LUME-270
 title: The site runs on Node 26
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:43:06Z'
-updated_date: '2026-12-17T18:19:00Z'
+updated_date: '2026-12-17T18:27:00Z'
 labels:
   - site
 dependencies:
@@ -46,7 +46,7 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 <!-- SECTION:PLAN:BEGIN -->
 - `package.json`: `engines.node` from `">=24"` to `"26.x"`, as lume-cellar has it (LUME-209), and `@types/node` to the latest 26 release; refresh `pnpm-lock.yaml`.
-- `.github/workflows/check.yml` is the only workflow that sets up Node; both its jobs read `node-version-file: package.json`, so the pinned range pins them to Node 26 with no workflow change. `release.yml` and `version.yml` don't run Node.
+- `.github/workflows/check.yml`'s jobs read `node-version-file: package.json`, so the pinned range pins them to Node 26. `commitlint.yml` and `renovate-config.yml` ran `npx` on the runner's own Node: each gets a setup-node step reading `package.json`, as lume-cellar's `commitlint.yml` has. `release.yml` and `version.yml` run only bash and `gh`, no Node.
 - `README.md` (Setup) and `docs/conventions.md` (stack table) name Node 26 LTS.
 - Run format, lint, typecheck, test, build locally on Node 26; check each CI job's setup-node log for Node 26.
 <!-- SECTION:PLAN:END -->
@@ -54,5 +54,6 @@ Docs to update: none; the repo's own docs change in its pull request.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
+- The review found that `commitlint.yml` and `renovate-config.yml` had no setup-node step; both now set up Node from `package.json`.
 - On the user's instruction, this merges into `cellar/shared-catalogue`, not the `chore/node-26` that the task's description names.
 <!-- SECTION:NOTES:END -->
