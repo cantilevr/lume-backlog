@@ -1,10 +1,10 @@
 ---
 id: LUME-272
 title: The clients and the emails run on Node 26
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:43:11Z'
-updated_date: '2026-12-17T18:21:00Z'
+updated_date: '2026-12-17T18:30:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -48,7 +48,17 @@ Docs to update: none; the repo's own docs change in its pull request.
 Merges into `cellar/shared-catalogue`, not the `chore/node-26` the task names: the user chose this branch.
 
 - `clients/package.json` and `emails/package.json`: `engines.node` from `">=24"` to `"26.x"`, and `@types/node` from 24.19.4 to 26.6.12; both lockfiles regenerated.
-- CI and the release already read each package's `engines` through `node-version-file` (`check.yml`'s clients job, `release.yml`'s publish, `.github/actions/emails`), so the workflows don't change: setup-node resolves `26.x`.
-- Docs: `docs/modules/platform/web/openapi.md` (the clients' workspace) and `docs/modules/notification/emails.md` (building them locally) name Node 26.
-- Check: `pnpm --dir clients check` and `pnpm --dir emails check` and `build` on Node 26, then CI's setup-node logs.
+- CI and the release already read each package's `engines` through `node-version-file` (`check.yml`'s clients job, `release.yml`'s publish, `.github/actions/emails`), so those workflows don't change: setup-node resolves `26.x`.
+- `commitlint.yml` and `renovate-config.yml` run `npx` with no setup-node, so they got the runner's Node; each gains `actions/setup-node@v7` reading `clients/package.json`.
+- Docs: `docs/modules/platform/web/openapi.md` (the clients' workspace) and `docs/modules/notification/emails.md` (how the emails build) name Node 26.
+- Check: `pnpm --dir clients check`, `pnpm --dir emails check` and `build` on Node 26, then CI's setup-node logs.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The PR targets `cellar/shared-catalogue` at the user's request, though the task names `chore/node-26` and says it is not part of Cellar: Shared catalogue. The task's description in `lume-backlog` still names `chore/node-26`.
+- Review found that `commitlint` and `renovate config` ran Node without setup-node, so they ran on whatever Node `ubuntu-latest` shipped. lume-api has no root `package.json`, so the user chose `node-version-file: clients/package.json` over a literal `26.x`: there is still one place to bump Node in CI.
+- The lockfiles change only `@types/node` and its `undici-types` (7.24.6 → 8.9.0), plus a `deprecated:` note pnpm now records on `dts-resolver`.
+- Locally on Node 26.14.0: clients check passes (125 tests), emails check and build pass.
+<!-- SECTION:NOTES:END -->
