@@ -1,10 +1,10 @@
 ---
 id: LUME-272
 title: The clients and the emails run on Node 26
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:43:11Z'
-updated_date: '2026-12-17T18:30:00Z'
+updated_date: '2026-12-17T18:32:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -30,16 +30,16 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
-- [ ] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
-- [ ] #3 The repo's docs name Node 26
+- [x] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
+- [x] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
+- [x] #3 The repo's docs name Node 26
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +62,9 @@ Merges into `cellar/shared-catalogue`, not the `chore/node-26` the task names: t
 - The lockfiles change only `@types/node` and its `undici-types` (7.24.6 → 8.9.0), plus a `deprecated:` note pnpm now records on `dts-resolver`.
 - Locally on Node 26.14.0: clients check passes (125 tests), emails check and build pass.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/104
+<!-- SECTION:FINAL_SUMMARY:END -->
