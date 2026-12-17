@@ -1,10 +1,10 @@
 ---
 id: LUME-261
 title: The small breakpoint, and the breakpoints for Tailwind
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:00:47Z'
-updated_date: '2026-12-17T17:45:00Z'
+updated_date: '2026-12-17T17:47:00Z'
 labels:
   - console
   - cellar
@@ -30,18 +30,18 @@ Docs to update: none; lume-tokens' README changes in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `tokens.css` sets `--breakpoint-sm: 640px` and declares `@custom-media --breakpoint-sm (min-width: 640px)`
-- [ ] #2 The TypeScript module exports `breakpoint.sm` as `"640px"`
-- [ ] #3 An app that adds `@plugin "@cantilevr/lume-tokens/tailwind"` gets `sm:`, `md:`, `max-sm:` and `max-md:` at lume-tokens' breakpoints, in a dev server as in a build, and a breakpoint added to lume-tokens reaches it with no change in the app
-- [ ] #4 The package depends on nothing from Tailwind
-- [ ] #5 lume-tokens' README lists the `sm` token, saying Console's components use it rather than the site designs, and how an app takes the plugin
+- [x] #1 `tokens.css` sets `--breakpoint-sm: 640px` and declares `@custom-media --breakpoint-sm (min-width: 640px)`
+- [x] #2 The TypeScript module exports `breakpoint.sm` as `"640px"`
+- [x] #3 An app that adds `@plugin "@cantilevr/lume-tokens/tailwind"` gets `sm:`, `md:`, `max-sm:` and `max-md:` at lume-tokens' breakpoints, in a dev server as in a build, and a breakpoint added to lume-tokens reaches it with no change in the app
+- [x] #4 The package depends on nothing from Tailwind
+- [x] #5 lume-tokens' README lists the `sm` token, saying Console's components use it rather than the site designs, and how an app takes the plugin
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ Docs to update: none; lume-tokens' README changes in its pull request.
 - The emails (lume-api `emails/src/Layout.tsx`) read `radius.base` and `size.controlTouch` (a button's `lineHeight`) from the module. They get rem once lume-api moves past 0.1.0, which classic Outlook on Windows may not read. The user accepted rem in the module; handling it is for lume-api.
 - No `.d.ts` for `tailwind.js`: Tailwind loads it from CSS through `@plugin`, so nothing imports it from TypeScript.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-tokens/pull/8
+<!-- SECTION:FINAL_SUMMARY:END -->
