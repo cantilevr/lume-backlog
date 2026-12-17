@@ -1,10 +1,10 @@
 ---
 id: LUME-281
 title: Production apply finishes, and lume-cellar and lume-site serve
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T20:01:12Z'
-updated_date: '2026-12-17T20:09:00Z'
+updated_date: '2026-12-17T20:35:00Z'
 labels:
   - cellar
 dependencies: []
@@ -54,10 +54,18 @@ Integration branch: bug/production-apply
 <!-- SECTION:PLAN:BEGIN -->
 The apply on `main` (run 50143131259) failed on five resources. Agreed with the user: drop Sentry's per-key rate limits, and halve the uptime checks' frequency.
 
-- **`sentry_project.cellar`, 403 removing the default key**: `SENTRY_AUTH_TOKEN` had `project:read` and `project:write`, not the `project:admin` the README (Credentials) asks for. The user is replacing it; no code change. This PR's plan shows whether the half-made `lume-cellar` project is in the state (tainted, so replaced) or not (then it is imported).
-- **`sentry_key.*`, "Rate limits are not available"**: the Developer plan has no per-key rate limits. Remove `rate_limit_window` and `rate_limit_count` from the three keys and the `one_day` local; update the README's Sentry section (the table's rate limit column and the paragraph on the limits) and Credentials ("and rate limits").
-- **`grafana_synthetic_monitoring_check.health`, quota**: `frequency` from 120000 to 240000, every 4 minutes; update the README's Alerts (the uptime checks' runs and their share of the free tier, and the note on synthetic monitoring's use).
-- **`cloudflare_email_routing_dns.lume`, 422 "must be a subdomains of lumeserve.com"**: cause not known yet; the resource matches the provider's example. Waiting on the user's look at Email Routing in Cloudflare's dashboard.
-- **`cloudflare_pages_project.console`, inconsistent result**: a provider bug; expected to clear on the next apply. If it doesn't, that is raised before changing anything.
-- **lumeserve.com answers 522**: `lume-site.pages.dev` serves, so the project has a production deployment; the custom domain's status is to be checked in the dashboard.
+- **`sentry_project.cellar`, 403 removing the default key**: `SENTRY_AUTH_TOKEN` had `project:read` and `project:write`, not the `project:admin` the README (Credentials) asks for. The user replaced it; no code change. The plan shows the half-made `lume-cellar` project as tainted, so it is replaced, then its key, Secret and alert are made.
+- **`sentry_key.*`, "Rate limits are not available"**: the Developer plan has no per-key rate limits. Remove `rate_limit_window` and `rate_limit_count` from the three keys and the `one_day` local; update the README's Sentry section and Credentials.
+- **`grafana_synthetic_monitoring_check.health`, quota**: `frequency` from 120000 to 240000, every 4 minutes; update the README's Alerts with Grafana's own figures.
+- **`cloudflare_email_routing_dns.lume`, 422 code 2007**: Cloudflare takes `name` as a subdomain to turn on and refuses the apex (cloudflare/terraform-provider-cloudflare#5890). Email Routing is already on at the apex (the MX and SPF records are served), so drop `name` and import it; the plan shows the import with no change.
+- **`cloudflare_pages_project.console`, inconsistent result**: a provider bug; it no longer shows in the plan.
+- **lumeserve.com answered 522**: the Pages custom domain was still activating; it now serves (302 to `/pt/`), with no change here.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Grafana's checks page shows `lume-api-health`, every 2 minutes from 2 probes, as 44,640 runs a month, but its quota refused lume-cellar's check with "current: 86400" while that was the only check: the quota counts twice what the page shows. The README gives both counts.
+- Both checks are instances of one `for_each`, so Terraform may create lume-cellar's before slowing the API's, and the quota could refuse it. Agreed with the user: keep the one `for_each`; if the apply on `main` is refused that way, it has still slowed the API's check, and re-running the workflow creates lume-cellar's.
+- `cloudflare_r2_bucket_lifecycle.files` shows in the plan as an in-place update: LUME-114's drift, not this task's. Agreed with the user: acceptance criterion #2 leaves it out.
+<!-- SECTION:NOTES:END -->
