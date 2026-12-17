@@ -1,10 +1,10 @@
 ---
 id: LUME-267
 title: Lint keeps each feature's model between its api and its components
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:37:36Z'
-updated_date: '2026-12-17T19:15:00Z'
+updated_date: '2026-12-17T19:20:00Z'
 labels:
   - console
 dependencies:
@@ -30,16 +30,16 @@ Docs to update: none; Console's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lint refuses a type imported from a feature's `api/` into its `components/` or `pages/`, or into the shell
-- [ ] #2 Lint refuses anything but models imported into a `model/`
-- [ ] #3 Console's `features.md`, `conventions.md` and `testing.md` describe the layering as lume-cellar's `layout.md` does, and say where Console differs: its components and pages call `api/`'s hooks
+- [x] #1 Lint refuses a type imported from a feature's `api/` into its `components/` or `pages/`, or into the shell
+- [x] #2 Lint refuses anything but models imported into a `model/`
+- [x] #3 Console's `features.md`, `conventions.md` and `testing.md` describe the layering as lume-cellar's `layout.md` does, and say where Console differs: its components and pages call `api/`'s hooks
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Docs: `features.md` (a feature's layers, what each imports, where Console differ
 - `app/` outside the shell may still take a type from `api/`; the criterion names only the shell.
 - No lint rule in Console has a test, and `testing.md` names none, so the criteria below are checked with probe files, not tested.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/75
+<!-- SECTION:FINAL_SUMMARY:END -->
