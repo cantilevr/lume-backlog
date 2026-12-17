@@ -1,10 +1,10 @@
 ---
 id: LUME-261
 title: The small breakpoint, and the breakpoints for Tailwind
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:00:47Z'
-updated_date: '2026-12-17T16:11:52Z'
+updated_date: '2026-12-17T17:34:00Z'
 labels:
   - console
   - cellar
@@ -43,3 +43,20 @@ Docs to update: none; lume-tokens' README changes in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `tokens/breakpoint.json`: add `breakpoint.sm`, `640px` (Tailwind's own value), with the same CSS extension as `md`: `--breakpoint-sm` on `:root`, and `"media": true` for `@custom-media --breakpoint-sm (min-width: 640px)`. The TypeScript module exports it as `breakpoint.sm` without any other change.
+- `build.ts`: a new `lume/tailwind` format writes `dist/tailwind.js` from the `breakpoint` group. It default-exports a plain Tailwind plugin object, `{ handler() {}, config: { theme: { extend: { screens: { sm: "640px", md: "768px" } } } } }`, so the package needs nothing from Tailwind.
+- `package.json`: export `./tailwind` as `./dist/tailwind.js`. No Tailwind dependency of any kind.
+- `docs/README.md`: list the `sm` token, noting that Console's components use it and the site designs don't; describe the plugin output; add the `@plugin "@cantilevr/lume-tokens/tailwind";` row under "Using it".
+- Check: build, then in a scratch app using tailwindcss 4.3.5 and `@plugin` on the built package, confirm that `sm:`, `md:`, `max-sm:` and `max-md:` compile at 640px/768px under `@tailwindcss/vite` both in the dev server and in `vite build`, and under `@tailwindcss/postcss` in development. Then confirm that a breakpoint added to the tokens comes through after a rebuild, with no change in the app.
+- Release label `minor`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: this goes into `cellar/shared-catalogue` and not `chore/breakpoints-from-lume-tokens`, as the task names, so it ships with that milestone's deploy.
+<!-- SECTION:NOTES:END -->
