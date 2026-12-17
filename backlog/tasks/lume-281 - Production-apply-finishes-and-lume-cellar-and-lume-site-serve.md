@@ -1,10 +1,10 @@
 ---
 id: LUME-281
 title: Production apply finishes, and lume-cellar and lume-site serve
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T20:01:12Z'
-updated_date: '2026-12-17T20:35:00Z'
+updated_date: '2026-12-17T20:36:00Z'
 labels:
   - cellar
 dependencies: []
@@ -35,18 +35,18 @@ Integration branch: bug/production-apply
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The terraform apply on main finishes without an error
-- [ ] #2 A plan right after it, with no change in the repo, shows no change
-- [ ] #3 cellar.lumeserve.com serves the catalogue, its pod Running with its Sentry DSN
-- [ ] #4 lumeserve.com serves the site, and www.lumeserve.com redirects to it
-- [ ] #5 lume-cellar has a health check in Grafana, and every check together stays within the synthetic monitoring quota
+- [x] #1 The terraform apply on main finishes without an error
+- [x] #2 A plan right after it, with no change in the repo, shows no change
+- [x] #3 cellar.lumeserve.com serves the catalogue, its pod Running with its Sentry DSN
+- [x] #4 lumeserve.com serves the site, and www.lumeserve.com redirects to it
+- [x] #5 lume-cellar has a health check in Grafana, and every check together stays within the synthetic monitoring quota
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ The apply on `main` (run 50143131259) failed on five resources. Agreed with the 
 - Both checks are instances of one `for_each`, so Terraform may create lume-cellar's before slowing the API's, and the quota could refuse it. Agreed with the user: keep the one `for_each`; if the apply on `main` is refused that way, it has still slowed the API's check, and re-running the workflow creates lume-cellar's.
 - `cloudflare_r2_bucket_lifecycle.files` shows in the plan as an in-place update: LUME-114's drift, not this task's. Agreed with the user: acceptance criterion #2 leaves it out.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/48
+<!-- SECTION:FINAL_SUMMARY:END -->
