@@ -1,10 +1,10 @@
 ---
 id: LUME-278
 title: 'lume-infra: comments only where the code says less'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:45:54Z'
-updated_date: '2026-12-17T18:37:00Z'
+updated_date: '2026-12-17T18:40:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -62,4 +62,6 @@ No removed comment holds a reason or constraint the docs lack, so nothing moves 
 
 <!-- SECTION:NOTES:BEGIN -->
 - Branched from and merging into `cellar/shared-catalogue`, as the user asked, instead of the `chore/comments` the task names (see Docs to update).
+- Found in review: the conventions row first left out doc-7's "no doc block added for its own sake". It now includes it, in doc-7's order.
+- `scripts/check-sops.sh`'s usage line is now written as `scripts/check-sops.sh [file ...]: ...`, the same form as the `bootstrap/` headers.
 <!-- SECTION:NOTES:END -->
