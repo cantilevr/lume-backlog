@@ -1,9 +1,10 @@
 ---
 id: LUME-278
 title: 'lume-infra: comments only where the code says less'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:45:54Z'
+updated_date: '2026-12-17T18:37:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -41,3 +42,24 @@ Docs to update: none; the repo's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Following doc-7 (Comments), review every comment in the repo. lume-infra has no generated code, so all of them are in scope.
+
+- `scripts/check-sops.sh`: remove the header lines that describe what the check does, since `docs/conventions.md` (Rules) already states it. Keep the usage line.
+- `bootstrap/make-api-secrets.sh`: keep the usage and the environment variables it reads. Remove "stores the admin key only as its SHA-256", since `docs/README.md` (Secrets) already says it.
+- `bootstrap/apply.sh` and `bootstrap/make-repo-secret.sh`: keep them. They give usage and point to the One-time steps.
+- `charts/lume-api/values.yaml`: keep the pointer to lume-api's `docs/configuration.md`. Remove how the chart turns a name into Spring's environment variable, since `docs/README.md` (lume-api's configuration) already says it.
+- Keep the other comments. Each one gives a constraint or a reason the code does not show: the read-only image and Next.js's cache, `$values`-only source, the 65536-character comment limit, the public SSH key, pnpm's tokens, the proxied `www` record, Sentry's imported alerts and the monitor read at apply.
+- `docs/conventions.md`: add the rule to Rules, enforced by review, worded as in doc-7.
+
+No removed comment holds a reason or constraint the docs lack, so nothing moves into the docs.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Branched from and merging into `cellar/shared-catalogue`, as the user asked, instead of the `chore/comments` the task names (see Docs to update).
+<!-- SECTION:NOTES:END -->
