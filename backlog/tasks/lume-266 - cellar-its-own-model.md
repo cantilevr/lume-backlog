@@ -1,9 +1,10 @@
 ---
 id: LUME-266
 title: 'cellar: its own model'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:37:33Z'
+updated_date: '2026-12-17T18:46:00Z'
 labels:
   - console
 dependencies:
@@ -42,3 +43,22 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Following LUME-265's shape for `account` (`docs/patterns/features.md`, `model/`; lume-cellar's `docs/patterns/layout.md`):
+
+- **`features/cellar/model/`**, cellar's own types, which import only other models and `platform/i18n`'s `Language`:
+  - `wine.ts`: `Wine`, `Offer`, `Money`, `TranslatedText`, `WineStatus` (`"DRAFT" | "PUBLISHED"`), `WineFilterValues`, and what the form sends: `NewWine`/`NewOffer`, `WineChange`/`OfferChange`.
+  - `upload.ts`: `PhotoUpload`, `SheetUpload` (their content types as unions) and `UploadTarget` (`url`, `key`).
+  - `suggestion.ts`: `SuggestField` (`"producer" | "region" | "grape"`).
+- **`api/`** maps the API's answers into the model, with the cache keeping the API's answer:
+  - `wineOf` in `use-wine.ts`. `useWine` and `useWineTitle` map through `select`, `useWines` maps each page's items through `select`, and `useReloadWine` maps what it reads afresh. `Wine.status` is cast from the API's string to `WineStatus`, since lume-api sends its enum's name (agreed).
+  - Each change (`useAddWine`, `useChangeWine`, publish, unpublish, change and remove photo and sheet) still puts the raw answer in the cache, and gives `wineOf(answer)` to its caller and its `onChanged`.
+  - The prepare-upload hooks take `PhotoUpload`/`SheetUpload` and give an `UploadTarget`.
+  - `loadWines` gives nothing, as `loadAccount` does now. `index.ts` re-exports `WineFilterValues` from `model/`.
+- Every component and page takes its types from `model/`. `photo-field`, `sheet-field`, `wine-filters` and `wine-form` keep calling `api/`'s hooks.
+- **Tests:** the page tests and e2e stay unchanged. Each hook's test checks what it maps (the model it gives for the API's answer, with the cache keeping the answer), as `use-account.test.tsx` does. Component tests only change type imports where needed.
+- **Docs:** `docs/patterns/features.md`'s `model/` paragraph and the product bullet name cellar's model.
+<!-- SECTION:PLAN:END -->
