@@ -1,9 +1,10 @@
 ---
 id: LUME-255
 title: Structured data
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T00:45:34Z'
+updated_date: '2026-12-17T05:31:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -37,3 +38,24 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `patterns/search.md` (Structured data).
+
+- `wine`'s `structured-data.ts`, at the feature's root beside `preview.ts`: a wine's schema.org `Product` as JSON-LD:
+  - `name`: the full name (producer, name, vintage), as the title has it.
+  - `brand`: a `Brand` named after the producer.
+  - `image`: the photo's address; left out when the wine has no photo (not the seller's logo).
+  - `offers`: an `Offer` per format, with `price` in euros (`"18.50"`) and `priceCurrency` `EUR`. The bottles in the format are its `eligibleQuantity` (a `QuantitativeValue`, unitCode `H87`), and the bottle's volume is `itemOffered`'s `size` (a `QuantitativeValue` in `MLT`). No `availability`.
+- `ui/`'s `StructuredData`: a `<script type="application/ld+json">` with `<` escaped as `<`, as Next.js's JSON-LD guide says to do. It lives in `ui/` because only `ui/` writes HTML. The wine's page renders it.
+- Tests: a page test with MSW checks the JSON-LD for a full wine, a wine without a photo, and a case format.
+- `patterns/search.md` and `layout.md` are updated with what's built.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: no image without a photo; `name` is the full name; each offer carries its bottles and volume as above, with no name of its own; the validators are checked on staging.
+<!-- SECTION:NOTES:END -->
