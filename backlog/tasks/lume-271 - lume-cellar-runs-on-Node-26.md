@@ -1,9 +1,10 @@
 ---
 id: LUME-271
 title: lume-cellar runs on Node 26
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:43:08Z'
+updated_date: '2026-12-17T18:06:00Z'
 labels:
   - cellar
 dependencies: []
@@ -42,3 +43,18 @@ Docs to update: none; the repo's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `package.json`: `engines.node` `24.x` → `26.x`; `@types/node` 24 → 26 (26.6.12), and the lockfile with it. CI's setup-node reads `node-version-file: package.json`, so every job in `check.yml` takes Node 26 from `engines`.
+- `Dockerfile`: both stages `node:24-slim` → `node:26-slim`. The release job builds the image, so it builds and runs on Node 26.
+- `README.md` and `docs/conventions.md` (Tools, and the `Dockerfile` under Deploys): name Node 26.
+- Checks: typecheck, lint and tests locally on Node 26; the image builds and serves a page on `node:26-slim`; the setup-node logs in CI show 26.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: the task branches from and merges into `cellar/shared-catalogue`, not `chore/node-26`, so it deploys with that milestone.
+<!-- SECTION:NOTES:END -->
