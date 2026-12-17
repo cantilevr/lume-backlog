@@ -1,10 +1,10 @@
 ---
 id: LUME-262
 title: Console takes spacing, type, the column and the breakpoints from lume-tokens
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T14:28:19Z'
-updated_date: '2026-12-17T18:03:00Z'
+updated_date: '2026-12-17T18:12:00Z'
 labels:
   - console
 dependencies:
@@ -36,18 +36,18 @@ Docs to update: none; Console's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Console depends on the lume-tokens release LUME-261 makes
-- [ ] #2 `sm:` and `md:` styles, and the sidebar's mobile form, switch at lume-tokens' `breakpoint.sm` and `breakpoint.md`, in the dev server, the tests and the build
-- [ ] #3 Changing a lume-tokens value for spacing, text, weight, line height, letter spacing or the column changes Console's styles to match
-- [ ] #4 With lume-tokens' current values, Console's pages look as they did before, controls at 36px with a mouse and 44px on touch included: the existing tests pass unchanged
-- [ ] #5 Console's docs say its breakpoints come from lume-tokens
+- [x] #1 Console depends on the lume-tokens release LUME-261 makes
+- [x] #2 `sm:` and `md:` styles, and the sidebar's mobile form, switch at lume-tokens' `breakpoint.sm` and `breakpoint.md`, in the dev server, the tests and the build
+- [x] #3 Changing a lume-tokens value for spacing, text, weight, line height, letter spacing or the column changes Console's styles to match
+- [x] #4 With lume-tokens' current values, Console's pages look as they did before, controls at 36px with a mouse and 44px on touch included: the existing tests pass unchanged
+- [x] #5 Console's docs say its breakpoints come from lume-tokens
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Docs to update: none; Console's own docs change in its pull request.
   - `vite build`: the CSS held `width>=30rem` and `width>=60rem`, and no 40/48rem; the bundle's `useIsMobile` read 60rem.
   - After restoring the package, Vite's dependency cache had to be cleared before the tests saw 40/48rem again.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/72
+<!-- SECTION:FINAL_SUMMARY:END -->
