@@ -1,10 +1,10 @@
 ---
 id: LUME-280
 title: Console's test of the initials runs
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-16T13:24:02Z'
-updated_date: '2026-12-17T19:44:00Z'
+updated_date: '2026-12-17T19:46:00Z'
 labels:
   - console
 dependencies: []
@@ -47,3 +47,11 @@ Integration branch: `cellar/shared-catalogue`, as the user asked, in place of th
 - In `vitest.config.ts`, widen the `ui` project's `include` from `test/ui/**/*.test.tsx` to `test/ui/**/*.test.{ts,tsx}`, as the `unit` project's. The `unit` project already excludes `test/ui/**`, so every test under `test/ui/` runs in exactly one project, the browser one, which is what `docs/patterns/testing.md` already says ("`test/ui/` runs in Vitest's browser mode").
 - Run `pnpm test` and check `initials.test.ts` runs and passes; break one of its assertions locally and check the run fails.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `docs/patterns/testing.md` and `docs/conventions.md` already say all of `test/ui/` runs in browser mode; the config fell short of that, so the fix brings the code in line and no doc changes.
+- `test/ui/`'s shared helpers (`control-height.ts`, `breakpoints.ts`) don't match `*.test.*`, so they still aren't run as tests.
+- Reviewed by a fresh-context reviewer: no findings left. It raised the branch's empty first commit, then conceded it, since the squash merge drops that commit.
+<!-- SECTION:NOTES:END -->
