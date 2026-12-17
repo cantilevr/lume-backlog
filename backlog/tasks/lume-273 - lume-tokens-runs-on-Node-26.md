@@ -1,10 +1,10 @@
 ---
 id: LUME-273
 title: lume-tokens runs on Node 26
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:43:15Z'
-updated_date: '2026-12-17T18:20:00Z'
+updated_date: '2026-12-17T18:23:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -45,6 +45,7 @@ Docs to update: none; the repo's own docs change in its pull request.
 <!-- SECTION:PLAN:BEGIN -->
 - `package.json`: `engines.node` from `">=24"` to `"26.x"`, so setup-node can only pick Node 26. `@types/node` is already 26 (26.6.11), so it stays.
 - `.github/workflows/check.yml` and `release.yml` both set Node through `node-version-file: package.json`, so they follow `engines` with no change of their own.
+- `commitlint.yml` and `renovate-config.yml` ran `npx` on the runner's own Node; each gets the same `actions/setup-node` step, as in lume-cellar.
 - `docs/README.md`: a "Runtime" row in "How it's built" naming Node 26 (`26.x`), since no doc names Node today.
 - Verify from the CI run's setup-node log that it resolves Node 26.
 <!-- SECTION:PLAN:END -->
@@ -53,4 +54,7 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Merges into `cellar/shared-catalogue`, at the user's request, instead of the task's `chore/node-26`.
+- `@types/node` was already 26.6.11 on the base branch, so it is not in the diff.
+- The review found commitlint and the Renovate config check running without setup-node; fixed in its own commit. `renovate@45.3.0` and `@commitlint/cli@21.2.4` both accept Node 26.
+- The repo's ruleset for integration branches also allows merge and rebase merges; this PR's empty first commit lands only if it is not squash-merged.
 <!-- SECTION:NOTES:END -->
