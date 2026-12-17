@@ -1,10 +1,10 @@
 ---
 id: LUME-280
 title: Console's test of the initials runs
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-16T13:24:02Z'
-updated_date: '2026-12-17T19:46:00Z'
+updated_date: '2026-12-17T19:49:00Z'
 labels:
   - console
 dependencies: []
@@ -28,15 +28,15 @@ Docs to update: none, unless the fix changes which files `test/ui/` runs in brow
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `pnpm test` runs `test/ui/initials.test.ts`, and a failing assertion in it fails the run
-- [ ] #2 A test file under `test/ui/` runs whichever of `.ts` or `.tsx` it ends in
+- [x] #1 `pnpm test` runs `test/ui/initials.test.ts`, and a failing assertion in it fails the run
+- [x] #2 A test file under `test/ui/` runs whichever of `.ts` or `.tsx` it ends in
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -55,3 +55,9 @@ Integration branch: `cellar/shared-catalogue`, as the user asked, in place of th
 - `test/ui/`'s shared helpers (`control-height.ts`, `breakpoints.ts`) don't match `*.test.*`, so they still aren't run as tests.
 - Reviewed by a fresh-context reviewer: no findings left. It raised the branch's empty first commit, then conceded it, since the squash merge drops that commit.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/78
+<!-- SECTION:FINAL_SUMMARY:END -->
