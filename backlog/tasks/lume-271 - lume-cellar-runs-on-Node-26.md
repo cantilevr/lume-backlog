@@ -1,10 +1,10 @@
 ---
 id: LUME-271
 title: lume-cellar runs on Node 26
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:43:08Z'
-updated_date: '2026-12-17T18:23:00Z'
+updated_date: '2026-12-17T18:26:00Z'
 labels:
   - cellar
 dependencies: []
@@ -31,17 +31,17 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
-- [ ] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
-- [ ] #3 The repo's docs name Node 26
-- [ ] #4 lume-cellar's image builds and runs on `node:26-slim`
+- [x] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
+- [x] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
+- [x] #3 The repo's docs name Node 26
+- [x] #4 lume-cellar's image builds and runs on `node:26-slim`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ Docs to update: none; the repo's own docs change in its pull request.
 - Renovate does not update that pin: its regex manager covers only `.githooks/` and the workflows. Left as it is; raised with the user as a possible follow-up.
 - `commitlint.yml` had no setup-node, so its `npx` ran on the runner's preinstalled Node, not 26. It, and `renovate-config.yml`'s `validate` (found in review), now take Node from `package.json` like `check` and `e2e` (AC #1); `docs/conventions.md` (CI and versions) says every job that runs Node takes it from `engines`. `version.yml` and the release workflow's own steps run no Node; the release job's Node is the image's.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/27
+<!-- SECTION:FINAL_SUMMARY:END -->
