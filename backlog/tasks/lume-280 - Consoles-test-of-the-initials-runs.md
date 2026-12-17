@@ -1,10 +1,10 @@
 ---
 id: LUME-280
 title: Console's test of the initials runs
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-16T13:24:02Z'
-updated_date: '2026-12-17T16:46:53Z'
+updated_date: '2026-12-17T19:44:00Z'
 labels:
   - console
 dependencies: []
@@ -38,3 +38,12 @@ Docs to update: none, unless the fix changes which files `test/ui/` runs in brow
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Integration branch: `cellar/shared-catalogue`, as the user asked, in place of the task's `bug/ui-ts-tests`.
+
+- In `vitest.config.ts`, widen the `ui` project's `include` from `test/ui/**/*.test.tsx` to `test/ui/**/*.test.{ts,tsx}`, as the `unit` project's. The `unit` project already excludes `test/ui/**`, so every test under `test/ui/` runs in exactly one project, the browser one, which is what `docs/patterns/testing.md` already says ("`test/ui/` runs in Vitest's browser mode").
+- Run `pnpm test` and check `initials.test.ts` runs and passes; break one of its assertions locally and check the run fails.
+<!-- SECTION:PLAN:END -->
