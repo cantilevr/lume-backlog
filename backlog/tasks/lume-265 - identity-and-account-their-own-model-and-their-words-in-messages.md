@@ -1,10 +1,10 @@
 ---
 id: LUME-265
 title: 'identity and account: their own model, and their words in messages/'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T14:39:23Z'
-updated_date: '2026-12-17T18:39:00Z'
+updated_date: '2026-12-17T18:41:00Z'
 labels:
   - console
 dependencies: []
@@ -32,18 +32,18 @@ Docs to update: none; Console's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every feature's and the shell's words live in `messages/`, and Console shows the same words in both languages
-- [ ] #2 identity's and account's `api/` hooks take and return their feature's `model/` types, mapped from the client's answers, and so does what account's `index.ts` gives the shell and cellar
-- [ ] #3 In identity and account, the API client's types appear only in `api/`; components and pages take their types from `model/`
-- [ ] #4 Every page behaves as before: the page tests and the end-to-end tests pass unchanged, and each hook's test checks what it maps
-- [ ] #5 Console's docs name `messages/` for a feature's words
+- [x] #1 Every feature's and the shell's words live in `messages/`, and Console shows the same words in both languages
+- [x] #2 identity's and account's `api/` hooks take and return their feature's `model/` types, mapped from the client's answers, and so does what account's `index.ts` gives the shell and cellar
+- [x] #3 In identity and account, the API client's types appear only in `api/`; components and pages take their types from `model/`
+- [x] #4 Every page behaves as before: the page tests and the end-to-end tests pass unchanged, and each hook's test checks what it maps
+- [x] #5 Console's docs name `messages/` for a feature's words
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -78,3 +78,9 @@ Built from lume-console `docs/patterns/features.md`, `language.md` and `testing.
 - Review: four points, all settled. `shownOf` dropped from the builders. features.md now credits both checks on a shared union (`Product`, `LogoType`): a value only the API has fails the mapping; one only the model has fails where it goes back to the API or `platform/`. `useRequestSignInLink` passes the request straight through, as account's hooks do. `meOf` is no longer exported.
 - `docs/patterns/features.md` now describes `model/` and the mapping with `select`. The full boundaries and lint stay for LUME-267.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/73
+<!-- SECTION:FINAL_SUMMARY:END -->
