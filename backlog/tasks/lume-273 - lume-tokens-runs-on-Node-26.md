@@ -1,9 +1,10 @@
 ---
 id: LUME-273
 title: lume-tokens runs on Node 26
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:43:15Z'
+updated_date: '2026-12-17T18:20:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -38,3 +39,18 @@ Docs to update: none; the repo's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `package.json`: `engines.node` from `">=24"` to `"26.x"`, so setup-node can only pick Node 26. `@types/node` is already 26 (26.6.11), so it stays.
+- `.github/workflows/check.yml` and `release.yml` both set Node through `node-version-file: package.json`, so they follow `engines` with no change of their own.
+- `docs/README.md`: a "Runtime" row in "How it's built" naming Node 26 (`26.x`), since no doc names Node today.
+- Verify from the CI run's setup-node log that it resolves Node 26.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Merges into `cellar/shared-catalogue`, at the user's request, instead of the task's `chore/node-26`.
+<!-- SECTION:NOTES:END -->
