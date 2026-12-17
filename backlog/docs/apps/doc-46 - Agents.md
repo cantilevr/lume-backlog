@@ -3,7 +3,7 @@ id: doc-46
 title: Agents
 type: specification
 created_date: '2026-12-17T22:43:17Z'
-updated_date: '2026-12-17T22:49:55Z'
+updated_date: '2026-12-17T22:55:26Z'
 ---
 The surface through which a customer's own AI agent works in lume: an MCP server, in `lume-api`, at
 `api.lumeserve.com/mcp`. Any MCP client connects to it (Claude, ChatGPT, an agent of the customer's
@@ -12,8 +12,10 @@ own) and acts as the person who connected it, in one account.
 ## Who uses it
 
 A person who may connect an agent (`account:agents:connect`, held by owners), through the agent they
-connect. The agent holds what that person's role grants, in the account they chose, and nothing more.
-It loses the connection when the person loses the permission or leaves the account.
+connect. The agent holds what that person's role grants, among the permissions open to agents, in the
+account they chose, and nothing more. Each product lists the permissions it opens to agents; any other
+is closed to them, so an agent never connects another agent. It loses the connection when the person
+loses the permission or leaves the account.
 
 ## Connecting
 
