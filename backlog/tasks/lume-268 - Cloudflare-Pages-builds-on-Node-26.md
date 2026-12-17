@@ -1,10 +1,10 @@
 ---
 id: LUME-268
 title: Cloudflare Pages builds on Node 26
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T14:48:27Z'
-updated_date: '2026-12-17T18:29:00Z'
+updated_date: '2026-12-17T18:32:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -52,4 +52,6 @@ Docs to update: none; lume-infra's README changes in its pull request.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Branched from and merging into `cellar/shared-catalogue`, as the user asked, instead of the `chore/node-26` the task names. The task description needs updating to match (see Docs to update).
+- CI applies only on push to `main`, so Pages keeps building on Node 24 until lume-infra's `cellar/shared-catalogue` lands on `main`, not when this PR merges. AC #1 is checked then.
+- Ordering, found in review: the site's Pages project doesn't exist on `main` yet. This milestone creates it, and it is created with Node 26, so the site never builds Node 24 against lume-site's `26.x` pin (LUME-270). Console's project does exist. If LUME-269 pins `26.x` in lume-console before lume-infra's milestone lands, Console previews of those branches build on Node 24 and may fail. Land lume-infra's milestone first, or accept that.
 <!-- SECTION:NOTES:END -->
