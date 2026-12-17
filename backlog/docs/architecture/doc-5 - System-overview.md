@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-17T22:43:30Z'
+updated_date: '2026-12-17T22:52:49Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -22,9 +22,6 @@ guests, shared by every product that faces them.
 
 Restaurant apps are built with React Native, for iPhone and Android.
 
-The MCP server through which customers' own agents work in lume (Agents, doc-46) is part of the API,
-at `api.lumeserve.com/mcp`, not a deployable of its own.
-
 `lume-cli`, in its own repo, is the internal command-line tool that invites customers and turns products
 on. It is built with TypeScript and oclif, runs on your machine, and calls the API's admin endpoints.
 
@@ -36,7 +33,6 @@ flowchart LR
   console -->|lume-api-client| api[lume-api<br/>Spring Boot]
   cellar -->|lume-api-client| api
   cli([lume-cli]) -->|lume-api-admin-client| api
-  agents([Customers' agents]) -->|MCP| api
   api --> db[(Postgres)]
   api --> files[(R2<br/>photos, PDFs)]
   api --> ai[OpenRouter<br/>import's AI model]
@@ -52,7 +48,6 @@ flowchart LR
 | Site | `lumeserve.com`, with `www.lumeserve.com` redirecting to it |
 | Console | `console.lumeserve.com` |
 | API | `api.lumeserve.com` |
-| MCP server, for customers' agents | `api.lumeserve.com/mcp` |
 | Cellar catalogues | `cellar.lumeserve.com/<seller>` |
 | Public files (logos, photos) | `files.lumeserve.com` |
 

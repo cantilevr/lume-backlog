@@ -3,7 +3,7 @@ id: doc-43
 title: Target architecture
 type: other
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-12-17T22:43:30Z'
+updated_date: '2026-12-17T22:52:49Z'
 ---
 The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
 and who belongs to which account and signs in where. What is deployed today is in the System overview
@@ -63,7 +63,7 @@ C4Container
     Container(shared, "lume-floor, lume-pos, lume-kitchen", "Open", "Shared devices at a venue")
     Container(restapps, "Restaurant apps", "React Native", "One app per restaurant")
     Container(cli, "lume-cli", "TypeScript, oclif", "Admin commands")
-    Container(api, "lume-api", "Kotlin, Spring Boot", "Every product's business rules and data")
+    Container(api, "lume-api", "Kotlin, Spring Boot", "Every product's business rules and data, and the MCP server for agents")
     ContainerDb(db, "Postgres", "CloudNativePG, lume-db, in the cluster", "Everything lume stores")
     ContainerDb(files, "R2", "Cloudflare", "Photos, PDFs")
   }
@@ -127,6 +127,36 @@ A Cellar seller is an account with one legal entity and no venues.
 | Guest, anonymous | `lume-guest` | Nobody; a name and phone where an order needs them |
 | Owner's agent | The MCP server, in `lume-api` | An OAuth token the owner grants in Console, for one account, acting as the owner |
 | lume | `lume-cli` | An API key for the admin endpoints, given to the tool from the environment |
+
+## Agents
+
+The MCP server through which customers' own agents work in lume (Agents, doc-46) is part of `lume-api`,
+at `api.lumeserve.com/mcp`, not a deployable of its own. Its tools send the same commands as the API's
+endpoints.
+
+## Rate limits
+
+Calls are limited in two places, each with its own numbers in its own repo's configuration.
+
+```mermaid
+flowchart LR
+  net([Internet]) --> edge[Cloudflare<br/>per IP, coarse]
+  edge -->|tunnel| api[lume-api<br/>per caller]
+  cellar[lume-cellar<br/>in the cluster] --> api
+  api -->|over the limit| refused[429, with Retry-After]
+```
+
+| Where | Limits | Keyed by | Set in |
+|---|---|---|---|
+| Cloudflare's edge | Every request to `api.lumeserve.com`, generously: it stops floods before they reach the server, never a customer's ordinary use | The client's IP | `lume-infra` |
+| `lume-api` | Every call, by who makes it: a person's and an agent's calls count against their account, each with its own limit (agents' in doc-46); anonymous calls against the client's IP, from `CF-Connecting-IP` | The account, or the IP | `lume-api` |
+
+- `lume-cellar` calls the API inside the cluster, not through Cloudflare, so its calls carry no buyer's
+  IP: the API doesn't limit them by IP, and buyers are limited at Cloudflare's edge on
+  `cellar.lumeserve.com` instead.
+- A call over the limit is refused with a 429 and `Retry-After`, as any refusal to try later.
+- The API counts in memory while it runs as one replica; a second replica moves the counts somewhere
+  every replica shares.
 
 ## Use cases across products
 
