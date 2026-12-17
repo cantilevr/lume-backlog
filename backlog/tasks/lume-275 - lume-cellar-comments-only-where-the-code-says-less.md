@@ -1,10 +1,10 @@
 ---
 id: LUME-275
 title: 'lume-cellar: comments only where the code says less'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T19:51:57Z'
-updated_date: '2026-12-17T18:39:00Z'
+updated_date: '2026-12-17T18:41:00Z'
 labels:
   - cellar
 dependencies: []
@@ -30,17 +30,17 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No comment narrates what the code does, where a value came from, or a change's history, doc comments included; generated code is left as it is
-- [ ] #2 Each remaining comment says what the code cannot: a unit, a constraint, a reason, a pointer to a doc, a script's usage
-- [ ] #3 What a removed comment held that the docs lack, a reason or a constraint, is in the repo's docs
-- [ ] #4 The repo's conventions state when a comment is written, as doc-7 does
+- [x] #1 No comment narrates what the code does, where a value came from, or a change's history, doc comments included; generated code is left as it is
+- [x] #2 Each remaining comment says what the code cannot: a unit, a constraint, a reason, a pointer to a doc, a script's usage
+- [x] #3 What a removed comment held that the docs lack, a reason or a constraint, is in the repo's docs
+- [x] #4 The repo's conventions state when a comment is written, as doc-7 does
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ Docs to update: none; the repo's own docs change in its pull request.
 - Tests and e2e: narration on helpers went; kept the reasons behind mocks (`next-intl/server` refusing outside a Server Component, the browser's address in `shop-layout.test.tsx`, the lazy import in `request.tsx`), `request.tsx`'s usage, `test/intersection.ts`'s reason and usage, the lossy-format tolerance, the expected sizes. `scripts/`, the `Dockerfile`, `e2e/compose.yaml` and the configs' comments are usage, pointers or reasons, and stay as they were.
 - Directives stay: `eslint-disable` with its reason, `@vitest-environment`, the `Dockerfile`'s `syntax`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/28
+<!-- SECTION:FINAL_SUMMARY:END -->
