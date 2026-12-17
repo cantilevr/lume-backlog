@@ -1,10 +1,10 @@
 ---
 id: LUME-278
 title: 'lume-infra: comments only where the code says less'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:45:54Z'
-updated_date: '2026-12-17T18:40:00Z'
+updated_date: '2026-12-17T18:42:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -30,17 +30,17 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No comment narrates what the code does, where a value came from, or a change's history, doc comments included; generated code is left as it is
-- [ ] #2 Each remaining comment says what the code cannot: a unit, a constraint, a reason, a pointer to a doc, a script's usage
-- [ ] #3 What a removed comment held that the docs lack, a reason or a constraint, is in the repo's docs
-- [ ] #4 The repo's conventions state when a comment is written, as doc-7 does
+- [x] #1 No comment narrates what the code does, where a value came from, or a change's history, doc comments included; generated code is left as it is
+- [x] #2 Each remaining comment says what the code cannot: a unit, a constraint, a reason, a pointer to a doc, a script's usage
+- [x] #3 What a removed comment held that the docs lack, a reason or a constraint, is in the repo's docs
+- [x] #4 The repo's conventions state when a comment is written, as doc-7 does
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ No removed comment holds a reason or constraint the docs lack, so nothing moves 
 - Found in review: the conventions row first left out doc-7's "no doc block added for its own sake". It now includes it, in doc-7's order.
 - `scripts/check-sops.sh`'s usage line is now written as `scripts/check-sops.sh [file ...]: ...`, the same form as the `bootstrap/` headers.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/47
+<!-- SECTION:FINAL_SUMMARY:END -->
