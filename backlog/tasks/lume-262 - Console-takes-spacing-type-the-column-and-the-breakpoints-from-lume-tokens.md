@@ -1,10 +1,10 @@
 ---
 id: LUME-262
 title: Console takes spacing, type, the column and the breakpoints from lume-tokens
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T14:28:19Z'
-updated_date: '2026-12-17T16:12:11Z'
+updated_date: '2026-12-17T17:56:00Z'
 labels:
   - console
 dependencies:
@@ -49,3 +49,14 @@ Docs to update: none; Console's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Bump `@cantilevr/lume-tokens` from 0.1.0 to 0.5.0, the release LUME-261 made. Its `tokens.css`, already imported in `src/ui/index.css`, sets spacing, type, the column and the border width on `:root` outside Tailwind's layers, so they follow lume-tokens with no other change.
+- Add `@plugin "@cantilevr/lume-tokens/tailwind";` to `src/ui/index.css`, after `@import "tailwindcss";`, so `sm:`, `md:` and `max-*:` come from lume-tokens' `breakpoint` tokens in the dev server, Vitest and the build alike.
+- `src/ui/use-mobile.ts` drops its own 768 and reads `breakpoint.md` from `@cantilevr/lume-tokens`' module, matching `(min-width: <breakpoint.md>)` as Tailwind's `md:` does.
+- Tests: a `ui/` browser test that `sm:` and `md:` styles and the sidebar's sheet switch at `breakpoint.sm` and `breakpoint.md`, read from lume-tokens' module. The existing tests stay as they are (AC #4).
+- Since lume-tokens' current values equal Tailwind's defaults, no test can tell Console follows them; that, and the build's breakpoints, are checked by hand by changing the values in the installed package, and described here.
+- Docs: `docs/conventions.md` (Tokens row) and `docs/patterns/features.md` (`ui/`) say the breakpoints come from lume-tokens, through its Tailwind plugin; `docs/patterns/shell.md` names the sidebar's breakpoint as lume-tokens' `breakpoint.md`.
+<!-- SECTION:PLAN:END -->
