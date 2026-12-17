@@ -1,10 +1,10 @@
 ---
 id: LUME-263
 title: Cellar takes its breakpoints from lume-tokens
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T14:28:19Z'
-updated_date: '2026-12-17T17:58:00Z'
+updated_date: '2026-12-17T18:03:00Z'
 labels:
   - cellar
 dependencies:
@@ -50,12 +50,16 @@ Docs to update: none; lume-cellar's own docs change in its pull request.
 - `src/ui/index.css`: `@plugin "@cantilevr/lume-tokens/tailwind";`, so `md:` (and `max-md:`) take `breakpoint.md` in `next dev`, the tests and the build alike.
 - `src/ui/gallery.tsx`, `src/ui/product-card.tsx`: the images' `sizes` read `breakpoint.md` from the TypeScript module: `(min-width: 48rem) …`. The two page tests that check `sizes` read it from the module too (agreed with the user: rem as the token gives it, at the same width as 768px).
 - Spacing, text, weight, line height, letter spacing and the column already follow lume-tokens (its variables on `:root`, outside Tailwind's layers); checked, not changed.
-- `docs/patterns/layout.md`: `ui/` takes the breakpoint from lume-tokens' plugin and the images' `sizes` from its module.
-- Checks, no automated test for #2 and #4 (agreed with the user): compile `src/ui/index.css` with `@tailwindcss/postcss` under `NODE_ENV` development and production, with the plugin's `md` changed, and see `md:` follow it; and a token changed in `tokens.css` reaching the utilities.
+- `docs/patterns/layout.md`, `docs/conventions.md`: `ui/` takes the breakpoint from lume-tokens' plugin and the images' `sizes` from its module.
+- Checks, no automated test for #2 and #4 (agreed with the user): compile `src/ui/index.css` with `@tailwindcss/postcss` under each `NODE_ENV`, with the plugin's `md` changed, and see `md:` follow it; and see the utilities read the tokens' variables.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: the task branches from and merges into `cellar/shared-catalogue`, not `chore/breakpoints-from-lume-tokens`, so it deploys with that milestone, as LUME-261 did.
+- Agreed with the user: the images' `sizes` take `breakpoint.md` as lume-tokens gives it, `48rem`, so the two page tests that checked `(min-width: 768px)` now read the token; AC #5's "unchanged" yields there. A rem in a media query is the browser's initial font size, so the switch is at the same 768px.
+- Agreed with the user: no automated test compiles the CSS for #2 and #4; the checks below verify them.
+- lume-cellar's page column is Tailwind's own `max-w-6xl`, decided in LUME-235 (tokens hold only the site's 768px column), so no lume-cellar class reads `--container-3xl`: for Cellar, "the column" in AC #4 has nothing to follow. Left as it is; changing it would change the pages (AC #5).
+- The plugin `extend`s `screens`, so `sm`, `lg`, `xl` and `2xl` stay Tailwind's own; lume-cellar's `ui/` uses only `md:`.
 <!-- SECTION:NOTES:END -->
