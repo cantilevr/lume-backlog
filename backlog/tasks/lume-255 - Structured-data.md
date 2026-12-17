@@ -1,10 +1,10 @@
 ---
 id: LUME-255
 title: Structured data
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T00:45:34Z'
-updated_date: '2026-12-17T05:31:00Z'
+updated_date: '2026-12-17T05:36:00Z'
 labels:
   - cellar
 milestone: m-3
@@ -44,18 +44,20 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 Built from `patterns/search.md` (Structured data).
 
-- `wine`'s `structured-data.ts`, at the feature's root beside `preview.ts`: a wine's schema.org `Product` as JSON-LD:
+- `wine`'s `productOf`, in `model/structured-data.ts`: a wine's schema.org `Product` as JSON-LD:
   - `name`: the full name (producer, name, vintage), as the title has it.
   - `brand`: a `Brand` named after the producer.
   - `image`: the photo's address; left out when the wine has no photo (not the seller's logo).
   - `offers`: an `Offer` per format, with `price` in euros (`"18.50"`) and `priceCurrency` `EUR`. The bottles in the format are its `eligibleQuantity` (a `QuantitativeValue`, unitCode `H87`), and the bottle's volume is `itemOffered`'s `size` (a `QuantitativeValue` in `MLT`). No `availability`.
 - `ui/`'s `StructuredData`: a `<script type="application/ld+json">` with `<` escaped as `<`, as Next.js's JSON-LD guide says to do. It lives in `ui/` because only `ui/` writes HTML. The wine's page renders it.
-- Tests: a page test with MSW checks the JSON-LD for a full wine, a wine without a photo, and a case format.
-- `patterns/search.md` and `layout.md` are updated with what's built.
+- Tests: a page test with MSW checks the JSON-LD for a full wine (including a case format), a wine without a photo, and a name containing `</script>`.
+- `patterns/search.md`, `layout.md`, `testing.md` and `pages/wine.md` are updated with what's built.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: no image without a photo; `name` is the full name; each offer carries its bottles and volume as above, with no name of its own; the validators are checked on staging.
+- `productOf` went in `model/` rather than at the feature's root: it's a pure function on `Wine` and needs no translations, unlike `preview.ts`.
+- The JSON-LD `<script>` carries no nonce. A data block isn't executed, so the CSP doesn't apply to it. `e2e/headers.spec.ts`'s "every script carries the nonce" check runs on `/`, not on a wine's page.
 <!-- SECTION:NOTES:END -->
