@@ -1,10 +1,10 @@
 ---
 id: LUME-263
 title: Cellar takes its breakpoints from lume-tokens
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-15T14:28:19Z'
-updated_date: '2026-12-17T18:03:00Z'
+updated_date: '2026-12-17T18:05:00Z'
 labels:
   - cellar
 dependencies:
@@ -29,18 +29,18 @@ Docs to update: none; lume-cellar's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-cellar depends on the lume-tokens release LUME-261 makes
-- [ ] #2 `md:` styles switch at lume-tokens' `breakpoint.md`, under `next dev`, in the tests and in the build
-- [ ] #3 The images' `sizes` take their breakpoint from lume-tokens
-- [ ] #4 Changing a lume-tokens value for spacing, text, weight, line height, letter spacing or the column changes lume-cellar's styles to match
-- [ ] #5 With lume-tokens' current values, lume-cellar's pages look as they did before: the existing tests pass unchanged
+- [x] #1 lume-cellar depends on the lume-tokens release LUME-261 makes
+- [x] #2 `md:` styles switch at lume-tokens' `breakpoint.md`, under `next dev`, in the tests and in the build
+- [x] #3 The images' `sizes` take their breakpoint from lume-tokens
+- [x] #4 Changing a lume-tokens value for spacing, text, weight, line height, letter spacing or the column changes lume-cellar's styles to match
+- [x] #5 With lume-tokens' current values, lume-cellar's pages look as they did before: the existing tests pass unchanged
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Docs to update: none; lume-cellar's own docs change in its pull request.
 - lume-cellar's page column is Tailwind's own `max-w-6xl`, decided in LUME-235 (tokens hold only the site's 768px column), so no lume-cellar class reads `--container-3xl`: for Cellar, "the column" in AC #4 has nothing to follow. Left as it is; changing it would change the pages (AC #5).
 - The plugin `extend`s `screens`, so `sm`, `lg`, `xl` and `2xl` stay Tailwind's own; lume-cellar's `ui/` uses only `md:`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/26
+<!-- SECTION:FINAL_SUMMARY:END -->
