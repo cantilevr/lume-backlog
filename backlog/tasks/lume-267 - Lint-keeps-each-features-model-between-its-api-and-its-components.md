@@ -1,10 +1,10 @@
 ---
 id: LUME-267
 title: Lint keeps each feature's model between its api and its components
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:37:36Z'
-updated_date: '2026-12-17T19:04:00Z'
+updated_date: '2026-12-17T19:15:00Z'
 labels:
   - console
 dependencies:
@@ -49,17 +49,29 @@ Integration branch: `cellar/shared-catalogue`, as the user asked (LUME-265 and L
 
 Lint, in `eslint.config.js`:
 
-- `eslint-plugin-boundaries` splits a feature into `feature-model` (`model/`), `feature-api` (`api/`), `feature-views` (`components/`, `pages/`) and the rest (`index.ts`, `messages/`, `storage/`), as lume-cellar's does:
-  - `model/` imports only its own feature's `model/`, another feature's `index.ts`, and `platform/` (Console differs: `Language` is `platform/`'s); externals stay allowed everywhere.
-  - `api/` imports its own `api/` and `model/`, `platform/`, another feature's `index.ts`.
+- `eslint-plugin-boundaries` splits a feature into `feature-model`, `feature-api`, `feature-components`, `feature-pages`, `feature-storage` and the rest (`index.ts`, `messages/`), as lume-cellar's does:
+  - `model/` imports only its own `model/`, another feature's `index.ts`, and `platform/` (Console differs: `Language` is `platform/`'s).
+  - `api/` imports its own `api/`, `model/` and `storage/`, `platform/`, another feature's `index.ts`.
   - `components/` and `pages/` import their own `components/`, `pages/`, `model/` and `api/`, `platform/`, `ui/`, another feature's `index.ts`. Console differs from lume-cellar: they call `api/`'s hooks.
-- `no-restricted-syntax` in `components/`, `pages/` and `app/shell/` refuses a type imported from a feature's `api/` (`import type`, and an inline `type` specifier: boundaries counts `import { useX, type X }` as a value, so it can't tell them apart). `verbatimModuleSyntax` makes every type import say `type`.
-- `no-restricted-syntax` in a feature's `index.ts` refuses a type exported from `./api/`, so the shell, which reaches a feature only through it, gets no `api/` type.
+  - `storage/` imports nothing but externals.
+- `no-restricted-syntax` (`noApiTypes`) in `components/`, `pages/`, `app/shell/` and each feature's `index.ts` refuses a type from a feature's `api/`, written `./api/` or `@/features/…/api/`: `import type`, an inline `type` specifier, `import("…/api/…")` as a type, `export type … from`, `export { type … } from`, and `export *` from `api/`. Boundaries counts `import { useX, type X }` as a value, so it can't tell them apart; `verbatimModuleSyntax` makes every type import say `type`.
 
 Code it moves, as agreed:
 
 - `HomeModule` and `NamedOnlyIn` from `account/api/load-home.ts` to `account/model/home-module.ts`.
 - `WineCounts` from `cellar/api/use-wine-counts.ts` to `cellar/model/wine.ts`.
+- `cellar/components/wine-name.ts` and `missing-text.ts`, which `api/` imported, to `cellar/model/`, with their tests.
 
-Docs: `features.md` (the feature's layers and what each imports, the diagram), `conventions.md` (Rules lint enforces, a table as lume-cellar's), `testing.md` (where a model's tests sit, if anything changes).
+Docs: `features.md` (a feature's layers, what each imports, where Console differs), `conventions.md` (Rules lint enforces, a table as lume-cellar's), `testing.md` (a model's test).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: a `model/` may import `platform/` (for `Language`); `HomeModule`, `NamedOnlyIn` and `WineCounts` go into their feature's `model/`; `wine-name.ts` and `missing-text.ts` go into `cellar/model/`; `storage/` stays a layer of its own, which `api/` imports.
+- `app/` still imports any part of a feature, as before; the shell's types are kept by the views' rule (a direct import) and the `index.ts` rule (through the index).
+- `storage/` imports only externals: nothing needed more, so lint gives it nothing more.
+- Review (fresh reviewer, three rounds, all points settled): it found `api/` types still reachable through re-exports, `export *`, the `@/` path in `index.ts` and `import()` types, now all refused; the docs claimed all of `app/` was held, now narrowed to the shell, which is what the criterion asks. A `model/` may import another feature's `index.ts`, as in lume-cellar: kept, and both docs say so.
+- `app/` outside the shell may still take a type from `api/`; the criterion names only the shell.
+- No lint rule in Console has a test, and `testing.md` names none, so the criteria below are checked with probe files, not tested.
+<!-- SECTION:NOTES:END -->
