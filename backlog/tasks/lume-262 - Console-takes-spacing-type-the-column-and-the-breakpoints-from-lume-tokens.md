@@ -1,10 +1,10 @@
 ---
 id: LUME-262
 title: Console takes spacing, type, the column and the breakpoints from lume-tokens
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-15T14:28:19Z'
-updated_date: '2026-12-17T17:56:00Z'
+updated_date: '2026-12-17T18:03:00Z'
 labels:
   - console
 dependencies:
@@ -56,7 +56,22 @@ Docs to update: none; Console's own docs change in its pull request.
 - Bump `@cantilevr/lume-tokens` from 0.1.0 to 0.5.0, the release LUME-261 made. Its `tokens.css`, already imported in `src/ui/index.css`, sets spacing, type, the column and the border width on `:root` outside Tailwind's layers, so they follow lume-tokens with no other change.
 - Add `@plugin "@cantilevr/lume-tokens/tailwind";` to `src/ui/index.css`, after `@import "tailwindcss";`, so `sm:`, `md:` and `max-*:` come from lume-tokens' `breakpoint` tokens in the dev server, Vitest and the build alike.
 - `src/ui/use-mobile.ts` drops its own 768 and reads `breakpoint.md` from `@cantilevr/lume-tokens`' module, matching `(min-width: <breakpoint.md>)` as Tailwind's `md:` does.
-- Tests: a `ui/` browser test that `sm:` and `md:` styles and the sidebar's sheet switch at `breakpoint.sm` and `breakpoint.md`, read from lume-tokens' module. The existing tests stay as they are (AC #4).
+- Tests: in each component's own `ui/` test, `sm:` and `md:` styles and the sidebar's sheet switch at `breakpoint.sm` and `breakpoint.md`, read from lume-tokens' module, through a shared helper, `test/ui/breakpoints.ts`. The existing tests stay as they are (AC #4).
 - Since lume-tokens' current values equal Tailwind's defaults, no test can tell Console follows them; that, and the build's breakpoints, are checked by hand by changing the values in the installed package, and described here.
 - Docs: `docs/conventions.md` (Tokens row) and `docs/patterns/features.md` (`ui/`) say the breakpoints come from lume-tokens, through its Tailwind plugin; `docs/patterns/shell.md` names the sidebar's breakpoint as lume-tokens' `breakpoint.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `useIsMobile` matches `(width < <breakpoint.md>)`, the query Tailwind writes for `max-md:`, and reads `mql.matches` instead of comparing `innerWidth` to a number, so it and `md:` switch at exactly the same width.
+- The breakpoint cases take their widths from lume-tokens' module (`test/ui/breakpoints.ts`, named in `docs/patterns/testing.md`), so it passes whatever the values are. Run without the `@plugin` line and with changed values, the `sm:` and `md:` cases fail, so they catch a missing plugin.
+- Review: the cases first sat in one file of their own; they moved to their owners' files (`repeated-rows`, `field-columns`, `sidebar`), per testing.md. The existing 1024/375 `FieldColumns` test is left unedited (AC #4), though the new one at `breakpoint.md` covers it; deleting it after merge is an optional tidy-up.
+- The dev server's CSS still has Tailwind's own `lg`/`xl`/`2xl` screens. Console's code uses none of them; they come from shadcn's and Tailwind's own CSS.
+- Hand check (AC #2 and #3). In the installed package I set `breakpoint.sm` to 30rem and `breakpoint.md` to 60rem (in `tailwind.js`, `index.js` and `tokens.css`), `--spacing` to 0.5rem, `--text-sm` to 1.5rem, `--font-weight-semibold` to 800, `--leading-relaxed` to 2, `--tracking-tight` to -0.1em and `--container-3xl` to 30rem. Then:
+  - Tests: the breakpoint test passed at 479/480px and 959/960px.
+  - Computed styles: an element with `p-4 text-sm font-semibold leading-relaxed tracking-tight max-w-3xl` came out at 32px padding, 24px text, weight 800, 48px line height, −2.4px letter spacing and 480px max width.
+  - Dev server: `index.css` held `width >= 30rem` and `width >= 60rem`, and no 40/48rem.
+  - `vite build`: the CSS held `width>=30rem` and `width>=60rem`, and no 40/48rem; the bundle's `useIsMobile` read 60rem.
+  - After restoring the package, Vite's dependency cache had to be cleared before the tests saw 40/48rem again.
+<!-- SECTION:NOTES:END -->
