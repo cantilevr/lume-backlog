@@ -1,10 +1,10 @@
 ---
 id: LUME-277
 title: 'Console: comments only where the code says less'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:45:40Z'
-updated_date: '2026-12-17T19:42:00Z'
+updated_date: '2026-12-17T19:43:00Z'
 labels:
   - console
 dependencies: []
@@ -31,16 +31,16 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No comment narrates what the code does, where a value came from, or a change's history, doc comments included; generated code is left as it is
-- [ ] #2 Each remaining comment says what the code cannot: a unit, a constraint, a reason, a pointer to a doc, a script's usage
-- [ ] #3 What a removed comment held that the docs lack, a reason or a constraint, is in the repo's docs
+- [x] #1 No comment narrates what the code does, where a value came from, or a change's history, doc comments included; generated code is left as it is
+- [x] #2 Each remaining comment says what the code cannot: a unit, a constraint, a reason, a pointer to a doc, a script's usage
+- [x] #3 What a removed comment held that the docs lack, a reason or a constraint, is in the repo's docs
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ Branched from and into `cellar/shared-catalogue`, as asked, not the task's `chor
 - Asked and agreed: shadcn's components keep upstream's comments. `docs/conventions.md` now says both.
 - Every removed comment's reason was already in the docs: the shown language (`forms.md`), the removed language's text (`forms.md`, `add-wine.md`), "Saved" beside the photo (`add-wine.md`), the address field (`shared-link.md`), the WhatsApp notice (`wines.md`), `inTurn` (`data.md`, `features.md`), the 2-second copy (`features.md`). So nothing moved into `docs/`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/77
+<!-- SECTION:FINAL_SUMMARY:END -->
