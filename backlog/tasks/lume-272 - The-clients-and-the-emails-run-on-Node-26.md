@@ -1,9 +1,10 @@
 ---
 id: LUME-272
 title: The clients and the emails run on Node 26
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:43:11Z'
+updated_date: '2026-12-17T18:21:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -40,3 +41,14 @@ Docs to update: none; the repo's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Merges into `cellar/shared-catalogue`, not the `chore/node-26` the task names: the user chose this branch.
+
+- `clients/package.json` and `emails/package.json`: `engines.node` from `">=24"` to `"26.x"`, and `@types/node` from 24.19.4 to 26.6.12; both lockfiles regenerated.
+- CI and the release already read each package's `engines` through `node-version-file` (`check.yml`'s clients job, `release.yml`'s publish, `.github/actions/emails`), so the workflows don't change: setup-node resolves `26.x`.
+- Docs: `docs/modules/platform/web/openapi.md` (the clients' workspace) and `docs/modules/notification/emails.md` (building them locally) name Node 26.
+- Check: `pnpm --dir clients check` and `pnpm --dir emails check` and `build` on Node 26, then CI's setup-node logs.
+<!-- SECTION:PLAN:END -->
