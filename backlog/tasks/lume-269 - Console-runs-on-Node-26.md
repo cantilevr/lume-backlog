@@ -1,10 +1,10 @@
 ---
 id: LUME-269
 title: Console runs on Node 26
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:43:03Z'
-updated_date: '2026-12-17T19:24:00Z'
+updated_date: '2026-12-17T19:31:00Z'
 labels:
   - console
 dependencies:
@@ -54,3 +54,13 @@ Branched from and merging into `cellar/shared-catalogue`, as the user asked, ins
 - `README.md` and `docs/conventions.md` name Node 26.
 - Run format, lint, type check, tests and build locally on Node 26, then check each job's setup-node log in CI.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Branched from and merging into `cellar/shared-catalogue`, as the user asked, instead of the `chore/node-26` the task names. The task description needs updating to match (see Docs to update).
+- Console's Cloudflare Pages builds move to Node 26 only when lume-infra's `cellar/shared-catalogue` lands on `main` (LUME-268 sets `NODE_VERSION`). Until then Pages builds on Node 24. That build passes, since Pages doesn't enforce `engines`.
+- `renovate-config.yml` runs only when `renovate.json` changes, so it didn't run on this PR. Its new setup-node step is the one `commitlint.yml` now has, and that job's log shows Node 26.
+- Lockfile: only `@types/node` 24.19.4 → 26.6.12 and its `undici-types` changed.
+- Review: one finding, the empty opening commit. It was settled as required by the process, and the squash merge drops it.
+<!-- SECTION:NOTES:END -->
