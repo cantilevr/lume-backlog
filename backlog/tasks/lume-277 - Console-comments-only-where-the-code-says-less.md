@@ -1,10 +1,10 @@
 ---
 id: LUME-277
 title: 'Console: comments only where the code says less'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:45:40Z'
-updated_date: '2026-12-17T19:33:00Z'
+updated_date: '2026-12-17T19:42:00Z'
 labels:
   - console
 dependencies: []
@@ -48,10 +48,19 @@ Docs to update: none; the repo's own docs change in its pull request.
 <!-- SECTION:PLAN:BEGIN -->
 Branched from and into `cellar/shared-catalogue`, as asked, not the task's `chore/comments`.
 
-- Go through every comment in `src/`, `e2e/` and `scripts/` (about 50 files hold one), doc comments included, against doc-7 (Comments) and `docs/conventions.md`.
-- Remove a comment that restates its name or narrates the code: e.g. `/** What adding a wine sends. */`, `// An address as people read it: without "https://".`, the component summaries in `ui/` (`text-link`, `notice-alert`, `link-row`, `copyable-link`, `use-copied`), most of `model/*.ts`'s type headers.
-- Keep one that says what the code can't: a unit (`In tenths of a percent`, `An amount in cents`, `size in MB to one decimal, rounded up`), a constraint or reason (`use-saved-for`'s live region, `formats-field`'s label comparison, `use-lume-form`'s focus order, `in-turn`'s failure handling, `cellar.spec.ts`'s headless PDF), the `eslint-disable` reasons, and `scripts/version.sh`'s usage header.
-- Keep `// given`, `// when`, `// then` in tests: `docs/patterns/testing.md` rule 7 asks for them.
-- A removed comment holding a reason or constraint the docs lack moves into the page doc or pattern it belongs to.
-- Generated code is left as it is.
+- Go through every comment in `src/`, `e2e/`, `scripts/` and `test/` against doc-7 (Comments) and `docs/conventions.md`.
+- No doc comments (`/** */`) at all, as asked: what one held that the code can't say (a unit, a callback's contract, a constraint) becomes a `//` line in the same spot; the rest goes.
+- Remove every comment that narrates the code or restates a name.
+- Keep reasons and constraints, the `eslint-disable` reasons, and `scripts/version.sh`'s usage header.
+- Keep `// given`, `// when`, `// then`: `docs/patterns/testing.md` rule 7 asks for them.
+- Leave shadcn's components in `src/ui/` (`sidebar.tsx`) as upstream wrote them, as agreed, so they still diff cleanly against shadcn.
+- If a removed comment held a reason the docs lack, move it into the docs.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Asked and agreed: no doc comments in Console, which goes further than the task's planned rule (doc comments that give a unit stay). What they held that the code can't say is now a `//` line: `Wine.alcohol`'s unit, `Wine.missing`'s codes, `OfferChange`'s new-without-id, `Account.whatsapp`'s format, the languages' order, `AccountDetailsChange`'s left-out fields, `onTyped`'s and `onKey`'s contracts, `keepFocusIn`'s when-to-call, and the one-page PDF.
+- Asked and agreed: shadcn's components keep upstream's comments. `docs/conventions.md` now says both.
+- Every removed comment's reason was already in the docs: the shown language (`forms.md`), the removed language's text (`forms.md`, `add-wine.md`), "Saved" beside the photo (`add-wine.md`), the address field (`shared-link.md`), the WhatsApp notice (`wines.md`), `inTurn` (`data.md`, `features.md`), the 2-second copy (`features.md`). So nothing moved into `docs/`.
+<!-- SECTION:NOTES:END -->
