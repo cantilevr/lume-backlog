@@ -1,10 +1,10 @@
 ---
 id: LUME-271
 title: lume-cellar runs on Node 26
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-17T16:43:08Z'
-updated_date: '2026-12-17T18:06:00Z'
+updated_date: '2026-12-17T18:23:00Z'
 labels:
   - cellar
 dependencies: []
@@ -57,4 +57,7 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: the task branches from and merges into `cellar/shared-catalogue`, not `chore/node-26`, so it deploys with that milestone.
+- Node 26 ships no Corepack (removed from Node's distribution from 25), so `corepack enable` fails on `node:26-slim` with exit 127. Agreed with the user: the `Dockerfile` installs Corepack from npm, pinned (`npm install -g corepack@0.37.0 && corepack enable`), so pnpm still comes from Corepack at `packageManager`'s version. `docs/conventions.md` (Deploys) says so.
+- Renovate does not update that pin: its regex manager covers only `.githooks/` and the workflows. Left as it is; raised with the user as a possible follow-up.
+- `commitlint.yml` had no setup-node, so its `npx` ran on the runner's preinstalled Node, not 26. It, and `renovate-config.yml`'s `validate` (found in review), now take Node from `package.json` like `check` and `e2e` (AC #1); `docs/conventions.md` (CI and versions) says every job that runs Node takes it from `engines`. `version.yml` and the release workflow's own steps run no Node; the release job's Node is the image's.
 <!-- SECTION:NOTES:END -->
