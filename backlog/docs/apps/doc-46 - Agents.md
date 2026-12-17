@@ -3,7 +3,7 @@ id: doc-46
 title: Agents
 type: specification
 created_date: '2026-12-17T22:43:17Z'
-updated_date: '2026-12-17T22:43:30Z'
+updated_date: '2026-12-17T22:49:55Z'
 ---
 The surface through which a customer's own AI agent works in lume: an MCP server, in `lume-api`, at
 `api.lumeserve.com/mcp`. Any MCP client connects to it (Claude, ChatGPT, an agent of the customer's
@@ -52,8 +52,8 @@ the same permissions and the same refusals, and a change made through one shows 
 tool that removes something is marked destructive, so the agent asks before using it. Every change is
 recorded as made by the person, through the agent.
 
-Each connection makes at most 60 calls a minute. A call over the limit is refused, saying when to try
-again.
+An account's agents together make a limited number of calls a minute, 300 to start with, set in
+`lume-api`'s configuration. A call over the limit is refused, saying when to try again.
 
 ## Capabilities
 
