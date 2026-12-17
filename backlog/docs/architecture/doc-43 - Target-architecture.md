@@ -3,7 +3,7 @@ id: doc-43
 title: Target architecture
 type: other
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-12-07T12:51:15Z'
+updated_date: '2026-12-17T22:43:30Z'
 ---
 The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
 and who belongs to which account and signs in where. What is deployed today is in the System overview
@@ -28,6 +28,7 @@ C4Context
   System_Ext(delivery, "Uber Eats, Glovo, Bolt Food", "Delivery orders")
   System_Ext(stores, "Apple, Google", "App stores, sign-in, notifications")
   System_Ext(ai, "AI model", "Import, translation, agents")
+  System_Ext(agents, "Customers' agents", "Claude, ChatGPT, their own, through the MCP server")
   Rel(owner, lume, "Manages")
   Rel(staff, lume, "Works in")
   Rel(guest, lume, "Uses")
@@ -41,6 +42,7 @@ C4Context
   Rel(delivery, lume, "Sends orders")
   Rel(lume, stores, "Publishes apps")
   Rel(lume, ai, "Asks")
+  Rel(agents, lume, "Works in, as the person who connected it")
 ```
 
 ## Containers
@@ -123,6 +125,7 @@ A Cellar seller is an account with one legal entity and no venues.
 | Kitchen | `lume-kitchen` | Nobody; the device is signed in for a station |
 | Guest | Restaurant apps | Their phone number and a code by SMS |
 | Guest, anonymous | `lume-guest` | Nobody; a name and phone where an order needs them |
+| Owner's agent | The MCP server, in `lume-api` | An OAuth token the owner grants in Console, for one account, acting as the owner |
 | lume | `lume-cli` | An API key for the admin endpoints, given to the tool from the environment |
 
 ## Use cases across products

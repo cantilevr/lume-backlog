@@ -46,6 +46,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-31 Restaurant apps | Each restaurant's own branded app for its guests |
 | doc-8 Console | The app customers manage their products from |
 | doc-10 lume-cli | The internal tool that invites customers and turns products on |
+| doc-46 Agents | The MCP server through which customers' own agents work in lume |
 | doc-14 lume-guest | The web app restaurant guests use |
 | doc-17 lume-staff | The app each staff member uses on their phone |
 | doc-19 lume-floor | The shared tablet at the entrance where the room is run |

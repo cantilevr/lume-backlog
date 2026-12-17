@@ -3,7 +3,7 @@ id: doc-3
 title: Roadmap
 type: other
 created_date: '2026-11-20T00:41:00Z'
-updated_date: '2026-12-08T10:39:10Z'
+updated_date: '2026-12-17T22:43:30Z'
 ---
 The order lume is built in. The work is grouped into stages: after each one, lume can sell something it
 could not before. Cellar is the exception: sellers use their catalogue with lume, free while it is tested. A stage holds one or more releases, each with its own release document next to this
@@ -17,7 +17,7 @@ them, in the order they ask; Menu 4, 5 and 6 are the exception, in stage 2.
 | # | Stage | Releases | Brings |
 |---|---|---|---|
 | 0 | **Foundation** | Foundation | Infrastructure. Console 1, 2. `lume-cli` 1, 2, 4 |
-| 1 | **Cellar** | Cellar | Cellar 1, 2, 3, 5. Console 6, 16 |
+| 1 | **Cellar** | Cellar | Cellar 1 to 4, 6. Console 6, 16. Agents 1, 2 |
 | 2 | **Menu** | Menu | Menu 1 to 6. Console 3, 4, 5, 8, 9, 11, 17. `lume-cli` 3 |
 | 3 | **Run the room** | Team, Floor, Reservations, CRM | Team 1 to 6. Floor 1 to 6. Reservations 1 to 7, 11, 12. CRM 1 to 6, 8, 9. Console 7, 10, 12, 13 |
 | 4 | **POS** | POS | Invoicing 1 to 3 first, then Orders 1 to 8, 10, 11, Kitchen 1 to 6, Payments 1 to 9, Invoicing 4 to 9. Team 8, Floor 9, CRM 7. Menu 7 |

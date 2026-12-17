@@ -3,7 +3,7 @@ id: doc-9
 title: Glossary
 type: other
 created_date: '2026-11-20T13:12:00Z'
-updated_date: '2026-12-08T10:39:10Z'
+updated_date: '2026-12-17T22:43:30Z'
 ---
 The words lume uses, meant the same way in every doc, repo, screen and conversation. A term is added the
 first time two places could mean different things by it.
@@ -11,7 +11,9 @@ first time two places could mean different things by it.
 | Term | Means | Examples |
 |---|---|---|
 | Product | What a customer buys; what a plan includes | Cellar, Menu, Team, Floor |
-| App | A deployable people use | `lume-console`, `lume-cellar` |
+| App | What people use lume through: a deployable, or the MCP server inside the API | `lume-console`, `lume-cellar`, Agents |
+| Agent | A customer's own AI agent, connected to one account through Agents, acting as the person who connected it. Not the AI model lume runs itself, for import or translation | Claude, ChatGPT |
+| MCP | The Model Context Protocol, through which agents call lume's tools. lume's MCP server is in the API, at `api.lumeserve.com/mcp` | |
 | Module | A product's section inside Console | Cellar's catalogue, Team |
 | API module | One of `lume-api`'s parts, owning its tables and use cases; Console's code has a folder for each it uses | `identity`, `account`, `cellar` |
 | Page | One screen of an app, at its own address | Console's details page |

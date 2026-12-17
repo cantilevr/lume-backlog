@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-15T18:45:00Z'
+updated_date: '2026-12-17T22:43:30Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -13,6 +13,9 @@ terms and policies themselves get a legal review before launch.
 - lume is the controller for its customers' data: the people who sign up and sign in to Console.
 - lume is a processor for the data a restaurant holds about its guests and staff; the restaurant is the
   controller. This needs a data processing agreement with every customer.
+- What a customer's own agent reads through Agents goes to the AI provider the customer chose. lume
+  sends it only when the agent asks, as the person who connected it; the customer is responsible for
+  where it goes, and the terms of service say so.
 
 ## Personal data lume holds
 
@@ -114,6 +117,11 @@ public:
 - A published list of the services above: done, at `/pt/services` and `/en/services`.
 - The texts linked from lumeserve.com: done, on its home (`/pt/` and `/en/`) and in the footer of every
   page.
+
+## Before Agents
+
+Before the Cellar release's Agents deliverable lands, the terms of service say that a customer who
+connects an agent is responsible for what it reads and does, and for the AI provider it sends that to.
 
 ## Before the POS
 

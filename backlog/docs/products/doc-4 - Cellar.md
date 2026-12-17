@@ -3,7 +3,7 @@ id: doc-4
 title: Cellar
 type: specification
 created_date: '2026-11-20T00:52:00Z'
-updated_date: '2026-12-16T18:05:00Z'
+updated_date: '2026-12-17T22:43:30Z'
 ---
 A wine seller's catalogue, shared online. A seller lists their wines in Console and shares a
 link. Buyers browse it, and send the seller their cart, or anything they want to ask, on WhatsApp.
@@ -21,21 +21,23 @@ actor online("People online")
 systemBoundary cellar["Cellar"]
   uc1("1 Keep the catalogue")
   uc2("2 Browse the shared link, contact the seller")
-  uc3("3 Send a cart on WhatsApp")
-  uc4("4 Read the trade price list")
-  uc5("5 Import wines")
-  uc6("6 Type in stock")
+  uc3("3 Keep the catalogue from an agent")
+  uc4("4 Send a cart on WhatsApp")
+  uc5("5 Read the trade price list")
+  uc6("6 Import wines")
+  uc7("7 Type in stock")
 end
 seller --> uc1
 seller --> uc2
 trade --> uc2
 online --> uc2
-trade --> uc3
-online --> uc3
-seller --> uc4
+seller --> uc3
 trade --> uc4
+online --> uc4
 seller --> uc5
+trade --> uc5
 seller --> uc6
+seller --> uc7
 ```
 
 ## Where it's used
@@ -45,6 +47,7 @@ seller --> uc6
 | Cellar's module in Console | The seller keeps the catalogue: wines, formats and prices, photos, tasting notes, technical sheets, import. Opening Cellar opens Wines, which says "No wines yet" in an account with none. A row of Wines opens its wine. The filters of Wines: status, producer, region and grape narrow the list. Producer, region and grape suggest the account's own values after two characters. Each filter matches an exact value, case and accents ignored. A value typed and not picked applies on Enter or on leaving the field. Emptying a filter removes it. "Clear filters" clears them all, and filters that match nothing say "No wines match". A seller who may add wines finds "Add a wine" in Wines' header and in that empty state: a form for the producer, name, region, grapes, vintage, alcohol and notes, saved as a draft; saving opens the wine's page, not Wines, where "Saved" shows for 3 seconds beside the photo's hint. In the form, producer, region and grapes suggest the account's own values after two characters. Picking one fills it exactly as spelt, and a value that isn't suggested is still taken. Grapes already on the wine aren't suggested. A wine's own form suggests the same. The name, the tasting notes and each format's label are in the account's languages: with two, each shows the main language first, with a PT and EN switch that marks a language holding text and one with an error; with one, each is a plain field. A refused save shows a field in the language of its first error and focuses it there; an error in the other language shows on its switch only. A wine's page shows its photo, title and status (draft or published) over the same form, filled in: the seller changes it and saves, or discards to put back what was saved. A seller who may upload or change the photo picks a file or drops one on it; it uploads at once, shows dimmed meanwhile, and "Saved" appears beside it when done. A file of the wrong type or too large is refused with the reason, and a failed upload says so. A seller who may remove the photo finds Remove beside it, which asks first; without the photo's rights there are no buttons, only the photo. The photo shows in the wine's header and in Wines. If someone else changed the wine meanwhile, the save is refused and keeps what was typed, with "Load the latest"; the photo's buttons reload the wine and say so. If the wine lacks what publishing needs, the form says what is missing; if the wine was removed, the page says "This wine was removed." with a way back to Wines. The seller's own changes to one wine (a save, the photo's change or removal, Publish, Unpublish) go one at a time, so they never refuse each other. The page needs the right to list wines. A seller without `cellar:wines:change` who opens a wine sees its values, not its form: "Not set" where a value is empty, the formats as a list, its photo and technical sheet read only, with no buttons. A seller who may remove wines finds Remove in the "More" menu of a wine's page; it asks "Remove this wine?" first, then goes back to Wines without the wine and says "Wine removed.". If the removal fails, the wine stays and the seller is told. A seller who may publish wines publishes a draft from its page, and one who may unpublish takes a published wine back to a draft. A published wine whose only name is in a language the account removes goes back to a draft; its texts in that language are kept, hidden, and show again if the language is added back. A draft missing something says what ("To publish, add the producer, the alcohol and a format.") and can't be published until it's saved complete. Publish with unsaved changes asks to save them first ("Save your changes before publishing?"). Unpublish takes the wine back to a draft at once, without asking. Beside the photo, the page has the wine's technical sheet, a PDF: with none, "Upload a technical sheet" picks one, or the seller drops a PDF on the field; with one, a row opens it in a new tab and has Change and Remove, and Remove asks first. A sheet of the wrong type or too large is refused before it is sent, and a failed upload keeps the old sheet and says why. The sheet's buttons and the drop wait while the form saves. A seller without the sheet's rights sees the row without its buttons, or "Not set" |
 | The home in Console | Cellar's card, for a seller whose account has Cellar on and who may list wines: how many wines are published and how many are drafts ("12 published, 3 drafts"), or "No wines yet.", with a link to the wines, or to Add a wine for a seller who may add them. If the counts can't load, the card says so and the rest of the home shows |
 | Console's shared link | Settings' Shared link shows, once the account has an address and for a seller who may list wines, Cellar's link (`cellar.lumeserve.com/<address>`) with Copy and Open (a new tab), or as a value for one who may not claim the address. Without a WhatsApp contact, it warns that buyers can browse but can't contact the seller until they add their WhatsApp, with "Add WhatsApp" for one who may change the details. With Cellar off, there's no Cellar line. Wines (under the title) and the home's Cellar card show the same link row: the link with Copy and Open, or, with no address, "Set the shared link to show your published wines." linking to Shared link, or "No shared link yet." for someone who may not claim the address. Wines also warns, above its filters, that buyers can't contact the seller until a WhatsApp is added, with "Add WhatsApp" to Details for one who may change them. Removing a wine, or its technical sheet, says it leaves the shared link |
+| Cellar's tools in Agents | A seller's agent, connected through Agents, keeps the catalogue as the seller does in Console, with the same permissions and refusals: it lists wines (filtered by status, producer, region and grape), reads a wine, adds one as a draft, changes it, publishes and unpublishes it, removes it, and asks for the account's producers, regions and grapes. Removing a wine is marked destructive. A change made by the agent shows in Console at once. Photos and technical sheets are kept in Console only
 | `lume-cellar`, at `cellar.lumeserve.com/<address>` | Buyers open a seller's catalogue: the seller's name, "Contact on WhatsApp" (a message to the seller in their main language; none for a seller without WhatsApp), and their published wines as cards, narrowed by producer, region and grape (each a select of the seller's values, "All" first; they apply at once, and without JavaScript "Apply" does; filters that match nothing say "No wines match these filters." with "Clear filters"), 24 at a time, more loading as they scroll (without JavaScript, "More wines" opens the next 24; back from a wine returns to the wines loaded before, scrolled to where the buyer was, while any other arrival starts from the first 24), with the photo, or a bottle without one, the producer, the name and vintage, and the region, in the API's order; "No wines here yet" when none is published. A seller with two languages has a PT and EN switch in the header, and the buyer's choice is kept for 6 months. On phones and desktops |
 
 ## What a wine holds
@@ -73,10 +76,11 @@ In order of priority. How the order is set is in the README, under "How work is 
 |---|---|---|---|---|
 | 1 | The seller's catalogue: wines, formats and prices, photos, tasting notes, technical sheets | High | High | Console 1 |
 | 2 | The shared link: browse and filter by producer, region and grape, a page per wine, contact on WhatsApp | High | Medium | 1, Console 2, 16 |
-| 3 | The cart: buyers add wines in their formats to a cart and send it to the seller as a WhatsApp message listing what they want | High | Low | 2 |
-| 4 | Trade price list: a list for trade buyers (see Open) | Medium | Low | 1 |
-| 5 | Import: an agent turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews | High | Medium | 1 |
-| 6 | Stock, typed in by the seller | Low | Low | 1 |
+| 3 | From the seller's own agent: list, view, add, change, publish, unpublish and remove wines, with suggestions for producer, region and grape | High | Low | 1, Agents 1 |
+| 4 | The cart: buyers add wines in their formats to a cart and send it to the seller as a WhatsApp message listing what they want | High | Low | 2 |
+| 5 | Trade price list: a list for trade buyers (see Open) | Medium | Low | 1 |
+| 6 | Import: lume's AI model turns a spreadsheet, a PDF or photos of labels into draft wines the seller reviews | High | Medium | 1 |
+| 7 | Stock, typed in by the seller | Low | Low | 1 |
 
 ## Not planned
 
@@ -86,4 +90,5 @@ In order of priority. How the order is set is in the README, under "How work is 
 ## Open
 
 - **Trade price list:** a printable or downloadable list for trade buyers.
+- **Photos and technical sheets from an agent:** whether Cellar's tools in Agents add, change and remove them.
 - **Prices without VAT:** trade buyers are usually quoted without VAT; whether the trade price list shows them so.
