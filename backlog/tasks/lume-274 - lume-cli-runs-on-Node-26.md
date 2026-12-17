@@ -1,7 +1,7 @@
 ---
 id: LUME-274
 title: lume-cli runs on Node 26
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:43:18Z'
 updated_date: '2026-12-17T18:26:00Z'
@@ -29,16 +29,16 @@ Docs to update: none; the repo's own docs change in its pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
-- [ ] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
-- [ ] #3 The repo's docs name Node 26
+- [x] #1 Every CI job, and every release job, runs Node 26, as its setup-node log shows
+- [x] #2 `engines` names Node 26 alone, `26.x`, and `@types/node` is 26
+- [x] #3 The repo's docs name Node 26
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Docs to update: none; the repo's own docs change in its pull request.
 - Merges into `cellar/shared-catalogue`, at the user's request, instead of the task's `chore/node-26`, as LUME-270 to LUME-273 do. lume-cli had no `cellar/shared-catalogue` yet, so it was created from `main`.
 - Review found that `commitlint` and `renovate config` ran on the runner's default Node; both now set it from `package.json`. The conventions row says "every workflow that runs Node", since `report task status` runs none of its own.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/18
+<!-- SECTION:FINAL_SUMMARY:END -->
