@@ -4,7 +4,7 @@ title: 'lume-tokens: comments only where the code says less'
 status: In Review
 assignee: []
 created_date: '2026-12-17T16:45:57Z'
-updated_date: '2026-12-17T18:32:00Z'
+updated_date: '2026-12-17T18:34:35Z'
 labels: []
 dependencies: []
 type: chore
@@ -58,3 +58,9 @@ Docs to update: none; the repo's own docs change in its pull request.
 - No workflow, config or TypeScript file holds a comment, and no token carries a `$description`. The pull request template's HTML comments are instructions for filling it in, so they stay.
 - The Comments section states doc-7's rule whole, credited to doc-7. LUME-279's agreed additions are listed apart, so the section doesn't credit doc-7 with more than it says.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Dropped: not doing it. https://github.com/cantilevr/lume-tokens/pull/10 closed unmerged.
+<!-- SECTION:FINAL_SUMMARY:END -->
