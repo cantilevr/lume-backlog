@@ -1,10 +1,10 @@
 ---
 id: LUME-266
 title: 'cellar: its own model'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-17T16:37:33Z'
-updated_date: '2026-12-17T18:56:00Z'
+updated_date: '2026-12-17T19:01:00Z'
 labels:
   - console
 dependencies:
@@ -32,16 +32,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 cellar's `api/` hooks take and return cellar's `model/` types, mapped from the client's answers, and so does what its `index.ts` gives the routes and account
-- [ ] #2 In cellar, the API client's types appear only in `api/`; components and pages take their types from `model/`
-- [ ] #3 Every page behaves as before: the page tests and the end-to-end tests pass unchanged, and each hook's test checks what it maps
+- [x] #1 cellar's `api/` hooks take and return cellar's `model/` types, mapped from the client's answers, and so does what its `index.ts` gives the routes and account
+- [x] #2 In cellar, the API client's types appear only in `api/`; components and pages take their types from `model/`
+- [x] #3 Every page behaves as before: the page tests and the end-to-end tests pass unchanged, and each hook's test checks what it maps
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Following LUME-265's shape for `account` (`docs/patterns/features.md`, `model/`;
 - The test builder's `aWine` now gives a `BuiltWine` (`WineResponse` with `status: WineStatus`). It's still an API answer for the page tests, and it fits the model for the component tests. `photo-field` and `sheet-field`'s tests take that type for their overrides. No page test changed.
 - `loadWines` gives nothing now, as `loadAccount` does, so the routes get no API type from `index.ts`. Its two tests read the cache instead.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/74
+<!-- SECTION:FINAL_SUMMARY:END -->
