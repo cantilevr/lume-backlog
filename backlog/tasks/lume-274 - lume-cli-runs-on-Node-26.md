@@ -1,9 +1,10 @@
 ---
 id: LUME-274
 title: lume-cli runs on Node 26
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-17T16:43:18Z'
+updated_date: '2026-12-17T18:22:00Z'
 labels:
   - cli
 dependencies: []
@@ -39,3 +40,18 @@ Docs to update: none; the repo's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `package.json`: `engines.node` from `">=24"` to `"26.x"`, so setup-node can only pick Node 26; `@types/node` from 24 to the latest 26, with the lockfile.
+- `.github/workflows/check.yml`, `release.yml` and `version.yml` set Node through `node-version-file: package.json`, so they follow `engines` with no change of their own.
+- `docs/conventions.md`: the runtime row names Node 26 LTS, pinned as `26.x` in `engines`, which every workflow reads.
+- Run `pnpm build && pnpm check` locally on Node 26, and verify from the CI run's setup-node log that it resolves Node 26.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Merges into `cellar/shared-catalogue`, at the user's request, instead of the task's `chore/node-26`, as LUME-270 to LUME-273 do. lume-cli had no `cellar/shared-catalogue` yet, so it was created from `main`.
+<!-- SECTION:NOTES:END -->
