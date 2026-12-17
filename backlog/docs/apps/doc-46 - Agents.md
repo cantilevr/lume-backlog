@@ -3,7 +3,7 @@ id: doc-46
 title: Agents
 type: specification
 created_date: '2026-12-17T22:43:17Z'
-updated_date: '2026-12-17T23:03:30Z'
+updated_date: '2026-12-17T23:18:28Z'
 ---
 The surface through which a customer's own AI agent works in lume: an MCP server, in `lume-api`, at
 `api.lumeserve.com/mcp`. Any MCP client connects to it (Claude, ChatGPT, an agent of the customer's
@@ -49,7 +49,7 @@ A connection lasts until it is disconnected, or until it goes 30 days without us
 
 ## Tools
 
-Each product adds its own tools, listed in its own document. Every tool runs what Console runs, with
+Each product adds its own tools, listed in its own document, and an agent sees a product's tools only while the account has the product on. Every agent can also read the account: its name, languages and products (`account:accounts:view`), and nothing else of it. Every tool runs what Console runs, with
 the same permissions and the same refusals, and a change made through one shows in Console at once. A
 tool that removes something is marked destructive, so the agent asks before using it. Every change is
 recorded as made by the person, through the agent.
