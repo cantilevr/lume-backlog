@@ -1,10 +1,10 @@
 ---
 id: LUME-265
 title: 'identity and account: their own model, and their words in messages/'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T14:39:23Z'
-updated_date: '2026-12-17T16:37:33Z'
+updated_date: '2026-12-17T18:18:00Z'
 labels:
   - console
 dependencies: []
@@ -45,3 +45,23 @@ Docs to update: none; Console's own docs change in its pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from lume-console `docs/patterns/features.md`, `language.md` and `testing.md`, and lume-cellar `docs/patterns/layout.md` (a feature's `model/` and `messages/`).
+
+**Words: `locales/` → `messages/`.** `git mv` each feature's and the shell's `locales/` to `messages/`: `features/identity`, `features/account`, `features/cellar` (with `listing/`), and `app/shell`. The files stay `pt.ts` and `en.ts`, so `en.ts` is still type-checked against `pt.ts`. `app/i18n.ts` imports them from their new places. `platform/i18n/locales/` stays, since it's platform's, not a feature's.
+
+**identity's model.** `features/identity/model/me.ts` holds `Me` (`id`, `email`, `name`, `language`), and `model/sign-in-link.ts` holds `SignInLinkRequest`. `Language` comes from `platform/i18n`, as everywhere else. In `api/`, `meQuery()` has `select: meOf`, so `useMe`, `isSignedIn` and the signed-in layout's `queryClient.query` get a `Me`, while the cache keeps the client's answer. `useChangeMyLanguage` reads the saved language through the same mapping.
+
+**account's model.** `features/account/model/account.ts` holds `Account` (`id`, `name`, `address`, `logoUrl`, `whatsapp`, `languages`, `products`, `version`; no `permissions`, which `useAccess` reads from the cache), `Product` (`"cellar" | "menu"`), `AccountDetailsChange` and `LanguagesChange`. `model/logo.ts` holds `LogoUpload`, `LogoType`, `LogoUploadTarget` (`url`, `key`) and `LogoChange`.
+- `api/` maps the client's answers with `accountOf`. `useAccount` uses `select: accountOf` over platform/access's `accountQuery`, so the cache, `useAccess` and live updates are unchanged (agreed). `loadAccount`, `useReloadAccount`, `useMyAccounts`/`loadMyAccounts`, and each mutation's `run` (details, languages, logo change, logo removal) return `Account`. `usePrepareLogoUpload` returns `LogoUploadTarget`.
+- `Product` is account's own. `accountOf` type-checks only while the client's `AccountProduct` fits it, so a new product fails the build (agreed). `HomeModule.product` becomes `Product`.
+- `loadHome` checks modules against the client's answer itself, inside `api/`, since the model has no permissions.
+- Components and pages (`account-logo.tsx`, `languages-field.tsx`, `logo-field.tsx`, `details-page.tsx`, `languages-page.tsx`) import their types from `model/`. Forms keep the client's request schemas from `api/`, which type-check against the model's changes.
+
+**Tests.** The page tests and the end-to-end tests stay unchanged. Each hook's test in `test/features/{identity,account}/api/` also checks what the hook returns: the model's fields, without what the client's answer has beyond them (`permissions`). New tests cover `useMe`'s mapping and `useAccount`/`loadAccount`.
+
+**Docs.** `features.md`'s tree shows `model/` and `messages/` for a feature, and `language.md` names `messages/`. The full boundaries and lint stay for LUME-267.
+<!-- SECTION:PLAN:END -->
