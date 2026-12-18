@@ -1,9 +1,10 @@
 ---
 id: LUME-285
 title: 'platform: rate limits for people and anonymous callers'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T22:59:58Z'
+updated_date: '2026-12-18T23:40:00Z'
 labels:
   - agents
 milestone: m-4
@@ -82,3 +83,18 @@ Docs to update: doc-5, the API: requests are limited per person and per address.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from `modules/platform/limits/limits.md`, `docs/configuration.md`, `patterns/metrics.md` and `modules/platform/error/errors.md`, in a new `platform.limits` sub-package:
+
+- `LimitRule` (`PEOPLE`, `ANONYMOUS`, each with its window: a minute), `LimitKey(rule, key)`.
+- `LimitSettings`, `@ConfigurationProperties("lume.limits")`: `peoplePerMinute` 600 and `anonymousPerMinute` 120 by default, `limitOf(rule)`.
+- `RateLimits`: in memory, a sliding window per `LimitKey` (this window's count plus the previous one's, weighted by how much of it is still within the last window). `take(rule, key)` counts the call and answers null, or doesn't count it and answers the wait until one more fits, rounded up to the second, at least one. `sweep()` drops keys unused for two windows; it is a job, `@Scheduled(cron = "${lume.limits.sweep-cron:0 * * * * *}")` with a ShedLock lock (`sweep-limits`, `lockAtLeastFor` 30s, as every-minute jobs do); tests set the cron to `-`.
+- `ClientAddress.of(request)`: `CF-Connecting-IP`; an IPv4 address as is, an IPv6 address by its /64, text that isn't an address as its text, none without the header. Parsed with `InetAddress.ofLiteral`, which never resolves a name.
+- `LimitFilter`, ordered right after `CallFilter`, reads the actor from `CurrentCall`: a `PersonActor` takes `PEOPLE` by person; the `AnonymousActor` with an address takes `ANONYMOUS`, but on `/oauth/token` and `/oauth/revoke`; admin and system pass. Over the limit: `Problems.answer` with 429 `request.too_many`, `retryAfter` in `params` and `Retry-After`, or on `/oauth/...` `{"error": "temporarily_unavailable"}` with `Retry-After`; and `lume.limit.refused` counted with its `rule`. Being a filter of the main context, it never sees the management port.
+- `PlatformErrors.REQUEST_TOO_MANY`, in `all`, since any endpoint can answer it. `Problems.answer` gains `params` and `retryAfter`.
+- Tests: `RateLimits` with the test clock (each rule's window, the sliding weight, the wait, the sweep); `ClientAddress`; a web test of the filter for each criterion, with low limits set in its properties, and the metric read from the management port.
+- Docs: the jobs table gets the sweep; `platform`'s metrics doc gets `LimitFilter`.
+<!-- SECTION:PLAN:END -->
