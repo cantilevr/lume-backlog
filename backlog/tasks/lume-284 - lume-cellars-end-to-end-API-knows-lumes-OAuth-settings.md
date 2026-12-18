@@ -1,10 +1,10 @@
 ---
 id: LUME-284
 title: lume-cellar's end-to-end API knows lume's OAuth settings
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T22:59:55Z'
-updated_date: '2026-12-18T23:39:00Z'
+updated_date: '2026-12-18T23:42:00Z'
 labels:
   - agents
   - cellar
@@ -44,3 +44,10 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 Set the API's `LUME_OAUTH_ISSUER` (`http://localhost:8080`) and `LUME_OAUTH_CONNECTURL` (`https://console.lume.test/connect`) in `e2e/compose.yaml`, beside its other `LUME_` settings, with a comment like the files settings' saying no test uses them yet: the API needs them to start once LUME-296 lands. `docs/patterns/testing.md` says so beside the files settings. Run the end-to-end tests against the API's latest image, which ignores the settings.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The values follow lume-api's `docs/configuration.md`: the issuer is the API's own address (published on 8080 here), the connect URL Console's page, on the `console.lume.test` host the sign-in URL and allowed origin already use.
+- A fresh-context review found nothing to change; its one cosmetic point (the edited paragraph in `docs/patterns/testing.md` wasn't reflowed) is fixed.
+<!-- SECTION:NOTES:END -->
