@@ -1,0 +1,39 @@
+---
+id: LUME-284
+title: lume-cellar's end-to-end API knows lume's OAuth settings
+status: To Do
+assignee: []
+created_date: '2026-12-18T22:59:55Z'
+labels:
+  - agents
+  - cellar
+milestone: m-4
+dependencies: []
+type: chore
+project: lume-cellar
+ordinal: 229000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Slice 0 of Cellar: Agents, The edges, the limits and the terms.
+
+lume-api doesn't start without `lume.oauth.issuer` and `lume.oauth.connect-url` once LUME-296 lands (lume-api
+`docs/configuration.md`), and lume-cellar's end-to-end tests run the API's latest image. They're set
+first; an API that doesn't read them yet ignores them.
+
+Docs to update: none.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 `e2e/compose.yaml` sets the API's `LUME_OAUTH_ISSUER` to `http://localhost:8080` and `LUME_OAUTH_CONNECTURL` to `https://console.lume.test/connect`, beside its other `LUME_` settings, and the end-to-end tests still pass
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->

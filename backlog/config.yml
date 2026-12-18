@@ -1,7 +1,7 @@
 project_name: "lume"
 default_status: "To Do"
 statuses: ["To Do", "In Progress", "Blocked", "In Review", "Done"]
-labels: ["cellar", "console", "cli", "site"]
+labels: ["cellar", "console", "cli", "site", "agents"]
 priorities: ["High", "Low"]
 types: ["feature", "bug", "chore", "docs", "spike"]
 projects: ["lume-api", "lume-console", "lume-cellar", "lume-site", "lume-tokens", "lume-cli", "lume-designs", "lume-infra", "lume-backlog"]
