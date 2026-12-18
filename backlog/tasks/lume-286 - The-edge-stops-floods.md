@@ -1,9 +1,10 @@
 ---
 id: LUME-286
 title: The edge stops floods
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:01Z'
+updated_date: '2026-12-18T23:40:00Z'
 labels:
   - agents
 milestone: m-4
@@ -53,3 +54,12 @@ Docs to update: doc-5, Edge: the rate limiting rule.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `terraform/cloudflare.tf`: a ruleset `lume-rate-limits` in the zone's `http_ratelimit` phase with one rule, `lume-flood`: expression matching every path (`http.request.uri.path wildcard "/*"`, the Free plan's only field being the path), counted by `cf.colo.id` and `ip.src`, 300 requests in 10 seconds, `block` with a 429 for 10 seconds.
+- `cloudflare_zone_setting` `browser_check` set to `off`.
+- `cloudflare_bot_management` for the zone: `fight_mode = false`, `ai_bots_protection = "disabled"`.
+- `docs/README.md`: The zone says what the rule covers, what it limits and why, and that the bot protections are off and why; the Credentials table adds Zone WAF: Edit and Bot Management: Edit to `CLOUDFLARE_API_TOKEN`; Layout mentions the rate limiting rule and bot settings.
+<!-- SECTION:PLAN:END -->
