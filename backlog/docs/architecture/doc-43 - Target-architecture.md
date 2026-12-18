@@ -3,7 +3,7 @@ id: doc-43
 title: Target architecture
 type: other
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-12-17T23:32:04Z'
+updated_date: '2026-12-18T10:02:01Z'
 ---
 The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
 and who belongs to which account and signs in where. What is deployed today is in the System overview
@@ -148,8 +148,8 @@ flowchart LR
 
 | Where | Limits | Keyed by | Set in |
 |---|---|---|---|
-| Cloudflare's edge | Every request to `api.lumeserve.com`, generously: it stops floods before they reach the server, never a customer's ordinary use | The client's IP | `lume-infra` |
-| `lume-api` | Every call, by who makes it: a person's calls count against the person; an agent's against its account, all of the account's agents together (doc-46); anonymous calls against the client's IP, from `CF-Connecting-IP`, an IPv6 address by its /64 | The person, the account, or the IP | `lume-api` |
+| Cloudflare's edge | Every request to `api.lumeserve.com`, generously: it stops floods before they reach the server, never a customer's ordinary use. Hosted agents, such as Claude's and ChatGPT's, call `/mcp` and `/oauth/token` from a few addresses for all their users, so there the edge stops only floods | The client's IP | `lume-infra` |
+| `lume-api` | Every call, by who makes it: a person's calls count against the person; an agent's against its account, all of the account's agents together (doc-46); an agent's token refreshes against its connection; anonymous calls against the client's IP, from `CF-Connecting-IP`, an IPv6 address by its /64, but never an agent's token or revocation calls, which come from those shared addresses | The person, the account, the connection, or the IP | `lume-api` |
 
 - `lume-cellar` calls the API inside the cluster, not through Cloudflare, so its calls carry no buyer's
   IP: the API doesn't limit them by IP, and buyers are limited at Cloudflare's edge on
