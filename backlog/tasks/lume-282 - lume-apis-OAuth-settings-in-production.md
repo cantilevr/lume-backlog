@@ -1,9 +1,10 @@
 ---
 id: LUME-282
 title: lume-api's OAuth settings in production
-status: To Do
+status: In Review
 assignee: []
 created_date: '2026-12-18T22:59:49Z'
+updated_date: '2026-12-18T23:15:00Z'
 labels:
   - agents
 milestone: m-4
@@ -37,3 +38,18 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `environments/production/lume-api/values.yaml`'s `config`, set `lume.oauth.issuer: https://api.lumeserve.com` and `lume.oauth.connect-url: https://console.lumeserve.com/connect`, the production values in lume-api's `docs/configuration.md`. The chart turns them into `LUME_OAUTH_ISSUER` and `LUME_OAUTH_CONNECTURL`.
+- Add both to `docs/README.md`'s lume-api configuration table, in the `values.yaml` row.
+- Check with `helm template` that the Deployment gets both variables.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `helm template charts/lume-api -f environments/production/lume-api/values.yaml` renders `LUME_OAUTH_ISSUER=https://api.lumeserve.com` and `LUME_OAUTH_CONNECTURL=https://console.lumeserve.com/connect` on the API's container.
+- lume-api 4.15.2, live now, doesn't read either; Spring ignores the unused variables, so the API restarts with them unchanged until LUME-296's version ships.
+<!-- SECTION:NOTES:END -->
