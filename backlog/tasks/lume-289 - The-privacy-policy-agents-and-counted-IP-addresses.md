@@ -1,10 +1,10 @@
 ---
 id: LUME-289
 title: 'The privacy policy: agents and counted IP addresses'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:10Z'
-updated_date: '2026-12-18T23:57:00Z'
+updated_date: '2026-12-18T23:59:00Z'
 labels:
   - site
   - agents
@@ -28,16 +28,16 @@ Docs to update: doc-20, "Before Agents": done.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/pt/privacy` and `/en/privacy` list, under What we hold, the agents a customer connects (on performing the contract) and the IP addresses counted only in memory against the rate limits (on legitimate interest)
-- [ ] #2 How long gives each one's retention as `pages/privacy.md` words it
-- [ ] #3 Each shows the date it last changed
+- [x] #1 `/pt/privacy` and `/en/privacy` list, under What we hold, the agents a customer connects (on performing the contract) and the IP addresses counted only in memory against the rate limits (on legitimate interest)
+- [x] #2 How long gives each one's retention as `pages/privacy.md` words it
+- [x] #3 Each shows the date it last changed
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ From `docs/pages/privacy.md` (What we hold, and why; How long) and doc-20, "Befo
 - Review: two retention rows now say from when; the new tests are in the existing loop; the Portuguese wording is smoother. The reviewer accepted the task's empty opening commit, since the PR is squash-merged.
 - Not emailed 30 days ahead: the only customer is the test account (task).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/15
+<!-- SECTION:FINAL_SUMMARY:END -->
