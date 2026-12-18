@@ -3,7 +3,7 @@ id: doc-43
 title: Target architecture
 type: other
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-12-18T10:02:01Z'
+updated_date: '2026-12-18T11:19:23Z'
 ---
 The structure every deliverable builds toward: lume in its surroundings, the containers it is made of,
 and who belongs to which account and signs in where. What is deployed today is in the System overview
@@ -154,7 +154,8 @@ flowchart LR
 - `lume-cellar` calls the API inside the cluster, not through Cloudflare, so its calls carry no buyer's
   IP: the API doesn't limit them by IP, and buyers are limited at Cloudflare's edge on
   `cellar.lumeserve.com` instead.
-- A call over the limit is refused with a 429 and `Retry-After`, as any refusal to try later.
+- A call over `lume-api`'s limit is refused with a 429 and `Retry-After`, as any refusal to try later.
+  Cloudflare's edge blocks an address over its limit for 10 seconds, with a 429 and no `Retry-After`.
 - The API counts in memory while it runs as one replica; a second replica moves the counts somewhere
   every replica shares.
 
