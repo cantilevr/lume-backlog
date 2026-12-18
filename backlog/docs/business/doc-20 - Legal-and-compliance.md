@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-17T22:43:30Z'
+updated_date: '2026-12-18T21:54:06Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -25,6 +25,8 @@ terms and policies themselves get a legal review before launch.
 | Email and message | Whoever writes to `privacidade@lumeserve.com` | Answering them | All | Controller |
 | Business details: name, logo, address, WhatsApp contact | Customers | Shown to buyers and guests; personal data when the customer is a sole trader | Console, Cellar | Controller |
 | IP address, browser | Buyers on a seller's shared link | Serving the pages; kept only in Cloudflare's own retention, never in lume's logs or error reports. `lume-cellar` sends Sentry no IP | Cellar | Controller |
+| Connected agents: which agent each person connected and when, where its sign-ins return, when its tokens were last used; the tokens only as hashes | Customers | Letting an agent act as the person who connected it, and listing it in Console's Settings so they can disconnect it | Agents | Controller |
+| IP address | Whoever calls lume's API without signing in, agents connecting included | Limiting how many calls one address makes; counted in lume-api's memory, never stored or logged | All | Controller |
 | Name, email, role, PIN, shifts, clock-in times | Staff | Accounts, schedules, working-time records | Team | Processor |
 | Name, phone, party size | Guests on the waiting list | The text message when a table frees up | Floor | Processor |
 | Name, phone, party size, date and time, allergies, notes | Guests who book | Bookings, confirmations, reminders, cancellations | Reservations | Processor |
@@ -66,6 +68,10 @@ Where lume is a processor, the restaurant decides; these are lume's defaults and
 | Sign-in sessions, with the browser each was started from | 30 days after the session ends | lume's choice |
 | Mail to `privacidade@lumeserve.com` | As long as it's needed to answer | lume's choice |
 | Sign-in links | A day after being used, cancelled or expired | lume's choice |
+| Agents' connections | 30 days after the person disconnects the agent, or after it goes 30 days unused, with their tokens | lume's choice |
+| Agents' tokens | A day after expiring | lume's choice |
+| Agents' requests to connect | A day after being allowed, denied or expiring | lume's choice |
+| IP addresses counted for rate limits | Only in memory: two minutes after the address's last call, two hours after its last client registration | lume's choice |
 | Cellar's imports | 30 days after they finish; the uploaded files until the first daily sweep after the import finishes, once they're a day old. In every account, with Cellar on or off | lume's choice |
 | lume's invoices to its customers | 10 years | IRC Code, article 123(4) |
 | Staff accounts, roles, shifts | Until the person leaves the team | lume's choice |
