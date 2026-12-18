@@ -1,10 +1,10 @@
 ---
 id: LUME-282
 title: lume-api's OAuth settings in production
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T22:59:49Z'
-updated_date: '2026-12-18T23:15:00Z'
+updated_date: '2026-12-18T23:37:00Z'
 labels:
   - agents
 milestone: m-4
@@ -28,15 +28,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `environments/production/lume-api/values.yaml` sets `lume.oauth.issuer` to `https://api.lumeserve.com` and `lume.oauth.connect-url` to `https://console.lumeserve.com/connect`
-- [ ] #2 `docs/README.md`'s lume-api configuration table lists both among the settings from `values.yaml`
+- [x] #1 `environments/production/lume-api/values.yaml` sets `lume.oauth.issuer` to `https://api.lumeserve.com` and `lume.oauth.connect-url` to `https://console.lumeserve.com/connect`
+- [x] #2 `docs/README.md`'s lume-api configuration table lists both among the settings from `values.yaml`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -53,3 +53,9 @@ Docs to update: none.
 - `helm template charts/lume-api -f environments/production/lume-api/values.yaml` renders `LUME_OAUTH_ISSUER=https://api.lumeserve.com` and `LUME_OAUTH_CONNECTURL=https://console.lumeserve.com/connect` on the API's container.
 - lume-api 4.15.2, live now, doesn't read either; Spring ignores the unused variables, so the API restarts with them unchanged until LUME-296's version ships.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/49
+<!-- SECTION:FINAL_SUMMARY:END -->
