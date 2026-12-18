@@ -3,7 +3,7 @@ id: doc-20
 title: Legal and compliance
 type: other
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-18T21:54:06Z'
+updated_date: '2026-12-18T21:54:48Z'
 ---
 What lume must have and do to sell legally, starting with Portugal. This doc organises the work; the
 terms and policies themselves get a legal review before launch.
@@ -126,8 +126,12 @@ public:
 
 ## Before Agents
 
-Before the Cellar release's Agents deliverable lands, the terms of service say that a customer who
-connects an agent is responsible for what it reads and does, and for the AI provider it sends that to.
+Before the Cellar release's Agents deliverable lands:
+
+- The terms of service say that a customer who connects an agent is responsible for what it reads and
+  does, and for the AI provider it sends that to.
+- The privacy policy lists the agents a customer connects and the IP addresses counted against the
+  rate limits, with how long each is kept.
 
 ## Before the POS
 
