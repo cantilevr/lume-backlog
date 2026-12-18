@@ -1,10 +1,10 @@
 ---
 id: LUME-283
 title: Console's end-to-end API knows lume's OAuth settings
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T22:59:52Z'
-updated_date: '2026-12-18T23:18:00Z'
+updated_date: '2026-12-18T23:38:00Z'
 labels:
   - agents
   - console
@@ -29,14 +29,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `e2e/compose.yaml` sets the API's `LUME_OAUTH_ISSUER` to `http://localhost:8080` and `LUME_OAUTH_CONNECTURL` to `https://localhost:4173/connect`, beside its other `LUME_` settings, and the end-to-end tests still pass
+- [x] #1 `e2e/compose.yaml` sets the API's `LUME_OAUTH_ISSUER` to `http://localhost:8080` and `LUME_OAUTH_CONNECTURL` to `https://localhost:4173/connect`, beside its other `LUME_` settings, and the end-to-end tests still pass
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -51,3 +51,9 @@ Add `LUME_OAUTH_ISSUER: http://localhost:8080` (the API's published address) and
 - The integration branch `cellar/agents` didn't exist; created from `main`.
 - `docs/patterns/testing.md` gains a bullet for the two settings, beside the `lume.web.*` one.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/80
+<!-- SECTION:FINAL_SUMMARY:END -->
