@@ -1,9 +1,10 @@
 ---
 id: LUME-283
 title: Console's end-to-end API knows lume's OAuth settings
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T22:59:52Z'
+updated_date: '2026-12-18T23:14:00Z'
 labels:
   - agents
   - console
@@ -37,3 +38,9 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Add `LUME_OAUTH_ISSUER: http://localhost:8080` (the API's published address) and `LUME_OAUTH_CONNECTURL: https://localhost:4173/connect` (the test Console's connect page) to the `api` service's environment in `e2e/compose.yaml`, beside `LUME_WEB_*`. Note them in `docs/patterns/testing.md`'s list of the API's end-to-end settings. Run the end-to-end suite against the latest API image, which ignores them until LUME-296 lands.
+<!-- SECTION:PLAN:END -->
