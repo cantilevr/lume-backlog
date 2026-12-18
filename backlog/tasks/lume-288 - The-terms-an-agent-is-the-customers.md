@@ -4,7 +4,7 @@ title: 'The terms: an agent is the customer''s'
 status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:07Z'
-updated_date: '2026-12-18T23:49:00Z'
+updated_date: '2026-12-18T23:51:00Z'
 labels:
   - site
   - agents
@@ -46,7 +46,7 @@ From `docs/pages/terms.md` (its "What we provide" and "The customer's agents" ro
 
 - `src/content/legal/{pt,en}/terms.md`: "What we provide" adds the address through which the customer's own AI agents work in lume, `api.lumeserve.com/mcp` (Glossary, MCP), as plain text with no link, like the products; a new `##` section, "The customer's agents" / "Os agentes do cliente", after the customer's obligations: an owner may connect their own AI agent from Console; it acts as the person who connected it, with what their role allows, until disconnected in Console's settings; the customer is responsible for what it reads and does in lume, and for the AI provider it sends that to, which is their choice and not one of lume's services.
 - `updated` becomes 2026-12-18 in both languages.
-- `e2e/terms.spec.ts`: the new section in each language's list, and a test that the terms name the address.
+- `e2e/terms.spec.ts`: the new section in each language's list, and a test that "What we provide" names the address.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
