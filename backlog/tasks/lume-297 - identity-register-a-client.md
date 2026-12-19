@@ -1,10 +1,10 @@
 ---
 id: LUME-297
 title: 'identity: register a client'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:33Z'
-updated_date: '2026-12-19T03:32:00Z'
+updated_date: '2026-12-19T22:26:00Z'
 labels:
   - agents
 milestone: m-4
@@ -109,6 +109,20 @@ From identity `use-cases/register-client.md`, `web.md` (`OAuthController.registe
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Agreed with the user: an unreadable body, or a field of the wrong type, is `invalid_client_metadata`; with refusals of a redirect URI and of another field together, `invalid_client_metadata` wins, and `error_description` lists every code.
-- The agents' chain arrives with LUME-304; until then `/oauth/register` runs on the everything-else chain, as the `AnonymousActor` when no credentials are sent.
+- Agreed with the user: an unreadable body, or a field of the wrong type, is `invalid_client_metadata` (`request.malformed`); with refusals of a redirect URI and of another field together, `invalid_client_metadata` wins, and `error_description` lists every code once, separated by spaces. `web.md` and `register-client.md` say so.
+- The agents' chain arrives with LUME-304; until then `/oauth/register` runs on the everything-else chain, as the `AnonymousActor` when no credentials are sent. A browser agent from another origin is refused by that chain's CORS until then.
+- `OAuthErrorHandler`, a `@RestControllerAdvice` on `OAuthController` only, ordered ahead of `ProblemHandler`, maps `Invalid`, an unreadable body and `TryLater`; anything else still falls to `ProblemHandler`. It sets the request line's refusal code itself. `Unavailable` isn't mapped yet: registration calls no outside service. `web.md` now draws `OAuthErrors` as built (`ofRegistration`, `MALFORMED_REGISTRATION`, `TOO_MANY`) and the handler.
+- `ClientRegistrationRequest` ignores unknown fields (`@JsonIgnoreProperties`), since the API's mapper otherwise refuses them and RFC 7591 says to ignore them.
+- A blank `client_name` counts as none, as `ClientName.orHostOf` already reads it. The answer always names `none`, lume's two grant types and `code`, whatever was sent.
+- `OAuthClient.checkRedirectCount` is the domain's count rule, pulled out so the controller refuses a bad count before the limit is taken; `register` and `fromDocument` still call it.
+- `LimitRule.tag` is now the name in lower kebab case, so the new rule's tag is `client-registrations`, as `patterns/metrics.md` names it; the three existing tags don't change.
+- `RegisterClient` counts its own refusal in `lume.limit.refused`, as `patterns/metrics.md` says, through the `MeterRegistry`.
+- `openapi.json` gains `identity:oauth-clients:register` in `Permission` and `x-held-outside-accounts` (additive); the endpoint itself is `@Hidden`.
+- Testing a 429 through `RestTestClient` hangs: its Apache HttpClient retries a 429 once, sleeping for `Retry-After` (here up to an hour). The web test sends that request with the plain `Http` helper, which gained a `headers` argument on `post`, as `LimitFilterTest` does for its 429s.
+- From review: Jackson's default coercion read `"client_name": 123` as the text `"123"`. `StrictText`, on each text field and list item of `ClientRegistrationRequest`, refuses a non-string as `request.malformed`, as agreed. The rest of the API still coerces scalars to text; that's outside this task.
+- From review: the offered values (`none`, the grant types, `code`) live once, in `ClientRegistrationResponse`, and `AuthorizationServerMetadata` reads them; `lume.limit.refused` and its `rule` tag are `LimitRule.REFUSED` and `RULE_TAG`, shared by `LimitFilter` and `RegisterClient`.
+- The limit's use case test is the only test that goes over it, so `lume.limit.refused` moves for it alone and needs no `@Isolated`.
+
+- Agreed with the user, from review: a registration sent with another `Content-Type`, or none, answers OAuth's 400 `invalid_client_metadata`, `request.malformed`, not a 415 problem. The endpoint declares no `consumes`, and `OAuthErrorHandler` maps `HttpMediaTypeNotSupportedException` with unreadable bodies. `web.md` and `register-client.md` say so. The test helper `Http.post` takes `type = null` to send no `Content-Type`.
+- Reviewed by a fresh reviewer; every point settled, fixed in later commits.
 <!-- SECTION:NOTES:END -->
