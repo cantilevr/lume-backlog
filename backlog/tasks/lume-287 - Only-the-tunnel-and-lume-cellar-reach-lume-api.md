@@ -1,10 +1,10 @@
 ---
 id: LUME-287
 title: Only the tunnel and lume-cellar reach lume-api
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:04Z'
-updated_date: '2026-12-19T00:07:00Z'
+updated_date: '2026-12-19T00:11:00Z'
 labels:
   - agents
 milestone: m-4
@@ -29,16 +29,16 @@ Docs to update: doc-5, the cluster: the API's network policy.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-api's chart has a `NetworkPolicy`: port 8080 only from the `cloudflared` namespace and lume-cellar's pods, port 8081 only from the `monitoring` namespace
-- [ ] #2 The rendered chart's policy allows exactly that: 8080 from the `cloudflared` namespace and lume-cellar's pods, 8081 from the `monitoring` namespace, and nothing else
-- [ ] #3 `docs/README.md`'s lume-api section says who may reach the API
+- [x] #1 lume-api's chart has a `NetworkPolicy`: port 8080 only from the `cloudflared` namespace and lume-cellar's pods, port 8081 only from the `monitoring` namespace
+- [x] #2 The rendered chart's policy allows exactly that: 8080 from the `cloudflared` namespace and lume-cellar's pods, 8081 from the `monitoring` namespace, and nothing else
+- [x] #3 `docs/README.md`'s lume-api section says who may reach the API
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ Docs to update: doc-5, the cluster: the API's network policy.
 - The namespaces' `kubernetes.io/metadata.name` label is set automatically by Kubernetes (1.22+), including on the namespaces Terraform creates.
 - I couldn't check the live cluster from here; that check is below, to run once this reaches `main`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/51
+<!-- SECTION:FINAL_SUMMARY:END -->
