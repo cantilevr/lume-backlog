@@ -1,10 +1,10 @@
 ---
 id: LUME-293
 title: 'identity: authorizations, their domain and table'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:22Z'
-updated_date: '2026-12-19T02:01:00Z'
+updated_date: '2026-12-19T02:08:00Z'
 labels:
   - agents
 milestone: m-4
@@ -63,16 +63,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An authorization is pending for 10 minutes from its start
-- [ ] #2 Only an S256 challenge is kept, and a verifier meets it only when its SHA-256, base64url, is the challenge
-- [ ] #3 Authorizations are saved and read outside any account, by id or by their code's hash
+- [x] #1 An authorization is pending for 10 minutes from its start
+- [x] #2 Only an S256 challenge is kept, and a verifier meets it only when its SHA-256, base64url, is the challenge
+- [x] #3 Authorizations are saved and read outside any account, by id or by their code's hash
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -98,3 +98,9 @@ From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the reposit
 - For LUME-318: the `least(used_at, denied_at, code_expires_at, expires_at)` index is never later than `deadSince`, so it finds every dead row and a few not yet dead. `deleteDead` must add the domain's exact condition: `expires_at` counts only while `connection_id` and `denied_at` are null.
 - Reviewed by a fresh reviewer, and every point was settled.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/113
+<!-- SECTION:FINAL_SUMMARY:END -->
