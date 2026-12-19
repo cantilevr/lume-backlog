@@ -1,9 +1,10 @@
 ---
 id: LUME-293
 title: 'identity: authorizations, their domain and table'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:22Z'
+updated_date: '2026-12-19T01:47:00Z'
 labels:
   - agents
 milestone: m-4
@@ -73,3 +74,23 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the repositories) and `testing.md` (OAuth and agents):
+
+- Domain, in `identity/internal/core/domain/`: `Authorization` with every column of `oauth_authorization` (id, clientId, clientName, document, redirectUri, codeChallenge, state, createdAt, expiresAt, connection, codeHash, codeExpiresAt, usedAt, deniedAt, version), `start(client, document, redirectUri, challenge, state, now)`, which makes it pending for 10 minutes and keeps the client's identifier and name, and `isPending(now)`. `approve`, `deny`, `redeem` and `deadSince` come with the tasks that use them. `AuthorizationId` (UUIDv7 at its start), `ClientDocument` (redirect URIs, fetchedAt).
+- `CodeChallenge.of(raw)`: S256's form only, 43 base64url characters; `verifies(verifier)`: whether the SHA-256 of the verifier's ASCII, base64url without padding, is the challenge. `CodeVerifier.of(raw)`: 43 to 128 characters of `[A-Za-z0-9-._~]`. Both refuse with `InvalidValue(identity.oauth_request.invalid, parameter)` (`OAUTH_REQUEST_INVALID` added to `IdentityErrors`). Neither prints itself.
+- Migration `V7__create_oauth_authorization.sql`: the table as `persistence.md` draws it, `code_hash` unique, the checks (document's two columns both set or both empty; `connection_id`, `code_hash`, `code_expires_at` all set or all empty; `state` at most 1,000), and the two indexes; added to `TenancyRulesTest`'s tables with no account. jOOQ classes regenerated.
+- `AuthorizationRepository` port and `JooqAuthorizationRepository`: `find`, `lock`, `findByCodeHash`, `lockByCodeHash`, `insert`, `update` (version-checked). `deleteDead` comes with LUME-318.
+- Fixture: `AuthorizationRows`, calling the repository outside any account for its own test; `testing.md` lists it.
+- Tests: `AuthorizationTest` (pending for 10 minutes), `CodeChallengeTest`, `CodeVerifierTest` (RFC 7636's appendix B example), `AuthorizationRepositoryTest`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: the code follows `domain.md`, `CodeChallenge.verifies(verifier)` and `start(client, document, …)`, not the task's diagram (`CodeVerifier.meets`).
+- Agreed with the user: a malformed `code_verifier` is `identity.oauth_request.invalid` (`invalid_request`), as a malformed challenge is; `exchange-code.md`'s refusals say so.
+<!-- SECTION:NOTES:END -->
