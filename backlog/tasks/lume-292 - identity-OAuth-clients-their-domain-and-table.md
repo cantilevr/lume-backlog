@@ -1,10 +1,10 @@
 ---
 id: LUME-292
 title: 'identity: OAuth clients, their domain and table'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:19Z'
-updated_date: '2026-12-19T01:08:00Z'
+updated_date: '2026-12-19T01:41:00Z'
 labels:
   - agents
 milestone: m-4
@@ -77,17 +77,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A client id is an https URL with a path and no fragment, at most 2,000 characters, or a registered client's `lume-client-` id; anything else is refused as `identity.oauth_client.unknown`
-- [ ] #2 A redirect URI is `https`, or `http` on a loopback host, matched exactly, a loopback one on any port; any other is refused as `identity.oauth_client.redirect_invalid`
-- [ ] #3 A client's name is 1 to 100 characters with no control characters; a client that sends none takes the host of its first redirect URI, and a document's client with none the host of its document's URL
-- [ ] #4 Clients are saved and read outside any account; saving a document's client again updates it in place
+- [x] #1 A client id is an https URL with a path and no fragment, at most 2,000 characters, or a registered client's `lume-client-` id; anything else is refused as `identity.oauth_client.unknown`
+- [x] #2 A redirect URI is `https`, or `http` on a loopback host, matched exactly, a loopback one on any port; any other is refused as `identity.oauth_client.redirect_invalid`
+- [x] #3 A client's name is 1 to 100 characters with no control characters; a client that sends none takes the host of its first redirect URI, and a document's client with none the host of its document's URL
+- [x] #4 Clients are saved and read outside any account; saving a document's client again updates it in place
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -117,3 +117,9 @@ From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the reposit
 - A scheme is taken only in lowercase (`https`, `http`); `HTTPS://` is refused as unknown or redirect_invalid.
 - Reviewed by a fresh reviewer; every point settled.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/112
+<!-- SECTION:FINAL_SUMMARY:END -->
