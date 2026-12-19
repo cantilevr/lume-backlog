@@ -1,10 +1,10 @@
 ---
 id: LUME-291
 title: 'platform: the agent actor'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:16Z'
-updated_date: '2026-12-19T00:12:00Z'
+updated_date: '2026-12-19T00:19:00Z'
 labels:
   - agents
 milestone: m-4
@@ -88,5 +88,16 @@ Docs to update: none.
 - Logging: `LogContext` writes an agent as `agent:<connection id>`.
 - `DeclaredPermissions.agents` (empty unless a module overrides it); `PermissionCatalogue.openToAgents` is their union, refuses to start when one isn't in `roles`, and `own(agent)` is empty. No module opens anything yet. The gate already refuses an agent everything (no role, nothing of its own): a test pins it until LUME-305.
 - Limits: `LimitRule.AGENTS` (a minute), `lume.limits.agents-per-minute` (300, at least 1), and `LimitFilter` keys an agent by its account.
-- Tests: the actor's JSON round trip for every kind, the command log's row and the log line for an agent, the catalogue's agent rules, the limit filter and settings for agents.
+- Tests: an agent through an event's header and back, the command log's row and the log line for an agent, the catalogue's agent rules, the limit filter and settings for agents.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The gate needed no change: `own(agent)` is empty and `roleOf` answers a role only for a `PersonActor`, so an agent is refused everything until LUME-305. `PermissionGateTest` pins that, with the agent of an owner in the owner's own account.
+- `ConnectionId` prints as `connection:<id>` and `OAuthClientId` as `oauth-client:<id>`, as the other ids do; the log line writes the bare connection id after `agent:`, as `logging.md` says.
+- In JSON, the ids are bare UUIDs (`{"kind":"agent","person":"…","account":"…","connection":"…","client":"…"}`), as a person's are.
+- `LogEntry.connection` is its last parameter, defaulting to none, like `causedBy`, so the entries that tests build stay as they are.
+- V7 adds `connection_id` with no check tying it to `actor_kind`; the column is written only from the actor.
+- `PermissionCatalogueTest`'s `declared(...)` helper became a small `Declared` class: a sixth set went over detekt's parameter limit for functions.
+<!-- SECTION:NOTES:END -->
