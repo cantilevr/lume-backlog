@@ -1,9 +1,10 @@
 ---
 id: LUME-287
 title: Only the tunnel and lume-cellar reach lume-api
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:04Z'
+updated_date: '2026-12-19T00:04:00Z'
 labels:
   - agents
 milestone: m-4
@@ -39,3 +40,15 @@ Docs to update: doc-5, the cluster: the API's network policy.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add `charts/lume-api/templates/network-policy.yaml`: one `NetworkPolicy`, `lume-api`, selecting the API's pods (`lume-api.selector`), `policyTypes: [Ingress]`, with two rules:
+  - port 8080 from pods in the namespace `cloudflared` (`kubernetes.io/metadata.name: cloudflared`), and from lume-cellar's pods in `lume` (`app.kubernetes.io/name: lume-cellar`);
+  - port 8081 from pods in the namespace `monitoring` (Alloy's scrape of `/actuator/prometheus`).
+- Egress stays open: the API still calls the database, R2, Resend, Sentry and Alloy's OTLP port.
+- The kubelet's probes on 8081 come from the node, which k3s's kube-router always allows, so they need no rule.
+- `docs/README.md`, lume-api's configuration section: who may reach the API's ports and why (it trusts `CF-Connecting-IP`).
+- Check: `helm lint` and `helm template` with production's values in CI; after landing, a check in production from a pod that should and one that shouldn't reach the API.
+<!-- SECTION:PLAN:END -->
