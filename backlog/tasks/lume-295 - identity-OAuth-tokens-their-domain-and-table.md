@@ -1,9 +1,10 @@
 ---
 id: LUME-295
 title: 'identity: OAuth tokens, their domain and table'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:27Z'
+updated_date: '2026-12-19T02:36:00Z'
 labels:
   - agents
 milestone: m-4
@@ -77,3 +78,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the repositories), `patterns/authentication.md` (agents' tokens) and `testing.md` (OAuth and agents):
+
+- Domain, in `identity/internal/core/domain/`: `OAuthTokenKind` (`ACCESS`, an hour, `lume_at_`; `REFRESH`, 30 days, `lume_rt_`), each with its `lifetime` and `prefix`. `OAuthTokenValue`, the token the agent holds: its kind's prefix then a `Token`; `generate(kind)`, `parse(raw)` (none for any other form), `hash()` (the `Token`'s), printing `OAuthTokenValue(***)`. `OAuthToken` (id, connection, kind, tokenHash, createdAt, expiresAt, lastUsedAt, rotatedAt, version) with `pair(connection, now)`, answering an `IssuedPair` (both tokens and their values), `rotate(now)` and `isLive(now)`, which `rotate` takes as its rule: `rotate` takes a live refresh token only and fails loudly otherwise. `OAuthTokenId` is the domain's own, a UUIDv7 made at its creation. `touch`, `isTouchDue`, `isInReuseGrace`, `lastUse` and `KEPT_EXPIRED` come with the tasks that use them.
+- Migration `V9__create_oauth_token.sql`: `identity.oauth_token` as `persistence.md` draws it, with no account and no policy, `connection_id` with no foreign key, `kind` in `access` or `refresh`, `token_hash` unique, `last_used_at` only on access and `rotated_at` only on refresh, and the indexes on `(connection_id)` and `(kind, expires_at)`. The jOOQ classes are regenerated; `TenancyRulesTest` lists it among the tables without `account_id`.
+- `OAuthTokenRepository` port and `JooqOAuthTokenRepository`: `findByHash(hash, kind)`, `lock(id)`, `insert`, `update` (version-checked, answering whether a row matched) and `deleteOf(connections)`, answering how many went. `deleteExpired` and `deleteOrphaned` come with LUME-318.
+- Fixture: `OAuthTokenRows`, calling the repository outside any account, as `AuthorizationRows`; `testing.md` lists it.
+<!-- SECTION:PLAN:END -->
