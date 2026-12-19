@@ -1,9 +1,10 @@
 ---
 id: LUME-292
 title: 'identity: OAuth clients, their domain and table'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:19Z'
+updated_date: '2026-12-19T00:48:00Z'
 labels:
   - agents
 milestone: m-4
@@ -88,3 +89,16 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the repositories) and `testing.md` (OAuth and agents):
+
+- Domain, in `identity/internal/core/domain/`: `OAuthClient` (id, clientId, kind, name, redirectUris, fetchedAt, createdAt, lastUsedAt, version; `register`, `fromDocument`, which take 1 to 10 redirect URIs, else `redirects_too_many`), `ClientIdentifier` (`parse`, `isDocument`, `registered()`), `OAuthClientKind`, `ClientName` (`of`, `orHostOf`), `RedirectUri` (`of`, `matches`, `withQuery`). The rest of the class (`refresh`, `isStale`, `use`, `accepts`) comes with the tasks that use it.
+- Error codes in `IdentityErrors`: `OAUTH_CLIENT_UNKNOWN`, `OAUTH_REDIRECT_INVALID`, `OAUTH_CLIENT_NAME_INVALID`, `OAUTH_REDIRECTS_TOO_MANY`, thrown as `InvalidValue`.
+- Migration `V6__create_oauth_client.sql`: the table as `persistence.md` draws it, with checks on its lengths, kind, redirect count and `fetched_at` set only for a metadata document, and the `last_used_at` index; added to `TenancyRulesTest`'s tables that belong to no account. jOOQ classes regenerated.
+- `OAuthClientRepository` port and `JooqOAuthClientRepository`: `find`, `findByClientId`, `upsertDocument` (`insert ... on conflict (client_id) do update` the name, redirect URIs and `fetched_at`, raising the version, returning the row), `insert`, `update` (version-checked).
+- Fixtures: `AgentBuilder.aClient(kind, redirectUris, name)`, imported by `IdentityFixtures`.
+- Tests: domain tests for each value type and `OAuthClient`; a repository test for saving and reading outside any account and upserting a document's client in place.
+<!-- SECTION:PLAN:END -->
