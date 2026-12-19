@@ -1,9 +1,10 @@
 ---
 id: LUME-296
 title: 'identity: lume''s OAuth metadata'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:30Z'
+updated_date: '2026-12-19T03:02:00Z'
 labels:
   - agents
 milestone: m-4
@@ -60,3 +61,21 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From identity `web.md` (OAuth and agents: `OAuthMetadataController`, `OAuthIssuer`, the authorization server's metadata), `security.md` (`/.well-known/...` takes no credentials) and `docs/configuration.md` (`lume.oauth.issuer`, `lume.oauth.connect-url`):
+
+- `OAuthIssuer`, in `identity/internal/adapter/web/`: `@ConfigurationProperties("lume.oauth")`, reading `issuer` and `connect-url`, with `resource` the issuer and `/mcp`. The API doesn't start unless both are absolute `https` URLs with no query or fragment, or `http` on a loopback host, as `AllowedOrigin` refuses its setting. A trailing `/` on the issuer is refused rather than trimmed, since the issuer is compared exactly (RFC 8414 3.3, the `iss` parameter).
+- `OAuthMetadataController`, `@Hidden`, answering two fixed documents built once from `OAuthIssuer`, in snake_case: `AuthorizationServerMetadata` (RFC 8414, `web.md`'s table) and `ProtectedResourceMetadata` (RFC 9728: `resource`, `authorization_servers`, `bearer_methods_supported`, `resource_name`).
+- The Konsist rule "every endpoint names the command or query it sends" skips `@Hidden` endpoints, which aren't in the spec `@Sends` writes the security of (agreed with the user); `conventions.md` and `platform/web/openapi.md` say so.
+- Settings: the tests' `application.yaml` and `scripts/check-image.sh` gain the two settings.
+- Tests: `OAuthIssuerTest` (the settings refused and taken) and `OAuthMetadataWebTest` (both documents, with no credentials).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The agents' chain arrives with LUME-304; until then `/.well-known/...` runs on the everything-else chain, which answers a request with no credentials as the `AnonymousActor`, as the agents' chain will.
+<!-- SECTION:NOTES:END -->
