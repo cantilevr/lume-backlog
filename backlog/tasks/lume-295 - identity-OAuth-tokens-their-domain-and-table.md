@@ -1,10 +1,10 @@
 ---
 id: LUME-295
 title: 'identity: OAuth tokens, their domain and table'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:27Z'
-updated_date: '2026-12-19T02:36:00Z'
+updated_date: '2026-12-19T02:45:00Z'
 labels:
   - agents
 milestone: m-4
@@ -89,3 +89,15 @@ From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the reposit
 - `OAuthTokenRepository` port and `JooqOAuthTokenRepository`: `findByHash(hash, kind)`, `lock(id)`, `insert`, `update` (version-checked, answering whether a row matched) and `deleteOf(connections)`, answering how many went. `deleteExpired` and `deleteOrphaned` come with LUME-318.
 - Fixture: `OAuthTokenRows`, calling the repository outside any account, as `AuthorizationRows`; `testing.md` lists it.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Scope follows LUME-293's precedent: only what the task's diagram lists. `OAuthToken` has `pair`, `rotate`, and `isLive`, which `rotate` takes as its rule (`rotate` fails loudly on an access token, a rotated one or an expired one). `lastUsedAt` is a stored field only; `touch` comes with the task that uses it.
+- `OAuthTokenValue` is a value class over the text the agent holds; `kind` and `token` are read from it, and its constructor is private, so a value exists only through `generate` or `parse`. The diagram's `tokenHash` and nullable `parse` are `domain.md`'s, where the task's diagram abbreviates them (`hash`, `parse` without `?`).
+- `OAuthTokenId` lives in `OAuthToken.kt`, as `AuthorizationId` lives in `Authorization.kt`.
+- The migration includes both of `persistence.md`'s indexes, the sweep's `(kind, expires_at)` too, as V7 included `oauth_authorization`'s sweep index before its sweep.
+- `deleteOf` takes a collection, as `ConnectionStore` will pass `deleteInactive`'s ids; an empty one deletes nothing.
+- Lifetimes sit in a private `TokenLifetimes` object, following `LinkPurpose`'s `Lifetimes`; the name differs because two private top-level objects of one name in a package compile to the same JVM class.
+- Reviewed by a fresh reviewer, and every point was settled: the cross-column checks moved to the end of the table, and the lifetimes written as `LinkPurpose` writes them.
+<!-- SECTION:NOTES:END -->
