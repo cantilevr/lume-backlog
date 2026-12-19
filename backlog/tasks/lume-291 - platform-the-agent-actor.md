@@ -1,10 +1,10 @@
 ---
 id: LUME-291
 title: 'platform: the agent actor'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:16Z'
-updated_date: '2026-12-19T00:19:00Z'
+updated_date: '2026-12-19T00:46:00Z'
 labels:
   - agents
 milestone: m-4
@@ -67,17 +67,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An `AgentActor` is written into an event's header and the command log as `kind` `agent` with its person, account, connection and client, and read back the same; the log's `connection_id` holds its connection, and its log lines name it `agent:<connection id>`
-- [ ] #2 Each module declares the role permissions it opens to agents; `openToAgents` is their union, a permission no module lists isn't in it, and the catalogue refuses to start when one it opens isn't a role permission
-- [ ] #3 An agent's requests count by its account under `AGENTS`, 300 a minute (`lume.limits.agents-per-minute`), all the account's agents together
-- [ ] #4 An agent owns nothing: its `own` set is empty
+- [x] #1 An `AgentActor` is written into an event's header and the command log as `kind` `agent` with its person, account, connection and client, and read back the same; the log's `connection_id` holds its connection, and its log lines name it `agent:<connection id>`
+- [x] #2 Each module declares the role permissions it opens to agents; `openToAgents` is their union, a permission no module lists isn't in it, and the catalogue refuses to start when one it opens isn't a role permission
+- [x] #3 An agent's requests count by its account under `AGENTS`, 300 a minute (`lume.limits.agents-per-minute`), all the account's agents together
+- [x] #4 An agent owns nothing: its `own` set is empty
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -101,3 +101,9 @@ Docs to update: none.
 - V7 adds `connection_id` with no check tying it to `actor_kind`; the column is written only from the actor.
 - `PermissionCatalogueTest`'s `declared(...)` helper became a small `Declared` class: a sixth set went over detekt's parameter limit for functions.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/111
+<!-- SECTION:FINAL_SUMMARY:END -->
