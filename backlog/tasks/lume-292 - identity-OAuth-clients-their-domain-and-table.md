@@ -1,10 +1,10 @@
 ---
 id: LUME-292
 title: 'identity: OAuth clients, their domain and table'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:19Z'
-updated_date: '2026-12-19T00:48:00Z'
+updated_date: '2026-12-19T01:08:00Z'
 labels:
   - agents
 milestone: m-4
@@ -102,3 +102,18 @@ From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the reposit
 - Fixtures: `AgentBuilder.aClient(kind, redirectUris, name)`, imported by `IdentityFixtures`.
 - Tests: domain tests for each value type and `OAuthClient`; a repository test for saving and reading outside any account and upserting a document's client in place.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `OAuthClient` carries every column of `oauth_client` (`fetchedAt`, `createdAt`, `lastUsedAt`, `version`) so the row round-trips, but only `register` and `fromDocument`; `refresh`, `isStale`, `use` and `accepts` come with the tasks that use them.
+- `RedirectUri` has `host` and `isLoopback`, as `domain.md`'s diagram does; `matches` uses `isLoopback`.
+- `upsertDocument` raises the row's version, as every update does; `persistence.md` says so now.
+- `ClientRows` is a new fixture calling `OAuthClientRepository` outside any account, for its own test; `testing.md` lists it.
+- Agreed with the user, and written into `domain.md`:
+  - `ClientIdentifier.registered(now)`, not `registered()`: the UUIDv7 is made at the client's creation moment, as identity's other ids are.
+  - A `client_name` of only spaces counts as none, and takes the host.
+  - A host over 100 characters is cut to 100 for the name, so a client is never refused for a name it didn't send.
+- A scheme is taken only in lowercase (`https`, `http`); `HTTPS://` is refused as unknown or redirect_invalid.
+- Reviewed by a fresh reviewer; every point settled.
+<!-- SECTION:NOTES:END -->
