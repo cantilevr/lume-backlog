@@ -1,9 +1,10 @@
 ---
 id: LUME-291
 title: 'platform: the agent actor'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:16Z'
+updated_date: '2026-12-19T00:12:00Z'
 labels:
   - agents
 milestone: m-4
@@ -78,3 +79,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `platform.security`: `AgentActor(person, account, connection, client)` beside the others, named `agent` in the actor's JSON (`@JsonSubTypes`); `ConnectionId` and `OAuthClientId` as value classes beside `SessionId`.
+- Command log: a migration (V7) adds `connection_id` to `platform.command` and lets `actor_kind` be `agent`; `LogEntry` carries the connection, and the person for an agent too; the jOOQ classes regenerated.
+- Logging: `LogContext` writes an agent as `agent:<connection id>`.
+- `DeclaredPermissions.agents` (empty unless a module overrides it); `PermissionCatalogue.openToAgents` is their union, refuses to start when one isn't in `roles`, and `own(agent)` is empty. No module opens anything yet. The gate already refuses an agent everything (no role, nothing of its own): a test pins it until LUME-305.
+- Limits: `LimitRule.AGENTS` (a minute), `lume.limits.agents-per-minute` (300, at least 1), and `LimitFilter` keys an agent by its account.
+- Tests: the actor's JSON round trip for every kind, the command log's row and the log line for an agent, the catalogue's agent rules, the limit filter and settings for agents.
+<!-- SECTION:PLAN:END -->
