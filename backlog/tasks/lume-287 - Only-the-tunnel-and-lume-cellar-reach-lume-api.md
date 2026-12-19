@@ -1,10 +1,10 @@
 ---
 id: LUME-287
 title: Only the tunnel and lume-cellar reach lume-api
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:04Z'
-updated_date: '2026-12-19T00:04:00Z'
+updated_date: '2026-12-19T00:07:00Z'
 labels:
   - agents
 milestone: m-4
@@ -52,3 +52,12 @@ Docs to update: doc-5, the cluster: the API's network policy.
 - `docs/README.md`, lume-api's configuration section: who may reach the API's ports and why (it trusts `CF-Connecting-IP`).
 - Check: `helm lint` and `helm template` with production's values in CI; after landing, a check in production from a pod that should and one that shouldn't reach the API.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Rendered k8s-monitoring 4.6.2 with production's values: Alloy runs in `monitoring` on the pod network (`hostNetwork: false`), so the namespace rule matches its scrape. Node Exporter is the only pod on the host's network; kube-router lets anything on the node through, so the README says the policy stops everything except what runs on the node itself.
+- lume-cellar doesn't forward the buyer's `CF-Connecting-IP` to the API (its `src/proxy.ts`), which is why the policy can trust it.
+- The namespaces' `kubernetes.io/metadata.name` label is set automatically by Kubernetes (1.22+), including on the namespaces Terraform creates.
+- I couldn't check the live cluster from here; that check is below, to run once this reaches `main`.
+<!-- SECTION:NOTES:END -->
