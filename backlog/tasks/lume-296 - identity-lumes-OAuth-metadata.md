@@ -1,10 +1,10 @@
 ---
 id: LUME-296
 title: 'identity: lume''s OAuth metadata'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:30Z'
-updated_date: '2026-12-19T03:02:00Z'
+updated_date: '2026-12-19T03:22:00Z'
 labels:
   - agents
 milestone: m-4
@@ -67,7 +67,7 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 From identity `web.md` (OAuth and agents: `OAuthMetadataController`, `OAuthIssuer`, the authorization server's metadata), `security.md` (`/.well-known/...` takes no credentials) and `docs/configuration.md` (`lume.oauth.issuer`, `lume.oauth.connect-url`):
 
-- `OAuthIssuer`, in `identity/internal/adapter/web/`: `@ConfigurationProperties("lume.oauth")`, reading `issuer` and `connect-url`, with `resource` the issuer and `/mcp`. The API doesn't start unless both are absolute `https` URLs with no query or fragment, or `http` on a loopback host, as `AllowedOrigin` refuses its setting. A trailing `/` on the issuer is refused rather than trimmed, since the issuer is compared exactly (RFC 8414 3.3, the `iss` parameter).
+- `OAuthIssuer`, in `identity/internal/adapter/web/`: `@ConfigurationProperties("lume.oauth")`, reading `issuer` and `connect-url`, with `resource` the issuer and `/mcp`. The API doesn't start unless both are absolute `https` URLs with no query or fragment, or `http` on a loopback host, as `AllowedOrigin` refuses its setting.
 - `OAuthMetadataController`, `@Hidden`, answering two fixed documents built once from `OAuthIssuer`, in snake_case: `AuthorizationServerMetadata` (RFC 8414, `web.md`'s table) and `ProtectedResourceMetadata` (RFC 9728: `resource`, `authorization_servers`, `bearer_methods_supported`, `resource_name`).
 - The Konsist rule "every endpoint names the command or query it sends" skips `@Hidden` endpoints, which aren't in the spec `@Sends` writes the security of (agreed with the user); `conventions.md` and `platform/web/openapi.md` say so.
 - Settings: the tests' `application.yaml` and `scripts/check-image.sh` gain the two settings.
@@ -78,4 +78,10 @@ From identity `web.md` (OAuth and agents: `OAuthMetadataController`, `OAuthIssue
 
 <!-- SECTION:NOTES:BEGIN -->
 - The agents' chain arrives with LUME-304; until then `/.well-known/...` runs on the everything-else chain, which answers a request with no credentials as the `AnonymousActor`, as the agents' chain will.
+- `@Sends` exemption, agreed with the user: the rule skips an endpoint that is `@Hidden` or whose controller is. `EndpointSendsRuleTest` checks it on a fixture. `web.md` now draws `AuthorizationServerMetadata` and `ProtectedResourceMetadata`, and says why the metadata endpoints carry no `@Sends`.
+- `OAuthIssuer` sits in `adapter/web/`, where `web.md` draws it; `OAuthMetadataController` enables it. `BearerChallenge` (LUME-304) and `OAuthController` will read the same setting.
+- The loopback hosts are `RedirectUri`'s: `localhost`, `127.0.0.1` and `[::1]`. Console's and lume-cellar's end-to-end issuer, `http://localhost:8080`, and production's values all pass.
+- The issuer has no path, not even `/` (agreed with the user, from review): RFC 8414 and 9728 put an issuer-with-a-path's metadata under `/.well-known/.../<path>`, where nothing answers, and a trailing `/` doubles every address's slash. `connect-url` keeps its path. `web.md` and `configuration.md` say so.
+- Reviewed by a fresh reviewer; every point settled: the issuer's path and trailing slash refused, and the Konsist rule's `@Hidden` check pulled into `isHidden()`.
+- The image check sets `LUME_OAUTH_ISSUER=http://localhost:8080` and `LUME_OAUTH_CONNECTURL=http://localhost/connect`.
 <!-- SECTION:NOTES:END -->
