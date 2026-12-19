@@ -1,10 +1,10 @@
 ---
 id: LUME-295
 title: 'identity: OAuth tokens, their domain and table'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:27Z'
-updated_date: '2026-12-19T02:45:00Z'
+updated_date: '2026-12-19T02:56:00Z'
 labels:
   - agents
 milestone: m-4
@@ -67,16 +67,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An access token is `lume_at_` and a refresh token `lume_rt_`, each with 43 random base64url characters; only their SHA-256 is stored, and a token is looked up with its kind, so one kind's secret is never found as the other
-- [ ] #2 An access token lasts an hour and a refresh token 30 days
-- [ ] #3 Tokens belong to no account; deleting a connection's tokens leaves every other connection's
+- [x] #1 An access token is `lume_at_` and a refresh token `lume_rt_`, each with 43 random base64url characters; only their SHA-256 is stored, and a token is looked up with its kind, so one kind's secret is never found as the other
+- [x] #2 An access token lasts an hour and a refresh token 30 days
+- [x] #3 Tokens belong to no account; deleting a connection's tokens leaves every other connection's
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -101,3 +101,9 @@ From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the reposit
 - Lifetimes sit in a private `TokenLifetimes` object, following `LinkPurpose`'s `Lifetimes`; the name differs because two private top-level objects of one name in a package compile to the same JVM class.
 - Reviewed by a fresh reviewer, and every point was settled: the cross-column checks moved to the end of the table, and the lifetimes written as `LinkPurpose` writes them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/115
+<!-- SECTION:FINAL_SUMMARY:END -->
