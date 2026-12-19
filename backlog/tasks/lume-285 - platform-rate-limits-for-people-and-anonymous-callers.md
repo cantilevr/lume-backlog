@@ -1,10 +1,10 @@
 ---
 id: LUME-285
 title: 'platform: rate limits for people and anonymous callers'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T22:59:58Z'
-updated_date: '2026-12-18T23:40:00Z'
+updated_date: '2026-12-19T00:03:00Z'
 labels:
   - agents
 milestone: m-4
@@ -98,3 +98,19 @@ Built from `modules/platform/limits/limits.md`, `docs/configuration.md`, `patter
 - Tests: `RateLimits` with the test clock (each rule's window, the sliding weight, the wait, the sweep); `ClientAddress`; a web test of the filter for each criterion, with low limits set in its properties, and the metric read from the management port.
 - Docs: the jobs table gets the sweep; `platform`'s metrics doc gets `LimitFilter`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `sweep()` returns how many callers it forgot (`Int?`), so the job's line shows a count and the test can see it. The `limits.md` diagram says so.
+- The window arithmetic is in whole milliseconds: with doubles, a wait of exactly 10 s came out as 10.0000001 s and rounded up to 11.
+- `ClientAddress` parses with `InetAddress.ofLiteral`, which never looks up a name; an IPv6 key is its /64 written out, `2001:db8:1:2:0:0:0:0/64`.
+- `Problems.answer` gained an overload taking a built `Problem` (with its `Retry-After`): detekt's five-parameter limit ruled out adding `params` and `retryAfter` to the existing one.
+- A 429 on `/oauth/...` still leaves `request.too_many` on the request, so its request line shows the code like every refusal's. `limits.md` says so.
+- `request.too_many` joins `PlatformErrors.all`, so every endpoint's spec lists it; `openapi.json` and `openapi-admin.json` are regenerated.
+- Platform's tests can't import identity's sign-in fixtures, so the person cases call the `LimitFilter` bean directly with `CurrentCall` bound. The anonymous cases and the management port go through real HTTP.
+- `LimitsConfig` binds `LimitSettings`, as `FilesConfig` does; it's in the diagram.
+- Docs changed: `limits.md` (diagram, the sweep job, the OAuth line), the jobs table (Sweep limits), `observability/metrics.md` (`LimitFilter`), the `errors.md` diagram (`answer`).
+
+- A limit under 1 used to make every call under its rule fail with a 500 (a division by zero), as review found. Agreed with the user: `LimitSettings` refuses it in `init`, as `AllowedOrigin` and `ApiKeyHash` check theirs, so the API doesn't start and the error names the setting. `limits.md` and `configuration.md` say so; `LimitSettingsTest` checks it.
+<!-- SECTION:NOTES:END -->
