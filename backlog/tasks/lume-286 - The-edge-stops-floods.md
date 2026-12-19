@@ -1,10 +1,10 @@
 ---
 id: LUME-286
 title: The edge stops floods
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:01Z'
-updated_date: '2026-12-18T23:40:00Z'
+updated_date: '2026-12-19T00:01:00Z'
 labels:
   - agents
 milestone: m-4
@@ -60,6 +60,19 @@ Docs to update: doc-5, Edge: the rate limiting rule.
 <!-- SECTION:PLAN:BEGIN -->
 - `terraform/cloudflare.tf`: a ruleset `lume-rate-limits` in the zone's `http_ratelimit` phase with one rule, `lume-flood`: expression matching every path (`http.request.uri.path wildcard "/*"`, the Free plan's only field being the path), counted by `cf.colo.id` and `ip.src`, 300 requests in 10 seconds, `block` with a 429 for 10 seconds.
 - `cloudflare_zone_setting` `browser_check` set to `off`.
-- `cloudflare_bot_management` for the zone: `fight_mode = false`, `ai_bots_protection = "disabled"`.
+- `cloudflare_bot_management` for the zone: `fight_mode = false`, `ai_bots_protection = "disabled"`, and (agreed in review) `ai_user`, `content_bots_protection` and every agent in `ai_agents` `disabled`.
 - `docs/README.md`: The zone says what the rule covers, what it limits and why, and that the bot protections are off and why; the Credentials table adds Zone WAF: Edit and Bot Management: Edit to `CLOUDFLARE_API_TOKEN`; Layout mentions the rate limiting rule and bot settings.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- No custom response on the rule: custom responses for blocked requests aren't on the Free plan, and a rate limiting rule's block already answers 429.
+- The expression is `http.request.uri.path wildcard "/*"`: the Free plan offers only the path, and every request's path starts with `/`.
+- `cf.colo.id` is in the characteristics because Cloudflare counts every rate limiting rule per data centre.
+- `docs/README.md` gets a new one-time step 8: add Zone WAF and Bot Management (zone), edit, to `CLOUDFLARE_API_TOKEN` before this reaches `main`. The plan doesn't need them (it creates these resources without reading them); the apply does.
+- The plan also shows `cloudflare_r2_bucket_lifecycle.files` updated in place. That's the rules' order drifting, which `lume-114/match-lifecycle-rule-order` covers, not this task.
+- Review: left unset, the other blocking settings (`ai_agents`, `ai_user`, `content_bots_protection`) would keep whatever the zone has, and any of them set to block would stop hosted agents. Agreed with the user to turn them off here. If the Free plan's API refuses one, the apply on `main` fails, and that setting is made by hand with a note in the README, as the task says for `ai_bots_protection`.
+- Review: whether Cloudflare's rate-limit 429 carries `Retry-After` is unclear, since its 2026-03-12 changelog adds `Retry-After: 30` to 1xxx errors. Agreed with the user to drop the claim from the README and check it in production.
+- The first plan failed on a stale state lock, left by the empty commit's plan when it was cancelled; the lock was released by hand and the plan re-run.
+<!-- SECTION:NOTES:END -->
