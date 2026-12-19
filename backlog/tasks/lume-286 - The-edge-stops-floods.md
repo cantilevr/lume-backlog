@@ -1,10 +1,10 @@
 ---
 id: LUME-286
 title: The edge stops floods
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:01Z'
-updated_date: '2026-12-19T00:01:00Z'
+updated_date: '2026-12-19T00:03:00Z'
 labels:
   - agents
 milestone: m-4
@@ -43,16 +43,16 @@ Docs to update: doc-5, Edge: the rate limiting rule.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `terraform plan` shows the rule `lume-flood`, in the `http_ratelimit` phase, answering 429 for 10 seconds to one address over 300 requests in 10 seconds, anywhere in the zone
-- [ ] #2 `terraform plan` shows Browser Integrity Check off, and Bot Fight Mode off and AI bots not blocked
-- [ ] #3 `docs/README.md`'s The zone says what the rule covers, what it limits and why, and that the bot protections are off and why; its Credentials table gives `CLOUDFLARE_API_TOKEN` Zone WAF: Edit and Bot Management: Edit
+- [x] #1 `terraform plan` shows the rule `lume-flood`, in the `http_ratelimit` phase, answering 429 for 10 seconds to one address over 300 requests in 10 seconds, anywhere in the zone
+- [x] #2 `terraform plan` shows Browser Integrity Check off, and Bot Fight Mode off and AI bots not blocked
+- [x] #3 `docs/README.md`'s The zone says what the rule covers, what it limits and why, and that the bot protections are off and why; its Credentials table gives `CLOUDFLARE_API_TOKEN` Zone WAF: Edit and Bot Management: Edit
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,3 +76,9 @@ Docs to update: doc-5, Edge: the rate limiting rule.
 - Review: whether Cloudflare's rate-limit 429 carries `Retry-After` is unclear, since its 2026-03-12 changelog adds `Retry-After: 30` to 1xxx errors. Agreed with the user to drop the claim from the README and check it in production.
 - The first plan failed on a stale state lock, left by the empty commit's plan when it was cancelled; the lock was released by hand and the plan re-run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/50
+<!-- SECTION:FINAL_SUMMARY:END -->
