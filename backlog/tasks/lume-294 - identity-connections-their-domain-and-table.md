@@ -1,10 +1,10 @@
 ---
 id: LUME-294
 title: 'identity: connections, their domain and table'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:24Z'
-updated_date: '2026-12-19T02:26:00Z'
+updated_date: '2026-12-19T02:34:00Z'
 labels:
   - agents
 milestone: m-4
@@ -64,16 +64,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A connection belongs to its account: another account can't read it, but for the token lookup's `across_accounts` select
-- [ ] #2 Its changes are kept in the change history
-- [ ] #3 A connection ends once, with its reason; ending it again changes nothing
+- [x] #1 A connection belongs to its account: another account can't read it, but for the token lookup's `across_accounts` select
+- [x] #2 Its changes are kept in the change history
+- [x] #3 A connection ends once, with its reason; ending it again changes nothing
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -99,3 +99,9 @@ From identity `domain.md` (OAuth), `persistence.md` (OAuth's tables, the reposit
 
 - Reviewed by a fresh reviewer, and every point was settled: the tenancy rules updated for `connection`, a history assertion that couldn't fail removed, the test's `shouldMatch` comparing every field, and the index named `connection_id_key`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/114
+<!-- SECTION:FINAL_SUMMARY:END -->
