@@ -1,10 +1,10 @@
 ---
 id: LUME-296
 title: 'identity: lume''s OAuth metadata'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:30Z'
-updated_date: '2026-12-19T03:22:00Z'
+updated_date: '2026-12-19T03:26:00Z'
 labels:
   - agents
 milestone: m-4
@@ -50,16 +50,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/.well-known/oauth-authorization-server` answers RFC 8414's document: the issuer; the authorize, token, registration and revocation endpoints; `code` only; `authorization_code` and `refresh_token` as `grant_types_supported`; S256 only; `none` as the token and revocation endpoints' auth methods; `authorization_response_iss_parameter_supported`; and `client_id_metadata_document_supported`
-- [ ] #2 `/.well-known/oauth-protected-resource/mcp` answers RFC 9728's: the resource `<issuer>/mcp` and its authorization server
-- [ ] #3 The API doesn't start unless the issuer and the connect page are absolute `https` URLs with no query or fragment, or `http` on a loopback host; the image check still starts it
+- [x] #1 `/.well-known/oauth-authorization-server` answers RFC 8414's document: the issuer; the authorize, token, registration and revocation endpoints; `code` only; `authorization_code` and `refresh_token` as `grant_types_supported`; S256 only; `none` as the token and revocation endpoints' auth methods; `authorization_response_iss_parameter_supported`; and `client_id_metadata_document_supported`
+- [x] #2 `/.well-known/oauth-protected-resource/mcp` answers RFC 9728's: the resource `<issuer>/mcp` and its authorization server
+- [x] #3 The API doesn't start unless the issuer and the connect page are absolute `https` URLs with no query or fragment, or `http` on a loopback host; the image check still starts it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -85,3 +85,9 @@ From identity `web.md` (OAuth and agents: `OAuthMetadataController`, `OAuthIssue
 - Reviewed by a fresh reviewer; every point settled: the issuer's path and trailing slash refused, and the Konsist rule's `@Hidden` check pulled into `isHidden()`.
 - The image check sets `LUME_OAUTH_ISSUER=http://localhost:8080` and `LUME_OAUTH_CONNECTURL=http://localhost/connect`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/116
+<!-- SECTION:FINAL_SUMMARY:END -->
