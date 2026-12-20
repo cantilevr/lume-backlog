@@ -1,10 +1,10 @@
 ---
 id: LUME-300
 title: 'identity: start an authorization'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:41Z'
-updated_date: '2026-12-20T03:31:00Z'
+updated_date: '2026-12-20T03:50:00Z'
 labels:
   - agents
 milestone: m-4
@@ -120,4 +120,12 @@ From identity `use-cases/start-authorization.md`, `web.md` (`OAuthController`, O
 - Agreed with the user: `OAuthIssuer` moves to the application layer, so `StartAuthorization` reads the resource without importing an adapter.
 - Agreed with the user: a missing `code_challenge_method` is refused as `invalid_request` (RFC 7636 reads it as `plain`).
 - Agreed with the user: a parameter sent twice at `/oauth/authorize` counts as that parameter being invalid, routed as its own refusal (RFC 6749, 3.1).
+- `OAuthClient.accepts(redirectUri)`, drawn in `domain.md`, wasn't in the code yet; added here. `AuthorizationRequest.STATE_MAX` (1,000) names the limit the table's check already holds.
+- A duplicated `state` is `invalid_request` and isn't echoed back, since lume can't tell which value is the agent's; ignored parameters such as `scope` may repeat.
+- The permission is in the public spec's `Permission` enum, so `openapi.json` gains `identity:authorizations:start` (additive).
+- Agreed with the user, from review: a `state` must be printable ASCII, `%x20-7E` (RFC 6749, Appendix A.5), at most 1,000 (`AuthorizationRequest.isState`); otherwise `invalid_request`. Before, a NUL in `state` reached Postgres and answered 500.
+- From review: the checks after the redirect URI are guard clauses in the doc's order. In `errorOf`, `RESOURCE in duplicated` must stay before the comparison: the controller passes the first value, so `resource=<issuer>/mcp&resource=x` would otherwise pass.
+- `OAuthIssuer`'s class box moved to `application.md`; `testing.md` draws `Pkce`.
+- `/oauth/authorize` has no limit of its own; LUME-285's per-address anonymous limit covers it, as `web.md`'s OAuth errors table says.
+- `aPendingAuthorization` takes the client (no default): defaulting to `aClient()` inside the same bean would skip its transaction.
 <!-- SECTION:NOTES:END -->
