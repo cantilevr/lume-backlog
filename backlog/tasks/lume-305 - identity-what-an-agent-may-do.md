@@ -1,10 +1,10 @@
 ---
 id: LUME-305
 title: 'identity: what an agent may do'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:56Z'
-updated_date: '2026-12-20T12:44:00Z'
+updated_date: '2026-12-20T13:09:00Z'
 labels:
   - agents
 milestone: m-4
@@ -45,15 +45,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An agent is allowed a permission only in its own account, only when it's open to agents, and only while its person's role there grants both it and `identity:agents:connect`
-- [ ] #2 `granted` answers, for an agent, its person's role grants limited to those open to agents, and nothing in another account or once the role no longer grants `identity:agents:connect`
+- [x] #1 An agent is allowed a permission only in its own account, only when it's open to agents, and only while its person's role there grants both it and `identity:agents:connect`
+- [x] #2 `granted` answers, for an agent, its person's role grants limited to those open to agents, and nothing in another account or once the role no longer grants `identity:agents:connect`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +74,9 @@ Built from identity's `application.md` (the gate's `allows` and `granted` for an
 - Review: `roleOf` checks the agent's account before reading the role, so another account costs no query; a test's fixture value moved under `// given`; `testing.md` re-wrapped. All points settled with the reviewer.
 - Seen once while building, not from this change: a full `./gradlew check` had `AgentChainTest` (LUME-304) get 404 from `AgentCallController` on every call; it passed alone and on the next full run. Likely an order-dependent test-context issue, left for a draft.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/125
+<!-- SECTION:FINAL_SUMMARY:END -->
