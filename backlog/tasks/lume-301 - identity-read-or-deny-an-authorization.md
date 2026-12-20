@@ -1,10 +1,10 @@
 ---
 id: LUME-301
 title: 'identity: read or deny an authorization'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:44Z'
-updated_date: '2026-12-20T04:18:00Z'
+updated_date: '2026-12-20T04:28:00Z'
 labels:
   - agents
   - console
@@ -72,16 +72,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A signed-in person reads a pending authorization: the client's name, id and kind, the host of its redirect URI, and when it expires
-- [ ] #2 Denying it marks it denied and answers `redirectTo`: the redirect URI with `error=access_denied`, its `state` and `iss`
-- [ ] #3 An unknown authorization is 404 `identity.authorization.not_found`; an expired or answered one is 422 `identity.authorization.expired` or `answered`
+- [x] #1 A signed-in person reads a pending authorization: the client's name, id and kind, the host of its redirect URI, and when it expires
+- [x] #2 Denying it marks it denied and answers `redirectTo`: the redirect URI with `error=access_denied`, its `state` and `iss`
+- [x] #3 An unknown authorization is 404 `identity.authorization.not_found`; an expired or answered one is 422 `identity.authorization.expired` or `answered`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -107,3 +107,9 @@ Docs to update: none.
 - `AgentBuilder.aPendingAuthorization` takes an optional `state`, for Deny's tests.
 - Tests that move `TestClock` are in `@Isolated` nested classes (testing.md). Before I isolated them, they broke `RequestSignInLinkWebTest`'s within-the-minute check. In one later full run, the same test failed once more with a connection refused after 60s. It passed on its own and on the next full run, so it looks unrelated to this change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/121
+<!-- SECTION:FINAL_SUMMARY:END -->
