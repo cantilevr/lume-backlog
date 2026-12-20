@@ -1,10 +1,10 @@
 ---
 id: LUME-302
 title: 'identity: allow an authorization'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:47Z'
-updated_date: '2026-12-20T10:04:00Z'
+updated_date: '2026-12-20T10:14:00Z'
 labels:
   - agents
   - console
@@ -73,16 +73,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner allowing a pending authorization in their account opens a connection for them, the client and the account, saves the client, and answers 201 with `redirectTo`: the redirect URI with a one-use code valid a minute, the `state` and `iss`
-- [ ] #2 Someone who doesn't hold `identity:agents:connect` there is refused; an expired or answered authorization is refused as when reading it
-- [ ] #3 Sent again with the same `Idempotency-Key`, it answers the same address, with the same code
+- [x] #1 An owner allowing a pending authorization in their account opens a connection for them, the client and the account, saves the client, and answers 201 with `redirectTo`: the redirect URI with a one-use code valid a minute, the `state` and `iss`
+- [x] #2 Someone who doesn't hold `identity:agents:connect` there is refused; an expired or answered authorization is refused as when reading it
+- [x] #3 Sent again with the same `Idempotency-Key`, it answers the same address, with the same code
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -110,3 +110,9 @@ Docs to update: none.
 - `AgentBuilder.aPendingAuthorization` takes `fetched`, to start one for a document client the resolver just fetched and hasn't saved, the real way. `testing.md` says so.
 - An owner's account `permissions` now include `identity:agents:connect` (a role permission, granted by `OWNER`); `ListMyAccountsTest` expects it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/122
+<!-- SECTION:FINAL_SUMMARY:END -->
