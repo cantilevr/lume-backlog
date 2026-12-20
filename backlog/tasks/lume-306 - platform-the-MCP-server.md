@@ -4,6 +4,7 @@ title: 'platform: the MCP server'
 status: To Do
 assignee: []
 created_date: '2026-12-18T23:00:59Z'
+updated_date: '2026-12-20T12:14:45Z'
 labels:
   - agents
 milestone: m-4
@@ -25,6 +26,12 @@ Built from `modules/platform/mcp/mcp.md` (the endpoint, the tools, a call, testi
 `mcp-spring-webmvc`, without Spring AI. Tools' schemas come in LUME-307; a call through a real token is
 checked with the first tool (LUME-308). `McpTest.callTool(name, arguments, token)` is built here, for the
 modules' tool tests.
+
+LUME-304 left a stand-in at `/mcp`: the test fixture `AgentCallController` maps `POST /mcp`, so
+`AgentChainTest` could see the agent's actor before the server existed. This task removes that
+mapping and moves `AgentChainTest`'s `/mcp` tests onto the real endpoint (the agent's actor is then
+seen through the first tool, LUME-308), so no test imports a controller that answers `/mcp` in the
+server's place, and identity's `testing.md` says so.
 
 The class diagram it carries:
 
