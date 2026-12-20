@@ -1,7 +1,7 @@
 ---
 id: LUME-299
 title: 'identity: resolve a client from its metadata document'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:39Z'
 updated_date: '2026-12-20T03:22:00Z'
@@ -48,16 +48,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A registered client is read as saved; a client named by a document URL is fetched at most once a day, its name and redirect URIs taken from the document
-- [ ] #2 A document whose `client_id` isn't its own URL, that has no `redirect_uris`, or that names an auth method other than `none`, is refused as `identity.oauth_client.unreadable`
-- [ ] #3 When a fetch fails, a copy under 30 days old serves; with none, the client is `identity.oauth_client.unreadable`
+- [x] #1 A registered client is read as saved; a client named by a document URL is fetched at most once a day, its name and redirect URIs taken from the document
+- [x] #2 A document whose `client_id` isn't its own URL, that has no `redirect_uris`, or that names an auth method other than `none`, is refused as `identity.oauth_client.unreadable`
+- [x] #3 When a fetch fails, a copy under 30 days old serves; with none, the client is `identity.oauth_client.unreadable`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -88,3 +88,9 @@ From identity `application.md` (OAuth's services and ports: `ClientResolver`, `R
 - From review: `redirectUris.isNotEmpty()` stays in the resolver though `checkRedirectCount` would also refuse none, since "no `redirect_uris`" is the resolver's own rule (AC #2), not a side effect of another code; `refresh` keeps its `METADATA_DOCUMENT` precondition, as the domain's methods state theirs, now tested and in `domain.md`.
 - Reviewed by a fresh reviewer over two rounds; every point settled, fixed in later commits.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/119
+<!-- SECTION:FINAL_SUMMARY:END -->
