@@ -1,9 +1,10 @@
 ---
 id: LUME-305
 title: 'identity: what an agent may do'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:56Z'
+updated_date: '2026-12-20T12:37:00Z'
 labels:
   - agents
 milestone: m-4
@@ -54,3 +55,20 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from identity's `application.md` (the gate's `allows` and `granted` for an `AgentActor`), `platform/security/actors.md` (Permissions and the gates) and `patterns/permissions.md` (Agents). `PermissionCatalogue.openToAgents` and its start-up check already exist.
+
+- **Gate.** In `IdentityApiImpl`: for an `AgentActor`, the role is read with `roleIn` only when the account is the agent's own, and only kept while it grants `identity:agents:connect`; the permissions it may grant are `openToAgents` rather than `roles`. `allows` and `granted` share this, so they can't disagree. `roleOf` becomes a `when` over the sealed `Actor`.
+- **Fixtures.** `DeclaredTestPermissions` opens two of its three role permissions to agents (`WIDGETS_ADD`, `WINES_ADD`), leaving `WIDGETS_READ` closed.
+- **Tests.** `PermissionGateTest.Agents`, replacing the test that an agent is refused everything.
+- **Docs.** `application.md` (`granted` is empty for an actor that isn't a person or an agent) and `testing.md` (`DeclaredTestPermissions` opens two to agents).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `OWNER` is the only role and grants everything, so the role can stop granting `identity:agents:connect` only by the membership going. The tests for "no longer grants `identity:agents:connect`" remove the membership; a role without it arrives with team members.
+<!-- SECTION:NOTES:END -->
