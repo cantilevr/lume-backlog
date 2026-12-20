@@ -1,10 +1,10 @@
 ---
 id: LUME-298
 title: 'identity: fetch a client''s metadata document safely'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:36Z'
-updated_date: '2026-12-20T02:44:00Z'
+updated_date: '2026-12-20T02:54:00Z'
 labels:
   - agents
 milestone: m-4
@@ -51,16 +51,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A document is fetched over https only, and read as JSON into its client id, name, redirect URIs and auth method
-- [ ] #2 A host resolving to a private, loopback, link-local or other refused range, in IPv4, IPv6 or IPv4-mapped form, or to one good and one refused address, isn't fetched; the address checked is the one connected to
-- [ ] #3 An answer slower than 5 seconds, over 5 KB or redirecting is refused
+- [x] #1 A document is fetched over https only, and read as JSON into its client id, name, redirect URIs and auth method
+- [x] #2 A host resolving to a private, loopback, link-local or other refused range, in IPv4, IPv6 or IPv4-mapped form, or to one good and one refused address, isn't fetched; the address checked is the one connected to
+- [x] #3 An answer slower than 5 seconds, over 5 KB or redirecting is refused
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -97,3 +97,9 @@ From identity `application.md` (`ClientMetadataFetcher`, `ClientMetadata`, "Fetc
 - Reviewed by a fresh reviewer over three rounds; every point settled, fixed in later commits.
 - The tests were checked against their mutations: removing the cancel, following redirects, dropping or weakening (`any` to `all`) the address check, unbounding the lookup, Apache's default pool, and recording a refused address each fail a test.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/118
+<!-- SECTION:FINAL_SUMMARY:END -->
