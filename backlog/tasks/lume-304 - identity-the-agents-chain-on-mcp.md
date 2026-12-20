@@ -1,10 +1,10 @@
 ---
 id: LUME-304
 title: 'identity: the agents'' chain on /mcp'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:53Z'
-updated_date: '2026-12-20T12:14:00Z'
+updated_date: '2026-12-20T12:30:00Z'
 labels:
   - agents
 milestone: m-4
@@ -71,17 +71,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A request to `/mcp` with no token, a session's token or a refresh token answers 401 `auth.required` with `WWW-Authenticate: Bearer` naming the protected resource's metadata; an access token that doesn't work adds `error="invalid_token"`
-- [ ] #2 A session cookie never reaches `/mcp`; an agent's access token on any path outside the agents' chain is refused 401 `auth.required`, and `/oauth/...` and `/.well-known/...` let any request through as the `AnonymousActor`
-- [ ] #3 Any origin may call `/mcp`, `/oauth/token`, `/oauth/register`, `/oauth/revoke` and `/.well-known/...` without credentials, with the design's methods and headers; no origin may call them with credentials
-- [ ] #4 A live access token lets the request through as its `AgentActor`, and its last use is recorded at most once an hour
+- [x] #1 A request to `/mcp` with no token, a session's token or a refresh token answers 401 `auth.required` with `WWW-Authenticate: Bearer` naming the protected resource's metadata; an access token that doesn't work adds `error="invalid_token"`
+- [x] #2 A session cookie never reaches `/mcp`; an agent's access token on any path outside the agents' chain is refused 401 `auth.required`, and `/oauth/...` and `/.well-known/...` let any request through as the `AnonymousActor`
+- [x] #3 Any origin may call `/mcp`, `/oauth/token`, `/oauth/register`, `/oauth/revoke` and `/.well-known/...` without credentials, with the design's methods and headers; no origin may call them with credentials
+- [x] #4 A live access token lets the request through as its `AgentActor`, and its last use is recorded at most once an hour
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -103,7 +103,7 @@ Built from identity's `security.md` (the agents' chain, its CORS, `OAuthTokenFil
 <!-- SECTION:NOTES:BEGIN -->
 Agreed with the user before building:
 
-- The tests see the actor on `/mcp` through a test controller, `AgentCallController`, until LUME-306 brings the real `/mcp`, **which must replace it** (LUME-306's task doesn't say so yet; see below).
+- The tests see the actor on `/mcp` through a test controller, `AgentCallController`, until LUME-306 brings the real `/mcp`, **which must replace it**. LUME-306's description now says so (lume-backlog 05578c9).
 - The agents' chain ignores `Lume-Api-Key`: no `StrayApiKeyFilter` there. `security.md`'s "anywhere else" now says the everything-else chain.
 - An access token's touch is due on its first use, then hourly from `lastUsedAt`. Counted from `createdAt`, an access token (which lives an hour) would never be touched. In practice each access token is recorded once, since it expires before a second touch is due; `domain.md` says so.
 
@@ -115,3 +115,9 @@ Found and decided while building, and in review:
 - Review, decided by the user: `OAuthTokenReader.active` reads no client (nothing used it, and the foreign key keeps it while its connection exists), so `ActiveOAuthToken` has no `client`. The metadata URL lives on `OAuthIssuer` (`resourceMetadata`, `RESOURCE_METADATA_PATH`), read by both `OAuthMetadataController` and `BearerChallenge`. `BearerChallenge` is a component with `header(invalidToken)`, since the header has two forms.
 - Review: given/when/then markers in `AgentCorsTest`; the agents' chain's security headers tested; `OAuthTokenStore.touch` keeps its `Boolean`, as documented and as `SessionStore.touch` does. All points settled with the reviewer.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/124
+<!-- SECTION:FINAL_SUMMARY:END -->
