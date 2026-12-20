@@ -1,10 +1,10 @@
 ---
 id: LUME-306
 title: 'platform: the MCP server'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:59Z'
-updated_date: '2026-12-20T14:06:00Z'
+updated_date: '2026-12-20T14:39:00Z'
 labels:
   - agents
 milestone: m-4
@@ -123,3 +123,31 @@ Built from `modules/platform/mcp/mcp.md` (the endpoint, the tools, a call, testi
 - **Testing.** `McpTest` in `platform.testing`, beside `WebTest`: `callTool(name, arguments, token)` and `listTools(token)` over the 2026-07-28 protocol. A fixture `TestTools` in the test module. `ToolRegistryTest` for the criteria; endpoint tests for both eras, `tools/list`, a call, a refusal, an unknown tool, malformed arguments, 405, and the request's log line.
 - **Docs.** `mcp.md` (both eras, the diagram), `logging.md`, identity's `testing.md`, `platform/README.md` as needed.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Agreed with the user before building:
+
+- **Both protocol eras.** The SDK's 2026-07-28 server rejects the old `initialize` handshake, and the clients agents use today (claude.ai and Desktop custom connectors, Cursor, VS Code, Gemini CLI) may still speak only that. So `/mcp` routes on the `Mcp-Method` header, which 2026-07-28 requires and earlier revisions never send. `mcp.md`'s protocol paragraph now says so.
+- **Schemas before LUME-307.** Every tool's input schema is `{"type": "object"}`, with no output schema; `mcp.md`'s Schemas section says so until `ToolSchemas` replaces it.
+
+Found and decided while building:
+
+- **The SDK's transports moved.** Since SDK 1.0 the Spring transports live in `org.springframework.ai:mcp-spring-webmvc` (2.1.1, on `mcp-core` 2.2.1). Spring AI's starter still isn't used.
+- **SDK checks turned off.** The SDK checks a call's arguments (and output) against the tool's schemas before the handler runs, answering its own "Invalid arguments" text. That's off, with a validator that accepts everything, so `ToolCalls` reads the arguments with the API's `JsonMapper` and answers the API's codes, as `mcp.md` says. Its `Origin` check is off too, since the agents' chain owns CORS and lets any origin call `/mcp`.
+- **The legacy server's list.** Its tools are fixed when it's built, so it holds every tool and a tool filter hides, per request, those `ToolRegistry.listFor(account)` leaves out. The 2026-07-28 server asks a repository on each request.
+- **Threading.** Both servers run a call on the request's own thread (the 2026-07-28 transport's `handleBlocking`, the legacy server's `immediateExecution`), so `CurrentCall`, a `ScopedValue`, and the MDC are what `CallFilter` bound.
+- **The server's version** is the OpenAPI spec's, now `OpenApiConfig.VERSION`.
+- **Refusals.** `ProblemHandler`'s refusal-to-problem mapping, and its mapping of a body that doesn't read, moved into `Problems` (`of(refusal)`, `of(InvalidValue)`, `unreadable`, `malformed`), so `ToolCalls` answers exactly the endpoint's problem. `ToolCalls` stamps the problem as `ProblemStamp` does, so the request's line carries the refusal's `code` though the status is 200. A `TryLater` keeps `retryAfter`, in whole seconds, in `params`, as `mcp.md` says.
+- **An unknown tool** on 2026-07-28 is a JSON-RPC `-32602` with HTTP 400, the SDK's mapping.
+- **Where the server's tests live.** A real agent's token needs `identity`, which `platform`'s tests never import, so `McpEndpointTest` sits beside `AgentChainTest` in `identity`. It calls fixture tools, `TestTools`, which send `TestUseCases`' commands and are open to agents through `DeclaredTestPermissions`. `AgentChainTest` now sees the agent's actor through the fixture tool `account_add_widget`, not a controller.
+
+Review (a fresh reviewer, two rounds, every point settled):
+
+- **Fixed: a legacy `tools/list` read the account once per tool, per product tool.** `listFor` now asks `ProductGate` once per product, and the legacy server works out its visible tools once per request (a `lazy` set in the transport context, evaluated on the request's thread).
+- Fixed: tests for a call carrying an `Origin` header, and for the legacy tool entry, an answer and an unknown tool. `mcp.md`'s Testing sentence now names what each revision's tests cover.
+- Fixed: legacy annotations carry no `title`, as the 2026-07-28 ones don't. The legacy transport and server are built inside `mcpRoutes`, so there are no unused beans. One JSON mapper per bean, not one per tool. The cache hints are set in one place. `mcp.md`'s sequence answers an unknown tool before `ToolCalls`, and says why both servers must run on the request's thread.
+- Kept, and the reviewer agreed: `ToolCalls.call(name, arguments)` still looks the tool up by name, as `mcp.md` documents, rather than taking the definition.
+- Left open, optional per the reviewer: no test pins that a legacy list runs `listFor` once per request rather than once per tool. A counting `ProductGate` here would also need `TestGates`, which replaces `identity`'s permission gate the agent relies on.
+<!-- SECTION:NOTES:END -->
