@@ -1,10 +1,10 @@
 ---
 id: LUME-299
 title: 'identity: resolve a client from its metadata document'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:39Z'
-updated_date: '2026-12-20T03:06:00Z'
+updated_date: '2026-12-20T03:22:00Z'
 labels:
   - agents
 milestone: m-4
@@ -82,4 +82,9 @@ From identity `application.md` (OAuth's services and ports: `ClientResolver`, `R
 - Agreed with the user: a document whose redirect URIs or name fail the domain's checks (not https/loopback, over 10, a bad name) is `identity.oauth_client.unreadable`, not their own codes.
 - Agreed with the user: a copy under 30 days old serves on any failure of the new document, refused content as well as a failed fetch.
 - Agreed with the user: the 30 days live on `OAuthClient` (`SERVES_STALE`, `isServable(now)`) beside `isStale`.
+- The resolver's test saves copies fetched at past moments (`ClientRows.upsertDocument` with `fromDocument` at `now - age`) instead of moving `TestClock`, so it needn't be `@Isolated`.
+- A refreshed copy is the saved client refreshed in memory: same id, nothing written (a test checks the row is unchanged). `refresh` checks the count before changing anything, so a copy served after a refused refresh is never half-changed.
+- `ResolvedClient` sits in `service/`, beside the resolver, as `application.md` draws it.
+- From review: `redirectUris.isNotEmpty()` stays in the resolver though `checkRedirectCount` would also refuse none, since "no `redirect_uris`" is the resolver's own rule (AC #2), not a side effect of another code; `refresh` keeps its `METADATA_DOCUMENT` precondition, as the domain's methods state theirs, now tested and in `domain.md`.
+- Reviewed by a fresh reviewer over two rounds; every point settled, fixed in later commits.
 <!-- SECTION:NOTES:END -->
