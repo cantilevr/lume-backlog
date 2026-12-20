@@ -1,10 +1,10 @@
 ---
 id: LUME-306
 title: 'platform: the MCP server'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:59Z'
-updated_date: '2026-12-20T14:39:00Z'
+updated_date: '2026-12-20T14:48:00Z'
 labels:
   - agents
 milestone: m-4
@@ -96,16 +96,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The API doesn't start when two tools share a name, or a tool's name isn't lowercase words joined by `_` starting with its module's key
-- [ ] #2 The API doesn't start when a tool sends a command or query with no use case, or whose permission isn't open to agents
-- [ ] #3 The API doesn't start when a read-only tool sends a command, or a tool that isn't read-only sends a query
+- [x] #1 The API doesn't start when two tools share a name, or a tool's name isn't lowercase words joined by `_` starting with its module's key
+- [x] #2 The API doesn't start when a tool sends a command or query with no use case, or whose permission isn't open to agents
+- [x] #3 The API doesn't start when a read-only tool sends a command, or a tool that isn't read-only sends a query
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -151,3 +151,9 @@ Review (a fresh reviewer, two rounds, every point settled):
 - Kept, and the reviewer agreed: `ToolCalls.call(name, arguments)` still looks the tool up by name, as `mcp.md` documents, rather than taking the definition.
 - Left open, optional per the reviewer: no test pins that a legacy list runs `listFor` once per request rather than once per tool. A counting `ProductGate` here would also need `TestGates`, which replaces `identity`'s permission gate the agent relies on.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/127
+<!-- SECTION:FINAL_SUMMARY:END -->
