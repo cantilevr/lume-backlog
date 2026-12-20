@@ -1,10 +1,10 @@
 ---
 id: LUME-303
 title: 'identity: exchange an authorization code'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:50Z'
-updated_date: '2026-12-20T10:35:00Z'
+updated_date: '2026-12-20T10:48:00Z'
 labels:
   - agents
 milestone: m-4
@@ -82,17 +82,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A code with its client, redirect URI and a verifier meeting its S256 challenge answers 200 with an access token, a refresh token, `Bearer` and 3600
-- [ ] #2 An unknown client is 401 `invalid_client`; another known client's, an expired code, a wrong verifier or redirect URI is 400 `invalid_grant`; a `resource` naming another server is `invalid_target`
-- [ ] #3 A code used twice ends its connection as `REFRESH_REUSED`, its tokens deleted, logged under its account
-- [ ] #4 A grant type other than `authorization_code` is `unsupported_grant_type`, `refresh_token` included until refresh tokens arrive (LUME-315); a parameter sent twice is `invalid_request`
+- [x] #1 A code with its client, redirect URI and a verifier meeting its S256 challenge answers 200 with an access token, a refresh token, `Bearer` and 3600
+- [x] #2 An unknown client is 401 `invalid_client`; another known client's, an expired code, a wrong verifier or redirect URI is 400 `invalid_grant`; a `resource` naming another server is `invalid_target`
+- [x] #3 A code used twice ends its connection as `REFRESH_REUSED`, its tokens deleted, logged under its account
+- [x] #4 A grant type other than `authorization_code` is `unsupported_grant_type`, `refresh_token` included until refresh tokens arrive (LUME-315); a parameter sent twice is `invalid_request`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -129,3 +129,9 @@ Found and decided while building, and in review:
 - `OAuthErrorHandler` now handles `Refused` (unmapped codes go to `ProblemHandler`, which it calls) and `InvalidValue` (as the `Refused` with its code, for `CodeVerifier.of`).
 - Review: parameters in the URL's query are refused (the servlet merges them with the body's, and a code and verifier in a URL can reach outside logs); every required parameter is read before the code's form, as the Refusals table orders them; `ConnectionStore.end` answers false for a connection deleted meanwhile instead of failing; an impossible guard in `Authorization.redeem` dropped; diagram edges added. All points settled with the reviewer.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/123
+<!-- SECTION:FINAL_SUMMARY:END -->
