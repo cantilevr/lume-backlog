@@ -1,9 +1,10 @@
 ---
 id: LUME-304
 title: 'identity: the agents'' chain on /mcp'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:53Z'
+updated_date: '2026-12-20T11:50:00Z'
 labels:
   - agents
 milestone: m-4
@@ -82,3 +83,27 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from identity's `security.md` (the agents' chain, its CORS, `OAuthTokenFilter`, `BearerChallenge`, `SessionFilter`), `application.md` (`OAuthTokenReader.active`, `OAuthTokenStore.touch`), `domain.md` (`OAuthToken.touch`), `testing.md`, and `platform/web/openapi.md` (`AgentCalls`).
+
+- **Platform.** `AgentCalls` in `platform/security/`, beside `AdminCalls`: the chain's paths (`/mcp`, `/oauth/**`, `/.well-known/**`) and the paths its CORS opens (`/mcp`, `/oauth/token`, `/oauth/register`, `/oauth/revoke`, `/.well-known/**`).
+- **Domain.** `OAuthToken.isTouchDue(now)` and `touch(now)`: due on first use, then once an hour from `lastUsedAt` (agreed below).
+- **Application.** `OAuthTokenReader.active(value)`, read-only and outside any account: the access token by its hash (`findByHash` with the access kind), live, its connection across accounts and not ended, and its client; or none. `ActiveOAuthToken(token, connection, client)`. `OAuthTokenStore.touch(token)`: locks the token, decides again under it, updates it, as `SessionStore.touch` does.
+- **Security.** `BearerChallenge`, from `OAuthIssuer`: `WWW-Authenticate: Bearer resource_metadata="<issuer>/.well-known/oauth-protected-resource/mcp"`, adding `error="invalid_token"` for a token that doesn't work. `OAuthTokenFilter`: only on `/mcp`, reads `Authorization: Bearer` (scheme in any case), refuses no token, a session's or a refresh token with the challenge, a token `active` doesn't answer with the challenge and `invalid_token`, both with the problem `auth.required`; touches when due; sets `AgentActor`. `/oauth/...` and `/.well-known/...` pass as `AnonymousActor`. `SecurityConfig.agentChain`, ordered between the admin chain and everything else, stateless, same security headers, no `SessionFilter` and no `StrayApiKeyFilter`, with its own CORS: any origin, no credentials, `GET, POST, DELETE, OPTIONS`, the MCP headers, exposing `WWW-Authenticate`, `Retry-After`, `Lume-Trace-Id`, 10 minutes.
+- **Fixtures.** `AgentCallController` (test): `CallSeen` at `GET`/`POST /mcp`, `/oauth/fixture/call` and `/.well-known/fixture/call`. LUME-306 replaces its `/mcp` with the real endpoint.
+- **Tests.** `OAuthTokenTest` for the touch; an `AgentChainTest` (web) for each criterion; agents' CORS in a test beside `CorsTest`; `SessionFilterTest` for an agent's token on the everything-else chain.
+- **Docs.** `security.md`, `domain.md`, `application.md`, `testing.md` to match.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Agreed with the user before building:
+
+- The tests see the actor on `/mcp` through a test controller, `AgentCallController`, until LUME-306 brings the real `/mcp`, which must replace it.
+- The agents' chain ignores `Lume-Api-Key`: no `StrayApiKeyFilter` there. `security.md`'s "anywhere else" becomes the everything-else chain.
+- An access token's touch is due on its first use, then hourly from `lastUsedAt`: counted from `createdAt`, an access token, which lives an hour, would never be touched.
+<!-- SECTION:NOTES:END -->
