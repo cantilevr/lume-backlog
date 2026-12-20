@@ -1,10 +1,10 @@
 ---
 id: LUME-297
 title: 'identity: register a client'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:33Z'
-updated_date: '2026-12-19T22:26:00Z'
+updated_date: '2026-12-20T00:01:00Z'
 labels:
   - agents
 milestone: m-4
@@ -80,16 +80,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `POST /oauth/register` with a name and 1 to 10 redirect URIs answers 201 with a new `client_id`, no secret, and the client's metadata
-- [ ] #2 A bad redirect URI is `invalid_redirect_uri`; a bad name, no or too many redirect URIs, an auth method other than `none`, or a grant or response type lume doesn't offer is `invalid_client_metadata`
-- [ ] #3 Over 100 registrations in an hour from one address is 429 `temporarily_unavailable` with `Retry-After`, counted in `lume.limit.refused`
+- [x] #1 `POST /oauth/register` with a name and 1 to 10 redirect URIs answers 201 with a new `client_id`, no secret, and the client's metadata
+- [x] #2 A bad redirect URI is `invalid_redirect_uri`; a bad name, no or too many redirect URIs, an auth method other than `none`, or a grant or response type lume doesn't offer is `invalid_client_metadata`
+- [x] #3 Over 100 registrations in an hour from one address is 429 `temporarily_unavailable` with `Retry-After`, counted in `lume.limit.refused`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -126,3 +126,9 @@ From identity `use-cases/register-client.md`, `web.md` (`OAuthController.registe
 - Agreed with the user, from review: a registration sent with another `Content-Type`, or none, answers OAuth's 400 `invalid_client_metadata`, `request.malformed`, not a 415 problem. The endpoint declares no `consumes`, and `OAuthErrorHandler` maps `HttpMediaTypeNotSupportedException` with unreadable bodies. `web.md` and `register-client.md` say so. The test helper `Http.post` takes `type = null` to send no `Content-Type`.
 - Reviewed by a fresh reviewer; every point settled, fixed in later commits.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/117
+<!-- SECTION:FINAL_SUMMARY:END -->
