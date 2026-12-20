@@ -1,9 +1,10 @@
 ---
 id: LUME-302
 title: 'identity: allow an authorization'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:00:47Z'
+updated_date: '2026-12-20T04:31:00Z'
 labels:
   - agents
   - console
@@ -83,3 +84,15 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Domain: `Authorization.approve(connection, codeHash, now)` takes a pending authorization only (`checkPending`, as deny) and records its `Approval`: the connection, the code's hash, and `codeExpiresAt` a minute on (`CODE_LIFETIME`). `OAuthClient.use(now)` records `lastUsedAt`.
+- Application: `IdentityPermissions.AGENTS_CONNECT` (`identity:agents:connect`) among `roles`, so `OWNER` grants it; `agents` stays empty.
+- `AuthorizationStore.approve(@InAccount account, id, person)` locks the authorization (404 `identity.authorization.not_found` when none), lets the domain approve it, saves the client (`upsertDocument` of the client built from the authorization's document, or `findByClientId` for a registered one), `use(now)` and `update` it, opens the `Connection` with the authorization's redirect URI and inserts it in the account, makes a new `Token` for the code and updates the authorization with its hash. Answers `Approved(connection, code, authorization)`.
+- `AllowAuthorization` (`CommandUseCase`, `AGENTS_CONNECT`), its `Command(account, authorization, person) : ForAccount`, answering `AllowedAuthorization(connection, redirectTo)`: the redirect URI with `code`, `state` when there is one, and `iss`.
+- Web: `POST /accounts/{accountId}/identity/agents` on `AgentController`, `AllowAuthorizationRequest(authorization)`, 201 with `RedirectResponse`; `@Sends`, `@Refuses`; the person is the caller's. An authorization that isn't a UUID is 404, as on the other two endpoints. `openapi.json` regenerated.
+- Tests: domain (`approve`, `use`), `AllowAuthorizationTest` (connection, client saved for both kinds, code valid a minute, redirectTo, refusals, the same key answering the same address), the web test (201, 401, 403 for someone without the permission, 404, the idempotent replay), permissions.
+- Docs: `allow-authorization.md`, `application.md`, `domain.md`, `web.md` as they need to match.
+<!-- SECTION:PLAN:END -->
