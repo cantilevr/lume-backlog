@@ -1,10 +1,10 @@
 ---
 id: LUME-305
 title: 'identity: what an agent may do'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:56Z'
-updated_date: '2026-12-20T12:37:00Z'
+updated_date: '2026-12-20T12:44:00Z'
 labels:
   - agents
 milestone: m-4
@@ -70,5 +70,7 @@ Built from identity's `application.md` (the gate's `allows` and `granted` for an
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- `OWNER` is the only role and grants everything, so the role can stop granting `identity:agents:connect` only by the membership going. The tests for "no longer grants `identity:agents:connect`" remove the membership; a role without it arrives with team members.
+- `OWNER` is the only role and grants everything, so the role can stop granting `identity:agents:connect` only by the membership going. The tests for "no longer grants `identity:agents:connect`" remove the membership; a role without it arrives with team members. Until then no test isolates the `identity:agents:connect` check on its own (agreed with the reviewer).
+- Review: `roleOf` checks the agent's account before reading the role, so another account costs no query; a test's fixture value moved under `// given`; `testing.md` re-wrapped. All points settled with the reviewer.
+- Seen once while building, not from this change: a full `./gradlew check` had `AgentChainTest` (LUME-304) get 404 from `AgentCallController` on every call; it passed alone and on the next full run. Likely an order-dependent test-context issue, left for a draft.
 <!-- SECTION:NOTES:END -->
