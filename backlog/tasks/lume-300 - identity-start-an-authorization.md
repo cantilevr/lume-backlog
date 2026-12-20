@@ -1,10 +1,10 @@
 ---
 id: LUME-300
 title: 'identity: start an authorization'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:00:41Z'
-updated_date: '2026-12-20T03:50:00Z'
+updated_date: '2026-12-20T03:58:00Z'
 labels:
   - agents
 milestone: m-4
@@ -82,16 +82,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A good request is kept as a pending authorization and redirected to `<connect-url>?authorization=<id>`; nothing about the client is saved
-- [ ] #2 An unknown or unreadable client, or a redirect URI it doesn't list, is redirected to `<connect-url>?error=<code>`, never to the redirect URI
-- [ ] #3 Any other fault goes back to the redirect URI with OAuth's `error`, the `state` and `iss`, keeping the URI's own query: a response type other than `code`, a missing or non-S256 challenge, a `state` over 1,000 characters, a `resource` other than `<issuer>/mcp`
+- [x] #1 A good request is kept as a pending authorization and redirected to `<connect-url>?authorization=<id>`; nothing about the client is saved
+- [x] #2 An unknown or unreadable client, or a redirect URI it doesn't list, is redirected to `<connect-url>?error=<code>`, never to the redirect URI
+- [x] #3 Any other fault goes back to the redirect URI with OAuth's `error`, the `state` and `iss`, keeping the URI's own query: a response type other than `code`, a missing or non-S256 challenge, a `state` over 1,000 characters, a `resource` other than `<issuer>/mcp`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -129,3 +129,9 @@ From identity `use-cases/start-authorization.md`, `web.md` (`OAuthController`, O
 - `/oauth/authorize` has no limit of its own; LUME-285's per-address anonymous limit covers it, as `web.md`'s OAuth errors table says.
 - `aPendingAuthorization` takes the client (no default): defaulting to `aClient()` inside the same bean would skip its transaction.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/120
+<!-- SECTION:FINAL_SUMMARY:END -->
