@@ -1,10 +1,10 @@
 ---
 id: LUME-301
 title: 'identity: read or deny an authorization'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:00:44Z'
-updated_date: '2026-12-20T04:02:00Z'
+updated_date: '2026-12-20T04:18:00Z'
 labels:
   - agents
   - console
@@ -99,5 +99,11 @@ Docs to update: none.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Agreed with the user: `clientKind` comes from the `clientId`, and `AuthorizationReader` no longer depends on `OAuthClientRepository`; the reader, not the use case, checks the authorization is pending.
+- Agreed with the user: `clientKind` comes from the `clientId`, and `AuthorizationReader` no longer depends on `OAuthClientRepository`; the reader, not the use case, checks the authorization is pending. `application.md` and `get-authorization.md` now say so.
+- `checkPending` refuses an approved or denied authorization as `answered` before it checks expiry, so an answered one stays `answered` after its 10 minutes.
+- Deny's controller parses the id as Get's does: an id that isn't a UUID is 404 `identity.authorization.not_found` for both, and `deny-authorization.md`'s Refusals table says so.
+- After review: `RedirectUri.withError(error, state, issuer)` is the one place that builds OAuth's error answer to an agent. `/oauth/authorize`'s errors and the denial both use it. `isPending` and `checkPending` are both built from private `isAnswered` and `isExpired`. The web tests are thinner (testing.md): expired and answered are the use case tests' job, and one 422 mapping stays.
+- Deferred, as a draft for you: a shared parser for an id that must be a canonical UUID. `AgentController`, `ClientIdentifier` and `CallFilter` each have their own today. Disconnect (LUME-321) will need it too.
+- `AgentBuilder.aPendingAuthorization` takes an optional `state`, for Deny's tests.
+- Tests that move `TestClock` are in `@Isolated` nested classes (testing.md). Before I isolated them, they broke `RequestSignInLinkWebTest`'s within-the-minute check. In one later full run, the same test failed once more with a connection refused after 60s. It passed on its own and on the next full run, so it looks unrelated to this change.
 <!-- SECTION:NOTES:END -->
