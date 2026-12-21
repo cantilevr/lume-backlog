@@ -1,10 +1,10 @@
 ---
 id: LUME-310
 title: 'identity and notification: a sign-in link returns to the connect page'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:10Z'
-updated_date: '2026-12-21T01:12:00Z'
+updated_date: '2026-12-21T01:20:00Z'
 labels:
   - agents
   - console
@@ -59,15 +59,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `POST /identity/sign-in-links` takes an optional `authorization`; one that isn't a UUID is 400 `request.field.malformed` on `authorization`
-- [ ] #2 The email's link is `/sign-in?authorization=<id>#token=...` when one was sent, and `/sign-in#token=...` otherwise; an invite's never carries one
+- [x] #1 `POST /identity/sign-in-links` takes an optional `authorization`; one that isn't a UUID is 400 `request.field.malformed` on `authorization`
+- [x] #2 The email's link is `/sign-in?authorization=<id>#token=...` when one was sent, and `/sign-in#token=...` otherwise; an invite's never carries one
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -91,3 +91,9 @@ From identity `use-cases/request-sign-in-link.md`, `application.md` (`SignInLink
 - **`identity/web.md`** gains `RequestSignInLinkRequest.authorization` and how the controller passes it on; `identity/application.md`'s `PersonStore.requestSignInLink` takes it. The use-case files' sequences name the authorization and the recipient; the event's docs already said the rest.
 - **Review:** settled with a fresh-context reviewer in two rounds; the fixes (two sequences, one named argument) are in their own commit.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/131
+<!-- SECTION:FINAL_SUMMARY:END -->
