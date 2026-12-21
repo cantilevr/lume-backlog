@@ -1,10 +1,10 @@
 ---
 id: LUME-307
 title: 'platform: the tools'' schemas'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:01Z'
-updated_date: '2026-12-20T23:11:00Z'
+updated_date: '2026-12-21T00:08:00Z'
 labels:
   - agents
 milestone: m-4
@@ -47,15 +47,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A tool's input and output are JSON Schema with an `object` at the root, every component they refer to copied into their own `$defs`, so every `$ref` resolves inside the schema
-- [ ] #2 A tool with no input takes an object with no properties
+- [x] #1 A tool's input and output are JSON Schema with an `object` at the root, every component they refer to copied into their own `$defs`, so every `$ref` resolves inside the schema
+- [x] #2 A tool with no input takes an object with no properties
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -88,3 +88,9 @@ Agreed in the session: the tools' schemas are generated the way the OpenAPI spec
 - **A flaky full run:** one `./gradlew check` failed 98 cellar web tests with 404s. They pass on their own, and a full rerun passed; this branch touches nothing of cellar's or of routing. Worth watching in CI.
 - `ValueSchemas.writeListsAsRefs` is now a function the spec's customiser and the generator share.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/129
+<!-- SECTION:FINAL_SUMMARY:END -->
