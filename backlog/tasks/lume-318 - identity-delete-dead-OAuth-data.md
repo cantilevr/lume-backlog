@@ -1,10 +1,10 @@
 ---
 id: LUME-318
 title: 'identity: delete dead OAuth data'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:33Z'
-updated_date: '2026-12-21T12:36:00Z'
+updated_date: '2026-12-21T12:54:00Z'
 labels:
   - agents
 milestone: m-4
@@ -53,17 +53,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Daily at 05:00 UTC, authorizations are deleted a day after dying: used, denied, expired unanswered, or approved and never redeemed
-- [ ] #2 An access token is deleted a day after its hour, and a rotated refresh token a day after its own expiry; a connection's latest refresh token is left
-- [ ] #3 A client is deleted once no connection names it and it went 90 days unused
-- [ ] #4 No token is left without its connection, a purged account's included
+- [x] #1 Daily at 05:00 UTC, authorizations are deleted a day after dying: used, denied, expired unanswered, or approved and never redeemed
+- [x] #2 An access token is deleted a day after its hour, and a rotated refresh token a day after its own expiry; a connection's latest refresh token is left
+- [x] #3 A client is deleted once no connection names it and it went 90 days unused
+- [x] #4 No token is left without its connection, a purged account's included
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -94,3 +94,9 @@ From identity's `use-cases/delete-dead-oauth-data.md`, `jobs.md`, `persistence.m
 - The new System permission regenerates `openapi.json` and `mcp-tools.json` (the `Permission` enum); `MetricsTest`'s daily jobs include `sweep-oauth`; platform's jobs table gains the OAuth sweep.
 - Review: three rounds with a fresh-context reviewer; every point settled.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/136
+<!-- SECTION:FINAL_SUMMARY:END -->
