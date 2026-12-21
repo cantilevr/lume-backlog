@@ -1,10 +1,10 @@
 ---
 id: LUME-323
 title: 'Agents: Disconnect'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:48Z'
-updated_date: '2026-12-21T14:10:00Z'
+updated_date: '2026-12-21T14:11:00Z'
 labels:
   - agents
   - console
@@ -36,16 +36,16 @@ Docs to update: doc-46, capability 2: Settings > Agents.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Disconnect, with `identity:agents:disconnect`, asks "Disconnect {{agent}}?" first; once confirmed, the agent leaves the list with "Agent disconnected."
-- [ ] #2 A failure shows "Couldn't disconnect the agent. Try again." and keeps it listed; without `identity:agents:disconnect` the list is read-only, with no Disconnect
-- [ ] #3 An end-to-end test connects an agent through the API, sees it listed, disconnects it, and sees its token refused
+- [x] #1 Disconnect, with `identity:agents:disconnect`, asks "Disconnect {{agent}}?" first; once confirmed, the agent leaves the list with "Agent disconnected."
+- [x] #2 A failure shows "Couldn't disconnect the agent. Try again." and keeps it listed; without `identity:agents:disconnect` the list is read-only, with no Disconnect
+- [x] #3 An end-to-end test connects an agent through the API, sees it listed, disconnects it, and sees its token refused
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,3 +76,9 @@ Built from `pages/agents.md` (Disconnect, its states, its text), `patterns/data.
 - Review (fresh reviewer, all points settled): testing.md's end-to-end list names the new flow; a page test for the 404 refusal, sending a trace id, shows no reference; one `disconnect` prop; the neighbour computed on click, so a row that left on a refetch doesn't send focus to the first row. `onConfirm`'s `asked &&` stays: `asked` outlives the dialog so its title doesn't empty while it closes, and the guard only narrows the type.
 - `e2e/support/agents.ts`: `authorizeUrl` now returns `{ url, verifier }`; `exchangeCode` and `mcpStatusWith` (a legacy `initialize` to `/mcp` with the bearer token). `testing.md` describes them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/85
+<!-- SECTION:FINAL_SUMMARY:END -->
