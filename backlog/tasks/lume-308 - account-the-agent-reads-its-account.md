@@ -1,9 +1,10 @@
 ---
 id: LUME-308
 title: 'account: the agent reads its account'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:01:04Z'
+updated_date: '2026-12-21T00:09:00Z'
 labels:
   - agents
 milestone: m-4
@@ -62,3 +63,20 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `account/mcp.md`, `account/application.md`, `account/README.md` (For agents), `patterns/agents.md` and `platform/mcp/mcp.md`.
+
+- **`AccountPermissions.agents = setOf(ACCOUNTS_VIEW)`**, so `ToolRegistry` accepts a tool sending `GetAccount.Query`. `AccountPermissionsTest` checks the `agents` list.
+- **`AccountTools`** (`account/internal/adapter/mcp/`, a component implementing `ToolDeclarations`): one tool, `account_get_account`, input `NoInput`, output `typeOf<AccountResponse>()`, `sends = GetAccount.Query::class`, `ToolHints(readOnly = true)`, the description from `mcp.md`. It asks `GetAccount.Query` with the `AgentActor`'s account through the `Dispatcher` and answers `AccountResponse.of(view)`, as the controller does.
+- **`mcp-tools.json`**, regenerated with `-PwriteMcpTools`: `account_get_account`'s input (`NoInput`) and output (`AccountResponse`, with its `$defs`).
+- **`ToolSchemasTest`**: a tool whose output is a response type in the spec has that response's properties and rules, as the input check does for requests. This is how AC #1's "schemas reading as `GET /accounts/{accountId}`'s" is held, for this tool and every one after it.
+- **`AccountToolsTest`** (through `McpTest`, with a real agent from `identity`'s `AgentBuilder`):
+  - `tools/list` with the agent's token: no session, `cacheScope` private, `ttlMs` 300000, `account_get_account` listed read-only, with its committed schemas.
+  - the call answers what `GET /accounts/{accountId}` answers for the same account, except `permissions`: only `account:accounts:view`, the agent's, not the owner's whole role.
+  - the call's request line carries the agent as actor, the use case and a UUIDv7 command id.
+  - once the person's membership is removed, the call is a tool error `access.denied`, 403; and `tools/list` holds no tool sending a change to the account's details, languages, logo or address.
+- **Docs**: `mcp.md`'s Tests if the tests differ from what it says; `platform/mcp/mcp.md`'s Schemas for the output check.
+<!-- SECTION:PLAN:END -->
