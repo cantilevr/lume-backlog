@@ -1,10 +1,10 @@
 ---
 id: LUME-315
 title: 'identity: refresh tokens'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:24Z'
-updated_date: '2026-12-21T02:16:00Z'
+updated_date: '2026-12-21T02:40:00Z'
 labels:
   - agents
 milestone: m-4
@@ -65,17 +65,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `grant_type=refresh_token` now works: a refresh token answers a new pair and can't be used again; the new refresh token lasts 30 days from now
-- [ ] #2 A rotated token sent within 10 seconds is refused and the connection stays; after 10 seconds it ends the connection as `REFRESH_REUSED`
-- [ ] #3 A person who no longer holds `identity:agents:connect` in the account has the connection ended as `MEMBERSHIP_GONE` at their next refresh
-- [ ] #4 Over 60 refreshes in an hour on one connection is 429 `temporarily_unavailable`, counted in `lume.limit.refused`, while another connection's from the same address passes
+- [x] #1 `grant_type=refresh_token` now works: a refresh token answers a new pair and can't be used again; the new refresh token lasts 30 days from now
+- [x] #2 A rotated token sent within 10 seconds is refused and the connection stays; after 10 seconds it ends the connection as `REFRESH_REUSED`
+- [x] #3 A person who no longer holds `identity:agents:connect` in the account has the connection ended as `MEMBERSHIP_GONE` at their next refresh
+- [x] #4 Over 60 refreshes in an hour on one connection is 429 `temporarily_unavailable`, counted in `lume.limit.refused`, while another connection's from the same address passes
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -103,5 +103,13 @@ From identity's `use-cases/refresh-tokens.md`, `application.md`, `domain.md` and
 - The use case doesn't check `isEnded` itself: ending a connection deletes its tokens, so `connectionOf` finds none, and a race is caught by the store after its lock.
 - `connectionOf` and `refresh` take the client's `OAuthClientId`, which the connection names. `liveConnectionOf` is left to LUME-316 (revoking).
 - `Role` has only `OWNER`, so `MEMBERSHIP_GONE` is tested by removing the membership.
+- CI's `check` ran out of memory compiling the tests (`GC overhead limit exceeded`), as it had on LUME-308 and LUME-314: the repo had no `gradle.properties`. Agreed with the user to add one here, giving Gradle and the Kotlin compiler 2 GB each, noted in `patterns/testing.md`.
+- `GetAccountToolTest`'s logging test then failed in CI as it had on LUME-308: `RequestBoundary` writes a request's line after the answer is sent, so a test calling over HTTP could read the output before it. `LogLines.afterRequest`/`requestLine` wait for that line (the request's last), used by `GetAccountToolTest`, `McpEndpointTest` and `RequestBoundaryTest`. Fixed here, as the user asked.
 - Reviewed by a fresh-context reviewer: four findings (a redundant `isEnded` guard, two `refresh-tokens.md` mismatches, the 429 web test sharing its address with the class), all fixed in `LUME-315: refresh checks only what its flow names`; nothing open.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/133
+<!-- SECTION:FINAL_SUMMARY:END -->
