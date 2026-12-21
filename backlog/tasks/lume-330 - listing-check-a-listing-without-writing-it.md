@@ -1,10 +1,10 @@
 ---
 id: LUME-330
 title: 'listing: check a listing without writing it'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:02:08Z'
-updated_date: '2026-12-21T16:43:00Z'
+updated_date: '2026-12-21T16:55:00Z'
 labels:
   - cellar
 milestone: m-4
@@ -44,14 +44,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `check` refuses a new listing exactly as `create` would, and writes nothing
+- [x] #1 `check` refuses a new listing exactly as `create` would, and writes nothing
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,3 +67,9 @@ Docs to update: none.
 <!-- SECTION:NOTES:BEGIN -->
 - The review found that a refusal from `ListingStore.check` (one that spans the listing, thrown inside the proxy) marked the caller's joined transaction rollback-only. So Add wines would have lost every wine on one wine's refusal, with `UnexpectedRollbackException` at commit. A test reproduced it. `ListingStore.check` is now `@Transactional(noRollbackFor = [Invalid::class])`. Moving `Listing.create` out of the proxy was the alternative, but it would drop the `@InAccount` check that application.md requires. `Invalid` is the only exception `Listing.create` throws, so nothing else is exempted. The listing's `application.md` says so, in the `ListingStore.check` bullet.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/145
+<!-- SECTION:FINAL_SUMMARY:END -->
