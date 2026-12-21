@@ -1,10 +1,10 @@
 ---
 id: LUME-312
 title: 'Connect: Allow and Cancel'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:16Z'
-updated_date: '2026-12-21T02:26:00Z'
+updated_date: '2026-12-21T02:39:00Z'
 labels:
   - agents
   - console
@@ -29,16 +29,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Allow sends the account picked and takes the browser to the answer's `redirectTo`; Cancel, on the request or on "Only an account's owner can connect an agent", denies and does the same
-- [ ] #2 While one is sent both buttons are disabled; a request not found, expired or answered shows "This request has expired"; no answer, a 5xx or another refusal shows "Couldn't send your answer. Try again." above the buttons
-- [ ] #3 An end-to-end test allows a pending authorization and lands on the agent's redirect URI with a code
+- [x] #1 Allow sends the account picked and takes the browser to the answer's `redirectTo`; Cancel, on the request or on "Only an account's owner can connect an agent", denies and does the same
+- [x] #2 While one is sent both buttons are disabled; a request not found, expired or answered shows "This request has expired"; no answer, a 5xx or another refusal shows "Couldn't send your answer. Try again." above the buttons
+- [x] #3 An end-to-end test allows a pending authorization and lands on the agent's redirect URI with a code
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ From `pages/connect.md` (Allow, Cancel, Couldn't answer), `patterns/forms.md`, `
 - If the account picked stops being offered (its accounts reloaded), Ask moves to the one it starts on, and Allow sends that one.
 - jsdom's `Location` can't be spied on, and `testing.md` fakes only the API, so the jsdom tests check what's sent and that the buttons stay busy after the answer; the redirects themselves are checked end to end, against the real API, with Playwright standing in for the agent at a loopback redirect URI (`e2e/support/agents.ts`).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/82
+<!-- SECTION:FINAL_SUMMARY:END -->
