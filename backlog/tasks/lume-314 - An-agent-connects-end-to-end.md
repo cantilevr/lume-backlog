@@ -1,9 +1,10 @@
 ---
 id: LUME-314
 title: An agent connects, end to end
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:01:22Z'
+updated_date: '2026-12-21T01:31:00Z'
 labels:
   - agents
 milestone: m-4
@@ -44,3 +45,21 @@ Docs to update: doc-46, Connecting: as built; doc-5, the API: the MCP server and
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From identity `testing.md` (a test connects with the MCP Java SDK's own client, through every step from the 401 to a tool call) and `security.md`, `web.md` (the metadata, `/oauth/authorize`, `/oauth/register`, `/oauth/token`, allowing an authorization); platform `mcp/mcp.md` (Testing); `patterns/testing.md`.
+
+Agreed with the user before building, since the docs assume what the SDK doesn't offer:
+
+- **The SDK has no OAuth client.** MCP Java SDK 2.2.1's client transports only offer a hook on a 401 (`authorizationErrorHandler`) and a request customizer. So a test fixture, `OAuthAgent`, plays the agent's OAuth part inside that hook, from the RFCs, with the JDK's `HttpClient`: it reads `resource_metadata` from `WWW-Authenticate`, fetches the protected resource's metadata, then the authorization server's. Then it registers, or names its metadata document's URL as its `client_id` when the server supports one. It makes a PKCE pair and sends `/oauth/authorize`. The test then plays Console: a person signs in and allows the authorization. Last, `OAuthAgent` exchanges the code at the token endpoint. The SDK's client sends every MCP request and retries with the bearer the customizer sets.
+- **Its own context, on loopback.** The SDK client is given only `<issuer>/mcp`, so the issuer is the test server's real address: the test picks a free loopback port and starts its context there, with `lume.oauth.issuer=http://127.0.0.1:<port>` (which `OAuthIssuer` allows for tests).
+- **Both revisions.** The 2026-07-28 client (`modern.client.McpClient` over `HttpClientMcpTransport`), and the earlier revisions' (`client.McpClient` over `HttpClientStreamableHttpTransport`, opening with `initialize`).
+
+Build:
+
+- `identity.testing.OAuthAgent`: the agent's OAuth steps, test-only, with a loopback redirect URI it never listens on: the test reads the code from the allow's `redirectTo`, and checks `state` and `iss` there.
+- `AgentConnectsTest`, beside `McpEndpointTest` in `identity`'s `adapter/security`: an account (`account`'s `AccountBuilder`), its owner, then, on each revision, the SDK's client given `<issuer>/mcp` and the account's id lists the tools and calls `account_get_account`, which answers the account. Once with a registered client (#1), once with a metadata-document client served by `FakeClientMetadataFetcher` (#2).
+- Docs: identity `testing.md` (the test, `OAuthAgent`, the context), platform `mcp/mcp.md` Testing.
+<!-- SECTION:PLAN:END -->
