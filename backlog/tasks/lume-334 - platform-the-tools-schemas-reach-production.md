@@ -1,10 +1,10 @@
 ---
 id: LUME-334
 title: 'platform: the tools'' schemas reach production'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T19:14:54Z'
-updated_date: '2026-12-21T19:31:00Z'
+updated_date: '2026-12-21T19:36:00Z'
 labels:
   - agents
 milestone: m-4
@@ -34,16 +34,16 @@ Docs to update: none. lume-api's own `docs/modules/platform/mcp/mcp.md` (Schemas
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The image built from the `Dockerfile` answers `tools/list` with each tool's input and output schemas from `mcp-tools.json`, not a bare object
-- [ ] #2 lume-api refuses to start when a registered tool has no schema in any `mcp-tools.json`, and the failure names the tools
-- [ ] #3 `./gradlew test -PwriteMcpTools` still writes the schema of a tool the file doesn't hold yet
+- [x] #1 The image built from the `Dockerfile` answers `tools/list` with each tool's input and output schemas from `mcp-tools.json`, not a bare object
+- [x] #2 lume-api refuses to start when a registered tool has no schema in any `mcp-tools.json`, and the failure names the tools
+- [x] #3 `./gradlew test -PwriteMcpTools` still writes the schema of a tool the file doesn't hold yet
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +62,9 @@ Docs to update: none. lume-api's own `docs/modules/platform/mcp/mcp.md` (Schemas
 - `ToolSchemas` takes the tool beans through an `ObjectProvider<ToolDefinition<*>>`, not `ToolRegistry`: the same set, and the unit test needn't build use case routes, a permission catalogue and a product gate to list names.
 - With the old `Dockerfile` and this code, `scripts/check-image.sh` fails: the app refuses to start naming all ten tools. So CI's `image` job now catches a jar without the file.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/149
+<!-- SECTION:FINAL_SUMMARY:END -->
