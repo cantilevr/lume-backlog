@@ -1,9 +1,10 @@
 ---
 id: LUME-334
 title: 'platform: the tools'' schemas reach production'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T19:14:54Z'
+updated_date: '2026-12-21T19:18:00Z'
 labels:
   - agents
 milestone: m-4
@@ -44,3 +45,13 @@ Docs to update: none. lume-api's own `docs/modules/platform/mcp/mcp.md` (Schemas
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `Dockerfile`: the build stage copies `mcp-tools.json` beside the Gradle files, so `processResources` puts it in the jar.
+- `ToolSchemas` takes every `ToolDefinition` and `lume.tools.write` (`@Value`, default false). At startup it refuses to start when a tool has no schemas in any `mcp-tools.json` on the classpath, naming the tools, sorted, and saying to run `./gradlew test -PwriteMcpTools`; unless `lume.tools.write` is true, when an unwritten tool still gets the bare object, so `ToolSchemasTest` can start the app and write it.
+- Tests: a unit test of `ToolSchemas` built from the classpath's files, with a tool no file holds: refused, naming it; and taken while writing.
+- `docs/modules/platform/mcp/mcp.md`, Schemas (and the class diagram): the refusal replaces "A tool the files don't hold yet is given a bare object".
+- The image: CI's `image` job already starts the built image (`scripts/check-image.sh`), so with the startup check, an image without the file fails CI.
+<!-- SECTION:PLAN:END -->
