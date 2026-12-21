@@ -1,10 +1,10 @@
 ---
 id: LUME-324
 title: 'cellar: the agent reads the wines'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:51Z'
-updated_date: '2026-12-21T13:53:00Z'
+updated_date: '2026-12-21T14:13:00Z'
 labels:
   - agents
   - cellar
@@ -112,17 +112,25 @@ Built from cellar `mcp.md`, `application.md` and `web.md`, `patterns/agents.md`,
   - Each refusal is the endpoint's, as a tool error:
     - the list: a bad `status`, and a bad `limit` or cursor;
     - getting a wine: `cellar.wine.not_found`;
-    - suggestions: a bad `field`, including `PRODUCER`.
+    - suggestions: a bad `field`, including `PRODUCER`, and a missing `field` or `prefix`;
+    - getting a wine: also a `wineId` that isn't a UUID.
   - With Cellar off, no `cellar_` tool is listed, and a call is refused with `product.off`.
   - `CellarPermissionsTest` checks the `agents` list.
 - **Docs**:
-  - cellar `mcp.md`: its diagram gets `SuggestInput.field: SuggestionField`, `filters` gets its default, and the doc says how the field is read.
-  - cellar `testing.md` and `application.md`, if anything in them changes.
+  - cellar `mcp.md`: its diagram gets `SuggestInput.field: SuggestionField` and `filters` gets its default. The doc says how the field is read, and that a hidden language's text is still answered.
+  - `use-cases/list-wines.md`, `get-wine.md` and `suggest.md`: "open to agents" under Who, and a "The tool" section each.
+  - account `mcp.md`: with Cellar on, the agent's `permissions` now include `cellar:wines:list` and `cellar:wines:view`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: `SuggestInput.field` is a `SuggestionField`, read by its key, and not a String. `ListWinesInput.filters` is optional and defaults to no filters.
-- cellar `application.md` lists all seven wine permissions as open to agents, which is the milestone's end state. This task opens only `WINES_LIST` and `WINES_VIEW`, as its own diagram says. The rest open with their tools.
+- cellar `application.md` and `README.md` list all seven wine permissions as open to agents. The user confirmed that the milestone's docs keep describing its end state. This task opens only `WINES_LIST` and `WINES_VIEW`, and LUME-328/329 open the rest with their tools.
+- The inputs live in their own files, like the web adapter's request types. Single-tool inputs stay that way because shared ones such as `WineVersionInput` need their own file anyway.
+- The read answers a text in a language the account has since removed: it's kept and hidden, not dropped, as `listing` keeps it. The descriptions tell the agent so, and that only the account's languages may be written. This was found in review.
+- The list's description doesn't repeat what its schema says, such as the status values and the limit's range.
+- `WINE_TERMS` holds the paragraph that the list and get descriptions share. `cellar_suggest` answers only names, so it leaves the paragraph out.
+- Opening the two permissions shows in `account_get_account`'s answer, so `GetAccountToolTest` now expects them.
+- Review: one fresh-context reviewer, two rounds, and every point is settled. One point, docs ahead of the code, went to the user, as described above.
 <!-- SECTION:NOTES:END -->
