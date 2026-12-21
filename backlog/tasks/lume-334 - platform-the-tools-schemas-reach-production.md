@@ -1,10 +1,10 @@
 ---
 id: LUME-334
 title: 'platform: the tools'' schemas reach production'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T19:14:54Z'
-updated_date: '2026-12-21T19:18:00Z'
+updated_date: '2026-12-21T19:31:00Z'
 labels:
   - agents
 milestone: m-4
@@ -55,3 +55,10 @@ Docs to update: none. lume-api's own `docs/modules/platform/mcp/mcp.md` (Schemas
 - `docs/modules/platform/mcp/mcp.md`, Schemas (and the class diagram): the refusal replaces "A tool the files don't hold yet is given a bare object".
 - The image: CI's `image` job already starts the built image (`scripts/check-image.sh`), so with the startup check, an image without the file fails CI.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `ToolSchemas` takes the tool beans through an `ObjectProvider<ToolDefinition<*>>`, not `ToolRegistry`: the same set, and the unit test needn't build use case routes, a permission catalogue and a product gate to list names.
+- With the old `Dockerfile` and this code, `scripts/check-image.sh` fails: the app refuses to start naming all ten tools. So CI's `image` job now catches a jar without the file.
+<!-- SECTION:NOTES:END -->
