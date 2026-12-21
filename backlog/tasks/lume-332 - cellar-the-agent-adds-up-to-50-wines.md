@@ -1,9 +1,10 @@
 ---
 id: LUME-332
 title: 'cellar: the agent adds up to 50 wines'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:02:14Z'
+updated_date: '2026-12-21T17:51:00Z'
 labels:
   - agents
   - cellar
@@ -61,3 +62,15 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Add `cellar_add_wines`, `AddWinesTool`, as cellar `mcp.md` and `use-cases/add-wines.md` describe it, on the `AddWines` command LUME-331 built.
+
+- `AddWinesInput(wines: List<AddWineRequest>)`, `AddWinesResponse(results)` and `AddWinesItemResponse(index, wine, problem)` in `adapter/mcp/`.
+- `AddWinesTool` builds each wine with `WineForm` (`facts` and `listing`) through its own `Fields`; a wine whose values don't pass becomes `RefusedWine(index, Invalid)`, the rest `NewWine(index, …)`. It sends `AddWines.Command` through the dispatcher, so no wines or over 50 is refused by the command as a tool error (`cellar.wines.required`, `cellar.wines.too_many`).
+- Each `AddedWine` maps to `wine`, a `WineResponse`; each `RefusedWine` to `problem`, the problem details `Problems.of` answers for it, typed against the spec's `Problem` component so the output schema describes it.
+- Its description: wines are added as drafts, a wine already there (or earlier in the call) is refused as `cellar.wine.duplicate`, look with `cellar_list_wines` after a failed call, photos and technical sheets stay in Console, plus `WINE_TERMS`. Hints: not read-only, not idempotent.
+- `mcp-tools.json` regenerated; `AddWinesToolTest` through the MCP endpoint, as the other tools' tests.
+<!-- SECTION:PLAN:END -->
