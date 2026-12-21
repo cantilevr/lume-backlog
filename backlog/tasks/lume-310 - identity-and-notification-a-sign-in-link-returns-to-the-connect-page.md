@@ -1,10 +1,10 @@
 ---
 id: LUME-310
 title: 'identity and notification: a sign-in link returns to the connect page'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:10Z'
-updated_date: '2026-12-21T01:03:00Z'
+updated_date: '2026-12-21T01:12:00Z'
 labels:
   - agents
   - console
@@ -86,5 +86,8 @@ From identity `use-cases/request-sign-in-link.md`, `application.md` (`SignInLink
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- **`authorization` is a `UUID?` in the request**, not the task diagram's `String?` (agreed with the user): as cellar's `OfferRequest.id`, Jackson refuses a non-UUID as malformed on the field.
+- **`authorization` is a `UUID?` in the request**, not the task diagram's `String?` (agreed with the user): as cellar's `OfferRequest.id`, Jackson refuses a non-UUID as malformed on the field, and the spec shows `format: uuid`.
+- **`EmailComposer.compose` takes the recipient's `PersonSummary`** instead of its language and email separately: with the authorization it would have had six parameters, past detekt's `LongParameterList`. `notification/application.md` says so.
+- **`identity/web.md`** gains `RequestSignInLinkRequest.authorization` and how the controller passes it on; `identity/application.md`'s `PersonStore.requestSignInLink` takes it. The use-case files' sequences name the authorization and the recipient; the event's docs already said the rest.
+- **Review:** settled with a fresh-context reviewer in two rounds; the fixes (two sequences, one named argument) are in their own commit.
 <!-- SECTION:NOTES:END -->
