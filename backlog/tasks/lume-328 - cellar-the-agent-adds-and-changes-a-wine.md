@@ -1,10 +1,10 @@
 ---
 id: LUME-328
 title: 'cellar: the agent adds and changes a wine'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:02:02Z'
-updated_date: '2026-12-21T15:55:00Z'
+updated_date: '2026-12-21T16:10:00Z'
 labels:
   - agents
   - cellar
@@ -51,18 +51,18 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An agent adds a wine as a draft and changes one with the version it read, answering what the endpoints answer, refusals as tool errors with the same codes
-- [ ] #2 A change with a stale version is refused `conflict.stale`; adding a wine the account has is refused `cellar.wine.duplicate`, naming it
-- [ ] #3 `cellar_change_wine` is marked idempotent and `cellar_add_wine` isn't
-- [ ] #4 The change is recorded as the person, through the agent's connection
-- [ ] #5 Each tool's description says what a repeat means: a stale version, read the wine again; a duplicate, the wine is already there; and that photos and technical sheets stay in Console
+- [x] #1 An agent adds a wine as a draft and changes one with the version it read, answering what the endpoints answer, refusals as tool errors with the same codes
+- [x] #2 A change with a stale version is refused `conflict.stale`; adding a wine the account has is refused `cellar.wine.duplicate`, naming it
+- [x] #3 `cellar_change_wine` is marked idempotent and `cellar_add_wine` isn't
+- [x] #4 The change is recorded as the person, through the agent's connection
+- [x] #5 Each tool's description says what a repeat means: a stale version, read the wine again; a duplicate, the wine is already there; and that photos and technical sheets stay in Console
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -92,3 +92,9 @@ Branched from `lume-326/refuse-duplicate-wines`, which this task depends on: unt
 - Left for a later task: `add-wine.md`'s "What it does" says anything left empty is listed in `missing`, which predates this task and isn't so.
 - Branched from `lume-326/refuse-duplicate-wines` (#142), which this task needs; its commits show here until it merges into `cellar/agents`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/143
+<!-- SECTION:FINAL_SUMMARY:END -->
