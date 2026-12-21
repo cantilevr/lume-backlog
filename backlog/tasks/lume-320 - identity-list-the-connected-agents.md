@@ -1,10 +1,10 @@
 ---
 id: LUME-320
 title: 'identity: list the connected agents'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:39Z'
-updated_date: '2026-12-21T13:21:00Z'
+updated_date: '2026-12-21T13:29:00Z'
 labels:
   - agents
   - console
@@ -59,15 +59,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner lists the account's active connections, newest first: the agent's name, where it returns to, who connected it, when, and when it was last used
-- [ ] #2 Ended connections, those whose latest refresh token expired and those whose code was never exchanged aren't listed; someone without `identity:agents:list` is refused
+- [x] #1 An owner lists the account's active connections, newest first: the agent's name, where it returns to, who connected it, when, and when it was last used
+- [x] #2 Ended connections, those whose latest refresh token expired and those whose code was never exchanged aren't listed; someone without `identity:agents:list` is refused
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -96,3 +96,9 @@ Built from identity `use-cases/list-agents.md`, `application.md`, `persistence.m
 - Review found that the listed "last used" can move back by up to about an hour once the daily sweep deletes an access token that expired a day ago. This happens when the agent used that token but never refreshed after. It is what the docs specify, so this PR leaves it as it is. Whether to document it or keep last use on the connection is open for the user.
 - The new role permission shows in `ListMyAccountsTest`, `IdentityPermissionsTest`, `openapi.json` and `mcp-tools.json`'s permission enum.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/138
+<!-- SECTION:FINAL_SUMMARY:END -->
