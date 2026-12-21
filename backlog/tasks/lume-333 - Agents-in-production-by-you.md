@@ -4,6 +4,7 @@ title: Agents in production, by you
 status: To Do
 assignee: []
 created_date: '2026-12-18T23:02:17Z'
+updated_date: '2026-12-21T19:15:01Z'
 labels:
   - agents
 milestone: m-4
@@ -11,6 +12,7 @@ dependencies:
   - LUME-323
   - LUME-327
   - LUME-332
+  - LUME-334
 type: chore
 project: lume-infra
 ordinal: 278000
