@@ -1,9 +1,10 @@
 ---
 id: LUME-319
 title: 'identity: delete ended connections'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:01:36Z'
+updated_date: '2026-12-21T12:43:00Z'
 labels:
   - agents
 milestone: m-4
@@ -66,3 +67,16 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From identity's `use-cases/delete-ended-connections.md`, `jobs.md`, `application.md`, `persistence.md`, `domain.md`, `testing.md`, `patterns/retention.md` and platform's Erasing history. Stacked on LUME-318 (#136), whose commits show here until it merges.
+
+- **Domain**: `Connection.KEPT_INACTIVE` (30 days).
+- **Repositories**: `ConnectionRepository.deleteInactive(account, now)` deletes the account's connections ended 30 days ago (`ended_at`), or not ended and whose latest refresh token (refresh, not rotated) expired 30 days ago, or not ended, holding no refresh token, and created 30 days ago; it answers their ids. `ConnectionRepository.TABLE = "identity.connection"` (agreed with the user: the core can't import jOOQ), and a repository test checks it equals `CONNECTION`'s qualified name.
+- **Application**: `ConnectionStore.deleteInactive(@InAccount account)`, one transaction: `deleteInactive`, then `OAuthTokenRepository.deleteOf(ids)`, then `ChangeHistory.erase(account, ConnectionRepository.TABLE, ids)`; answers how many. `DeleteEndedConnections`, `Command(account) : Command<Int>, ForAccount`, with `identity:connections:delete-ended`, held only by the `SystemActor`.
+- **Job**: `OAuthSweep` sends `DeleteDeadOAuthData` once, then `DeleteEndedConnections` for each of `AccountDirectory.openAccounts()`, in turn; its count is the sum.
+- **Tests** (`@Isolated`, through `SweptRows`): `DeleteEndedConnectionsTest`: ended, expired-refresh and never-exchanged connections at and just inside the cutoff, checked against the domain's rule; their tokens gone; their change rows erased, old and new, while the command's log entry stays; another account's untouched. `OAuthSweepTest`: the job deletes dead data and each open account's ended connections, logging one `identity:connections:delete-ended` per account. `ConnectionRepositoryTest`: `TABLE` matches jOOQ.
+- **Docs**: platform's Erasing history says where the name comes from; identity's layer and use-case files follow the code.
+<!-- SECTION:PLAN:END -->
