@@ -1,10 +1,10 @@
 ---
 id: LUME-329
 title: 'cellar: the agent publishes, unpublishes and removes'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:02:05Z'
-updated_date: '2026-12-21T16:26:00Z'
+updated_date: '2026-12-21T16:34:00Z'
 labels:
   - agents
   - cellar
@@ -50,17 +50,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An agent publishes, unpublishes and removes a wine with the version it read, refused as the endpoints refuse
-- [ ] #2 Publishing and unpublishing are marked idempotent; removing is marked destructive and idempotent
-- [ ] #3 Photos, technical sheets and import aren't open to agents
-- [ ] #4 Each tool's description says what a repeat means: a stale version, read the wine again; and that photos and technical sheets stay in Console
+- [x] #1 An agent publishes, unpublishes and removes a wine with the version it read, refused as the endpoints refuse
+- [x] #2 Publishing and unpublishing are marked idempotent; removing is marked destructive and idempotent
+- [x] #3 Photos, technical sheets and import aren't open to agents
+- [x] #4 Each tool's description says what a repeat means: a stale version, read the wine again; and that photos and technical sheets stay in Console
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -87,3 +87,9 @@ From cellar `mcp.md` (`cellar_publish_wine`, `cellar_unpublish_wine`, `cellar_re
 - The review's points, all agreed and fixed: remove's description said photos and sheets are "kept in Console", but they go with the wine and are swept; it read every `cellar.wine.not_found` as "already removed", though a wine never there is refused the same, so it now tells the agent to look for it with `cellar_list_wines` before telling the seller it's gone (`remove-wine.md` says so too); a re-wrap in `patterns/agents.md`.
 - `GetAccountToolTest` and account `mcp.md` follow: an agent's `permissions` now include publish, unpublish and remove.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/144
+<!-- SECTION:FINAL_SUMMARY:END -->
