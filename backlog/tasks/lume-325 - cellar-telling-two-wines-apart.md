@@ -1,9 +1,10 @@
 ---
 id: LUME-325
 title: 'cellar: telling two wines apart'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:01:54Z'
+updated_date: '2026-12-21T14:22:00Z'
 labels:
   - cellar
 milestone: m-4
@@ -59,3 +60,15 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From cellar `domain.md` (Two wines are the same wine), `persistence.md` (`SameWineRepository`, `cellar.wine`'s `wine_same` index), `patterns/modules.md` (the `findSame` exception) and `platform/command/command-log.md` (Locks).
+
+- **Domain**: `WineIdentity(producer, vintage, names)`, with `of(facts, names)` answering none for a wine with no producer or no name (no non-blank text), the producer and each name `folded()`; `sameAs(other)` when the producers are equal, the vintages equal (both none counts) and the names share a text. Tested in `WineIdentityTest`.
+- **Port and adapter**: `SameWineRepository.findSame(account, producer, vintage, except)` in `core/application/port`, and `JooqSameWineRepository`: the account's wines whose producer equals it in `cellar.pt_primary` and whose vintage `is not distinct from` it, leaving out `except`, in the list's order. `grapesAlike` is left to LUME-331.
+- **Migration** `V3__wine_same.sql`: the index `wine_same` on `(account_id, producer collate cellar.pt_primary, vintage)`; jOOQ regenerated.
+- **Lock**: `LockSpace.WINE_IDENTITY(2)`. Nothing takes it yet: LUME-326 does.
+- **Docs**: `patterns/modules.md` stops saying a Konsist rule names `findSame` (agreed: no rule checks that commands only load and save). `persistence.md`'s list of what exists gains `findSame`.
+<!-- SECTION:PLAN:END -->
