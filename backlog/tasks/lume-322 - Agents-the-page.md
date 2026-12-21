@@ -1,10 +1,10 @@
 ---
 id: LUME-322
 title: 'Agents: the page'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:45Z'
-updated_date: '2026-12-21T13:47:00Z'
+updated_date: '2026-12-21T13:50:00Z'
 labels:
   - agents
   - console
@@ -31,15 +31,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With `identity:agents:list`, Settings shows Agents after Languages, and the page lists each agent's name, where it returns to, who connected it, when, and when it was last used; without it, neither the entry nor the page opens
-- [ ] #2 With none, it says how to connect one: lume's address for agents, `<API URL>/mcp`, with Copy
+- [x] #1 With `identity:agents:list`, Settings shows Agents after Languages, and the page lists each agent's name, where it returns to, who connected it, when, and when it was last used; without it, neither the entry nor the page opens
+- [x] #2 With none, it says how to connect one: lume's address for agents, `<API URL>/mcp`, with Copy
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ Built from `pages/agents.md`, `patterns/shell.md` (Settings, `agents`) and `patt
 - Review (fresh reviewer, all points settled): the model is `ConnectedAgent`, as `features.md` already named it; the Settings entry's tests live in `shell-nav.test.tsx`; Copy and Copied are `CopyableField`'s, and `pages/agents.md`'s States name their owners; `features.md`'s `i18n/` line lists every formatter.
 - Two existing tests in `shell-nav.test.tsx` checked a link's active mark right after the address changed. They failed under load in a full run, and pass alone with or without this change. They now wait for the mark, as the Shared link test beside them already did.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/84
+<!-- SECTION:FINAL_SUMMARY:END -->
