@@ -1,10 +1,10 @@
 ---
 id: LUME-318
 title: 'identity: delete dead OAuth data'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:33Z'
-updated_date: '2026-12-21T12:16:00Z'
+updated_date: '2026-12-21T12:36:00Z'
 labels:
   - agents
 milestone: m-4
@@ -71,16 +71,26 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 From identity's `use-cases/delete-dead-oauth-data.md`, `jobs.md`, `persistence.md`, `domain.md`, `testing.md` and `patterns/retention.md`:
 
-- **Domain**:
-  - `Authorization.deadSince`: the earliest of `deniedAt`, `usedAt` and the approval's `codeExpiresAt`, or `expiresAt` when never answered; `Authorization.KEPT_DEAD` (1 day).
-  - `OAuthToken.KEPT_EXPIRED` (1 day); `OAuthClient.KEPT_UNUSED` (90 days).
-- **Repositories** (bulk deletes, answering how many rows went):
-  - `AuthorizationRepository.deleteDead(now)`: `coalesce(least(used_at, denied_at, code_expires_at), expires_at)` a day old, which is exactly `deadSince`. It also filters on `least(used_at, denied_at, code_expires_at, expires_at)`, the existing index's expression, which is never later than `deadSince`, so the index serves without changing what is deleted.
-  - `OAuthTokenRepository.deleteExpired(now)`: access tokens, and rotated refresh tokens, expired a day ago (served by `oauth_token (kind, expires_at)`). A refresh token not yet rotated is never taken.
-  - `OAuthTokenRepository.deleteOrphaned()`: tokens whose `connection_id` names no connection, reading `connection` through `across_accounts`.
-  - `OAuthClientRepository.deleteUnused(now)`: clients last used 90 days ago that no connection names.
-- **Application**: `AuthorizationStore.deleteDead()`, `@Transactional @OutsideAccount`, running the four in one transaction and answering the sum; `DeleteDeadOAuthData` (`CommandUseCase<Command, Int>`, `data object Command`), with `IdentityPermissions.OAUTH_DATA_DELETE_DEAD` (`identity:oauth-data:delete-dead`), held only by the `SystemActor`.
-- **Job**: `OAuthSweep` in `adapter/job`, `@Scheduled(cron = "${lume.oauth.sweep-cron:0 0 5 * * *}", zone = "UTC")`, `@SchedulerLock(name = "sweep-oauth")`, `run(): Int?` sending the command once. LUME-319 adds the per-account step. The test config sets `lume.oauth.sweep-cron: "-"`.
-- **Tests**: `OAuthSweepTest`, `@Isolated`, through `SweptRows` (which gains inserts for authorizations, tokens, connections and clients, what's left of each, and a purge of an account's connections): authorizations at and just inside the cutoff for each way of dying, agreeing with `deadSince`; access and rotated refresh tokens around the cutoff, and a connection's latest refresh token long expired surviving; clients unused 90 days with and without a connection naming them; no token left without its connection, a purged account's included. `AuthorizationTest` for `deadSince`.
-- **Docs**: identity's `jobs.md` (`run() Int?`), `delete-dead-oauth-data.md` ("all four deletes"), `testing.md` (`SweptRows`), and `platform`'s jobs table gains the OAuth sweep.
+- **Domain**: `Authorization.deadSince` (the earliest of `deniedAt`, `usedAt` and the approval's `codeExpiresAt`, or `expiresAt` when never answered) and `Authorization.KEPT_DEAD` (1 day); `OAuthToken.KEPT_EXPIRED` (1 day); `OAuthClient.KEPT_UNUSED` (90 days).
+- **Repositories**, bulk deletes answering how many rows went:
+  - `AuthorizationRepository.deleteDead(now)`: `coalesce(least(used_at, denied_at, code_expires_at), expires_at)` a day old, exactly `deadSince`. It also filters on the existing index's `least` of all four, never later than `deadSince`, so the index serves without changing what goes.
+  - `OAuthTokenRepository.deleteExpired(now)`: access tokens and rotated refresh tokens expired a day ago; a refresh token not yet rotated is never taken.
+  - `OAuthTokenRepository.deleteOrphaned()`: tokens whose connection is gone, reading `connection` through `across_accounts`.
+  - `OAuthClientRepository.deleteUnused(now)`: clients last used 90 days ago that no connection, nor any authorization still kept, names.
+- **Application**: `AuthorizationStore.deleteDead()`, one transaction outside any account, answering the sum; `DeleteDeadOAuthData` with `identity:oauth-data:delete-dead`, held only by the `SystemActor`.
+- **Job**: `OAuthSweep`, daily at 05:00 UTC (`lume.oauth.sweep-cron`), lock `sweep-oauth`, sending the command once. LUME-319 adds the per-account step.
+- **Tests**: `DeleteDeadOAuthDataTest` and `OAuthSweepTest`, `@Isolated`, through `SweptRows`; `AuthorizationTest` for `deadSince`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A job holds its lock a minute (`defaultLockAtLeastFor`), so a second run in the same minute is skipped. That's why each existing sweep test runs its job once. `OAuthSweepTest` runs the job once; `DeleteDeadOAuthDataTest` sends the command as the `SystemActor`, as the job does, once per case. identity's `testing.md` says so.
+- The `oauth_authorization_dead` index is on `least` of all four timestamps, which for an answered authorization can be earlier than `deadSince` (an approval in its last minute outlives `expires_at`). The delete applies the exact rule and uses the index's expression only to narrow; a test case at that edge fails without the exact rule.
+- Agreed with the user, from review: an authorization still kept keeps its client. Before, a registered client unused 90 days could be swept between an authorization's start and its Allow, and Allow failed with a 500 (`checkNotNull` in `clientOf`). persistence.md, domain.md, retention.md, the use case doc and platform's jobs table say so.
+- **A known gap remains**: the sweep's snapshot can miss an authorization whose insert hasn't committed yet, so in a window of milliseconds around 05:00 the client can still go and Allow still fails with a 500. Closing it would mean Allow refusing with `identity.oauth_client.unknown` when the client is gone, or start locking the client row while it inserts. Left for the user to decide.
+- Agreed with the user, from review: `deleteExpired` and `deleteOf` lock their tokens in id order before deleting (`deleteLocked`, the links' shape), so the sweep can't deadlock with ending a connection. persistence.md says so.
+- From review: `retention.md` now lists approved-and-never-redeemed authorizations, and that a client goes only once nothing names it; identity's jobs table rendered as two tables and is one again.
+- The new System permission regenerates `openapi.json` and `mcp-tools.json` (the `Permission` enum); `MetricsTest`'s daily jobs include `sweep-oauth`; platform's jobs table gains the OAuth sweep.
+- Review: three rounds with a fresh-context reviewer; every point settled.
+<!-- SECTION:NOTES:END -->
