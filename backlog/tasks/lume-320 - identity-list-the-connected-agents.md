@@ -1,10 +1,10 @@
 ---
 id: LUME-320
 title: 'identity: list the connected agents'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:39Z'
-updated_date: '2026-12-21T13:10:00Z'
+updated_date: '2026-12-21T13:21:00Z'
 labels:
   - agents
   - console
@@ -86,3 +86,13 @@ Built from identity `use-cases/list-agents.md`, `application.md`, `persistence.m
   - `IdentityPermissionsTest` checks the new role permission.
 - **Docs**: `application.md` gets `-Clock clock` on `ConnectionReader`, and the use case and layer files are checked against the code.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `domain.md` already listed `OAuthToken.lastUse`, but the code didn't have it, so I added it. `listActive` repeats its rule in SQL (`coalesce(last_used_at, rotated_at, created_at)`, the latest over the connection's tokens), and `ListAgentsTest` checks the answer against the domain's `lastUse`.
+- `ConnectionReader` takes the clock for `listActive(account, now)`. `application.md` now shows it.
+- An active connection's refresh token expires strictly after `now`, as `OAuthToken.isLive` decides. The test covers one expiring at `now` (left out) and one a microsecond later (listed).
+- Review found that the listed "last used" can move back by up to about an hour once the daily sweep deletes an access token that expired a day ago. This happens when the agent used that token but never refreshed after. It is what the docs specify, so this PR leaves it as it is. Whether to document it or keep last use on the connection is open for the user.
+- The new role permission shows in `ListMyAccountsTest`, `IdentityPermissionsTest`, `openapi.json` and `mcp-tools.json`'s permission enum.
+<!-- SECTION:NOTES:END -->
