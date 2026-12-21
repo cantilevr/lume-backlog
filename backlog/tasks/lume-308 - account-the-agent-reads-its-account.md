@@ -1,10 +1,10 @@
 ---
 id: LUME-308
 title: 'account: the agent reads its account'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:04Z'
-updated_date: '2026-12-21T00:09:00Z'
+updated_date: '2026-12-21T00:20:00Z'
 labels:
   - agents
 milestone: m-4
@@ -76,7 +76,19 @@ From `account/mcp.md`, `account/application.md`, `account/README.md` (For agents
 - **`AccountToolsTest`** (through `McpTest`, with a real agent from `identity`'s `AgentBuilder`):
   - `tools/list` with the agent's token: no session, `cacheScope` private, `ttlMs` 300000, `account_get_account` listed read-only, with its committed schemas.
   - the call answers what `GET /accounts/{accountId}` answers for the same account, except `permissions`: only `account:accounts:view`, the agent's, not the owner's whole role.
-  - the call's request line carries the agent as actor, the use case and a UUIDv7 command id.
-  - once the person's membership is removed, the call is a tool error `access.denied`, 403; and `tools/list` holds no tool sending a change to the account's details, languages, logo or address.
-- **Docs**: `mcp.md`'s Tests if the tests differ from what it says; `platform/mcp/mcp.md`'s Schemas for the output check.
+  - the call's request line carries the agent as actor.
+  - once the person's membership is removed, the call is a tool error `access.denied`, 403; and `tools/list` holds no other `account` tool.
+- **Docs**: `account/mcp.md`, `get-account.md`, `platform/mcp/mcp.md`, `platform/testing/testing.md`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **The tool's title is "Read the account".** `account/mcp.md` gave only the description; the title is now written there too.
+- **The output check is generic** (`ToolSchemasTest`, "a tool whose output is a response has that response's properties and rules"), sharing one helper with the input check. It covers an output whose type is named as a component in the spec. A page isn't (`PageResponse<WineResponse>` is the spec's `WineResponsePage`), so LUME-324's `cellar_list_wines` will need that mapping if its output is to be checked the same way; `platform/mcp/mcp.md` says so.
+- **A query's command id isn't observable** from outside: the dispatcher logs a `command_id` only for commands. AC #3's fresh command id is `ToolCalls`', shared by every tool, and held by `McpEndpointTest`'s "runs each call under a fresh UUIDv7 command id". For this tool, the request line shows the agent as the actor, and the `access.denied` refusal shows the call goes through the dispatcher's gate.
+- **`McpTest.committed(tool, part)`**, moved from `McpEndpointTest`, so a module's tool test reads a tool's committed schemas as the endpoint's does.
+- **`McpEndpointTest`'s exact lists now include `"account_get_account"`**, as a string: `account`'s tools are listed to every agent, and `identity`'s tests import nothing of `account`'s internals.
+- **`get-account.md`** gains "The tool", "open to agents" under Who, and the agent's refusal (its person no longer holds `identity:agents:connect`).
+- **Review:** settled with a fresh-context reviewer in two rounds; the fixes are in their own commits.
+<!-- SECTION:NOTES:END -->
