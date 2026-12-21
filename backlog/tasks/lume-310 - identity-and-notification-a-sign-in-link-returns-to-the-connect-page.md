@@ -1,9 +1,10 @@
 ---
 id: LUME-310
 title: 'identity and notification: a sign-in link returns to the connect page'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:01:10Z'
+updated_date: '2026-12-21T01:03:00Z'
 labels:
   - agents
   - console
@@ -68,3 +69,22 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From identity `use-cases/request-sign-in-link.md`, `application.md` (`SignInLinkRequested.authorization`), `web.md`; notification `application.md` (`SignInPage`, `EmailComposer`), `use-cases/send-sign-in-email.md`; `patterns/authentication.md`.
+
+- **`RequestSignInLinkRequest.authorization: UUID?`** (optional). Jackson refuses one that isn't a UUID as 400 `request.field.malformed` on `authorization`, as `OfferRequest.id` does; the spec shows `format: uuid`.
+- **`RequestSignInLink.Command.authorization: AuthorizationId?`**, which the controller builds from the request; `PersonStore.requestSignInLink(email, authorization)` passes it to `SignInLinkRequested`. The API doesn't look it up.
+- **`SignInLinkRequested.authorization: UUID?`**: the front door's event carries the raw UUID, since `AuthorizationId` is `identity`'s internal. An invite publishes none.
+- **`SendSignInEmail.Command.authorization: UUID?`**, from `SignInLinkListener`; `EmailComposer.compose` takes it and builds the link: `lume.web.sign-in-url`, `?authorization=<id>` when there is one, then `#token=...` (`SignInPage`).
+- **Tests**: `RequestSignInLinkWebTest` (a UUID is accepted; one that isn't is 400 `request.field.malformed` on `authorization`); `RequestSignInLinkTest` (the event carries the authorization, and none when none was sent); `SendSignInEmailTest` (the link carries `?authorization=` when the command has one, not otherwise; an invite's doesn't); `InviteOwner`'s event carries none.
+- **Docs**: identity `web.md` (`RequestSignInLinkRequest`), and any layer or use-case file that doesn't already say so.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **`authorization` is a `UUID?` in the request**, not the task diagram's `String?` (agreed with the user): as cellar's `OfferRequest.id`, Jackson refuses a non-UUID as malformed on the field.
+<!-- SECTION:NOTES:END -->
