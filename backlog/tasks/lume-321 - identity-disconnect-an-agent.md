@@ -1,10 +1,10 @@
 ---
 id: LUME-321
 title: 'identity: disconnect an agent'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:42Z'
-updated_date: '2026-12-21T13:31:00Z'
+updated_date: '2026-12-21T13:39:00Z'
 labels:
   - agents
   - console
@@ -77,8 +77,16 @@ Built from identity `use-cases/disconnect-agent.md`, `application.md` and `web.m
     - An unknown id, or another account's connection, is not found.
     - A non-owner, an owner of another account and an agent are refused.
   - `DisconnectAgentWebTest`: 204, the 404 for an unknown id and for a non-UUID, and 401 without a session.
-  - `IdentityPermissionsTest`.
+  - `IdentityPermissionsTest` and `ListMyAccountsTest` gain the new role permission.
 - **Docs**:
   - `disconnect-agent.md`'s flow has the use case refuse when `end` answers false.
   - `application.md` says what `end`'s Boolean means.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The docs disagreed on a connection that doesn't exist. `disconnect-agent.md` had the store refuse with `NotFound`. `application.md` had `end` answer a Boolean, "whether it ended it". We agreed that `end` answers false only when there's no connection in the account. Nothing else reads the result, so RevokeToken, ExchangeCode and RefreshTokens keep their behaviour. Both docs now say this.
+- A `connectionId` that isn't a UUID is 404, as the Refusals table says. `AgentController` now shares one `uuidOf` between the authorization id and the connection id. That's why the spec shows `connectionId` as a plain string.
+- The new role permission shows in `IdentityPermissionsTest`, `ListMyAccountsTest`, `openapi.json` and `mcp-tools.json`'s permission enum.
+<!-- SECTION:NOTES:END -->
