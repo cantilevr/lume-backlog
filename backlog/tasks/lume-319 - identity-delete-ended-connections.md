@@ -1,10 +1,10 @@
 ---
 id: LUME-319
 title: 'identity: delete ended connections'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:36Z'
-updated_date: '2026-12-21T12:43:00Z'
+updated_date: '2026-12-21T12:59:00Z'
 labels:
   - agents
 milestone: m-4
@@ -71,7 +71,7 @@ Docs to update: none.
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-From identity's `use-cases/delete-ended-connections.md`, `jobs.md`, `application.md`, `persistence.md`, `domain.md`, `testing.md`, `patterns/retention.md` and platform's Erasing history. Stacked on LUME-318 (#136), whose commits show here until it merges.
+From identity's `use-cases/delete-ended-connections.md`, `jobs.md`, `application.md`, `persistence.md`, `domain.md`, `testing.md`, `patterns/retention.md` and platform's Erasing history.
 
 - **Domain**: `Connection.KEPT_INACTIVE` (30 days).
 - **Repositories**: `ConnectionRepository.deleteInactive(account, now)` deletes the account's connections ended 30 days ago (`ended_at`), or not ended and whose latest refresh token (refresh, not rotated) expired 30 days ago, or not ended, holding no refresh token, and created 30 days ago; it answers their ids. `ConnectionRepository.TABLE = "identity.connection"` (agreed with the user: the core can't import jOOQ), and a repository test checks it equals `CONNECTION`'s qualified name.
@@ -80,3 +80,16 @@ From identity's `use-cases/delete-ended-connections.md`, `jobs.md`, `application
 - **Tests** (`@Isolated`, through `SweptRows`): `DeleteEndedConnectionsTest`: ended, expired-refresh and never-exchanged connections at and just inside the cutoff, checked against the domain's rule; their tokens gone; their change rows erased, old and new, while the command's log entry stays; another account's untouched. `OAuthSweepTest`: the job deletes dead data and each open account's ended connections, logging one `identity:connections:delete-ended` per account. `ConnectionRepositoryTest`: `TABLE` matches jOOQ.
 - **Docs**: platform's Erasing history says where the name comes from; identity's layer and use-case files follow the code.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Built stacked on LUME-318's branch, as agreed with the user; rebased onto `cellar/agents` once #136 merged.
+- Agreed with the user: `ChangeHistory.erase`'s table name is `ConnectionRepository.TABLE`, a constant on the port, since Konsist keeps jOOQ out of the core; `ConnectionRepositoryTest` checks it equals `CONNECTION`'s qualified name. platform's persistence.md (Erasing history) and identity's persistence.md and application.md say so.
+- `deleteInactive` is one `delete … returning id`, in the account, reading `oauth_token` for the latest refresh token (refresh, not rotated) and for whether any refresh token exists. `JooqOAuthTokenRepository.REFRESH` is now visible to the adapter package, so the kind's key isn't written twice.
+- `ConnectionStore.deleteInactive` deletes, then the deleted connections' tokens (`deleteOf`), then erases their change rows, all in the command's writing transaction in the account.
+- `OAuthSweep` answers the sum: the dead data's rows plus each account's deleted connections. The order is visible in `OAuthSweepTest`: a client named only by an ended connection outlives the run, since the dead data goes first.
+- `DeleteEndedConnectionsTest` checks its own tokens by id rather than counting tokens without a connection across the table: other tests' leftovers made that count fail in the full suite.
+- From review: a kept connection holding an old rotated refresh token expired past the cutoff is a case in the first test, so only the latest refresh token decides (checked by removing the `rotated_at is null` filter: the test fails).
+- The new System permission regenerates `openapi.json` and `mcp-tools.json`; platform's jobs table now describes the per-account step.
+<!-- SECTION:NOTES:END -->
