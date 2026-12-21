@@ -1,10 +1,10 @@
 ---
 id: LUME-311
 title: 'Connect: the request'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:13Z'
-updated_date: '2026-12-21T01:22:00Z'
+updated_date: '2026-12-21T01:42:00Z'
 labels:
   - agents
   - console
@@ -58,3 +58,23 @@ From `pages/connect.md`, `patterns/routing.md`, `patterns/features.md` and the d
 - `ui/CardPage`: a header with media (the agent's icon in a box beside its name and line), and fine print made optional, since the connect page has no terms line; `features.md` follows.
 - Tests: the route's page test for each state, the hooks' tests, `CardPage`'s; `test/builders/people.ts`' owner holds `identity:agents:connect`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Client 4.20.0 is the API's version with "identity: allow an authorization" (the client's version is the API's). It also brings five refusal codes with no sentence yet; agreed with the user: `identity.authorization.*` read "This request has expired. Start again from your agent." (in `identity`, `connect.md`), `request.too_many` "Too many requests. Wait a moment and try again." (`errors.md`), `cellar.seller.not_found` "This seller doesn't exist." (in `cellar`, noted in `errors.md`, since Console never calls it).
+- lume-api's spec types `/identity/authorizations/{id}`'s id as a string on purpose (it answers a malformed one as `not_found`), so `isAuthorizationId` checks it with `z.uuid()`, and a malformed id shows Gone without a call. A draft to type it as a UUID, as every other path id is, is proposed.
+- The languages under the card: signed in, the route sets your language on every load, so the sign-in page's `LanguageLinks` (which `router.invalidate()`s) would switch straight back. Agreed with the user: on Ask and No account they send Change my language, as your menu does (`identity`'s new `YourLanguageLinks`); on Invalid, Gone and Loading, which load no one, they're the browser's choice, as on Sign in. `connect.md` and `language.md` say so.
+- `_signedIn`'s loading of you (Sentry's user, the language) moved to `identity`'s `loadYou`, which both routes call; each maps a 401 to its own `/sign-in`.
+- Loading: the router's pending state already waits 300 ms, so the card shows then with its spinner in it, rather than an empty card first and the spinner 300 ms later as the design has it; `connect.md`'s Loading row says so.
+- `ui/`: `CardPage` takes `footer`, `media` (an icon in a 40px box beside the title and line, muted with `isMediaMuted`), `isPending` (a spinner in a 256px card), and its content and fine print are optional, since Connect has no terms line. `Consent` is new: the question and its lines. `features.md` follows.
+- Allow and Cancel are drawn in `CardPage`'s new `footer` (the design's `CardFooter`), on Ask and No account, with nothing behind them yet: LUME-312 wires them.
+- Gone once the API has refused the request is drawn signed in, so its languages send Change my language too (`ConnectGone isSignedIn`); Gone from the address alone keeps the browser's choice.
+- `identity`'s `loadYouOrSignIn(queryClient, signInHref)` loads you for both `_signedIn` and `/connect`.
+
+### For the user (from review)
+
+- The design draws Invalid, Gone and No account's icons at 20px, muted; `CardPage` draws them at 16px in the title's colour, as Sign in's states. Unchanged here.
+- Any refusal on load other than the Gone codes (a 429 `request.too_many`, say) shows the router's default "This page couldn't load"; `connect.md` and `errors.md` don't say which state it should be.
+- `vitest.config.ts`: `zod` joins the browser project's `optimizeDeps.include`, since Vite found it mid-run and reloaded.
+<!-- SECTION:NOTES:END -->
