@@ -1,9 +1,10 @@
 ---
 id: LUME-320
 title: 'identity: list the connected agents'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:01:39Z'
+updated_date: '2026-12-21T13:10:00Z'
 labels:
   - agents
   - console
@@ -68,3 +69,20 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Built from identity `use-cases/list-agents.md`, `application.md`, `persistence.md`, `web.md` and `domain.md`.
+
+- **Domain**: `OAuthToken.lastUse` (`lastUsedAt`, or `rotatedAt`, or else `createdAt`), as `domain.md` already lists it.
+- **Persistence**: `ConnectionRepository.listActive(account, now)` answers `ConnectionRow`s (connection, client's name, redirect host, person's name, last use). Its query covers the account's connections that haven't ended and have an unrotated refresh token whose `expires_at` is after `now`. It joins `oauth_client` and `person`, takes last use as `max(coalesce(last_used_at, rotated_at, created_at))` over the connection's tokens, and orders newest first (`created_at desc, id desc`).
+- **Application**: `IdentityPermissions.AGENTS_LIST` among `roles` (not open to agents). `ConnectionView`, and `ConnectionReader.list(@InAccount account)`, read-only, with the clock. `ListAgents` is a `QueryUseCase` whose `Query(account) : ForAccount`.
+- **Web**: `GET /accounts/{accountId}/identity/agents` on `AgentController`, answering `List<AgentResponse>`. The spec is regenerated.
+- **Tests**:
+  - The repository test checks what is and isn't listed, the order, the names and the last use against the domain's `lastUse`.
+  - `ListAgentsTest` checks the use case's variations and refuses a stranger, an owner of another account and an agent.
+  - A web test checks the 200 body and the 401 without a session.
+  - `IdentityPermissionsTest` checks the new role permission.
+- **Docs**: `application.md` gets `-Clock clock` on `ConnectionReader`, and the use case and layer files are checked against the code.
+<!-- SECTION:PLAN:END -->
