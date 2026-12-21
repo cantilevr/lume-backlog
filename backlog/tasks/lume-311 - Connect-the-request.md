@@ -1,9 +1,10 @@
 ---
 id: LUME-311
 title: 'Connect: the request'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:01:13Z'
+updated_date: '2026-12-21T01:22:00Z'
 labels:
   - agents
   - console
@@ -44,3 +45,16 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `pages/connect.md`, `patterns/routing.md`, `patterns/features.md` and the designs `#connect`, `#connect-several`, `#connect-unverified`, `#connect-invalid`, `#connect-gone`, `#connect-no-account`, `#connect-loading`.
+
+- Bump `@cantilevr/lume-api-client` to 4.20.0, the version with "identity: allow an authorization", for `getAuthorization` and `identity:agents:connect` (`permissionOf.allowAuthorization`).
+- `identity`: `model/authorization.ts` (`Authorization`, `ClientKind`) and `api/use-authorization.ts` (`authorizationQuery`, `loadAuthorization`, `useAuthorization`, mapping the API's answer); exported from `index.ts` with `LanguageLinks`, which the page shows under its card.
+- `account`: `api/use-connectable-accounts.ts`: your accounts holding `identity:agents:connect` (through `platform/access`' `isHeld`, since only `platform/access` reads `.permissions`), and the one to start on (`lume.lastAccount` when it's among them, else the first). `pages/connect-page.tsx` draws Ask, with the account named in the sentence or a `Select`, Invalid, Gone and No account; Allow and Cancel are drawn, and LUME-312 wires them.
+- `app/routes/connect.tsx`, outside `_signedIn`: validates `authorization` and `error`; `?error=` draws Invalid and a missing or non-UUID `authorization` draws Gone, calling nothing; else loads you as `_signedIn` does (language, Sentry's user), a 401 going to `/sign-in?authorization=<id>`; then loads the authorization and your accounts. `not_found`, `expired` and `answered` draw Gone; no answer or a 5xx draws "Couldn't reach lume". Its title, "Connect an agent · lume"; the card, then a spinner, while it loads.
+- `ui/CardPage`: a header with media (the agent's icon in a box beside its name and line), and fine print made optional, since the connect page has no terms line; `features.md` follows.
+- Tests: the route's page test for each state, the hooks' tests, `CardPage`'s; `test/builders/people.ts`' owner holds `identity:agents:connect`.
+<!-- SECTION:PLAN:END -->
