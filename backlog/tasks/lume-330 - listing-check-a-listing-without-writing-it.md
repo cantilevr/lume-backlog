@@ -1,9 +1,10 @@
 ---
 id: LUME-330
 title: 'listing: check a listing without writing it'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:02:08Z'
+updated_date: '2026-12-21T16:35:00Z'
 labels:
   - cellar
 milestone: m-4
@@ -52,3 +53,11 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `ListingApi.check(account, listing, languages)`: `ListingApiImpl` maps the `NewListing` with `FrontDoorTypes.content`, as `create` does, and calls `ListingStore.check`.
+- `ListingStore.check(@InAccount account, content, languages)`, `@Transactional` so it joins the caller's transaction: calls `Listing.create` on the content and drops the result, calling no repository. Both steps of `create`'s refusals (the values, then what spans the listing) are `check`'s by the same code.
+- `ListingCheckTest`, through the front door, inside a command: `check` and `create` refuse the same inputs alike (same refusal, same codes on the same fields) for a value's rule and for one that spans the listing; `check` accepts what `create` accepts, and writes nothing (no rows in the account's listing tables).
+<!-- SECTION:PLAN:END -->
