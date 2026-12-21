@@ -1,10 +1,10 @@
 ---
 id: LUME-326
 title: 'cellar: a duplicate wine is refused'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:57Z'
-updated_date: '2026-12-21T15:31:00Z'
+updated_date: '2026-12-21T15:37:00Z'
 labels:
   - cellar
   - console
@@ -54,17 +54,17 @@ Docs to update: doc-4, Catalogue: the same wine can't be added twice.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Adding a wine the account already has is 422 `cellar.wine.duplicate`, with `wine`, the other's id, and saves nothing
-- [ ] #2 A change that makes a wine another's twin is refused the same way; one that keeps it as it was passes
-- [ ] #3 Two adds of the same wine at once save one and refuse the other; another account adding it doesn't wait
-- [ ] #4 A wine with no producer or no name is never refused as a duplicate
+- [x] #1 Adding a wine the account already has is 422 `cellar.wine.duplicate`, with `wine`, the other's id, and saves nothing
+- [x] #2 A change that makes a wine another's twin is refused the same way; one that keeps it as it was passes
+- [x] #3 Two adds of the same wine at once save one and refuse the other; another account adding it doesn't wait
+- [x] #4 A wine with no producer or no name is never refused as a duplicate
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -92,3 +92,9 @@ From cellar `application.md` (`SameWines`, "A wine the same as another of the ac
 - The review's points, agreed with the user: `add` keeps `add-wine.md`'s order, the duplicate checked before `listing`'s rules run in `create`, while `application.md` has Add wines run `listing`'s rules first. So a wine that's both a duplicate and named in a language the account doesn't have is refused differently by the two. Lining them up is left to LUME-331. Twins saved before this rule are refused on any save of either one, until one is renamed or removed; that's left as it is.
 - `openapi.json` regenerated: `cellar.wine.duplicate` joins add's and change's refusals.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/142
+<!-- SECTION:FINAL_SUMMARY:END -->
