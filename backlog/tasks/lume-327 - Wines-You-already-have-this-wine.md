@@ -1,10 +1,10 @@
 ---
 id: LUME-327
 title: 'Wines: "You already have this wine"'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:02:00Z'
-updated_date: '2026-12-21T15:52:00Z'
+updated_date: '2026-12-21T16:12:00Z'
 labels:
   - cellar
   - console
@@ -35,15 +35,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 On Add a wine and a wine's page, `cellar.wine.duplicate` shows "You already have this wine." above Save, with "Open it" opening the other wine; the form keeps its values
-- [ ] #2 An end-to-end test adds the same wine twice and opens the first from the alert
+- [x] #1 On Add a wine and a wine's page, `cellar.wine.duplicate` shows "You already have this wine." above Save, with "Open it" opening the other wine; the form keeps its values
+- [x] #2 An end-to-end test adds the same wine twice and opens the first from the alert
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +66,9 @@ Docs to update: none.
 - Review: `forms.md` said `linkFor(failure)` answers the link's text and address; agreed with the user to keep the code (it takes the refusal and answers the app's own `Link`, as links are passed elsewhere) and change `forms.md`, which now also lists it among `useLumeForm`'s options.
 - "Open it" is an ordinary move away from a form with changes, so it asks "Discard your changes?" first (`forms.md`, "Leaving with unsaved changes"); the end-to-end test confirms Discard.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/86
+<!-- SECTION:FINAL_SUMMARY:END -->
