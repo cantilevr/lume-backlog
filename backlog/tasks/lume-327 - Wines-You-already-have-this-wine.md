@@ -1,9 +1,10 @@
 ---
 id: LUME-327
 title: 'Wines: "You already have this wine"'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:02:00Z'
+updated_date: '2026-12-21T15:37:00Z'
 labels:
   - cellar
   - console
@@ -44,3 +45,15 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `useLumeForm` takes a `linkFor(refusal)` option (`forms.md`, "A refusal not tied to a field"): for a refusal that becomes `FormAlert`'s failure, it answers a link element (its text and address) or nothing; the failure carries it as `link`.
+- `FormAlert` hands the link to `FailureAlert`, which draws it after the sentence, as in `#add-wine-duplicate`: inline, underlined, in the foreground colour. The reference footer stays under it.
+- `features/cellar` gets `duplicateWineLink(accountId)`: for `cellar.wine.duplicate`, a `Link` "Open it" to `/accounts/{accountId}/cellar/wines/{params.wine}`. Add a wine and the wine's page both pass it to `useLumeForm`.
+- Messages: `cellar.wine.duplicate` and `openDuplicate`, in English and Portuguese (`add-wine.md`).
+- Bump `@cantilevr/lume-api-client` to the version with "cellar: a duplicate wine is refused" (LUME-326, lume-api#142, once released).
+- Tests: `use-lume-form` (the link on a refusal, none when `linkFor` answers nothing), `failure-alert`/`form-alert` (the link after the sentence), both pages' tests (the refusal shows the sentence and "Open it" to the other wine, the form keeps its values), and an end-to-end test that adds the same wine twice through Add a wine and opens the first from the alert.
+- Docs: `testing.md`'s end-to-end list, `features.md`'s `FailureAlert` row, and `forms.md` where the option is described.
+<!-- SECTION:PLAN:END -->
