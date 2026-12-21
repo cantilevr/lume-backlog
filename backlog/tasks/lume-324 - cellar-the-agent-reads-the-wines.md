@@ -1,10 +1,10 @@
 ---
 id: LUME-324
 title: 'cellar: the agent reads the wines'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:51Z'
-updated_date: '2026-12-21T14:13:00Z'
+updated_date: '2026-12-21T14:20:00Z'
 labels:
   - agents
   - cellar
@@ -69,16 +69,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An agent lists the wines with Wines' filters and pages, reads a wine, and gets suggestions for producer, region and grape, each answering what the endpoint answers, marked read-only
-- [ ] #2 With Cellar off, Cellar's tools aren't listed, and a call is refused `product.off`
-- [ ] #3 Each tool's description tells the agent what Console's screens tell the seller: drafts and publishing, names in the account's languages, alcohol in tenths, prices in cents with VAT
+- [x] #1 An agent lists the wines with Wines' filters and pages, reads a wine, and gets suggestions for producer, region and grape, each answering what the endpoint answers, marked read-only
+- [x] #2 With Cellar off, Cellar's tools aren't listed, and a call is refused `product.off`
+- [x] #3 Each tool's description tells the agent what Console's screens tell the seller: drafts and publishing, names in the account's languages, alcohol in tenths, prices in cents with VAT
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -134,3 +134,9 @@ Built from cellar `mcp.md`, `application.md` and `web.md`, `patterns/agents.md`,
 - Opening the two permissions shows in `account_get_account`'s answer, so `GetAccountToolTest` now expects them.
 - Review: one fresh-context reviewer, two rounds, and every point is settled. One point, docs ahead of the code, went to the user, as described above.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/140
+<!-- SECTION:FINAL_SUMMARY:END -->
