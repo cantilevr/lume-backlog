@@ -1,10 +1,10 @@
 ---
 id: LUME-316
 title: 'identity: revoke a token'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:27Z'
-updated_date: '2026-12-21T11:07:00Z'
+updated_date: '2026-12-21T11:23:00Z'
 labels:
   - agents
 milestone: m-4
@@ -49,15 +49,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Revoking a live access or refresh token ends its connection as `REVOKED`, so neither of its tokens works
-- [ ] #2 An expired, rotated, unknown or another client's token answers 200 too, and changes nothing
+- [x] #1 Revoking a live access or refresh token ends its connection as `REVOKED`, so neither of its tokens works
+- [x] #2 An expired, rotated, unknown or another client's token answers 200 too, and changes nothing
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,5 +80,11 @@ From identity's `use-cases/revoke-token.md`, `application.md`, `web.md` and `tes
 - Spring merges the URL's query with the form body, so revoke took a token from the query, putting its secret in URL logs. Agreed with the user to refuse a query parameter as `/oauth/token` does: `refuseQuery` is shared by both endpoints, and `revoke-token.md` and `web.md` say so. The refusal row also names an empty parameter, treated as one not sent.
 - `openapi.json` and `mcp-tools.json` regenerated: their `Permission` enum and `x-held-outside-accounts` now list `identity:oauth-tokens:revoke`.
 - `liveConnectionOf` keeps the `isEnded` check `application.md` prescribes, mirroring `active` and `refresh`, although ending a connection deletes its tokens, so no test can reach it on its own.
-- Reviewed by a fresh-context reviewer over two rounds. Seven findings: the query parameters, the empty-parameter row, a renamed test, tests split to one condition each, `invalid_grant` asserted in the web test, and a test using its helper were all fixed. One was left out by agreement: the same `ClientIdentifier.parse`-then-`byClientId` code is now in `ExchangeCode`, `RefreshTokens` and `RevokeToken`, and sharing it belongs in its own task, not this one. Nothing open.
+- Reviewed by a fresh-context reviewer over two rounds. Seven findings: the query parameters, the empty-parameter row, a renamed test, tests split to one condition each, `invalid_grant` asserted in the web test, and a test using its helper were all fixed. The seventh, the same `ClientIdentifier.parse`-then-`byClientId` code in `ExchangeCode`, `RefreshTokens` and `RevokeToken`, was first left for a later task, then done here as the user asked: `OAuthClientReader.byClientId(raw)` takes the raw `client_id` and answers none for one not of a client id's form, beside the `ClientIdentifier` form `ClientResolver` uses (`application.md` updated). `ExchangeCode` and `RefreshTokens` keep a one-line `clientOf` that refuses as `identity.oauth_client.unknown`, since inlining the throw puts `RefreshTokens.execute` over detekt's `ThrowsCount`. Nothing open.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/134
+<!-- SECTION:FINAL_SUMMARY:END -->
