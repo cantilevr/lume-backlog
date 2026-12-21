@@ -1,10 +1,10 @@
 ---
 id: LUME-314
 title: An agent connects, end to end
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:22Z'
-updated_date: '2026-12-21T01:31:00Z'
+updated_date: '2026-12-21T01:41:00Z'
 labels:
   - agents
 milestone: m-4
@@ -63,3 +63,14 @@ Build:
 - `AgentConnectsTest`, beside `McpEndpointTest` in `identity`'s `adapter/security`: an account (`account`'s `AccountBuilder`), its owner, then, on each revision, the SDK's client given `<issuer>/mcp` and the account's id lists the tools and calls `account_get_account`, which answers the account. Once with a registered client (#1), once with a metadata-document client served by `FakeClientMetadataFetcher` (#2).
 - Docs: identity `testing.md` (the test, `OAuthAgent`, the context), platform `mcp/mcp.md` Testing.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Where it lives**: `AgentConnectsTest` sits in `identity`, beside `McpEndpointTest`, as identity's `testing.md` placed it. It imports `account`'s `AccountFixtures`, so that `account_get_account` has a real account to answer.
+- **The SDK's hooks**: on 2026-07-28, `HttpClientMcpTransport` with `McpHttpAuthorizationErrorHandler.fromSync` and `McpHttpRequestCustomizer.fromSync`. On the earlier revisions, `HttpClientStreamableHttpTransport` with `McpHttpClientTransportAuthorizationErrorHandler` and `addHttpRequestCustomizer`, since the older forms are deprecated and the build fails on warnings. The two `McpClient`s clash, so they're imported as `ModernMcpClient` and `EarlierMcpClient`.
+- **`OAuthAgent` checks what a real agent checks**: the protected resource's `resource` is the `/mcp` address it was given (RFC 9728), the issuer, S256, and the answer's `state` and `iss` (RFC 9207). Given a document, it asserts the server supports one and never registers. It connects once, so a token that works only for one request fails the test instead of passing by connecting again.
+- **Console's part**: from the connect page's address, the test reads the authorization, signs the owner in, reads it (`GET /identity/authorizations/{id}`), and allows it (`POST /accounts/{id}/identity/agents`). It hands the `redirectTo` back to the agent. The redirect URI is loopback and never listened on.
+- **Loopback**: the probe, `server.address` and the issuer share one address, `127.0.0.1`.
+- **Review**: settled with a fresh-context reviewer in two rounds. All eight findings were fixed in their own commit.
+<!-- SECTION:NOTES:END -->
