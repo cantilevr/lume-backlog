@@ -1,10 +1,10 @@
 ---
 id: LUME-323
 title: 'Agents: Disconnect'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:48Z'
-updated_date: '2026-12-21T13:52:00Z'
+updated_date: '2026-12-21T14:10:00Z'
 labels:
   - agents
   - console
@@ -62,3 +62,17 @@ Built from `pages/agents.md` (Disconnect, its states, its text), `patterns/data.
 - End to end (`e2e/agents.spec.ts`): register an agent, allow it on the connect page, exchange its code for a token at `/oauth/token` (the PKCE verifier now kept by `e2e/support/agents.ts`), see the token accepted on `/mcp`, open Settings > Agents and see it listed, disconnect it, and see the same token refused with 401. `testing.md` describes the new helper.
 - Docs: `features.md` (identity's new file, `DataTable`'s hidden header, `PageHeader`'s title ref), `pages/agents.md` if anything moves.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Client 4.27.0 brings `identity.agent.not_found` (a connection the account doesn't have). Every client code needs a sentence (`test/app/i18n.test.ts`); agreed with the user: "This agent is no longer connected." / "Este agente já não está ligado.", now in `pages/agents.md`'s Text. The page still shows its own toast for it, as for any refusal.
+- The account's name for the dialog comes from the route (`useAccount` from `account`'s index), passed as a prop: `identity` can't import `account`, which imports `identity`.
+- `PageHeader` takes an optional `titleRef`; only then is its `h1` focusable (`tabIndex={-1}`), so other pages are unchanged. `DataTable`'s `Column` gains `isHeaderHidden`, for Disconnect's column (the design's `sr-only` header).
+- Focus after a disconnect: the neighbour (next, else previous) is read when Disconnect is clicked, kept with the asked agent; once the dialog closes, `ConfirmDialog`'s `focusOnClose` focuses its button, else the title. On Cancel or a failure, nothing is set, so `ConfirmDialog` gives focus back to the row's Disconnect.
+- A 403 `access.denied` shows only the access handler's toast, as a wine's Remove does; `pages/agents.md` now says so.
+- `useDisconnectAgent` drops the row from the cache, then invalidates the list without waiting for it, so the dialog closes as soon as the API answers.
+- `AgentTable` takes one optional `disconnect: { onClick, buttonRef }`: without it, the table is read-only.
+- Review (fresh reviewer, all points settled): testing.md's end-to-end list names the new flow; a page test for the 404 refusal, sending a trace id, shows no reference; one `disconnect` prop; the neighbour computed on click, so a row that left on a refetch doesn't send focus to the first row. `onConfirm`'s `asked &&` stays: `asked` outlives the dialog so its title doesn't empty while it closes, and the guard only narrows the type.
+- `e2e/support/agents.ts`: `authorizeUrl` now returns `{ url, verifier }`; `exchangeCode` and `mcpStatusWith` (a legacy `initialize` to `/mcp` with the bearer token). `testing.md` describes them.
+<!-- SECTION:NOTES:END -->
