@@ -1,10 +1,10 @@
 ---
 id: LUME-321
 title: 'identity: disconnect an agent'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:42Z'
-updated_date: '2026-12-21T13:39:00Z'
+updated_date: '2026-12-21T13:50:00Z'
 labels:
   - agents
   - console
@@ -50,15 +50,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An owner disconnects any of the account's agents: 204, its tokens deleted, its next call and refresh refused
-- [ ] #2 Disconnecting one already ended answers 204 and changes nothing; an unknown one is 404 `identity.agent.not_found`
+- [x] #1 An owner disconnects any of the account's agents: 204, its tokens deleted, its next call and refresh refused
+- [x] #2 Disconnecting one already ended answers 204 and changes nothing; an unknown one is 404 `identity.agent.not_found`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -90,3 +90,9 @@ Built from identity `use-cases/disconnect-agent.md`, `application.md` and `web.m
 - A `connectionId` that isn't a UUID is 404, as the Refusals table says. `AgentController` now shares one `uuidOf` between the authorization id and the connection id. That's why the spec shows `connectionId` as a plain string.
 - The new role permission shows in `IdentityPermissionsTest`, `ListMyAccountsTest`, `openapi.json` and `mcp-tools.json`'s permission enum.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/139
+<!-- SECTION:FINAL_SUMMARY:END -->
