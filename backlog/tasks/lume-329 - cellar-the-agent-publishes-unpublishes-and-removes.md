@@ -1,10 +1,10 @@
 ---
 id: LUME-329
 title: 'cellar: the agent publishes, unpublishes and removes'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:02:05Z'
-updated_date: '2026-12-21T16:13:00Z'
+updated_date: '2026-12-21T16:26:00Z'
 labels:
   - agents
   - cellar
@@ -78,3 +78,12 @@ From cellar `mcp.md` (`cellar_publish_wine`, `cellar_unpublish_wine`, `cellar_re
 - **Tests** `PublishWineToolTest`, `UnpublishWineToolTest`, `RemoveWineToolTest` through `McpTest`: listing with schemas, description and hints; the answer equals the endpoint's; the command logged as kind agent; refusals as tool errors (`conflict.stale`, `cellar.wine.not_found`, `cellar.wine.incomplete`, `product.off`). `CellarPermissionsTest` checks the agents list, photos, sheets and imports left out.
 - **Docs**: use cases `publish-wine.md`, `unpublish-wine.md`, `remove-wine.md` ("open to agents", a "The tool" section); cellar `mcp.md` diagram; account `mcp.md` if it lists the permissions.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `cellar_remove_wine` answers nothing, as the endpoint's 204, but a tool's output needs an object type with a schema (`Unit` breaks `ToolSchemaGenerator`). Agreed with the user: a `data object NoOutput` in `platform/mcp`, beside `NoInput`, schema `{"type": "object"}`, answered as `{}`. `patterns/agents.md` (Its output) and platform `mcp/mcp.md` (the diagram, Schemas) say so; cellar `mcp.md`'s table says `NoOutput`, `{}` instead of "Nothing".
+- No import permissions exist in the code yet, so `CellarPermissionsTest` holds the agents' set exactly: photos and sheets are out now, and an import permission added later fails it unless it's left out.
+- The review's points, all agreed and fixed: remove's description said photos and sheets are "kept in Console", but they go with the wine and are swept; it read every `cellar.wine.not_found` as "already removed", though a wine never there is refused the same, so it now tells the agent to look for it with `cellar_list_wines` before telling the seller it's gone (`remove-wine.md` says so too); a re-wrap in `patterns/agents.md`.
+- `GetAccountToolTest` and account `mcp.md` follow: an agent's `permissions` now include publish, unpublish and remove.
+<!-- SECTION:NOTES:END -->
