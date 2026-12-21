@@ -1,10 +1,10 @@
 ---
 id: LUME-317
 title: 'platform: erasing change history'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:30Z'
-updated_date: '2026-12-21T12:04:00Z'
+updated_date: '2026-12-21T12:13:00Z'
 labels:
   - agents
 milestone: m-4
@@ -45,15 +45,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `ChangeHistory.erase` deletes the current account's change rows of the named table's deleted rows, and answers how many; `lume_app` still can't delete change rows itself
-- [ ] #2 It deletes nothing, raising, outside an account, without a running command, for a table the history trigger isn't on (or `platform.command` or `platform.command_change`), or when any of the ids is still a live row of the table
+- [x] #1 `ChangeHistory.erase` deletes the current account's change rows of the named table's deleted rows, and answers how many; `lume_app` still can't delete change rows itself
+- [x] #2 It deletes nothing, raising, outside an account, without a running command, for a table the history trigger isn't on (or `platform.command` or `platform.command_change`), or when any of the ids is still a live row of the table
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -89,3 +89,9 @@ From `modules/platform/persistence/persistence.md` (Erasing history), `patterns/
 - Review, round 2: the attack test couldn't tell whether the smuggled code ran, since the rollback hid its delete. Now the smuggled function raises, the temporary table holds a row with the erased id and a policy calling it, and the test asserts the refusal; without the ownership check it fails with "smuggled code ran". A `relkind` check added in round 1 was dropped: removing it failed nothing, as ownership already refuses every `lume_app` relation and migrations attach the trigger only to tables. Every point settled.
 - `ErasingWidgets`, a test-module fixture beside `Widgets`, drives `ChangeHistory.erase`; platform's testing.md describes it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/135
+<!-- SECTION:FINAL_SUMMARY:END -->
