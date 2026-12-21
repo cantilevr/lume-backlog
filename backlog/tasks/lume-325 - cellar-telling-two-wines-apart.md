@@ -1,10 +1,10 @@
 ---
 id: LUME-325
 title: 'cellar: telling two wines apart'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:54Z'
-updated_date: '2026-12-21T14:37:00Z'
+updated_date: '2026-12-21T15:03:00Z'
 labels:
   - cellar
 milestone: m-4
@@ -50,15 +50,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A wine with no producer or no name has no identity; two wines are the same when their producer and vintage match (or both have none) and their names share a text in any language, case and accents ignored
-- [ ] #2 A wine is never its own twin, and wines of another account are never its twins
+- [x] #1 A wine with no producer or no name has no identity; two wines are the same when their producer and vintage match (or both have none) and their names share a text in any language, case and accents ignored
+- [x] #2 A wine is never its own twin, and wines of another account are never its twins
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,7 +67,7 @@ Docs to update: none.
 From cellar `domain.md` (Two wines are the same wine), `persistence.md` (`SameWineRepository`, `cellar.wine`'s `wine_same` index), `patterns/modules.md` (the `findSame` exception) and `platform/command/command-log.md` (Locks).
 
 - **Domain**: `WineIdentity(producer, vintage, names)`, with `of(facts, names)` answering none for a wine with no producer or no name, the producer and each name `folded()`; `sameAs(other)` when the producers are equal, the vintages equal (both none counts) and the names share a text. Tested in `WineIdentityTest`.
-- **Port and adapter**: `SameWineRepository.findSame(account, producer, vintage, except)` in `core/application/port`, and `JooqSameWineRepository`: the account's wines whose producer equals it in `cellar.pt_primary` and whose vintage `is not distinct from` it, leaving out `except`, in the list's order. `grapesAlike` is left to LUME-331.
+- **Port and adapter**: `WineRepository.findSame(account, producer, vintage, except)`, in `JooqWineRepository`: the account's wines whose producer equals it in `cellar.pt_primary` and whose vintage `is not distinct from` it, leaving out `except`, in the list's order. `grapesAlike` is left to LUME-331.
 - **Migration** `V3__index_the_same_wine.sql`: the index `wine_same` on `(account_id, producer collate cellar.pt_primary, vintage)`; jOOQ regenerated.
 - **Lock**: `LockSpace.WINE_IDENTITY(2)`. Nothing takes it yet: LUME-326 does.
 - **Docs**: `patterns/modules.md` stops saying a Konsist rule names `findSame` (agreed: no rule checks that commands only load and save). `persistence.md`'s list of what exists gains `findSame`.
@@ -79,6 +79,13 @@ From cellar `domain.md` (Two wines are the same wine), `persistence.md` (`SameWi
 - No Konsist rule checks that commands only load and save, so `patterns/modules.md`'s "A Konsist rule names it" was dropped rather than a rule written (agreed with the user). The paragraph's following sentence was reworded so "It" no longer reads as `findSame`.
 - `WineIdentity` doesn't trim the names: `listing`'s `TranslatedText` already trims them and drops blank ones, so a name is never blank.
 - `findSame` orders by region, then id: with the producer and vintage fixed, that is the list's order.
-- `JooqWineRepository`'s `PT_PRIMARY` became `internal`, so both repositories share the collation.
+- `findSame` was first a port of its own, `SameWineRepository`, as the docs had it, because `WineRepository` was at detekt's `TooManyFunctions` limit. Agreed with the user: detekt now ignores private functions (`ignorePrivate: true`) and allows 20 per interface, so `findSame` is `WineRepository`'s, and `grapesAlike` will be too. `docs/conventions.md` and cellar's `application.md`, `persistence.md`, `add-wine.md` and `patterns/modules.md` follow; `SellerRepository` stays apart as the one read across accounts.
+- The collation's name, `pt_primary`, is left alone: DRAFT-17 renames it to a neutral one.
 - Postgres can't use `wine_same`'s `vintage` for `is not distinct from`, but `(account_id, producer)` narrows the scan to a handful of rows.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/141
+<!-- SECTION:FINAL_SUMMARY:END -->
