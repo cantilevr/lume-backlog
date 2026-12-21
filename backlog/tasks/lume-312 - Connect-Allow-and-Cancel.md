@@ -1,10 +1,10 @@
 ---
 id: LUME-312
 title: 'Connect: Allow and Cancel'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:16Z'
-updated_date: '2026-12-21T02:11:00Z'
+updated_date: '2026-12-21T02:26:00Z'
 labels:
   - agents
   - console
@@ -52,3 +52,16 @@ From `pages/connect.md` (Allow, Cancel, Couldn't answer), `patterns/forms.md`, `
 - Cancel on "Only an account's owner can connect an agent" answers the same way, its alert above its button.
 - Tests: jsdom tests in `connect-page.test.tsx` for Allow sending the account picked and assigning `redirectTo`, Cancel on both states, busy buttons, Gone and the alert; an end-to-end test that registers a client with a loopback redirect URI, starts an authorization through `/oauth/authorize`, signs in, opens it, allows it and lands on the redirect URI with a `code`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The client already sends an `Idempotency-Key` with every non-GET call, so Allow passes nothing more.
+- `useAllowAuthorization` and `useDenyAuthorization` are one file each in `identity/api`, as `data.md` asks; each sends the browser to `redirectTo` in its `onDone`.
+- The page keeps which answer is out (`ConnectAnswer`) and only clears it on a failure, so the buttons stay disabled once it answers, until the browser has left. `ConnectAnswerButton` draws Allow or Cancel: disabled while either is out, `aria-busy` and the delayed spinner on the one pressed.
+- The alert sits at the end of the card's content, as the design draws it; on No account to connect it's the card's only content.
+- Agreed with the user: once an answer was sent, the page brought back from the back/forward cache (`pageshow`, `persisted`) shows Gone, since the request is answered; brought back before one, it still asks.
+- Agreed with the user: a 401 on Allow or Cancel sends you to `/sign-in?authorization=<id>`, as opening the page does. The 401 handler takes the address from the call's `meta: { signInHref }`, defaulting to `/sign-in?ended`; `identity`'s `signInHrefFor` builds it for the route and both hooks. `data.md` and `errors.md` say so.
+- If the account picked stops being offered (its accounts reloaded), Ask moves to the one it starts on, and Allow sends that one.
+- jsdom's `Location` can't be spied on, and `testing.md` fakes only the API, so the jsdom tests check what's sent and that the buttons stay busy after the answer; the redirects themselves are checked end to end, against the real API, with Playwright standing in for the agent at a loopback redirect URI (`e2e/support/agents.ts`).
+<!-- SECTION:NOTES:END -->
