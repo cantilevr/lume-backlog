@@ -1,10 +1,10 @@
 ---
 id: LUME-327
 title: 'Wines: "You already have this wine"'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:02:00Z'
-updated_date: '2026-12-21T15:37:00Z'
+updated_date: '2026-12-21T15:52:00Z'
 labels:
   - cellar
   - console
@@ -51,9 +51,18 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 - `useLumeForm` takes a `linkFor(refusal)` option (`forms.md`, "A refusal not tied to a field"): for a refusal that becomes `FormAlert`'s failure, it answers a link element (its text and address) or nothing; the failure carries it as `link`.
 - `FormAlert` hands the link to `FailureAlert`, which draws it after the sentence, as in `#add-wine-duplicate`: inline, underlined, in the foreground colour. The reference footer stays under it.
-- `features/cellar` gets `duplicateWineLink(accountId)`: for `cellar.wine.duplicate`, a `Link` "Open it" to `/accounts/{accountId}/cellar/wines/{params.wine}`. Add a wine and the wine's page both pass it to `useLumeForm`.
+- `features/cellar` gets `linkToDuplicate(accountId, text)`, in `wine-form.tsx`: for `cellar.wine.duplicate`, a `Link` to `/accounts/{accountId}/cellar/wines/{params.wine}`. Add a wine and the wine's page both pass it to `useLumeForm`, with "Open it".
 - Messages: `cellar.wine.duplicate` and `openDuplicate`, in English and Portuguese (`add-wine.md`).
-- Bump `@cantilevr/lume-api-client` to the version with "cellar: a duplicate wine is refused" (LUME-326, lume-api#142, once released).
-- Tests: `use-lume-form` (the link on a refusal, none when `linkFor` answers nothing), `failure-alert`/`form-alert` (the link after the sentence), both pages' tests (the refusal shows the sentence and "Open it" to the other wine, the form keeps its values), and an end-to-end test that adds the same wine twice through Add a wine and opens the first from the alert.
-- Docs: `testing.md`'s end-to-end list, `features.md`'s `FailureAlert` row, and `forms.md` where the option is described.
+- Bump `@cantilevr/lume-api-client` to the version with "cellar: a duplicate wine is refused" (LUME-326, lume-api#142).
+- Tests: `use-lume-form` (the link on a refusal, none when `linkFor` answers nothing), `failure-alert` and `form-alert` (the link after the sentence), both pages' tests, and an end-to-end test that adds the same wine twice through Add a wine and opens the first from the alert.
+- Docs: `testing.md`'s end-to-end list and `features.md`'s `FailureAlert` row.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The client is bumped to 4.28.0, released from LUME-326 (lume-api#142), which lists `cellar.wine.duplicate`; the completeness test now covers its sentences. Its `params` stay untyped, so `linkToDuplicate` reads `params.wine` as a string.
+- Review: "Open it" on a wine's page goes to the same route with another `wineId`, which TanStack Router doesn't remount, so the form kept the first wine's values, version and alert. `WinePage` now keys `WineEditor` by the wine, tested by "opens the other wine's own form from the alert"; `wine.md` says so.
+- Review: `forms.md` said `linkFor(failure)` answers the link's text and address; agreed with the user to keep the code (it takes the refusal and answers the app's own `Link`, as links are passed elsewhere) and change `forms.md`, which now also lists it among `useLumeForm`'s options.
+- "Open it" is an ordinary move away from a form with changes, so it asks "Discard your changes?" first (`forms.md`, "Leaving with unsaved changes"); the end-to-end test confirms Discard.
+<!-- SECTION:NOTES:END -->
