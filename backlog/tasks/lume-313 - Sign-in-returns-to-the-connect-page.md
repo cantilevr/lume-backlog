@@ -1,10 +1,10 @@
 ---
 id: LUME-313
 title: Sign in returns to the connect page
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:19Z'
-updated_date: '2026-12-21T02:50:00Z'
+updated_date: '2026-12-21T02:54:00Z'
 labels:
   - agents
   - console
@@ -32,16 +32,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/sign-in?authorization=<id>` sends the id with the link request, and keeps it in the address through every state
-- [ ] #2 Signing in from a link with `?authorization=<id>` lands on `/connect?authorization=<id>`; without it, on `/` as before
-- [ ] #3 Signed in already, `/sign-in?authorization=<id>` goes to `/connect?authorization=<id>`; an id that isn't a UUID is ignored
+- [x] #1 `/sign-in?authorization=<id>` sends the id with the link request, and keeps it in the address through every state
+- [x] #2 Signing in from a link with `?authorization=<id>` lands on `/connect?authorization=<id>`; without it, on `/` as before
+- [x] #3 Signed in already, `/sign-in?authorization=<id>` goes to `/connect?authorization=<id>`; an id that isn't a UUID is ignored
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +65,9 @@ Built from `pages/sign-in.md` (Coming back to an agent) and `patterns/routing.md
 - The token's redirect drops `ended`; an email's link never has it.
 - `pages/sign-in.md`'s "Signed in already" line now names the connect page too; the rest of the docs already described this.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/83
+<!-- SECTION:FINAL_SUMMARY:END -->
