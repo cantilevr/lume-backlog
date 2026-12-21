@@ -1,10 +1,10 @@
 ---
 id: LUME-331
 title: 'cellar: add up to 50 wines'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:02:11Z'
-updated_date: '2026-12-21T17:13:00Z'
+updated_date: '2026-12-21T17:24:00Z'
 labels:
   - agents
   - cellar
@@ -75,17 +75,17 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Add wines adds 1 to 50 wines as drafts, answering one result per wine in the order sent: the wine added, or the problem adding it alone would have answered
-- [ ] #2 A wine the account has, or the same as one earlier in the call, is refused `cellar.wine.duplicate` with `wine` or `index`; a wine with two grapes the database holds equal is refused `cellar.grapes.duplicate`; the others are still added
-- [ ] #3 A refused wine writes nothing, and its event isn't published; a refusal while writing fails the whole command with nothing saved
-- [ ] #4 No wines refuses the whole call as `cellar.wines.required`, and over 50 as `cellar.wines.too_many`, `max` 50
+- [x] #1 Add wines adds 1 to 50 wines as drafts, answering one result per wine in the order sent: the wine added, or the problem adding it alone would have answered
+- [x] #2 A wine the account has, or the same as one earlier in the call, is refused `cellar.wine.duplicate` with `wine` or `index`; a wine with two grapes the database holds equal is refused `cellar.grapes.duplicate`; the others are still added
+- [x] #3 A refused wine writes nothing, and its event isn't published; a refusal while writing fails the whole command with nothing saved
+- [x] #4 No wines refuses the whole call as `cellar.wines.required`, and over 50 as `cellar.wines.too_many`, `max` 50
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -120,3 +120,9 @@ From cellar `use-cases/add-wines.md`, `application.md` (`addAll`), `persistence.
 
 Against the account's wines, the producer is compared by `findSame` in `cellar.pt_primary` ("Weiß" = "Weiss"). Within the call, it is compared by `WineIdentity.sameAs`, with `folded()` ("Weiß" ≠ "Weiss"), as `add-wines.md` prescribes. So one call with "Weißwein" and "Weisswein", same vintage and name, adds both, while two separate calls would refuse the second. This PR follows the docs. The reviewer and I agree it's a design question for you: keep it, or compare producers within the call as the collation does.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/146
+<!-- SECTION:FINAL_SUMMARY:END -->
