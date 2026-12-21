@@ -1,10 +1,10 @@
 ---
 id: LUME-285
 title: 'platform: rate limits for people and anonymous callers'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T22:59:58Z'
-updated_date: '2026-12-19T00:03:00Z'
+updated_date: '2026-12-21T18:29:00Z'
 labels:
   - agents
 milestone: m-4
@@ -70,18 +70,18 @@ Docs to update: doc-5, the API: requests are limited per person and per address.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A person over 600 requests a minute, across every account, is refused with 429 `request.too_many`, `retryAfter` in `params` and `Retry-After` in seconds; another person isn't
-- [ ] #2 An anonymous caller over 120 a minute from one `CF-Connecting-IP` is refused the same way; an IPv6 address counts by its /64; a request without the header, and one to `/oauth/token` or `/oauth/revoke`, isn't counted by address
-- [ ] #3 A 429 on `/oauth/...` answers `{"error": "temporarily_unavailable"}` with `Retry-After`, not a problem
-- [ ] #4 Each refusal counts in `lume.limit.refused`, tagged with its rule; the management port isn't counted
-- [ ] #5 Callers not seen for two windows are forgotten, every minute
+- [x] #1 A person over 600 requests a minute, across every account, is refused with 429 `request.too_many`, `retryAfter` in `params` and `Retry-After` in seconds; another person isn't
+- [x] #2 An anonymous caller over 120 a minute from one `CF-Connecting-IP` is refused the same way; an IPv6 address counts by its /64; a request without the header, and one to `/oauth/token` or `/oauth/revoke`, isn't counted by address
+- [x] #3 A 429 on `/oauth/...` answers `{"error": "temporarily_unavailable"}` with `Retry-After`, not a problem
+- [x] #4 Each refusal counts in `lume.limit.refused`, tagged with its rule; the management port isn't counted
+- [x] #5 Callers not seen for two windows are forgotten, every minute
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -114,3 +114,9 @@ Built from `modules/platform/limits/limits.md`, `docs/configuration.md`, `patter
 
 - A limit under 1 used to make every call under its rule fail with a 500 (a division by zero), as review found. Agreed with the user: `LimitSettings` refuses it in `init`, as `AllowedOrigin` and `ApiKeyHash` check theirs, so the API doesn't start and the error names the setting. `limits.md` and `configuration.md` say so; `LimitSettingsTest` checks it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/110
+<!-- SECTION:FINAL_SUMMARY:END -->
