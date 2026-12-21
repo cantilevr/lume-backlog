@@ -1,10 +1,10 @@
 ---
 id: LUME-316
 title: 'identity: revoke a token'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:27Z'
-updated_date: '2026-12-21T10:53:00Z'
+updated_date: '2026-12-21T11:07:00Z'
 labels:
   - agents
 milestone: m-4
@@ -68,10 +68,17 @@ From identity's `use-cases/revoke-token.md`, `application.md`, `web.md` and `tes
 - **Permission**: `IdentityPermissions.OAUTH_TOKENS_REVOKE` (`identity:oauth-tokens:revoke`), among `anonymous`.
 - **Application**:
   - `OAuthTokenReader.liveConnectionOf(value, client)`: `findByHash` with the value's own kind, live (`isLive`: not expired, not rotated), its connection read across accounts, the client's and not ended; none otherwise. Outside any account, read-only.
-  - `RevokeToken` (`OAUTH_TOKENS_REVOKE`, not claimed): `Command(token: OAuthTokenValue?, clientId: String)`; no token, or no live connection, does nothing; otherwise `ConnectionStore.end(account, connection, REVOKED)`, which deletes both tokens and is logged under the account. `client_id` that isn't a `ClientIdentifier` is just another client: nothing to do.
-- **Web**: `OAuthController.revoke`, `POST /oauth/revoke`, form-encoded: `token` and `client_id` required and each sent once (`identity.oauth_request.invalid`, mapped to `invalid_request` naming it); `token_type_hint` and anything else ignored; `OAuthTokenValue.parse(token)` gives none for a value not of a token's form; answers 200 with no body.
-- **Tests**:
-  - `RevokeTokenTest`: a live access token and a live refresh token each end the connection as `REVOKED`, deleting both tokens, logged under the account; an expired, rotated, unknown, malformed or another client's token, and one whose connection ended, change nothing.
-  - `RevokeTokenWebTest`: 200 with no body for a live token, after which the refresh is `invalid_grant` and the access token no longer reaches `/mcp`; 200 for the expired, rotated, unknown and another client's, leaving the connection; a missing or duplicated `token` or `client_id` is `invalid_request`.
-  - `IdentityPermissionsTest` gains the permission.
+  - `RevokeToken` (`OAUTH_TOKENS_REVOKE`, not claimed): `Command(token: OAuthTokenValue?, clientId: String)`; `OAuthClientReader.byClientId` first (an unknown or malformed `client_id` does nothing), then `liveConnectionOf`; no token or no live connection does nothing; otherwise `ConnectionStore.end(account, connection, REVOKED)`, which deletes both tokens and is logged under the account.
+- **Web**: `OAuthController.revoke`, `POST /oauth/revoke`, form-encoded: `token` and `client_id` required, non-empty and each sent once, and no parameter in the URL's query (`identity.oauth_request.invalid`, mapped to `invalid_request` naming it); `token_type_hint` and anything else ignored; `OAuthTokenValue.parse(token)` gives none for a value not of a token's form; answers 200 with no body.
+- **Tests**: `RevokeTokenTest`, `RevokeTokenWebTest`, and `IdentityPermissionsTest` gains the permission.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A connection names its client by `OAuthClientId`, but the request carries the `client_id` string. Agreed with the user that `RevokeToken` reads the client with `OAuthClientReader.byClientId`, as `RefreshTokens` does; `revoke-token.md`'s diagram and flow gain that step.
+- Spring merges the URL's query with the form body, so revoke took a token from the query, putting its secret in URL logs. Agreed with the user to refuse a query parameter as `/oauth/token` does: `refuseQuery` is shared by both endpoints, and `revoke-token.md` and `web.md` say so. The refusal row also names an empty parameter, treated as one not sent.
+- `openapi.json` and `mcp-tools.json` regenerated: their `Permission` enum and `x-held-outside-accounts` now list `identity:oauth-tokens:revoke`.
+- `liveConnectionOf` keeps the `isEnded` check `application.md` prescribes, mirroring `active` and `refresh`, although ending a connection deletes its tokens, so no test can reach it on its own.
+- Reviewed by a fresh-context reviewer over two rounds. Seven findings: the query parameters, the empty-parameter row, a renamed test, tests split to one condition each, `invalid_grant` asserted in the web test, and a test using its helper were all fixed. One was left out by agreement: the same `ClientIdentifier.parse`-then-`byClientId` code is now in `ExchangeCode`, `RefreshTokens` and `RevokeToken`, and sharing it belongs in its own task, not this one. Nothing open.
+<!-- SECTION:NOTES:END -->
