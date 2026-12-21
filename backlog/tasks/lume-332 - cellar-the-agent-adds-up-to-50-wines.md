@@ -1,10 +1,10 @@
 ---
 id: LUME-332
 title: 'cellar: the agent adds up to 50 wines'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:02:14Z'
-updated_date: '2026-12-21T18:13:00Z'
+updated_date: '2026-12-21T18:23:00Z'
 labels:
   - agents
   - cellar
@@ -51,16 +51,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `cellar_add_wines` answers one result per wine in the order sent, a wine added or its problem, as Add wines answers
-- [ ] #2 No wines, or over 50, is a tool error with `cellar.wines.required` or `cellar.wines.too_many`
-- [ ] #3 Its description says it adds drafts, that a wine already there is refused as a duplicate, and that photos and technical sheets stay in Console
+- [x] #1 `cellar_add_wines` answers one result per wine in the order sent, a wine added or its problem, as Add wines answers
+- [x] #2 No wines, or over 50, is a tool error with `cellar.wines.required` or `cellar.wines.too_many`
+- [x] #3 Its description says it adds drafts, that a wine already there is refused as a duplicate, and that photos and technical sheets stay in Console
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -83,3 +83,9 @@ Add `cellar_add_wines`, `AddWinesTool`, as cellar `mcp.md` and `use-cases/add-wi
 - A wine that can't be read at all refuses the whole call, adding none, as agreed in review: a required field missing or a value of the wrong type as 400 `request.malformed` (`request.field.malformed` on `wines[i].<field>`), a field `AddWineRequest` doesn't have as 422 `request.invalid` (`request.field.unknown`). The arguments are read whole before the tool runs, and such a wine is the agent not following the schema, not a bad row. Values that read but break a rule, a schema limit included, are still refused per wine. The description, cellar `mcp.md` and `add-wines.md`'s Refusals table say so.
 - Docs: cellar `mcp.md` (the item's `ProblemDetail`, the schema's bounds, the unreadable wine) and `use-cases/add-wines.md` (the bounds, the two whole-call refusals for an unreadable wine).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/148
+<!-- SECTION:FINAL_SUMMARY:END -->
