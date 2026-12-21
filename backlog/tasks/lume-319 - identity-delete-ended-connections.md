@@ -1,10 +1,10 @@
 ---
 id: LUME-319
 title: 'identity: delete ended connections'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-18T23:01:36Z'
-updated_date: '2026-12-21T12:59:00Z'
+updated_date: '2026-12-21T13:08:00Z'
 labels:
   - agents
 milestone: m-4
@@ -57,15 +57,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A connection is deleted, with its tokens and its change rows, 30 days after it ended, or 30 days after it stopped being active: its latest refresh token expired (60 days without a refresh), or, for one whose code was never exchanged, 30 days after it was made; the commands' own log entries stay
-- [ ] #2 The sweep runs it once for each open account, in turn, after deleting the dead OAuth data
+- [x] #1 A connection is deleted, with its tokens and its change rows, 30 days after it ended, or 30 days after it stopped being active: its latest refresh token expired (60 days without a refresh), or, for one whose code was never exchanged, 30 days after it was made; the commands' own log entries stay
+- [x] #2 The sweep runs it once for each open account, in turn, after deleting the dead OAuth data
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -93,3 +93,9 @@ From identity's `use-cases/delete-ended-connections.md`, `jobs.md`, `application
 - From review: a kept connection holding an old rotated refresh token expired past the cutoff is a case in the first test, so only the latest refresh token decides (checked by removing the `rotated_at is null` filter: the test fails).
 - The new System permission regenerates `openapi.json` and `mcp-tools.json`; platform's jobs table now describes the per-account step.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/137
+<!-- SECTION:FINAL_SUMMARY:END -->
