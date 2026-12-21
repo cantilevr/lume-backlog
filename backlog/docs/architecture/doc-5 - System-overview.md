@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-19T00:12:00Z'
+updated_date: '2026-12-21T18:30:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -85,6 +85,17 @@ flowchart LR
 | Monitoring configuration | `lume-infra`: Grafana's alert rules, uptime checks and contact points, and the Sentry projects and their keys, as Terraform |
 
 There is one environment, production. There is no redundancy: one server, one database instance.
+
+## Rate limits
+
+`lume-api` limits requests per minute, counting in memory. A person's requests count against the
+person, across every account, at 600 a minute; an anonymous caller's against the address in
+`CF-Connecting-IP` (an IPv6 address by its /64), at 120 a minute. A request without that header, and
+the OAuth token and revocation calls, which come from shared addresses, are not counted by address.
+A request over its limit is refused with a 429 and `Retry-After`; on `/oauth/...` the body is OAuth's
+`temporarily_unavailable`. Each refusal is counted in the `lume.limit.refused` metric, and a job
+every minute forgets callers not seen for two minutes. Both numbers are set in the API's
+configuration. The management port is not limited.
 
 ## Observability
 
