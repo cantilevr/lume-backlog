@@ -1,10 +1,10 @@
 ---
 id: LUME-315
 title: 'identity: refresh tokens'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-18T23:01:24Z'
-updated_date: '2026-12-21T02:03:00Z'
+updated_date: '2026-12-21T02:16:00Z'
 labels:
   - agents
 milestone: m-4
@@ -93,3 +93,15 @@ From identity's `use-cases/refresh-tokens.md`, `application.md`, `domain.md` and
 - **Docs**: Exchange code's refusal row for `refresh_token` (now supported), and `application.md`'s diagram gains `OAuthTokenStore --> ConnectionRepository`, which its prose already needs.
 - **Tests**: `OAuthTokenTest` for the grace; `RefreshTokensTest` for each refusal, rotation, reuse inside and after the grace, membership gone, the limit and its counter; `RefreshTokensWebTest` for the RFC 6749/9700 cases (a token used twice, an access token's secret as a refresh token, another known client's token, the 429 with another connection from the same address passing); `RateLimitsTest` and `LimitSettings` for the new rule.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `LUME-314`'s pull request was closed unmerged, so this branches from `cellar/agents` without it.
+- `OAuthTokenStore.refresh` re-reads the connection after locking the token, as `application.md`'s prose says; its class diagram lacked the `OAuthTokenStore --> ConnectionRepository` arrow, now added.
+- `refresh-tokens.md` brought in line with the code: `RefreshTokens --> OAuthIssuer`, the `resource` check as the flow's first step (as in Exchange code), and the `invalid_request` row naming empty and query parameters, which the shared `sentOnce` refuses.
+- The use case doesn't check `isEnded` itself: ending a connection deletes its tokens, so `connectionOf` finds none, and a race is caught by the store after its lock.
+- `connectionOf` and `refresh` take the client's `OAuthClientId`, which the connection names. `liveConnectionOf` is left to LUME-316 (revoking).
+- `Role` has only `OWNER`, so `MEMBERSHIP_GONE` is tested by removing the membership.
+- Reviewed by a fresh-context reviewer: four findings (a redundant `isEnded` guard, two `refresh-tokens.md` mismatches, the 429 web test sharing its address with the class), all fixed in `LUME-315: refresh checks only what its flow names`; nothing open.
+<!-- SECTION:NOTES:END -->
