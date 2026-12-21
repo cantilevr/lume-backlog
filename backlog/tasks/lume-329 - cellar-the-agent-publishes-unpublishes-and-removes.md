@@ -1,9 +1,10 @@
 ---
 id: LUME-329
 title: 'cellar: the agent publishes, unpublishes and removes'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-18T23:02:05Z'
+updated_date: '2026-12-21T16:13:00Z'
 labels:
   - agents
   - cellar
@@ -61,3 +62,19 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From cellar `mcp.md` (`cellar_publish_wine`, `cellar_unpublish_wine`, `cellar_remove_wine`, `WineVersionInput`, safe to repeat, the descriptions, what's left out), `patterns/agents.md` (A module's tools, Repeating a call) and platform `mcp/mcp.md` (A call, Schemas).
+
+- **`CellarPermissions.agents`** gains `WINES_PUBLISH`, `WINES_UNPUBLISH` and `WINES_REMOVE`; photos, sheets and imports stay closed.
+- **`WineVersionInput`** (`wineId`, `version`), shared by the three tools.
+- **`PublishWineTool`** (`cellar_publish_wine`): output `WineResponse`, sends `PublishWine.Command`, `idempotent`.
+- **`UnpublishWineTool`** (`cellar_unpublish_wine`): output `WineResponse`, sends `UnpublishWine.Command`, `idempotent`.
+- **`RemoveWineTool`** (`cellar_remove_wine`): answers nothing, sends `RemoveWine.Command`, `destructive` and `idempotent`.
+- **Descriptions**: what each does; a stale version is refused `conflict.stale`, perhaps by this very call, so read the wine again; publishing a published wine or unpublishing a draft changes nothing; once removed a repeat is `cellar.wine.not_found`; publishing an incomplete wine is refused `cellar.wine.incomplete` with `missing`; photos and technical sheets stay in Console.
+- **`mcp-tools.json`** regenerated with `-PwriteMcpTools`.
+- **Tests** `PublishWineToolTest`, `UnpublishWineToolTest`, `RemoveWineToolTest` through `McpTest`: listing with schemas, description and hints; the answer equals the endpoint's; the command logged as kind agent; refusals as tool errors (`conflict.stale`, `cellar.wine.not_found`, `cellar.wine.incomplete`, `product.off`). `CellarPermissionsTest` checks the agents list, photos, sheets and imports left out.
+- **Docs**: use cases `publish-wine.md`, `unpublish-wine.md`, `remove-wine.md` ("open to agents", a "The tool" section); cellar `mcp.md` diagram; account `mcp.md` if it lists the permissions.
+<!-- SECTION:PLAN:END -->
