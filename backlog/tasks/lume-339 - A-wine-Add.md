@@ -4,11 +4,13 @@ title: 'A wine: Add'
 status: To Do
 assignee: []
 created_date: '2026-12-22T19:16:34Z'
+updated_date: '2026-12-22T20:51:49Z'
 labels:
   - cellar
 milestone: m-5
 dependencies:
   - LUME-335
+  - LUME-352
 type: feature
 project: lume-cellar
 ordinal: 283000

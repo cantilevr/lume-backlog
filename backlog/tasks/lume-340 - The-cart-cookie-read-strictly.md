@@ -4,6 +4,7 @@ title: The cart cookie, read strictly
 status: To Do
 assignee: []
 created_date: '2026-12-22T19:16:37Z'
+updated_date: '2026-12-22T20:51:49Z'
 labels:
   - cellar
 milestone: m-5
@@ -26,7 +27,7 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A cart cookie that can't be read, or breaks a rule of `patterns/cart.md` (an id that isn't a UUID, a quantity outside 1 to 99, more than 20 lines), is an empty cart, and the next Add replaces it
+- [ ] #1 A cart cookie that can't be read, or breaks a rule of `patterns/cart.md` (a wine id that isn't a UUID, a size or units that aren't whole numbers above zero, a quantity outside 1 to 99, more than 20 lines), is an empty cart, and the next Add replaces it
 - [ ] #2 Two lines for the same format are one, their quantities summed up to 99
 <!-- AC:END -->
 
