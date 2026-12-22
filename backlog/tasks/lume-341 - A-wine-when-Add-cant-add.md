@@ -1,10 +1,10 @@
 ---
 id: LUME-341
 title: 'A wine: when Add can''t add'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:40Z'
-updated_date: '2026-12-22T23:50:00Z'
+updated_date: '2026-12-22T23:55:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -52,3 +52,12 @@ From `patterns/cart.md` ("Each action but `emptyCart` reads the cart's wines fir
   - `e2e/wine.spec.ts`: Add on a wine unpublished since the page loaded shows "This wine is no longer in the catalogue." and writes no cookie.
 - **Docs:** `cart.md` says how the page shows the wine as it is now (`refresh()`). `testing.md`'s rows list the new tests.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `refresh()` is called for every `"unchanged"` answer, even for arguments refused before any call. That costs one render of the page, and keeps a single rule.
+- `AddToCart` catches any rejection of its action. That covers a 5xx or no answer from the API, which the action throws (so `onRequestError` logs it), and also a request the server never answered, or an action id an older page posts after a deploy (`rendering.md`).
+- The end-to-end runs here went against an API already on port 8080 (another lume stack's e2e API), since `lume-cellar-e2e`'s own couldn't bind it. CI runs its own.
+- Checked that the new end-to-end test fails without `refresh()`: the not-found page doesn't show.
+<!-- SECTION:NOTES:END -->
