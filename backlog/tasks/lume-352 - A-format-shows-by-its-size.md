@@ -1,9 +1,10 @@
 ---
 id: LUME-352
 title: A format shows by its size
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T20:51:38Z'
+updated_date: '2026-12-22T22:01:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -40,3 +41,22 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+A format is its size and units, with no label or id (LUME-336); the wine's page and the cart's design follow.
+
+- Bump `@cantilevr/lume-api-client` to 5.0.0, LUME-336's version.
+- `wine`'s `Offer` loses `id` and `label`; `getWine` stops mapping them.
+- `OfferRow` shows a format's size and price alone (`offerSizeOf`): "750 ml", "1,5 l", "Case of 6 x 750 ml". `OfferItem`'s `label` prop becomes `size`. The offers' React key is the size and units.
+- Tests and e2e fixtures lose the offers' labels and ids.
+- Docs: `pages/wine.md` (A format, `OfferRow`), `patterns/layout.md` (`OfferList`, `OfferItem`: a format's size and price), `patterns/cart.md` (a cookie line is `wine.ml.units.quantity`, the millilitres and units read strictly as whole numbers above zero; a line whose wine no longer has that size and units is gone; "a format changed in place" goes; the message names a format by its size, without a label).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed: 1500 ml shows its size alone, "1,5 l", not "Magnum, 1,5 l"; criterion #1's example stays as written.
+- Agreed: criterion #2 is verified by `patterns/cart.md` and by the offers carrying no id; the page has no form until LUME-339 builds Add.
+<!-- SECTION:NOTES:END -->
