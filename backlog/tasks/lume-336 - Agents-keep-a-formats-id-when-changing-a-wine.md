@@ -1,10 +1,10 @@
 ---
 id: LUME-336
 title: Agents keep a format's id when changing a wine
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:25Z'
-updated_date: '2026-12-22T19:54:00Z'
+updated_date: '2026-12-22T19:58:00Z'
 labels:
   - cellar
   - agents
@@ -47,5 +47,5 @@ Docs to update: none.
 
 <!-- SECTION:NOTES:BEGIN -->
 - `docs/modules/cellar/mcp.md` already states this; no API doc changes.
-- Based on `lume-335/seller-wines-by-id` until it merges, then retargeted to `cellar/cart`.
+- Built on `lume-335/seller-wines-by-id`; once it merged, `cellar/cart` was merged in and the pull request retargeted there.
 <!-- SECTION:NOTES:END -->
