@@ -1,10 +1,10 @@
 ---
 id: LUME-352
 title: A format shows by its size
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T20:51:38Z'
-updated_date: '2026-12-22T22:06:00Z'
+updated_date: '2026-12-22T23:07:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -31,15 +31,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 On a wine's page, each format shows its size and price ("750 ml", "Magnum, 1,5 l", "Case of 6 x 750 ml"), with no label
-- [ ] #2 Every form on a wine's page names its format by the wine, size and units, with no offer id
+- [x] #1 On a wine's page, each format shows its size and price ("750 ml", "Magnum, 1,5 l", "Case of 6 x 750 ml"), with no label
+- [x] #2 Every form on a wine's page names its format by the wine, size and units, with no offer id
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +62,9 @@ A format is its size and units, with no label or id (LUME-336); the wine's page 
 - `patterns/search.md`'s `{size}` lost "without the seller's label", and the preview test's name with it: there is no label to leave out.
 - Review: the reviewer found no correctness issue; two doc-wording points (rewrapped long lines, and cart.md's "a format no longer offered (the wine no longer has that size and units)") were fixed. No point left open.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/33
+<!-- SECTION:FINAL_SUMMARY:END -->
