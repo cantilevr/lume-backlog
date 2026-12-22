@@ -1,10 +1,10 @@
 ---
 id: LUME-340
 title: The cart cookie, read strictly
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:37Z'
-updated_date: '2026-12-22T20:51:49Z'
+updated_date: '2026-12-22T23:36:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -37,3 +37,15 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `patterns/cart.md` ("The cookie is read strictly") and `patterns/testing.md` (the cart's logic).
+
+- **`features/cart/model/cart.ts`:** `linesOf` reads any value, not only one this app wrote. Each line must be exactly `wine.ml.units.quantity`: the wine's id 22 base64url characters that decode to 16 bytes and encode back to the same 22 (so only one spelling of each id is read); the millilitres and the units digits only, no leading zero, above zero and safe integers; the quantity 1 to 99. No empty line (`a~~b`, a trailing `~`), no extra field, at most 20 lines in the value. Any failure is an empty cart, as a whole.
+- Then two lines for the same wine and format are merged into the first one's place, their quantities summed up to 99.
+- `addToCart` needs no change: it already reads the cookie through `linesOf`, so a broken cookie is an empty cart and its Add writes the new line alone, replacing it.
+- **Tests:** `test/features/cart/cart.test.ts`, each rule broken in turn, and the merge; `test/features/cart/add-to-cart.test.ts`, an Add over a broken cookie writes only its line.
+- **Docs:** none; `cart.md` already says this. The model's comment on `linesOf` drops "a cookie this app wrote".
+<!-- SECTION:PLAN:END -->
