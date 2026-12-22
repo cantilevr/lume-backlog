@@ -1,10 +1,10 @@
 ---
 id: LUME-337
 title: The privacy policy lists the cart's cookie
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:28Z'
-updated_date: '2026-12-22T19:29:00Z'
+updated_date: '2026-12-22T19:31:00Z'
 labels:
   - site
 milestone: m-5
@@ -43,3 +43,10 @@ Docs to update: none.
 - Move `updated` to 2026-12-22 in both languages.
 - Extend `e2e/privacy.spec.ts`'s device-table test with the new row and its 30 days.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The integration branch `cellar/cart` didn't exist in lume-site yet; created from `main` and pushed.
+- Wording follows doc-20's `lume_cart` row and lume-cellar's cart pattern (`Path=/{address}`, so one seller's catalogue). The English "Where" cell is shaped like the Portuguese one: "A cookie for one seller's catalogue, on cellar.lumeserve.com".
+<!-- SECTION:NOTES:END -->
