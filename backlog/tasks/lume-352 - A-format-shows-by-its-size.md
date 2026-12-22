@@ -1,10 +1,10 @@
 ---
 id: LUME-352
 title: A format shows by its size
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T20:51:38Z'
-updated_date: '2026-12-22T22:01:00Z'
+updated_date: '2026-12-22T22:06:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -59,4 +59,6 @@ A format is its size and units, with no label or id (LUME-336); the wine's page 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed: 1500 ml shows its size alone, "1,5 l", not "Magnum, 1,5 l"; criterion #1's example stays as written.
 - Agreed: criterion #2 is verified by `patterns/cart.md` and by the offers carrying no id; the page has no form until LUME-339 builds Add.
+- `patterns/search.md`'s `{size}` lost "without the seller's label", and the preview test's name with it: there is no label to leave out.
+- Review: the reviewer found no correctness issue; two doc-wording points (rewrapped long lines, and cart.md's "a format no longer offered (the wine no longer has that size and units)") were fixed. No point left open.
 <!-- SECTION:NOTES:END -->
