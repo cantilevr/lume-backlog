@@ -1,9 +1,10 @@
 ---
 id: LUME-338
 title: Wines and Shared link name the cart
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:31Z'
+updated_date: '2026-12-22T19:30:00Z'
 labels:
   - cellar
   - console
@@ -39,3 +40,12 @@ Docs to update: doc-4, "Where it's used": "Console's shared link": both warnings
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `cellar` messages (en, pt): replace `noWhatsappContact` with `noWhatsapp` and `noWhatsappLinkEarly` with `noWhatsappLink`, with the cart wording from `pages/wines.md` and `pages/shared-link.md`.
+- `WinesPage` and `CellarLinkLine` use the new keys.
+- Tests: the Wines page's and `CellarLinkLine`'s No WhatsApp tests expect the new sentences; Wines gains a Portuguese check, as `CellarLinkLine` has, so both pages are checked in both languages.
+- Docs: `wines.md` loses the Cart milestone row and its Shared catalogue row names `noWhatsapp`, and the `noWhatsappContact` key row goes; `shared-link.md`'s "Without a WhatsApp contact" bullet quotes the cart wording as `noWhatsappLink`, and the `noWhatsappLinkEarly` row goes.
+<!-- SECTION:PLAN:END -->
