@@ -1,10 +1,10 @@
 ---
 id: LUME-339
 title: 'A wine: Add'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:34Z'
-updated_date: '2026-12-22T23:13:00Z'
+updated_date: '2026-12-22T23:25:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -66,4 +66,12 @@ From `patterns/cart.md`, `pages/wine.md`, `patterns/layout.md` and the designs `
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: addToCart's guards (no seller or WhatsApp, unpublished wine, a format not the wine's, a quantity outside 1–99, a 21st line) are built and tested here, so the cookie only ever gets lines LUME-340's strict reader accepts. LUME-341 adds the page's answer to them.
 - Agreed with the user: "Added" shows for 3 seconds after an Add that added.
+- Agreed with the user: an Add to a line already at 99 changes nothing, shows no "Added", and doesn't rewrite the cookie (`cart.md`, `wine.md`).
+- "Added" lasts 3 seconds, and the status is empty while an Add is pending (through `useFormStatus` in `AddForm`). So each Add that adds is new text in the status and is announced again, and an unchanged Add ends with none.
+- The client was already at 5.0.0, with `?ids=`, from LUME-352: there was nothing to bump.
+- `AddToCart` gets its words as props from `OfferRow`, as `MoreWines` does. The root layout's `NextIntlClientProvider` carries only the error page's words, so a Client Component calling `useTranslations("wine")` fails with `MISSING_MESSAGE`. The e2e test caught this.
+- The status region is `empty:sr-only`, not `empty:hidden`: hidden, it would leave the accessibility tree while empty, and a screen reader could miss "Added".
+- `AddForm` is a new `ui/` component (a form with a stepper, Add and a status), since a feature's components have no HTML. `OfferItem` takes an `action`.
+- The stepper's words, `decrease` and `increase`, are in `shop`'s messages, with the other words on every page. `quantity`, `add` and `added` are in `wine`'s.
+- `addToCart` takes the format as `{ wineId, volumeMl, units }` and the quantity. A wine id in uppercase is lowercased, as the API answers it. An address must already be in its normal form.
 <!-- SECTION:NOTES:END -->
