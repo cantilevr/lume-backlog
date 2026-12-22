@@ -1,10 +1,10 @@
 ---
 id: LUME-337
 title: The privacy policy lists the cart's cookie
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:28Z'
-updated_date: '2026-12-22T19:31:00Z'
+updated_date: '2026-12-22T19:34:00Z'
 labels:
   - site
 milestone: m-5
@@ -26,14 +26,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The privacy policy's device table lists `lume_cart`, in Portuguese and English, with a new updated date
+- [x] #1 The privacy policy's device table lists `lume_cart`, in Portuguese and English, with a new updated date
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -50,3 +50,9 @@ Docs to update: none.
 - The integration branch `cellar/cart` didn't exist in lume-site yet; created from `main` and pushed.
 - Wording follows doc-20's `lume_cart` row and lume-cellar's cart pattern (`Path=/{address}`, so one seller's catalogue). The English "Where" cell is shaped like the Portuguese one: "A cookie for one seller's catalogue, on cellar.lumeserve.com".
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/17
+<!-- SECTION:FINAL_SUMMARY:END -->
