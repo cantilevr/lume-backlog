@@ -1,10 +1,10 @@
 ---
 id: LUME-340
 title: The cart cookie, read strictly
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:37Z'
-updated_date: '2026-12-22T23:36:00Z'
+updated_date: '2026-12-22T23:44:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -47,5 +47,16 @@ From `patterns/cart.md` ("The cookie is read strictly") and `patterns/testing.md
 - Then two lines for the same wine and format are merged into the first one's place, their quantities summed up to 99.
 - `addToCart` needs no change: it already reads the cookie through `linesOf`, so a broken cookie is an empty cart and its Add writes the new line alone, replacing it.
 - **Tests:** `test/features/cart/cart.test.ts`, each rule broken in turn, and the merge; `test/features/cart/add-to-cart.test.ts`, an Add over a broken cookie writes only its line.
-- **Docs:** none; `cart.md` already says this. The model's comment on `linesOf` drops "a cookie this app wrote".
+- **Docs:** `cart.md`'s "The cookie is read strictly" adds the rules below that it didn't spell out. `testing.md`'s cart logic row adds reading the cookie strictly.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: the reader is stricter than `cart.md` said, with one spelling per id, digits with no leading zero, and safe integers. `cart.md` now says so, along with the 20 lines counted before merging.
+
+- "20 lines at most" is counted on the cookie's value as written, before two lines for the same format are merged: a value of 21 lines is an empty cart even if two of them would merge.
+- An id must be 22 base64url characters that encode back to themselves. The 22nd character has 4 bits left over, and a decoder ignores them. Without this check, 16 different spellings would read as the same wine.
+- The numbers are read by pattern (digits, no leading zero), not by `Number`. `Number` accepts `7e2`, `0x6`, ` 6` and `""`. Millilitres and units must also be safe integers.
+- `added` and the merge share `addedTo`, the sum up to 99 in the line's place.
+<!-- SECTION:NOTES:END -->
