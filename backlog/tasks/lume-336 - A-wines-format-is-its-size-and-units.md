@@ -1,10 +1,10 @@
 ---
 id: LUME-336
 title: A wine's format is its size and units
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:25Z'
-updated_date: '2026-12-22T21:24:00Z'
+updated_date: '2026-12-22T21:41:00Z'
 labels:
   - cellar
   - agents
@@ -71,18 +71,18 @@ Docs to update: doc-4, "What a wine holds", "Price per format": a format has no 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A wine's formats are sent and answered by size and units, with no label and no id, in Console's endpoints, the public ones and the agents' tools
-- [ ] #2 Changing a wine keeps a format sent with the same size and units, at the price sent; one of a new size or units is a new format, and one left out is removed
-- [ ] #3 Two formats of one wine with the same size and units are refused
-- [ ] #4 cellar_change_wine's description says a wine's formats are told apart by size and units, so a format given another size is a new one and buyers' carts drop the old
-- [ ] #5 A wine saved before keeps its formats, their sizes, units and prices, without labels
+- [x] #1 A wine's formats are sent and answered by size and units, with no label and no id, in Console's endpoints, the public ones and the agents' tools
+- [x] #2 Changing a wine keeps a format sent with the same size and units, at the price sent; one of a new size or units is a new format, and one left out is removed
+- [x] #3 Two formats of one wine with the same size and units are refused
+- [x] #4 cellar_change_wine's description says a wine's formats are told apart by size and units, so a format given another size is a new one and buyers' carts drop the old
+- [x] #5 A wine saved before keeps its formats, their sizes, units and prices, without labels
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -110,3 +110,9 @@ A format (an offer) becomes its size and units: no label, and no id in any reque
 - No test runs a migration over existing data, so criterion 5 is a staging check.
 - Review: the migration's `returning` answered the updated row, so the labels' texts were never deleted; it returns `old.label_text_id` now (checked on Postgres by the reviewer). Also fixed: the TypeScript client tests that still expected labels, `domain.md`'s `change` signature, `WineBuilder.aText`'s leftover limit of 80, an unused import. No point left open.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/152
+<!-- SECTION:FINAL_SUMMARY:END -->
