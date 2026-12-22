@@ -1,9 +1,10 @@
 ---
 id: LUME-341
 title: 'A wine: when Add can''t add'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:40Z'
+updated_date: '2026-12-22T23:50:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -36,3 +37,18 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `patterns/cart.md` ("Each action but `emptyCart` reads the cart's wines first", `addToCart`, "When an action can't read the API") and `pages/wine.md` (a format, `cartFailed`).
+
+- **An Add that changes nothing shows the wine as it is now:** `addToCart` already refuses every case in #1 and answers `"unchanged"`. It now also calls `refresh()` from `next/cache` before it answers `"unchanged"`, so the page renders again from the API. An unpublished wine then shows its not-found page, and a gone format is no longer listed. An Add that adds already renders the page again, because it sets the cookie.
+- **When the API can't be read:** `getSeller` and `listWinesByIds` throw on a 5xx, a 429 or no answer, before the cookie is written, so nothing changes. The action keeps throwing, so `onRequestError` logs the failure and Sentry has it, as `moreWines` does. `wine`'s `AddToCart` catches the rejected action, whatever the failure (an unknown action id after a deploy too, as `rendering.md` says). It then shows `cartFailed` in the format's status until the next try, which clears it.
+- **Text:** `cartFailed` in `wine`'s `en.json` and `pt.json`, passed to `AddToCart` in its `words`.
+- **Tests:**
+  - `test/features/cart/add-to-cart.test.ts`: each unchanged case refreshes the page, an Add that adds doesn't, and a 5xx from the seller or the wines throws with no cookie written.
+  - `test/features/wine/add-to-cart.test.tsx`: a rejected Add shows `cartFailed` and no "Added", and the next try clears it.
+  - `e2e/wine.spec.ts`: Add on a wine unpublished since the page loaded shows "This wine is no longer in the catalogue." and writes no cookie.
+- **Docs:** `cart.md` says how the page shows the wine as it is now (`refresh()`). `testing.md`'s rows list the new tests.
+<!-- SECTION:PLAN:END -->
