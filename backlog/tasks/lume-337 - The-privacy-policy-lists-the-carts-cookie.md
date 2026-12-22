@@ -1,9 +1,10 @@
 ---
 id: LUME-337
 title: The privacy policy lists the cart's cookie
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:28Z'
+updated_date: '2026-12-22T19:29:00Z'
 labels:
   - site
 milestone: m-5
@@ -34,3 +35,11 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add a `lume_cart` row to the device table in `src/content/legal/{pt,en}/privacy.md`, after `lume_lang` and before the place in the catalogue, as `docs/pages/privacy.md` already lists it: a catalogue cookie for one seller's catalogue on cellar.lumeserve.com, 30 days from its last change, keeping the cart you're filling in.
+- Move `updated` to 2026-12-22 in both languages.
+- Extend `e2e/privacy.spec.ts`'s device-table test with the new row and its 30 days.
+<!-- SECTION:PLAN:END -->
