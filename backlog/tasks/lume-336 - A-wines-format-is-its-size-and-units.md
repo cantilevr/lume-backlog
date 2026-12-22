@@ -4,7 +4,7 @@ title: A wine's format is its size and units
 status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:25Z'
-updated_date: '2026-12-22T20:51:35Z'
+updated_date: '2026-12-22T21:24:00Z'
 labels:
   - cellar
   - agents
@@ -88,12 +88,25 @@ Docs to update: doc-4, "What a wine holds", "Price per format": a format has no 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-`cellar_change_wine`'s description says an offer without an `id` is new, but not what that costs. Reword that sentence in `ChangeWineTool.kt` to match cellar `mcp.md` ("Each description tells the agent…"): an offer kept is sent back with its `id`, since one without is a new one and buyers' carts drop the old. The tool's JSON names formats "offers" (Glossary: Cellar calls a wine's offers formats), so the description says "offer". `ChangeWineToolTest` pins the description; update its expected text.
+A format (an offer) becomes its size and units: no label, and no id in any request or answer. The offer keeps an internal id, which Orders and Stock will point at.
+
+- **listing domain:** `Offer` loses `label` and `LABEL_MAX`; `isLike` is the same quantity and units. `ListingEdit`, `EditedOffer`, `Kept` and `Added` go: `Listing.change` takes a `ListingContent`, as `create` does. `changeOffers(offers)` keeps, for each offer sent, the id of the stored offer it's like, with the price sent; the rest are new, and stored offers not sent are dropped. Two alike stay `listing.offer.duplicate`. `listing.label.too_long`, `listing.offer.not_found` and `listing.offer.repeated` go.
+- **listing front door:** `ListingInput`/`OfferInput` merge into `NewListing`/`NewOffer` (agreed); `ListingApi.change` takes a `NewListing`. `ListingOffer` loses `id` and `label`. `FrontDoorTypes.content` serves create, check and change.
+- **persistence:** `V2__drop_offer_labels.sql` deletes the labels' texts and drops `offer.label_text_id`; the repository loses its label handling; jOOQ classes regenerated.
+- **cellar:** one `OfferRequest(volumeMl, units, price)` for add and change, one `OfferView`/`OfferResponse` for Console's and the public wine (agreed merges); `WineForm.listing` builds both; `ChangeWine.Command.listing` is a `NewListing`. Controllers stop listing the removed codes.
+- **agents:** `WINE_TERMS` loses the label; `cellar_change_wine` says offers are told apart by `volumeMl` and `units`, so one given another size is new and buyers' carts drop the old. `mcp-tools.json` regenerated.
+- **spec:** `openapi.json` regenerated. Breaking: labelled `breaking-change`, as agreed.
+- **docs:** listing's `domain.md`, `application.md`, `persistence.md`, `web.md`, `testing.md`; cellar's `web.md`, `application.md` (and the Import design's `DraftOffer`), `domain.md`, `mcp.md`, `testing.md`, `use-cases/add-wine.md`, `use-cases/change-wine.md`; shared's `values.md`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- `docs/modules/cellar/mcp.md` already states this; no API doc changes.
-- Built on `lume-335/seller-wines-by-id`; once it merged, `cellar/cart` was merged in and the pull request retargeted there.
+- Production (one account, 40 wines, 50 formats) has no label and no two formats of one size and units on a wine (checked through the agents' tools, 2026-12-22), so the migration loses nothing.
+- Agreed: the identical pairs left by dropping `id` and `label` are merged (`NewOfferRequest`/`OfferRequest`, `PublicOfferView`/`OfferView`, `PublicOfferResponse`/`OfferResponse`, `ListingInput`/`NewListing`); `ListingEdit` merged into `ListingContent` by the same reasoning.
+- Agreed: the contract change breaks, with the `breaking-change` label, rather than adding next to the old as `patterns/requests.md` says: Console, Cellar and the API land together with the milestone, and only a Console tab open across the deploy would be refused when saving.
+- Stored answers of earlier change commands no longer read as today's `WineView` and are answered `command.already_done`, as `CommandJson.replay` already does; no command log change.
+- The Import design (`cellar/application.md`, not built) loses its `DraftOffer.label`.
+- No test runs a migration over existing data, so criterion 5 is a staging check.
+- Review: the migration's `returning` answered the updated row, so the labels' texts were never deleted; it returns `old.label_text_id` now (checked on Postgres by the reviewer). Also fixed: the TypeScript client tests that still expected labels, `domain.md`'s `change` signature, `WineBuilder.aText`'s leftover limit of 80, an unused import. No point left open.
 <!-- SECTION:NOTES:END -->
