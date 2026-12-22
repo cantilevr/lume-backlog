@@ -1,9 +1,10 @@
 ---
 id: LUME-335
 title: 'cellar: a seller''s wines by id'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:22Z'
+updated_date: '2026-12-22T19:32:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -111,3 +112,14 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- **Web.** `PublicWineFiltersRequest` gains `ids: List<String>?`, bound as strings, its spec an array of `uuid` with `maxItems` 50. `SellerController.listSellerWines` parses each id on its own: any that isn't a UUID is refused 400 `request.malformed`, `request.field.malformed` on `ids[i]`, every bad one listed; over 50 ids, 422 `request.invalid` on `ids`, `cellar.ids.too_many` with `max` 50. With `ids`, `after` and `limit` stay bound (a non-numeric `limit` is still a binding failure) but aren't checked as paging: the query gets a first-page `PageRequest`, which the repository ignores.
+- **Platform.** `Malformed` gains `errors: List<FieldError>` (empty by default), rendered by `Problems.of` as `Invalid`'s are, so the controller can throw the 400 with its field; `error/errors.md` follows (agreed with the user).
+- **Application.** `CellarErrors.IDS_TOO_MANY`; `WineQuery.ids: Set<ListingId>?`; `ListSellerWines.Query.ids`, passed into `WineQuery(PUBLISHED, …, ids)`.
+- **Persistence.** `JooqWineRepository.page`: with ids, `id in ids` combined with the other filters, in the list's order, no cursor, no limit, `next` null.
+- **Docs.** `list-seller-wines.md`: drop the "comes with the Cart milestone" bullet, say `after`/`limit` aren't validated with ids, add the ids refusals and `SellerController` to the flow; `web.md`'s diagram to `List<String>? ids`; `SellerController`'s refusals.
+- **Tests.** Repository (ids, combined with filters, other account's and unpublished left out, order, ignores cursor and limit), use case, controller/web (400 on `ids[i]`, 422 over 50, `limit=999`/`after=garbage` ignored), `Problems` for `Malformed` with errors; spec regenerated.
+<!-- SECTION:PLAN:END -->
