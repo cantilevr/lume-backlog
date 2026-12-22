@@ -1,9 +1,10 @@
 ---
 id: LUME-336
 title: Agents keep a format's id when changing a wine
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:25Z'
+updated_date: '2026-12-22T19:54:00Z'
 labels:
   - cellar
   - agents
@@ -35,3 +36,16 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+`cellar_change_wine`'s description says an offer without an `id` is new, but not what that costs. Reword that sentence in `ChangeWineTool.kt` to match cellar `mcp.md` ("Each description tells the agent…"): an offer kept is sent back with its `id`, since one without is a new one and buyers' carts drop the old. The tool's JSON names formats "offers" (Glossary: Cellar calls a wine's offers formats), so the description says "offer". `ChangeWineToolTest` pins the description; update its expected text.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `docs/modules/cellar/mcp.md` already states this; no API doc changes.
+- Based on `lume-335/seller-wines-by-id` until it merges, then retargeted to `cellar/cart`.
+<!-- SECTION:NOTES:END -->
