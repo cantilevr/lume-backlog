@@ -1,10 +1,10 @@
 ---
 id: LUME-339
 title: 'A wine: Add'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:34Z'
-updated_date: '2026-12-22T23:25:00Z'
+updated_date: '2026-12-22T23:35:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -33,15 +33,15 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains a wine's page 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 On a wine's page of a seller with WhatsApp, each format has a quantity from 1 to 99 and Add; Add puts that many in the seller's cart, says "Added", and the quantity stays; a seller without WhatsApp has neither
-- [ ] #2 Adding a format already in the cart adds to it, up to 99, and the line keeps its place; the cart lasts 30 days from its last change, for that seller's pages only
+- [x] #1 On a wine's page of a seller with WhatsApp, each format has a quantity from 1 to 99 and Add; Add puts that many in the seller's cart, says "Added", and the quantity stays; a seller without WhatsApp has neither
+- [x] #2 Adding a format already in the cart adds to it, up to 99, and the line keeps its place; the cart lasts 30 days from its last change, for that seller's pages only
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ From `patterns/cart.md`, `pages/wine.md`, `patterns/layout.md` and the designs `
 - The stepper's words, `decrease` and `increase`, are in `shop`'s messages, with the other words on every page. `quantity`, `add` and `added` are in `wine`'s.
 - `addToCart` takes the format as `{ wineId, volumeMl, units }` and the quantity. A wine id in uppercase is lowercased, as the API answers it. An address must already be in its normal form.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/34
+<!-- SECTION:FINAL_SUMMARY:END -->
