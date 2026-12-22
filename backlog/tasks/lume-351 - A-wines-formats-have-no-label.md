@@ -1,10 +1,10 @@
 ---
 id: LUME-351
 title: A wine's formats have no label
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T20:51:35Z'
-updated_date: '2026-12-22T21:45:00Z'
+updated_date: '2026-12-22T22:06:00Z'
 labels:
   - cellar
   - console
@@ -52,10 +52,19 @@ Docs to update: doc-4, "Where it's used", "Cellar's module in Console": the name
 A format is its size and units (LUME-336, client 5.0.0): the form drops the label and the id.
 
 - Bump `@cantilevr/lume-api-client` to 5.0.0.
-- `model/wine.ts`: `Offer` and `NewOffer` lose `label`, `Offer` loses `id`; `OfferChange` goes, `WineChange.offers` is `NewOffer[]`. `wineOf`, the wine page's form values and `useWineLanguages`' `sendable` stop carrying the label and id.
+- `model/wine.ts`: `Offer` loses `id` and `label`; `NewOffer` and `OfferChange` go, `NewWine.offers` is `Offer[]` and `WineChange` is `NewWine` with its version. `wineOf`, the wine page's form values and `useWineLanguages`' `sendable` stop carrying the label and id.
 - `FormatsField`: a row is its size, its `MoneyField` and Remove; no `TranslatedField`, no `languages` prop, no `label`/`labelHint` text. A row added holds `volumeMl`, `units` and `price` as `null`.
-- `duplicateOffers(offers, name)`: alike by `volumeMl` and `units` alone, as the API now compares, a row with no size alike none; refused at `offers[i].volumeMl`, so it shows under the second row's size: under its `Select` for a preset (which now registers `volumeMl` through a controller, as "no size yet" does, so the refusal takes focus there), under the millilitres for "Other". `useDuplicatesGoOnceFixed` re-checks `.volumeMl`.
+- `duplicateOffers(offers, name)`: alike by `volumeMl` and `units` alone, as the API now compares, a row with no size alike none; refused at `offers[i].volumeMl`, so it shows under the second row's size: under its `Select` for a preset (which now registers `volumeMl` through a controller, as "no size yet" does, so the refusal takes focus there), under the millilitres on "Other". `useDuplicatesGoOnceFixed` re-checks `.volumeMl`.
 - Messages: drop `label`, `labelHint`, `listing.offer.not_found`, and `listing.label.too_long` from its shared row; `listing.offer.repeated` leaves `textFor`'s Console bugs, since the API no longer answers it.
-- Docs: `pages/add-wine.md` (Formats, text), `pages/wine.md` (Save sends no id; read-only formats by size), `patterns/forms.md` (`FormatsField`, `TranslatedField`'s examples), `patterns/features.md` (`LanguageSwitch`, `FieldLabelRow`), `patterns/errors.md` (`listing.offer.repeated`).
-- Tests: `FormatsField`'s and the wine pages' unit tests updated (no label row; duplicate by size on the size); e2e helpers drop labels.
+- Docs: `pages/add-wine.md` (Formats, text), `pages/wine.md` (Save sends no id; read-only formats by size), `patterns/forms.md` (`FormatsField`, `TranslatedField`), `patterns/features.md` (`LanguageSwitch`, `FieldLabelRow`), `patterns/errors.md` (`listing.offer.repeated`).
+- Tests: `FormatsField`'s and the wine pages' unit tests updated (no label; duplicate by size, on the size).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Client 5.0.0 also carries LUME-335's `cellar.ids.too_many`, from the public wines-by-id call Console never makes. Agreed: it gets a sentence in `cellar`, "Up to {{max}} wines." / "Até {{max}} vinhos.", as `cellar.seller.not_found` has, noted in `patterns/errors.md`.
+- The format's label was the only user of `TranslatedField`'s `placeholder` and `isLabelHidden`, of `FieldFrame`'s switch after the control, and of `ui/`'s `FieldControlRow`; they're removed, with their tests and docs.
+- A preset row's size now holds `volumeMl` as a registered field (`RowSize`, which was `NoSizeYet`), so the duplicate refusal lands on it and takes focus; leaving it before Save checks it, so a size picked that's already listed is refused once left, as the label was before.
+- The read-only formats (`WineDetails`) already showed the size and price alone; only `wine.md`'s "without its label" goes.
+<!-- SECTION:NOTES:END -->
