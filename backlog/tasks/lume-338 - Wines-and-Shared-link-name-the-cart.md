@@ -1,10 +1,10 @@
 ---
 id: LUME-338
 title: Wines and Shared link name the cart
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:31Z'
-updated_date: '2026-12-22T19:32:00Z'
+updated_date: '2026-12-22T19:48:00Z'
 labels:
   - cellar
   - console
@@ -31,14 +31,14 @@ Docs to update: doc-4, "Where it's used": "Console's shared link": both warnings
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Without WhatsApp, Wines says "Buyers can't contact you or send you a cart until you add your WhatsApp." and Shared link "Buyers can browse, but can't contact you or send you a cart until you add your WhatsApp.", in both languages
+- [x] #1 Without WhatsApp, Wines says "Buyers can't contact you or send you a cart until you add your WhatsApp." and Shared link "Buyers can browse, but can't contact you or send you a cart until you add your WhatsApp.", in both languages
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -57,3 +57,9 @@ Docs to update: doc-4, "Where it's used": "Console's shared link": both warnings
 - Wines had no Portuguese check of its No WhatsApp notice; one is added with the page's other Portuguese tests, so the criterion's "in both languages" is tested on both pages.
 - Review: no findings left. The empty commit opening the draft stays, since the pull request is squashed and the workflow forbids force-pushes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/87
+<!-- SECTION:FINAL_SUMMARY:END -->
