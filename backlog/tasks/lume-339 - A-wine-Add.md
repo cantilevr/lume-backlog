@@ -1,10 +1,10 @@
 ---
 id: LUME-339
 title: 'A wine: Add'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:34Z'
-updated_date: '2026-12-22T20:51:49Z'
+updated_date: '2026-12-22T23:13:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -43,3 +43,27 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains a wine's page 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `patterns/cart.md`, `pages/wine.md`, `patterns/layout.md` and the designs `#shop-wine`, `#shop-wine-added` and `#shop-wine-no-whatsapp`.
+
+- **Client:** 5.0.0, which LUME-352 installed, already has `?ids=` and `cellar.ids.too_many`, so there's nothing to bump.
+- **`features/cart/`**, a new feature:
+  - `model/cart.ts`: a line (wine id, millilitres, units, quantity); writing the cookie's value (the id as its 16 bytes in base64url, `wine.ml.units.quantity` joined by `~`) and reading back one it wrote (LUME-340 makes reading strict); `withoutGone(lines, wines)`, which drops a line whose wine isn't answered or no longer has that size and units; `added(lines, line)`, which adds to the same format's quantity up to 99 and keeps its place, or appends a new line, at most 20.
+  - `api/list-wines-by-ids.ts`: `GET /cellar/sellers/{address}/wines?ids=…&limit=50`, mapped to the cart's own model. For now that's each wine's id and its formats; the cart's page will extend it.
+  - `add-to-cart.ts`, the Server Action `addToCart(address, wineId, volumeMl, units, quantity)`. It reads its arguments as a page reads its address. It loads the seller again with `getSeller`, then reads the cart's wines and the new one in one `?ids=` call. It writes `lume_cart` without the gone lines and with the new one, using `Path=/{address}`, a Max-Age of 30 days, `HttpOnly`, `Secure` and `SameSite=Lax`, and answers `"added"`. In each of these cases it changes nothing and answers `"unchanged"`: no seller or no WhatsApp, the wine not published, a format not the wine's, a quantity outside 1–99, or a new line when 20 are still offered. These are the guards agreed for this task; LUME-341 adds what the page then shows, and `cartFailed`.
+  - `index.ts` exports `addToCart`, and its `messages/` holds nothing yet.
+- **`ui/`:** `QuantityStepper`, a Client Component, from the design: a native number input, `name="quantity"`, 1 to 99, required, with minus and plus buttons (plus disabled at 99). `OfferItem` takes an action under or beside the size and price, as the design lays it out.
+- **`features/wine/`:** `AddToCart`, a Client Component: a form whose action is the `addToCart` it's given, through `useActionState`, made of the stepper, Add and a polite `status` region, which says "Added" for 3 seconds after an Add that added. The stepper is controlled, so it keeps its quantity. `WinePage` and `OfferRow` take `addToCart` as a prop, which is absent for a seller without WhatsApp. The route passes it, bound to the address, as the catalogue's route passes `moreWines`, since `cart` imports `wine` and not the other way round. New words: `quantity`, `add`, `added`, plus the stepper's `decrease`/`increase` on every page.
+- **Docs:** `README.md`'s Milestones paragraph drops "a wine's page shows its formats with their prices and no Add". `pages/wine.md` says "Added" lasts 3 seconds and how `addToCart` reaches the page. `layout.md` covers `OfferItem`'s action and `QuantityStepper`'s minus.
+- **Tests:** the cart model (Vitest); `addToCart` with MSW and `next/headers`'s `cookies` mocked; `AddToCart` with its action given by the test; the wine page with and without WhatsApp; end to end, Add on a seeded wine sets the cookie, says "Added" and keeps the quantity, and a second Add adds to the line.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: addToCart's guards (no seller or WhatsApp, unpublished wine, a format not the wine's, a quantity outside 1–99, a 21st line) are built and tested here, so the cookie only ever gets lines LUME-340's strict reader accepts. LUME-341 adds the page's answer to them.
+- Agreed with the user: "Added" shows for 3 seconds after an Add that added.
+<!-- SECTION:NOTES:END -->
