@@ -1,10 +1,10 @@
 ---
 id: LUME-340
 title: The cart cookie, read strictly
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:37Z'
-updated_date: '2026-12-22T23:44:00Z'
+updated_date: '2026-12-22T23:48:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A cart cookie that can't be read, or breaks a rule of `patterns/cart.md` (a wine id that isn't a UUID, a size or units that aren't whole numbers above zero, a quantity outside 1 to 99, more than 20 lines), is an empty cart, and the next Add replaces it
-- [ ] #2 Two lines for the same format are one, their quantities summed up to 99
+- [x] #1 A cart cookie that can't be read, or breaks a rule of `patterns/cart.md` (a wine id that isn't a UUID, a size or units that aren't whole numbers above zero, a quantity outside 1 to 99, more than 20 lines), is an empty cart, and the next Add replaces it
+- [x] #2 Two lines for the same format are one, their quantities summed up to 99
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ From `patterns/cart.md` ("The cookie is read strictly") and `patterns/testing.md
 - The numbers are read by pattern (digits, no leading zero), not by `Number`. `Number` accepts `7e2`, `0x6`, ` 6` and `""`. Millilitres and units must also be safe integers.
 - `added` and the merge share `addedTo`, the sum up to 99 in the line's place.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/35
+<!-- SECTION:FINAL_SUMMARY:END -->
