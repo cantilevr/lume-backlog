@@ -1,10 +1,10 @@
 ---
 id: LUME-351
 title: A wine's formats have no label
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T20:51:35Z'
-updated_date: '2026-12-22T22:06:00Z'
+updated_date: '2026-12-22T23:08:00Z'
 labels:
   - cellar
   - console
@@ -34,16 +34,16 @@ Docs to update: doc-4, "Where it's used", "Cellar's module in Console": the name
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A wine's form, in Add a wine and on a wine's page, has no label on its formats: each row is a size, its price and Remove
-- [ ] #2 Two formats of the same size and units are refused on the second one's size, "This format is already listed.", before anything is sent
-- [ ] #3 Saving a wine keeps its formats with their new prices, and a format whose size or units changed is saved as that size
+- [x] #1 A wine's form, in Add a wine and on a wine's page, has no label on its formats: each row is a size, its price and Remove
+- [x] #2 Two formats of the same size and units are refused on the second one's size, "This format is already listed.", before anything is sent
+- [x] #3 Saving a wine keeps its formats with their new prices, and a format whose size or units changed is saved as that size
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +68,9 @@ A format is its size and units (LUME-336, client 5.0.0): the form drops the labe
 - A preset row's size now holds `volumeMl` as a registered field (`RowSize`, which was `NoSizeYet`), so the duplicate refusal lands on it and takes focus; leaving it before Save checks it, so a size picked that's already listed is refused once left, as the label was before.
 - The read-only formats (`WineDetails`) already showed the size and price alone; only `wine.md`'s "without its label" goes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/88
+<!-- SECTION:FINAL_SUMMARY:END -->
