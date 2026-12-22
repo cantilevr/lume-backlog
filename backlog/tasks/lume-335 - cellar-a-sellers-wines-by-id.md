@@ -1,10 +1,10 @@
 ---
 id: LUME-335
 title: 'cellar: a seller''s wines by id'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:22Z'
-updated_date: '2026-12-22T19:47:00Z'
+updated_date: '2026-12-22T19:56:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -101,16 +101,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Anyone reads, by `?ids=`, up to 50 of a seller's wines in one answer: only that seller's published ones, in the list's order, combined with any other filter
-- [ ] #2 With `?ids=`, `?after=` and `?limit=` are ignored and `next` is `null`
-- [ ] #3 More than 50 ids is refused, 422 `request.invalid` on `ids` with `cellar.ids.too_many`, `max` 50; an id that isn't a UUID, 400 `request.malformed` with `request.field.malformed` on `ids[i]`
+- [x] #1 Anyone reads, by `?ids=`, up to 50 of a seller's wines in one answer: only that seller's published ones, in the list's order, combined with any other filter
+- [x] #2 With `?ids=`, `?after=` and `?limit=` are ignored and `next` is `null`
+- [x] #3 More than 50 ids is refused, 422 `request.invalid` on `ids` with `cellar.ids.too_many`, `max` 50; an id that isn't a UUID, 400 `request.malformed` with `request.field.malformed` on `ids[i]`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -133,3 +133,9 @@ Docs to update: none.
 - **A single value is split on commas** by Spring's list binding, so `?ids=a,b` is two ids; documented as is (agreed with the user). A mix, `?ids=a,b&ids=c`, is malformed on `ids[0]`.
 - **With ids, the controller passes a fixed first page** (limit 50, no cursor), which `JooqWineRepository.page` ignores: one query, no cursor, no limit, `next` null.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/151
+<!-- SECTION:FINAL_SUMMARY:END -->
