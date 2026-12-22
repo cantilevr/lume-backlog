@@ -1,0 +1,56 @@
+---
+id: LUME-350
+title: The catalogue needs JavaScript
+status: To Do
+assignee: []
+created_date: '2026-12-22T19:17:07Z'
+labels:
+  - cellar
+milestone: m-5
+dependencies:
+  - LUME-349
+  - LUME-336
+  - LUME-337
+  - LUME-338
+type: feature
+project: lume-cellar
+ordinal: 294000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+lume-cellar no longer supports browsers without JavaScript; search engines reach every wine through the seller's sitemap.
+
+Built from `pages/catalogue.md`, `patterns/search.md`, `patterns/layout.md` (`FilterBar`, `LoadMore`), `patterns/rendering.md`, `patterns/testing.md`.
+
+- Removes: the filters' Apply; `MoreWines`' link; the later pages at `?after=`, with their `noindex, follow`, the refused cursor's 307, `cataloguePath`'s `after`, `afterFrom`, `withoutAfter`, the page's handling of `listWines`' "cursor refused" (the result stays: `moreWines` still throws on it), and `generateMetadata`'s `later` robots; the `apply` and `moreWines` keys; and the `without JavaScript` block in `e2e/catalogue.spec.ts` (`e2e/not-found.spec.ts`'s stays).
+- Its "a cursor the API refuses redirects" end-to-end test becomes "`?after=` is ignored, showing the first 24".
+- `LoadMore` takes the cursor (`next`) in place of its `more` prop, re-observing for each one and stopping at `null`; `MoreWines`' tests for each page appended and the end reached stay.
+- lume-cellar's `docs/README.md`, the Milestones section's first paragraph: deletes what's left of it (the designs paragraph stays).
+
+This task closes the milestone. Once all of its tasks are merged, it lands with `deliver` off; this check is then done in production, and it lands again, marking Cart Delivered. On your own account, with 20 test wines published whose names are long enough that a full cart's link is about 8 KB, so the account has more than 24 (unpublished afterwards):
+- `?ids=` answers a published wine; Claude shows `cellar_change_wine`'s new description.
+- On a phone: add two formats, open the cart from the header, change a quantity, remove a line, send; on an English page of a two-language seller the message is in Portuguese; empty the cart.
+- Fill the cart with the 20 test wines: another format's Add is disabled with "Your cart is full…"; measure the link and send it: the message opens whole on iOS, Android and WhatsApp Web. If any cuts it, a bug task, its fix your call. `patterns/cart.md`'s "the Cart milestone checks a link of about 8 KB" is then rewritten as the result (LUME-0).
+- With JavaScript off, the catalogue has no Apply and no "More wines", and `/{address}?after=x` shows the first 24; with it on, scrolling loads every wine.
+- Unpublish a few test wines: "Some wines are no longer available…" shows above the lines, and goes after the next change; unpublish the rest: the notice shows above the empty state.
+- For a wine whose English name differs from its Portuguese, "Ask on WhatsApp" names it in Portuguese from an English page.
+- The privacy policy lists `lume_cart`; Console's Wines and Shared link name the cart for an account without WhatsApp (a second account, or yours with WhatsApp removed for a moment).
+
+Docs to update: doc-4, "Where it's used": lume-cellar's row loses "without JavaScript 'Apply' does" and "without JavaScript, 'More wines' opens the next 24".
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 With JavaScript off, a catalogue has no Apply and no "More wines" link
+- [ ] #2 A catalogue has no later pages: `?after=` is ignored, showing the first 24
+- [ ] #3 Scrolling still loads the catalogue's wines 24 at a time, to the last
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->

@@ -1,0 +1,38 @@
+---
+id: LUME-340
+title: The cart cookie, read strictly
+status: To Do
+assignee: []
+created_date: '2026-12-22T19:16:37Z'
+labels:
+  - cellar
+milestone: m-5
+dependencies:
+  - LUME-339
+type: feature
+project: lume-cellar
+ordinal: 284000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The cookie comes from the browser: a damaged or edited one must never break a seller's pages.
+
+Built from `patterns/cart.md` (the cookie is read strictly). LUME-339 reads only a cookie it wrote; this task reads any.
+
+Docs to update: none.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A cart cookie that can't be read, or breaks a rule of `patterns/cart.md` (an id that isn't a UUID, a quantity outside 1 to 99, more than 20 lines), is an empty cart, and the next Add replaces it
+- [ ] #2 Two lines for the same format are one, their quantities summed up to 99
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->
