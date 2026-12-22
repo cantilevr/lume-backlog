@@ -1,10 +1,10 @@
 ---
 id: LUME-341
 title: 'A wine: when Add can''t add'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:40Z'
-updated_date: '2026-12-22T23:55:00Z'
+updated_date: '2026-12-22T23:57:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -27,15 +27,15 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Add changes nothing, and shows no "Added", for a wine no longer published, a format not the wine's, a seller with Cellar off or without WhatsApp, a quantity outside 1 to 99, or a new line when 20 still offered are in the cart; the page then shows the wine as it is now
-- [ ] #2 When the API can't be read, nothing changes and the format says "Couldn't update the cart. Try again." / "Não foi possível atualizar o carrinho. Tente novamente."
+- [x] #1 Add changes nothing, and shows no "Added", for a wine no longer published, a format not the wine's, a seller with Cellar off or without WhatsApp, a quantity outside 1 to 99, or a new line when 20 still offered are in the cart; the page then shows the wine as it is now
+- [x] #2 When the API can't be read, nothing changes and the format says "Couldn't update the cart. Try again." / "Não foi possível atualizar o carrinho. Tente novamente."
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ From `patterns/cart.md` ("Each action but `emptyCart` reads the cart's wines fir
 - The end-to-end runs here went against an API already on port 8080 (another lume stack's e2e API), since `lume-cellar-e2e`'s own couldn't bind it. CI runs its own.
 - Checked that the new end-to-end test fails without `refresh()`: the not-found page doesn't show.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/36
+<!-- SECTION:FINAL_SUMMARY:END -->
