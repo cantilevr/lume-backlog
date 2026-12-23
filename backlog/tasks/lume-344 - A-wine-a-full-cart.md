@@ -1,10 +1,10 @@
 ---
 id: LUME-344
 title: 'A wine: a full cart'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:49Z'
-updated_date: '2026-12-23T00:56:00Z'
+updated_date: '2026-12-23T00:57:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -27,15 +27,15 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row: up to 20 different 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With 20 lines still offered, Add is disabled on formats not in the cart, with "Your cart is full: up to 20 different wines."; a format already in the cart still adds
-- [ ] #2 Add is enabled again once a line in the cart is no longer offered
+- [x] #1 With 20 lines still offered, Add is disabled on formats not in the cart, with "Your cart is full: up to 20 different wines."; a format already in the cart still adds
+- [x] #2 Add is enabled again once a line in the cart is no longer offered
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ A full cart on a wine's page, from `patterns/cart.md` (Limits: 20 lines, countin
 - "A format already in the cart still adds" is two tests: on the page, its Add is enabled; in the action, `test/features/cart/add-to-cart.test.ts`'s "still adds to a line of a full cart". A page test can't run the action through to the cookie: `next/headers`' mock has no `set`.
 - The e2e suite wasn't run locally; the change adds no e2e test. CI runs it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/39
+<!-- SECTION:FINAL_SUMMARY:END -->
