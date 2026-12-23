@@ -1,10 +1,10 @@
 ---
 id: LUME-346
 title: 'The cart: a line''s quantity'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:55Z'
-updated_date: '2026-12-23T01:48:00Z'
+updated_date: '2026-12-23T02:03:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -27,17 +27,17 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row: a line's quantity c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A line's quantity changes from 1 to 99, minus stopping at 1, and the total and the header's count follow
-- [ ] #2 A change to a line another tab removed does nothing, and never adds it back
-- [ ] #3 A change does nothing for a seller with Cellar off or without WhatsApp, or a quantity outside 1 to 99
-- [ ] #4 When the API can't be read, nothing changes and the line says "Couldn't update the cart. Try again."
+- [x] #1 A line's quantity changes from 1 to 99, minus stopping at 1, and the total and the header's count follow
+- [x] #2 A change to a line another tab removed does nothing, and never adds it back
+- [x] #3 A change does nothing for a seller with Cellar off or without WhatsApp, or a quantity outside 1 to 99
+- [x] #4 When the API can't be read, nothing changes and the line says "Couldn't update the cart. Try again."
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,6 +59,13 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row: a line's quantity c
 - The feature components lint forbids HTML elements, so the cart's form and status are `ui`'s `QuantityForm`, as a wine's Add is `AddForm`.
 - Something typed that isn't a quantity (an emptied field, 0, 100) is shown, not sent; leaving the field (the form's `onBlur`) shows the line's own again. The docs didn't say what an emptied field does; this is the smallest behaviour that doesn't leave a blank stepper, and `pages/cart.md` now says it.
 - Review: the failure's status is held in `useOptimistic` too, so it empties while the next try is sent and a second failure is heard; it sits under the stepper (`basis-full`); Enter after typing sends nothing again.
-- Open for the user: a typed quantity is sent on each keystroke, as `pages/cart.md` says ("a change to the number, by them or typed, sends"). Typing 12 over 6 sends 1, then 12; if the second fails, the cart is left at 1. The alternative is sending a typed quantity on blur or Enter while minus and plus send at once; that's a doc change, not made here.
+- Agreed with the user: a typed quantity is sent on Enter or on leaving the field, not as it's typed; minus and plus send at once (`QuantityStepper`'s `onStep`). They step from, and are disabled by, what's typed when it's a quantity, or else the line's own (`stepFrom`), so a browser that blurs the field before a click and one that doesn't land on the same number.
+- Agreed with the user: Send on WhatsApp is disabled while a line's change is on its way to the server, until the page renders again with it (`CartChanges`, a `useOptimistic` every change holds; `WhatsAppButton`'s `disabled`: no `href`, `role="link"`, `aria-disabled`). A tap on Send right after typing blurs the field, which sends the change, and opens nothing; the next tap opens the new order. The message stays server-rendered, as the user confirmed.
 - The e2e test matches the header's name exactly: by default "Carrinho, 1" also matches "Carrinho, 12", which raced the reload.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/42
+<!-- SECTION:FINAL_SUMMARY:END -->
