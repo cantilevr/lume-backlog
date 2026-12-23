@@ -1,9 +1,10 @@
 ---
 id: LUME-348
 title: 'The cart: wines no longer offered'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:17:01Z'
+updated_date: '2026-12-23T02:30:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -36,3 +37,14 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row: wines no longer off
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `model/cart.ts`: `cartOf` gives the cart `dropped`, true when the cookie holds a line whose wine or format the API no longer offers. Every action but `emptyCart` already writes the cookie without the gone lines, and `emptyCart` deletes it, so the notice goes at the next change without more code.
+- `ui/`: shadcn's `Alert`, added with its CLI, and a `Notice` on it: lucide's `CircleAlert` and a line, as the designs `#cart-dropped` and `#cart-all-gone` have it.
+- `CartPage`: the notice above the lines, in `CartLayout`'s column, or above the empty state when every line is gone (`EmptyState` takes a notice above it, the design's 12px gap).
+- `dropped` in both messages files.
+- Tests: the page with a gone wine and a gone format shows the notice above the lines; with every line gone, above the empty state; with the cookie as an action rewrites it, no notice; `cartOf`'s `dropped`.
+- Docs: `patterns/layout.md`'s `ui/` table (`Notice`, `EmptyState`'s notice).
+<!-- SECTION:PLAN:END -->
