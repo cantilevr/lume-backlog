@@ -1,9 +1,10 @@
 ---
 id: LUME-343
 title: The header's cart and count
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:46Z'
+updated_date: '2026-12-23T00:25:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -40,3 +41,25 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains the header's c
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The header's cart and its count, from `patterns/cart.md` (the count; best-effort outside the cart), `patterns/layout.md` (the header's count, `SiteHeader`, `cartLink`), `patterns/language.md`, `pages/catalogue.md` and `pages/wine.md` (Calls), `patterns/testing.md`, and the designs `#catalogue`, `#catalogue-no-whatsapp`, `#shop-wine-added` and `#shop-wine-full`.
+
+- **The count, read once per request.** `cart`'s `getCart` reads the cart's wines through React's `cache`, keyed by the address, the wine ids and the language, so the cart's page shares the shop layout's call. `cart` exports `cartCount(cart)`, the sum of the quantities of the lines still offered (`cartOf` already leaves gone lines out).
+- **The layout.** `(shop)/layout.tsx`, for a seller with WhatsApp, reads `getCart` in the page's language and passes `count` to `SellerFrame`. When the call fails, whatever the failure, the layout logs it (an error line with the request's id) and sends it to Sentry, as a preview's photo that can't be fetched is (agreed with the user), and the header shows no count. The cart's own page calls the same cached `getCart`, so it still throws, for the error page. A seller that's gone (`undefined`) shows no count too. For a seller without WhatsApp the layout reads nothing and passes no cart.
+- **The header.** `shop`'s `SellerFrame` and `SellerHeader` take a `cart` prop, `{ href, count }` or none, and `ui/`'s `SiteHeader` draws it as the design does: an outline button-styled `Link` to `/{address}/cart` with `?lang=` through `sellerPath`, with lucide's `ShoppingCart`, "Cart" beside it from `md` and the icon alone on phones, and a badge of the count, "99+" above 99, none at 0, hidden from screen readers. Its accessible name is `cartLink`, "Cart, {count}", or `cart`, "Cart", at 0.
+- **Without a reload.** `addToCart` sets the cookie in a Server Action, so Next.js renders the page's tree again, layout included, and the header's count goes up by the quantity added.
+- **Words.** `shop`'s `cartLink`, "Cart, {count}" / "Carrinho, {count}".
+- **Tests.**
+  - The layout's (Vitest + MSW, `test/app/shop-layout.test.tsx`): the link and its `?lang=`, the count, none at 0, "99+" above 99, its name, gone lines left out; no link for a seller without WhatsApp, which calls nothing; the page without a count, its error line and its Sentry event, when the cart's wines fail; the cart page still fails, sharing one call with the layout.
+  - End to end: `wine.spec.ts`/`cart.spec.ts`, a wine goes into the cart and the cart's link names it, without a reload.
+- **Docs.** `docs/README.md`, Milestones: drops "the header has no cart". `patterns/cart.md` and `patterns/rendering.md`: the count's failure is logged and in Sentry. `patterns/layout.md`: `SiteHeader`'s cart prop. `patterns/testing.md`: the layout's tests and the e2e.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A failure of the count's call is logged and sent to Sentry before the page shows without it (agreed with the user).
+<!-- SECTION:NOTES:END -->
