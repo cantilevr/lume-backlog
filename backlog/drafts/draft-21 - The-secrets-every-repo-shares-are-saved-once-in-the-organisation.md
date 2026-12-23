@@ -1,0 +1,56 @@
+---
+id: DRAFT-21
+title: The secrets every repo shares are saved once, in the organisation
+status: Draft
+assignee: []
+created_date: '2026-12-23T21:17:35Z'
+updated_date: '2026-12-23T21:17:35Z'
+labels: []
+dependencies: []
+type: chore
+project: lume-backlog
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The bot's two secrets and the packages token are saved again in every repo that needs them. GitHub never shows a saved secret, so each new repo needs the bot's private key file found and uploaded again (it happened with lume-brand on 2026-12-23), and replacing a key or a token means setting it once per repo, with nothing to say which one was missed. Saved once in the `cantilevr` organisation, they reach every repo, new ones included.
+
+Shared today, as repo secrets:
+
+| Secret | Repos |
+|---|---|
+| `LUME_BOT_CLIENT_ID`, `LUME_BOT_PRIVATE_KEY` | All ten |
+| `PACKAGES_READ_TOKEN` | lume-api, lume-cellar, lume-cli, lume-console, lume-designs, lume-infra, lume-site, lume-tokens |
+
+Every other secret is used by one repo and stays there: `CLAUDE_CODE_OAUTH_TOKEN` in lume-backlog, and lume-infra's own (`ALERT_EMAIL`, `CLOUDFLARE_API_TOKEN`, `GRAFANA_CLOUD_TOKEN`, `HCLOUD_TOKEN`, the two `R2_` keys, `SENTRY_AUTH_TOKEN`). No code changes: workflows read an organisation secret by the same name.
+
+To know before planning it:
+- A repo secret wins over an organisation secret of the same name, so nothing uses the organisation's until the repo's is deleted. Deleting is final: set the organisation's first, then delete in one repo, see its workflows pass, and only then in the others.
+- On the free plan, private repos get no organisation secrets. All ten repos are public today; one made private would lose them.
+- By you: the values can't be copied from the repos. They come from the bot's private key file and a `read:packages` token, new ones if the old are gone, and are set by the user. Managing organisation secrets with `gh` needs the `admin:org` scope.
+- `PACKAGES_READ_TOKEN` in Mend's developer portal, which Renovate uses, is a separate copy and is not part of this.
+
+Open questions:
+- Does every repo get them, or only a chosen list? Every repo means a new one needs no setup; a list keeps the packages token out of repos that don't need it, such as lume-brand and lume-backlog.
+- Is it the moment to replace the bot's key and the token too, since both are set again anyway?
+
+Not part of a milestone: a chore (doc-6, Tasks with no milestone).
+
+Docs to update: lume-infra `docs/README.md`, where it lists the secrets and says every repo's CI has the bot's; `docs/patterns/testing.md` in lume-console, which says the packages token is in the repo's secrets.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The organisation holds `LUME_BOT_CLIENT_ID`, `LUME_BOT_PRIVATE_KEY` and `PACKAGES_READ_TOKEN`, and no repo holds its own copy of any of them
+- [ ] #2 In every repo that uses them, the workflows that read them pass after its own copies are deleted
+- [ ] #3 A new repo can report a task status without a secret being set in it
+- [ ] #4 Secrets that only one repo uses are still in that repo only
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->
