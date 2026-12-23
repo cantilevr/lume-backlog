@@ -4,7 +4,7 @@ title: The secrets every repo shares are saved once, in the organisation
 status: Draft
 assignee: []
 created_date: '2026-12-23T21:17:35Z'
-updated_date: '2026-12-23T21:17:35Z'
+updated_date: '2026-12-23T21:18:47Z'
 labels: []
 dependencies: []
 type: chore
@@ -28,12 +28,12 @@ Every other secret is used by one repo and stays there: `CLAUDE_CODE_OAUTH_TOKEN
 To know before planning it:
 - A repo secret wins over an organisation secret of the same name, so nothing uses the organisation's until the repo's is deleted. Deleting is final: set the organisation's first, then delete in one repo, see its workflows pass, and only then in the others.
 - On the free plan, private repos get no organisation secrets. All ten repos are public today; one made private would lose them.
-- By you: the values can't be copied from the repos. They come from the bot's private key file and a `read:packages` token, new ones if the old are gone, and are set by the user. Managing organisation secrets with `gh` needs the `admin:org` scope.
+- By you: the values can't be copied from the repos. They come from the bot's private key file and a `read:packages` token, and are set by the user; a new one is made only if the old is lost. Managing organisation secrets with `gh` needs the `admin:org` scope.
 - `PACKAGES_READ_TOKEN` in Mend's developer portal, which Renovate uses, is a separate copy and is not part of this.
 
-Open questions:
-- Does every repo get them, or only a chosen list? Every repo means a new one needs no setup; a list keeps the packages token out of repos that don't need it, such as lume-brand and lume-backlog.
-- Is it the moment to replace the bot's key and the token too, since both are set again anyway?
+Decided:
+- The bot's two secrets reach every repo, so a new one needs no setup. `PACKAGES_READ_TOKEN` reaches only a chosen list: the repos whose workflows read it (lume-api, lume-cellar, lume-cli, lume-console, lume-infra, lume-site). No workflow in lume-designs or lume-tokens reads theirs.
+- The bot's key and the packages token are not replaced as part of this: the same values are set again.
 
 Not part of a milestone: a chore (doc-6, Tasks with no milestone).
 
@@ -42,10 +42,10 @@ Docs to update: lume-infra `docs/README.md`, where it lists the secrets and says
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The organisation holds `LUME_BOT_CLIENT_ID`, `LUME_BOT_PRIVATE_KEY` and `PACKAGES_READ_TOKEN`, and no repo holds its own copy of any of them
-- [ ] #2 In every repo that uses them, the workflows that read them pass after its own copies are deleted
-- [ ] #3 A new repo can report a task status without a secret being set in it
-- [ ] #4 Secrets that only one repo uses are still in that repo only
+- [ ] #1 In every repo that uses them, the workflows that read them pass after its own copies are deleted
+- [ ] #2 A new repo can report a task status without a secret being set in it
+- [ ] #3 Secrets that only one repo uses are still in that repo only
+- [ ] #4 The organisation holds `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY` for every repo and `PACKAGES_READ_TOKEN` for the repos whose workflows read it, and no repo holds its own copy of any of them
 <!-- AC:END -->
 
 ## Definition of Done
