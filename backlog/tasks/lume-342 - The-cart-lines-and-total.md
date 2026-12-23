@@ -1,9 +1,10 @@
 ---
 id: LUME-342
 title: 'The cart: lines and total'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:16:43Z'
+updated_date: '2026-12-23T00:04:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -42,3 +43,31 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains the cart, `/{a
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+`/{address}/cart`, from `pages/cart.md`, `patterns/cart.md`, `patterns/language.md`, `patterns/testing.md` and the designs `#cart`, `#cart-empty` and `#cart-one-language`.
+
+- **The cart's wines, read with their details.** `cart`'s `listWinesByIds` answers each wine's producer, name, vintage and photo, and its offers with their prices. It takes the language as optional: the cart page asks in the page's language; `addToCart` reads only ids and formats, so it asks in none, as the seller's call does. It's wrapped in React's `cache`, keyed by the address, the ids (joined, since `cache` compares arrays by identity) and the language, so LUME-343's header count can share the page's call.
+- **The lines, a pure model.** `cart`'s model gets `cartOf(lines, wines)`: the cookie's lines in their order, each with its wine and its offer as they are now, gone lines left out, and the total, the lines' sum.
+- **The page.** `app/[address]/(shop)/cart/page.tsx` loads the seller. A seller without WhatsApp redirects, 307, to the catalogue, keeping `?lang=`. Otherwise the page reads the cookie strictly (`linesOf`), and calls `listWinesByIds` only when there's a line. A failure of that call is thrown, which gives the error page. `generateMetadata` gives the title "Cart · {seller}" / "Carrinho · {seller}" and `noindex`.
+- **The components.** `cart`'s `CartPage` and `CartLine`, on new `ui/` parts, as the design draws them:
+  - `LineList` / `LineItem`: a 64px photo, or a bottle, linking to the wine; the name as a link; "750 ml · 6 × 18,50 €" (the size through `wine`'s `offerSizeOf`, exported from its `index.ts`); and the line's price.
+  - `CartSummary`: the total and "VAT included. The seller confirms prices and availability.". It's beside the lines from `md`, under them on phones.
+  - The empty state is `EmptyState`, with "See the wines" as a primary `ButtonLink`, which gains a `default` variant, as the design has it.
+  - The quantity shows only in the line's detail, `unitPrice`, until LUME-346 adds the stepper. There's no Remove until LUME-347, and no Send or Empty until LUME-345 and LUME-347.
+- **Words.** `cart`'s `messages/` (`cartTitle`, `unitPrice`, `total`, `totalNote`, `emptyTitle`, `emptyBody`, `seeWines`), gathered by `app/i18n.ts`, and `shop`'s `cart`, "Cart" / "Carrinho", for the title.
+- **Tests.**
+  - The model: `cartOf`'s order, gone lines and total.
+  - The page (Vitest + MSW, cookies mocked): the lines and the total; the links with `?lang=`; empty and all gone; the 307 keeping `?lang=`; the error when the API fails; the title and `noindex`.
+  - End to end: `cart.spec.ts`, a wine added from its page, then the cart's title, its line, and no axe violations.
+- **Docs.** `layout.md`: the new `ui/` parts, `ButtonLink`'s variant, `listWinesByIds`'s language. `testing.md`: the cart page's test and `cart.spec.ts`. `pages/cart.md` already describes the page.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `addToCart`'s call asks in no language: it reads only ids and formats (agreed with the user).
+- Until LUME-346, a line's quantity is in its detail only, "6 × 18,50 €" (agreed with the user).
+<!-- SECTION:NOTES:END -->
