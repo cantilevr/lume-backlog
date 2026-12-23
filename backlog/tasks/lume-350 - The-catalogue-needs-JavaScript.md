@@ -1,10 +1,10 @@
 ---
 id: LUME-350
 title: The catalogue needs JavaScript
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:17:07Z'
-updated_date: '2026-12-23T02:57:00Z'
+updated_date: '2026-12-23T03:01:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -69,3 +69,11 @@ From `pages/catalogue.md`, `patterns/search.md`, `patterns/layout.md` (`FilterBa
 - Tests: the page's `?after=` tests become "`?after=` is ignored, showing the first 24", the `noindex, follow` one goes; `address.test.ts` loses the removed functions; `LoadMore`/`MoreWines` tests keep each page appended and the end reached. In `e2e/catalogue.spec.ts`, the `without JavaScript` block goes, and "a cursor the API refuses redirects" becomes "`?after=` is ignored, showing the first 24".
 - `docs/README.md`: the Milestones section's first paragraph goes; the designs paragraph stays. Any doc still naming Apply, "More wines" or later pages is brought in line.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `cataloguePath` is deleted, not only its `after`: its one caller was the "More wines" link, so it'd be dead code. `test/features/catalogue/address.test.ts`, which tested only it and `withoutAfter`, goes with it.
+- `listWines` has two overloads: without a cursor it answers `WinePage | undefined`, with one `WinePage | "cursor refused" | undefined`. So the page, which never sends one, has no "cursor refused" to handle, and `moreWines` still throws on it.
+- The docs (`pages/catalogue.md`, `patterns/*`) already described the catalogue without its no-JavaScript fallback; only `docs/README.md`'s Milestones paragraph changed.
+<!-- SECTION:NOTES:END -->
