@@ -1,10 +1,10 @@
 ---
 id: LUME-343
 title: The header's cart and count
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:46Z'
-updated_date: '2026-12-23T00:25:00Z'
+updated_date: '2026-12-23T00:39:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -61,5 +61,11 @@ The header's cart and its count, from `patterns/cart.md` (the count; best-effort
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- A failure of the count's call is logged and sent to Sentry before the page shows without it (agreed with the user).
+- A failure of the count's call is logged and sent to Sentry before the page shows without it (agreed with the user). The line and the event come from a new `platform/observability/`'s `reportFailure`, which the preview's unfetchable photo now uses too, rather than a second copy of the same eight lines.
+- `getCart` reads the wines through React's `cache`, keyed by the address, the ids joined into one string (`cache` compares arguments by identity) and the language. Vitest renders with React's client build, where `cache` doesn't memoize, so the shared call isn't testable there.
+- On the cart's own page, the layout reports nothing when the call fails (`getCartCount`'s `onCartPage`, from `x-lume-url`'s path): the page shares the call and throws it, so `onRequestError` reports it once.
+- Above 99, the link's name says the count as the badge shows it, "Carrinho, 99+", not "Carrinho, 124": axe's label-content-name-mismatch (WCAG 2.5.3) needs the visible text in the name (agreed with the user). `ui/`'s `shownCount` gives both. A space before the badge keeps "Carrinho" and the count separate words for axe.
+- `docs/conventions.md` names `reportFailure` and its log line.
+- `getCartCount` treats a seller gone between the layout's two calls (`getCart` answering undefined) as no count.
+- The local e2e run was blocked: lume-console's e2e stack holds Mailpit's port 8025. CI runs the e2e suite.
 <!-- SECTION:NOTES:END -->
