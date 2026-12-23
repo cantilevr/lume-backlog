@@ -59,6 +59,7 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-6 Development lifecycle | How work goes from a task to production |
 | doc-7 Engineering conventions | The rules every repo follows |
 | doc-11 Workspace | How the repos sit on disk and how agents work in them |
+| doc-47 Brand | Canja, lume's new name: how it speaks, what its products are called, where it appears |
 | doc-20 Legal and compliance | Personal data lume holds, and what must exist before selling |
 | doc-44 Approvals | The outside approvals lume needs, how each is started, and where each stands |
 
