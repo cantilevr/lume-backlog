@@ -1,10 +1,10 @@
 ---
 id: LUME-350
 title: The catalogue needs JavaScript
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:17:07Z'
-updated_date: '2026-12-23T03:01:00Z'
+updated_date: '2026-12-23T03:04:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -44,16 +44,16 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row loses "without JavaS
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With JavaScript off, a catalogue has no Apply and no "More wines" link
-- [ ] #2 A catalogue has no later pages: `?after=` is ignored, showing the first 24
-- [ ] #3 Scrolling still loads the catalogue's wines 24 at a time, to the last
+- [x] #1 With JavaScript off, a catalogue has no Apply and no "More wines" link
+- [x] #2 A catalogue has no later pages: `?after=` is ignored, showing the first 24
+- [x] #3 Scrolling still loads the catalogue's wines 24 at a time, to the last
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -77,3 +77,9 @@ From `pages/catalogue.md`, `patterns/search.md`, `patterns/layout.md` (`FilterBa
 - `listWines` has two overloads: without a cursor it answers `WinePage | undefined`, with one `WinePage | "cursor refused" | undefined`. So the page, which never sends one, has no "cursor refused" to handle, and `moreWines` still throws on it.
 - The docs (`pages/catalogue.md`, `patterns/*`) already described the catalogue without its no-JavaScript fallback; only `docs/README.md`'s Milestones paragraph changed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/46
+<!-- SECTION:FINAL_SUMMARY:END -->
