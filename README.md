@@ -125,8 +125,8 @@ commit and commitlint checks every commit message. The task check needs `backlog
 
 ## Code repos
 
-Created so far, each on GitHub under `cantilevr`: `lume-api`, `lume-cellar`, `lume-cli`, `lume-console`,
-`lume-designs`, `lume-infra`, `lume-site`, `lume-tokens`.
+Created so far, each on GitHub under `cantilevr`: `lume-api`, `lume-brand`, `lume-cellar`, `lume-cli`,
+`lume-console`, `lume-designs`, `lume-infra`, `lume-site`, `lume-tokens`.
 
 | Repo | Holds |
 |---|---|
@@ -137,4 +137,5 @@ Created so far, each on GitHub under `cantilevr`: `lume-api`, `lume-cellar`, `lu
 | `lume-tokens` | The design tokens every app, email and native app takes its look from |
 | `lume-infra` | Terraform, Helm charts, Argo CD |
 | `lume-cli` | The internal command-line tool (TypeScript) |
+| `lume-brand` | Canja's logo, icon, brand rules and design canvas |
 | `lume-designs` | Throwaway designs of the apps' pages (Vite, shadcn/ui), published only for review, never deployed |

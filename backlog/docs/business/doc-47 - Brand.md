@@ -3,7 +3,7 @@ id: doc-47
 title: Brand
 type: other
 created_date: '2026-12-23T16:08:12Z'
-updated_date: '2026-12-23T17:54:42Z'
+updated_date: '2026-12-23T20:47:51Z'
 ---
 How Canja, the new name of lume, is named, speaks and appears.
 
@@ -71,9 +71,9 @@ Console is shown to customers as Canja. Code and repos keep their own names.
 
 ## Logo
 
-The word "canja." in its own letters: the C hugs the a, and the full stop is tomato. Every asset is on
-board S of the [design canvas](https://claude.ai/artifact/JS9YT81u3ELeBxnPCX7u7K); the boards before it
-show how it got there.
+The word "canja." in its own letters: the C hugs the a, and the full stop is tomato. The files are
+in [`lume-brand`](https://github.com/cantilevr/lume-brand), with the drawing's measurements in its
+`RULES.md` and the boards that show how it got there in `canvas/`.
 
 | Version | Used |
 |---|---|
