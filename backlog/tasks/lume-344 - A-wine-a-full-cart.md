@@ -1,10 +1,10 @@
 ---
 id: LUME-344
 title: 'A wine: a full cart'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:49Z'
-updated_date: '2026-12-23T00:50:00Z'
+updated_date: '2026-12-23T00:56:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -47,6 +47,16 @@ A full cart on a wine's page, from `patterns/cart.md` (Limits: 20 lines, countin
 - **The page.** The wine's route passes `fullCart` (a `Format[]`, or none) to `WinePage`, beside `addToCart`; `wine` doesn't import `cart`. `OfferRow` disables Add on a format not among them; a format in the cart still adds. Under the formats, after "Prices include VAT.", `cartFull` "Your cart is full: up to 20 different wines.", as the design has it, whenever the cart is full.
 - **Disabled Add.** `ui/`'s `AddForm` takes `disabled`, which its submit button joins with `pending`; the stepper stays usable, as in the design.
 - **Enabled again.** A line no longer offered isn't counted (`cartOf` leaves it out), so a cart of 20 with one gone has room: Add is enabled, no note. After an Add that fills the cart, setting the cookie renders the page again, so the other formats disable at once; an Add refused as full calls `refresh()`, which does the same.
-- **Tests.** `test/app/wine.test.tsx` (Vitest + MSW): 20 lines offered disable Add on the formats not in the cart, with `cartFull` in each language, and leave a format in the cart enabled; 20 lines with one no longer offered leave every Add enabled, without the note; 19 lines too; a failed `?ids=` leaves Add enabled, without the note. `test/features/cart/cart.test.ts`: `isFull`.
-- **Docs.** `patterns/cart.md` (the call on a wine's page is for the count and a full cart; its failure leaves Add as usual), `pages/wine.md` (Calls), `patterns/testing.md` (the page's test), `patterns/layout.md` if `AddForm` is named there.
+- **Tests.** `test/app/wine.test.tsx` (Vitest + MSW): 20 lines offered disable Add on the formats not in the cart, with `cartFull` in each language, and leave a format in the cart enabled; 20 lines with one no longer offered leave every Add enabled, without the note; 19 lines too; a failed `?ids=` leaves Add enabled, without the note. `isFull` is `added`'s own refusal, already covered by `test/features/cart/cart.test.ts`'s full cart.
+- **Docs.** `patterns/cart.md` (the call on a wine's page is for the count and a full cart; its failure leaves Add as usual), `pages/wine.md` (Calls), `patterns/testing.md` (the page's test), `patterns/layout.md` (`AddForm`'s `disabled`, `OfferList`'s note).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- When the cart's wines can't be read on a wine's page, Add is as for a cart with room, with no note, and the failure is reported once, by the layout (agreed with the user). `getFullCart` shares the layout's `cache`d call, so the page adds no call and reports nothing itself.
+- The note shows whenever the cart is full, even on a wine whose formats are all in the cart, as the design draws it: once, under "Prices include VAT.", through a `note` on `ui/`'s `OfferList`.
+- Only Add is disabled; the stepper stays usable, as in the design.
+- "A format already in the cart still adds" is two tests: on the page, its Add is enabled; in the action, `test/features/cart/add-to-cart.test.ts`'s "still adds to a line of a full cart". A page test can't run the action through to the cookie: `next/headers`' mock has no `set`.
+- The e2e suite wasn't run locally; the change adds no e2e test. CI runs it.
+<!-- SECTION:NOTES:END -->
