@@ -1,10 +1,10 @@
 ---
 id: LUME-346
 title: 'The cart: a line''s quantity'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:55Z'
-updated_date: '2026-12-23T01:38:00Z'
+updated_date: '2026-12-23T01:48:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -55,4 +55,10 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row: a line's quantity c
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed: a `changeQuantity` that changes nothing renders the page again with `refresh()`, as `addToCart` does, so a line another tab removed leaves the page.
+- `changeQuantity` checks the line is in the cookie before reading the wines, so a removed line or an empty cart calls only the seller. For a line in the cookie but no longer offered it writes nothing.
+- The feature components lint forbids HTML elements, so the cart's form and status are `ui`'s `QuantityForm`, as a wine's Add is `AddForm`.
+- Something typed that isn't a quantity (an emptied field, 0, 100) is shown, not sent; leaving the field (the form's `onBlur`) shows the line's own again. The docs didn't say what an emptied field does; this is the smallest behaviour that doesn't leave a blank stepper, and `pages/cart.md` now says it.
+- Review: the failure's status is held in `useOptimistic` too, so it empties while the next try is sent and a second failure is heard; it sits under the stepper (`basis-full`); Enter after typing sends nothing again.
+- Open for the user: a typed quantity is sent on each keystroke, as `pages/cart.md` says ("a change to the number, by them or typed, sends"). Typing 12 over 6 sends 1, then 12; if the second fails, the cart is left at 1. The alternative is sending a typed quantity on blur or Enter while minus and plus send at once; that's a doc change, not made here.
+- The e2e test matches the header's name exactly: by default "Carrinho, 1" also matches "Carrinho, 12", which raced the reload.
 <!-- SECTION:NOTES:END -->
