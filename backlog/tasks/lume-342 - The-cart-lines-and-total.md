@@ -1,10 +1,10 @@
 ---
 id: LUME-342
 title: 'The cart: lines and total'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-22T19:16:43Z'
-updated_date: '2026-12-23T00:04:00Z'
+updated_date: '2026-12-23T00:14:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -49,7 +49,7 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains the cart, `/{a
 <!-- SECTION:PLAN:BEGIN -->
 `/{address}/cart`, from `pages/cart.md`, `patterns/cart.md`, `patterns/language.md`, `patterns/testing.md` and the designs `#cart`, `#cart-empty` and `#cart-one-language`.
 
-- **The cart's wines, read with their details.** `cart`'s `listWinesByIds` answers each wine's producer, name, vintage and photo, and its offers with their prices. It takes the language as optional: the cart page asks in the page's language; `addToCart` reads only ids and formats, so it asks in none, as the seller's call does. It's wrapped in React's `cache`, keyed by the address, the ids (joined, since `cache` compares arrays by identity) and the language, so LUME-343's header count can share the page's call.
+- **The cart's wines, read with their details.** `cart`'s `listWinesByIds` answers each wine's producer, name, vintage and photo, and its offers with their prices. It takes the language as optional: the cart page asks in the page's language; `addToCart` reads only ids and formats, so it asks in none, as the seller's call does. Its React `cache`, for LUME-343's header count to share the page's call, comes with LUME-343.
 - **The lines, a pure model.** `cart`'s model gets `cartOf(lines, wines)`: the cookie's lines in their order, each with its wine and its offer as they are now, gone lines left out, and the total, the lines' sum.
 - **The page.** `app/[address]/(shop)/cart/page.tsx` loads the seller. A seller without WhatsApp redirects, 307, to the catalogue, keeping `?lang=`. Otherwise the page reads the cookie strictly (`linesOf`), and calls `listWinesByIds` only when there's a line. A failure of that call is thrown, which gives the error page. `generateMetadata` gives the title "Cart · {seller}" / "Carrinho · {seller}" and `noindex`.
 - **The components.** `cart`'s `CartPage` and `CartLine`, on new `ui/` parts, as the design draws them:
@@ -70,4 +70,9 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains the cart, `/{a
 <!-- SECTION:NOTES:BEGIN -->
 - `addToCart`'s call asks in no language: it reads only ids and formats (agreed with the user).
 - Until LUME-346, a line's quantity is in its detail only, "6 × 18,50 €" (agreed with the user).
+- `listWinesByIds` isn't cached yet: the cart page is its one caller in a request. The header's count, LUME-343, adds React's `cache` with the second caller and its test. An empty cart calls nothing (`getCart`).
+- A seller without WhatsApp: the layout renders beside the page, so the page's redirect keeps `?lang=` only when it names one of the seller's languages, as the layout's would. Whichever of the two redirects Next.js sends, the buyer lands on a valid address.
+- `wine`'s `fullNameOf` and `offerSizeOf` now take only the fields they read, so the cart's lines can use them through `wine`'s `index.ts`.
+- `test/app/request.tsx`'s `next/headers` mock answers `cookies()` from the request's `Cookie` header.
+- The e2e suite runs against the last build (`pnpm start` serves `.next/standalone`), so `pnpm build` comes first.
 <!-- SECTION:NOTES:END -->
