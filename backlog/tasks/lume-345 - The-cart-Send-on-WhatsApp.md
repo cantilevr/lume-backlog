@@ -1,10 +1,10 @@
 ---
 id: LUME-345
 title: 'The cart: Send on WhatsApp'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:52Z'
-updated_date: '2026-12-23T01:32:00Z'
+updated_date: '2026-12-23T01:35:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -27,16 +27,16 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains "Send on Whats
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 "Send on WhatsApp" opens WhatsApp to the seller with "Olá {seller}, gostaria de encomendar:" and a line per offered wine: quantity, producer and name, vintage, format, without prices
-- [ ] #2 The message is wholly in the seller's main language, names and labels included, whatever the page's
-- [ ] #3 The cart is unchanged after Send
+- [x] #1 "Send on WhatsApp" opens WhatsApp to the seller with "Olá {seller}, gostaria de encomendar:" and a line per offered wine: quantity, producer and name, vintage, format, without prices
+- [x] #2 The message is wholly in the seller's main language, names and labels included, whatever the page's
+- [x] #3 The cart is unchanged after Send
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -57,3 +57,9 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains "Send on Whats
 - The message's lines are language-neutral (`- 6 x name, size`), so only `messageIntro` is a message; the size and the case's words are `wine`'s `offerSizeOf` and `caseOf` in the seller's language.
 - Locally, the e2e suite ran against another project's running API stack, its ports taken; `e2e/cart.spec.ts` passes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/41
+<!-- SECTION:FINAL_SUMMARY:END -->
