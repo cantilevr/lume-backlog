@@ -1,9 +1,10 @@
 ---
 id: LUME-350
 title: The catalogue needs JavaScript
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T19:17:07Z'
+updated_date: '2026-12-23T02:57:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -54,3 +55,17 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row loses "without JavaS
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `pages/catalogue.md`, `patterns/search.md`, `patterns/layout.md` (`FilterBar`, `LoadMore`), `patterns/rendering.md` and `patterns/testing.md`, which already describe the catalogue without its no-JavaScript fallback:
+
+- `FilterBar` loses its `apply` prop and `<noscript>` Apply; `WineFilters` stops passing it.
+- `LoadMore` takes the cursor, `next`, in place of `more`: its observer is re-made for each cursor and stops at `null`; the `<noscript>` "More wines" link goes. `MoreWines` passes its cursor and drops `moreWines` from its words.
+- The page: no `afterFrom`, no refused cursor's 307, no redirect for an empty later page, no `later` robots in `generateMetadata`; it always reads the first 24. `listWines` keeps its "cursor refused" result for `moreWines`, which still throws on it.
+- `model/address.ts`: `afterFrom` and `withoutAfter` go, and so does `cataloguePath`, whose only caller was the "More wines" link.
+- Messages: the `apply` and `moreWines` keys go, in both languages.
+- Tests: the page's `?after=` tests become "`?after=` is ignored, showing the first 24", the `noindex, follow` one goes; `address.test.ts` loses the removed functions; `LoadMore`/`MoreWines` tests keep each page appended and the end reached. In `e2e/catalogue.spec.ts`, the `without JavaScript` block goes, and "a cursor the API refuses redirects" becomes "`?after=` is ignored, showing the first 24".
+- `docs/README.md`: the Milestones section's first paragraph goes; the designs paragraph stays. Any doc still naming Apply, "More wines" or later pages is brought in line.
+<!-- SECTION:PLAN:END -->
