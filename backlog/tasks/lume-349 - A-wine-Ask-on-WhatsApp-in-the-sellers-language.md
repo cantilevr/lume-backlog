@@ -1,10 +1,10 @@
 ---
 id: LUME-349
 title: 'A wine: Ask on WhatsApp in the seller''s language'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:17:04Z'
-updated_date: '2026-12-23T02:50:00Z'
+updated_date: '2026-12-23T02:56:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -29,14 +29,14 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row: "Ask on WhatsApp" i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 "Ask on WhatsApp" names the wine as the seller's main language has it, whatever the page's
+- [x] #1 "Ask on WhatsApp" names the wine as the seller's main language has it, whatever the page's
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -55,3 +55,9 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row: "Ask on WhatsApp" i
 - The page's read is shared explicitly rather than left to React's `cache`: `cache` doesn't dedupe outside a Server Components render, as in the page tests, and the cart's route does the same.
 - Review: a wine unpublished between the two reads was first shown without "Ask on WhatsApp"; it's now a 404, the page's "No longer published" state, which the page's own read would answer a moment later.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/45
+<!-- SECTION:FINAL_SUMMARY:END -->
