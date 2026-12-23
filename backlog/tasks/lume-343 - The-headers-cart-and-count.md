@@ -1,10 +1,10 @@
 ---
 id: LUME-343
 title: The header's cart and count
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:46Z'
-updated_date: '2026-12-23T00:39:00Z'
+updated_date: '2026-12-23T00:48:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -29,17 +29,17 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains the header's c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every page of a seller with WhatsApp links to the cart, carrying `?lang=`, with the count of bottles and cases still offered: none at 0, "99+" above 99; its accessible name says the count
-- [ ] #2 The count goes up by the quantity Add adds, without a reload
-- [ ] #3 When the cart's wines can't be read, the catalogue and a wine's page still show, without a count
-- [ ] #4 A seller without WhatsApp has no cart link
+- [x] #1 Every page of a seller with WhatsApp links to the cart, carrying `?lang=`, with the count of bottles and cases still offered: none at 0, "99+" above 99; its accessible name says the count
+- [x] #2 The count goes up by the quantity Add adds, without a reload
+- [x] #3 When the cart's wines can't be read, the catalogue and a wine's page still show, without a count
+- [x] #4 A seller without WhatsApp has no cart link
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +69,9 @@ The header's cart and its count, from `patterns/cart.md` (the count; best-effort
 - `getCartCount` treats a seller gone between the layout's two calls (`getCart` answering undefined) as no count.
 - The local e2e run was blocked: lume-console's e2e stack holds Mailpit's port 8025. CI runs the e2e suite.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/38
+<!-- SECTION:FINAL_SUMMARY:END -->
