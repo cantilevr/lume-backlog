@@ -1,10 +1,10 @@
 ---
 id: LUME-342
 title: 'The cart: lines and total'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-22T19:16:43Z'
-updated_date: '2026-12-23T00:14:00Z'
+updated_date: '2026-12-23T00:22:00Z'
 labels:
   - cellar
 milestone: m-5
@@ -31,17 +31,17 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains the cart, `/{a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/{address}/cart` lists the lines in the order added, at today's prices: photo and name linking to the wine, the format as it is now, the quantity, unit and line prices, and the total, marked VAT included
-- [ ] #2 A cart with no line still offered, empty or all gone, says "Your cart is empty" with "See the wines", with no total and no Send; the lines' links and "See the wines" carry `?lang=`
-- [ ] #3 A seller without WhatsApp redirects, 307, to the catalogue, keeping `?lang=`; when the API can't be read, the cart shows the error page
-- [ ] #4 The cart is `noindex`, titled "Cart · {seller}", and has no axe violations
+- [x] #1 `/{address}/cart` lists the lines in the order added, at today's prices: photo and name linking to the wine, the format as it is now, the quantity, unit and line prices, and the total, marked VAT included
+- [x] #2 A cart with no line still offered, empty or all gone, says "Your cart is empty" with "See the wines", with no total and no Send; the lines' links and "See the wines" carry `?lang=`
+- [x] #3 A seller without WhatsApp redirects, 307, to the catalogue, keeping `?lang=`; when the API can't be read, the cart shows the error page
+- [x] #4 The cart is `noindex`, titled "Cart · {seller}", and has no axe violations
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,3 +76,9 @@ Docs to update: doc-4, "Where it's used": lume-cellar's row gains the cart, `/{a
 - `test/app/request.tsx`'s `next/headers` mock answers `cookies()` from the request's `Cookie` header.
 - The e2e suite runs against the last build (`pnpm start` serves `.next/standalone`), so `pnpm build` comes first.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/37
+<!-- SECTION:FINAL_SUMMARY:END -->
