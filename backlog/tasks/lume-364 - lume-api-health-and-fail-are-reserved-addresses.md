@@ -1,10 +1,12 @@
 ---
-id: DRAFT-18
+id: LUME-364
 title: 'lume-api: health and fail are reserved addresses'
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-23T03:01:15Z'
-labels: []
+updated_date: '2026-12-24T01:52:07Z'
+labels:
+  - cellar
 dependencies: []
 type: chore
 project: lume-api

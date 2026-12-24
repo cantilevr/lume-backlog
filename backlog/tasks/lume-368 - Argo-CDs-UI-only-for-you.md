@@ -1,10 +1,10 @@
 ---
-id: DRAFT-15
+id: LUME-368
 title: Argo CD's UI, only for you
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-21T03:10:36Z'
-updated_date: '2026-12-21T03:10:36Z'
+updated_date: '2026-12-24T01:52:08Z'
 labels: []
 dependencies: []
 type: chore
@@ -16,13 +16,13 @@ project: lume-infra
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Argo CD has no address outside the cluster: seeing what it synced, an app's health, or why a sync failed means `kubectl port-forward` with the cluster's credentials. Its server already runs without TLS (`server.insecure: true`), and Dex and notifications are off. The tunnel serves `api.lumeserve.com` and `cellar.lumeserve.com`, and Cloudflare Access is not used yet.
 
-Open questions:
-- Which hostname (`argocd.lumeserve.com`, or another)?
-- Who may reach it and how: Cloudflare Access in front (by email, or by GitHub) plus Argo CD's own admin login, or Access plus single sign-on through Dex with GitHub so there is no admin password?
-- Read only, or may you sync, refresh and roll back from it? Everything syncs from `main`, so a change made in the UI is undone by the next sync.
-- Does the `argocd` CLI need to reach it too (Access in front of the API needs a service token or `cloudflared access`)?
+How it works:
+- The UI is at `argocd.lumeserve.com`, through the tunnel.
+- Cloudflare Access stands in front and lets in only your email. Behind it, Argo CD's own admin login; Dex stays off.
+- You may refresh and sync from it, which helps when a sync has used up its retries. Everything still syncs from `main`, so a change made in the UI is undone by the next sync.
+- Only the UI: the `argocd` CLI doesn't reach it from outside the cluster.
 
-Not part of Cellar: Agents: to be planned into a milestone, or given an integration branch as a chore (doc-6, Tasks with no milestone).
+Integration branch: chore/argo-cd-ui
 
 Docs to update: lume-infra `docs/README.md`, Argo CD and the tunnel's hostnames; the Workspace document (doc-11) if it lists where to look at production.
 <!-- SECTION:DESCRIPTION:END -->

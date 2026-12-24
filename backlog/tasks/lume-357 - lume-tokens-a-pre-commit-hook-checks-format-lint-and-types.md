@@ -1,10 +1,10 @@
 ---
-id: DRAFT-10
+id: LUME-357
 title: 'lume-tokens: a pre-commit hook checks format, lint and types'
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-21T03:14:06Z'
+updated_date: '2026-12-24T01:52:06Z'
 labels: []
 dependencies: []
 type: chore
@@ -18,12 +18,12 @@ Locally, lume-tokens runs only `.githooks/commit-msg` (commitlint). A format, li
 
 It runs what CI's check runs short of the build and the end-to-end tests: `pnpm format:check` (Prettier), `pnpm lint` (ESLint), `pnpm typecheck`; it has no unit tests. Timed on 2026-12-21, a full run takes about 1 second, cheap enough for every commit. The Playwright end-to-end tests need Docker and lume-api's image, so they stay in CI.
 
-Open questions (the same across repos, settle once):
-- Plain script in `.githooks/pre-commit`, like lume-backlog's, or a tool (lefthook, lint-staged)?
-- Format and lint only the staged files, or the whole repo? (Typecheck and tests run on the whole project either way.)
-- Refuse only, or fix (format) and re-stage?
+How it works, the same in every repo:
+- A plain script, `.githooks/pre-commit`, like lume-backlog's. No hook tool.
+- It checks the whole repo, with the commands CI runs, not only the staged files.
+- It only refuses: it never changes or stages a file.
 
-Not part of Cellar: Agents: to be planned into a milestone, or given an integration branch as a chore (doc-6, Tasks with no milestone).
+Integration branch: chore/pre-commit-hooks
 
 Docs to update: lume-tokens `README.md`, the setup line on `core.hooksPath`, and `docs/conventions.md` where it lists the checks.
 <!-- SECTION:DESCRIPTION:END -->

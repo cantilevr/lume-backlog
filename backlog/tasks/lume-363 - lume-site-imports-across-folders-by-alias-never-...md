@@ -1,9 +1,10 @@
 ---
-id: DRAFT-6
+id: LUME-363
 title: 'lume-site: imports across folders by alias, never ../'
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
+updated_date: '2026-12-24T01:52:07Z'
 labels:
   - site
 dependencies: []
@@ -18,9 +19,9 @@ Across lume's TypeScript repos, an import reaches another folder through the rep
 
 lume-site has no alias and no rule: 18 files make 33 `../` imports, mostly of `i18n`, `components` and `layouts`, in `.astro` and `.ts` files.
 
-Open question: which alias, `@/` for `src/` as in lume-console and lume-cellar, or another?
+The alias is `@/` for `src/`, as in lume-console and lume-cellar.
 
-Not part of Cellar: Agents: to be planned into a milestone, or given an integration branch as a chore (doc-6, Tasks with no milestone).
+Integration branch: chore/imports-by-alias
 
 Docs to update: lume-site's conventions, if a document says how it imports.
 <!-- SECTION:DESCRIPTION:END -->

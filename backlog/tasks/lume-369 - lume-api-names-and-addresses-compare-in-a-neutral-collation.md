@@ -1,10 +1,10 @@
 ---
-id: DRAFT-17
+id: LUME-369
 title: 'lume-api: names and addresses compare in a neutral collation'
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-21T15:10:00Z'
-updated_date: '2026-12-21T15:10:00Z'
+updated_date: '2026-12-24T01:52:08Z'
 labels: []
 dependencies: []
 type: chore
@@ -20,7 +20,7 @@ Rename both to a neutral collation, `cellar.primary` and `account.primary` on `u
 
 Out of scope: a market whose alphabet sorts differently (Spanish "ñ", Swedish "å", German "ß"). That needs a collation per market, and waits for such a market.
 
-Not part of Cellar: Agents: to be planned into a milestone, or given an integration branch as a chore (doc-6, Tasks with no milestone).
+Integration branch: chore/neutral-collation
 
 Docs to update: lume-api `docs/`, every mention of `pt_primary` (cellar's persistence, domain, application, web, testing and use cases; account's persistence and List accounts; platform's paging; shared's values).
 <!-- SECTION:DESCRIPTION:END -->

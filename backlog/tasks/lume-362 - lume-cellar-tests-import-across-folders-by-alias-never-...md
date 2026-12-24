@@ -1,9 +1,10 @@
 ---
-id: DRAFT-5
+id: LUME-362
 title: 'lume-cellar: tests import across folders by alias, never ../'
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
+updated_date: '2026-12-24T01:52:07Z'
 labels:
   - cellar
 dependencies: []
@@ -18,9 +19,9 @@ Across lume's TypeScript repos, an import reaches another folder through the rep
 
 lume-cellar's `no-restricted-imports` on `..` (`noParentImports` in `eslint.config.js`) covers `src/` but not `test/`, where 9 files make 22 `../` imports, mostly of `test/builders` and `api`.
 
-Open question: which alias reaches `test/`, and is it the one lume-console uses?
+`@test/` reaches `test/` (`import { ... } from "@test/builders"`), beside `@/` for `src/`, the same in lume-console and lume-cellar.
 
-Not part of Cellar: Agents: to be planned into a milestone, or given an integration branch as a chore (doc-6, Tasks with no milestone).
+Integration branch: chore/imports-by-alias
 
 Docs to update: lume-cellar `docs/conventions.md`, the Imports line.
 <!-- SECTION:DESCRIPTION:END -->

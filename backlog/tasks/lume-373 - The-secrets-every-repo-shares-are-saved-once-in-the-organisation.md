@@ -1,7 +1,7 @@
 ---
-id: DRAFT-21
+id: LUME-373
 title: The secrets every repo shares are saved once, in the organisation
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-23T21:17:35Z'
 updated_date: '2026-12-23T21:18:47Z'

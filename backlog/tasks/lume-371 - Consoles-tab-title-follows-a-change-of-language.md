@@ -1,9 +1,10 @@
 ---
-id: DRAFT-2
+id: LUME-371
 title: Console's tab title follows a change of language
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-12-21T01:48:07Z'
+updated_date: '2026-12-24T01:52:08Z'
 labels:
   - console
 dependencies: []
@@ -16,7 +17,7 @@ project: lume-console
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Changing your language from your menu, or from the languages under the connect page's card, switches the page at once but leaves the tab's title in the old language until the next page opens: `useChangeMyLanguage` changes i18next and sends Change my language, but nothing runs the routes' `head()` again, which write the title with `i18next.t`. The sign-in page's languages don't have this, since they `router.invalidate()` after switching. `language.md` says the pages switch at once on a change. Found while building LUME-311.
 
-Not part of Cellar: Agents: to be planned into a milestone, or given an integration branch as a chore (doc-6, Tasks with no milestone).
+Integration branch: bug/tab-title-language
 
 Built from lume-console `docs/patterns/language.md` (You change it in your menu) and `identity`'s `api/use-change-my-language.ts`.
 
