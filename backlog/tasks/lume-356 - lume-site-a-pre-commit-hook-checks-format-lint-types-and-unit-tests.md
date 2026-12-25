@@ -1,10 +1,10 @@
 ---
 id: LUME-356
 title: 'lume-site: a pre-commit hook checks format, lint, types and unit tests'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:14:00Z'
+updated_date: '2026-12-25T19:22:00Z'
 labels:
   - site
 dependencies: []
@@ -57,5 +57,8 @@ Docs to update: lume-site `README.md`, the setup line on `core.hooksPath`, and `
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-In progress.
+- A warm commit takes about 7 seconds on macOS, not the 3 the task measured: lint and `astro check` are most of it. The checks run one after the other, as in lume-tokens.
+- The copy links to the repo's `node_modules`, so pnpm's own dependency check is off inside it: an install run through that link would rewrite the repo's `node_modules` to point into the temporary folder.
+- `astro check` run from the copy writes Astro's cache to `node_modules/.astro`, as it does from the repo. Vitest adds about 10 KB to `node_modules/.vitest-cache` per commit, since it keys its cache on the folder's path.
+- A `package.json` staged without its updated `pnpm-lock.yaml` passes the hook, since dependencies are checked in the working tree; CI's `--frozen-lockfile` install refuses it. Found in review and left to CI: lume-tokens' hook does the same, and the task keeps the hook alike in every repo.
 <!-- SECTION:NOTES:END -->
