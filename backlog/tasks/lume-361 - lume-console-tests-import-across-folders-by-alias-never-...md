@@ -1,10 +1,10 @@
 ---
 id: LUME-361
 title: 'lume-console: tests import across folders by alias, never ../'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-25T19:50:00Z'
+updated_date: '2026-12-25T19:54:00Z'
 labels:
   - console
 dependencies: []
@@ -28,16 +28,16 @@ Docs to update: lume-console `docs/conventions.md`, where it says how imports cr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No file in lume-console imports with ../ or ..
-- [ ] #2 Lint fails on a ../ import in src/, test/ or a config file, and passes on a ./ import of a sibling file
-- [ ] #3 The tests pass unchanged apart from their imports
+- [x] #1 No file in lume-console imports with ../ or ..
+- [x] #2 Lint fails on a ../ import in src/, test/ or a config file, and passes on a ./ import of a sibling file
+- [x] #3 The tests pass unchanged apart from their imports
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -59,3 +59,9 @@ Docs to update: lume-console `docs/conventions.md`, where it says how imports cr
 - `e2e/` and the config files have no alias: they import `./support/…` and `./build/…`, which aren't `..`, and are left as they are.
 - The task says `./` is only for a file in the same folder, but `src/` also imports down with it, nearly all in the features' `index.ts` (`./api/…`), as lume-cellar does. Agreed: `./` may reach a folder below, so those imports stay, and `docs/conventions.md` says so.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/90
+<!-- SECTION:FINAL_SUMMARY:END -->
