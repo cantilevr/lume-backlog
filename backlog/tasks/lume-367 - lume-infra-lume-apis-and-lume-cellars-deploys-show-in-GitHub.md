@@ -1,10 +1,10 @@
 ---
 id: LUME-367
 title: 'lume-infra: lume-api''s and lume-cellar''s deploys show in GitHub'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:36Z'
-updated_date: '2026-12-25T20:03:00Z'
+updated_date: '2026-12-25T22:46:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -33,16 +33,16 @@ Docs to update: lume-infra `docs/README.md`, how a version reaches production.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-api and lume-cellar each show a production environment in GitHub with the version running in it
-- [ ] #2 A deploy of lume-api or lume-cellar shows in progress once its version is on lume-infra's main and Argo CD starts syncing it, succeeded once it is synced and healthy, and failed when the sync fails or it does not become healthy
-- [ ] #3 Each deployment links to the release it deploys
+- [x] #1 lume-api and lume-cellar each show a production environment in GitHub with the version running in it
+- [x] #2 A deploy of lume-api or lume-cellar shows in progress once its version is on lume-infra's main and Argo CD starts syncing it, succeeded once it is synced and healthy, and failed when the sync fails or it does not become healthy
+- [x] #3 Each deployment links to the release it deploys
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +68,9 @@ Docs to update: lume-infra `docs/README.md`, how a version reaches production.
 - **If the notifications controller is down for a whole deploy** (sync and rollout), a success after a success isn't sent, and GitHub shows the previous version until the next deploy or change of health.
 - **To watch on the second deploy:** Argo CD can't set `production_environment: false`, as lume-site does so that GitHub makes earlier deployments inactive. By GitHub's documentation, earlier versions here may go on showing as active, below the latest.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/54
+<!-- SECTION:FINAL_SUMMARY:END -->
