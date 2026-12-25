@@ -1,10 +1,10 @@
 ---
 id: LUME-355
 title: 'lume-cellar: a pre-commit hook checks format, lint, types and unit tests'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-24T01:52:06Z'
+updated_date: '2026-12-25T19:24:00Z'
 labels:
   - cellar
 dependencies: []
@@ -44,3 +44,18 @@ Docs to update: lume-cellar `README.md`, the setup line on `core.hooksPath`, and
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `.githooks/pre-commit`, as lume-site's (LUME-356): it runs `pnpm format:check`, `pnpm lint`, `pnpm typecheck` and `pnpm test`, the commands `check.yml` runs, and refuses the commit when one fails.
+- It checks the whole repo as the commit would hold it: the index, copied to a temporary folder that is removed after. Against the working tree, a file staged unformatted and then fixed without staging it again would pass, and be committed.
+- It refuses when the installed dependencies are out of date, instead of letting pnpm install them, which can rewrite `pnpm-lock.yaml`.
+- `README.md`'s setup line and `docs/conventions.md`'s CI section describe the hook.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+In progress.
+<!-- SECTION:NOTES:END -->
