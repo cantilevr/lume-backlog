@@ -1,10 +1,10 @@
 ---
 id: LUME-357
 title: 'lume-tokens: a pre-commit hook checks format, lint and types'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-24T01:52:06Z'
+updated_date: '2026-12-25T19:02:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -42,3 +42,12 @@ Docs to update: lume-tokens `README.md`, the setup line on `core.hooksPath`, and
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `.githooks/pre-commit`: a plain executable bash script that runs `pnpm format:check`, `pnpm lint` and `pnpm typecheck` on the whole repo, the same scripts `check.yml` runs, and stops at the first that fails. It changes and stages nothing.
+- `README.md`: the setup line on `core.hooksPath` says the hook checks format, lint and types before every commit.
+- `docs/README.md`: "Checks and releases" says the hook runs the same checks locally. The task names `docs/conventions.md`, which this repo does not have; `docs/README.md` is where it lists its checks.
+- Verify each criterion by making real commits in a scratch clone: one unformatted, one failing lint, one with a type error, one clean.
+<!-- SECTION:PLAN:END -->
