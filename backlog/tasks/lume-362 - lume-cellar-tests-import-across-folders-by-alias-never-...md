@@ -1,10 +1,10 @@
 ---
 id: LUME-362
 title: 'lume-cellar: tests import across folders by alias, never ../'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-24T01:52:07Z'
+updated_date: '2026-12-25T19:14:00Z'
 labels:
   - cellar
 dependencies: []
@@ -39,3 +39,12 @@ Docs to update: lume-cellar `docs/conventions.md`, the Imports line.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `@test/` for `test/`, beside `@/` for `src/`, in `tsconfig.json`'s `paths`. Vitest reads both there, with `resolve.tsconfigPaths`, instead of its own copy of `@/`.
+- The 22 `../` imports in `test/` become `@test/` ones; nothing else in the tests changes.
+- ESLint's `no-restricted-imports` refuses `..` in every file it lints, not only in `src/`: tests, end-to-end tests and config files too.
+- `docs/conventions.md`'s Imports line says so.
+<!-- SECTION:PLAN:END -->
