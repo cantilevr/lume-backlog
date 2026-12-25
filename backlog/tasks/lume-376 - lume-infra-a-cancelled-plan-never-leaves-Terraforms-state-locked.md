@@ -1,9 +1,10 @@
 ---
 id: LUME-376
 title: 'lume-infra: a cancelled plan never leaves Terraform''s state locked'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-25T19:19:08Z'
+updated_date: '2026-12-25T23:05:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -33,3 +34,11 @@ Docs to update: lume-infra `docs/README.md`, "Terraform's state".
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `.github/workflows/terraform.yml`: the pull request's plan runs with `-lock=false`, in place of `-lock-timeout=5m`, so it never writes the lock file and cancelling it leaves none. The apply is unchanged: it still takes the lock.
+- `docs/README.md`, "Terraform's state": who takes the lock, and what a plan during an apply can show.
+- Check it on this pull request: cancel a plan while it runs by pushing over it, then see that the state has no lock and the next plan succeeds.
+<!-- SECTION:PLAN:END -->
