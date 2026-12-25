@@ -1,10 +1,10 @@
 ---
 id: LUME-358
 title: 'lume-cli: a pre-commit hook checks format, lint, types and unit tests'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:08:00Z'
+updated_date: '2026-12-25T19:09:00Z'
 labels:
   - cli
 dependencies: []
@@ -31,18 +31,18 @@ Docs to update: lume-cli `README.md`, the setup line on `core.hooksPath`, and `d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A commit with a staged file that is not formatted is refused, and the message names the file
-- [ ] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
-- [ ] #3 A commit that leaves a type error is refused, and the message shows the error
-- [ ] #4 A commit that leaves a unit test failing is refused, and the message names the test
-- [ ] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
+- [x] #1 A commit with a staged file that is not formatted is refused, and the message names the file
+- [x] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
+- [x] #3 A commit that leaves a type error is refused, and the message shows the error
+- [x] #4 A commit that leaves a unit test failing is refused, and the message names the test
+- [x] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Docs to update: lume-cli `README.md`, the setup line on `core.hooksPath`, and `d
 - pnpm by default installs before running a script when `package.json` and the installed packages differ, which would rewrite `pnpm-lock.yaml` from inside the hook. `--config.verify-deps-before-run=error` makes it refuse and say to run `pnpm install` instead. Checked by committing a `package.json` with a dependency removed: refused, nothing changed.
 - The hook has no automated test: it is configuration, so it was checked with real commits.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cli/pull/19
+<!-- SECTION:FINAL_SUMMARY:END -->
