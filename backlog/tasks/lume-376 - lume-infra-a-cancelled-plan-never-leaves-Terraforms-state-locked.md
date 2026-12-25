@@ -1,10 +1,10 @@
 ---
 id: LUME-376
 title: 'lume-infra: a cancelled plan never leaves Terraform''s state locked'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-25T19:19:08Z'
-updated_date: '2026-12-25T23:05:00Z'
+updated_date: '2026-12-25T23:09:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -42,3 +42,10 @@ Docs to update: lume-infra `docs/README.md`, "Terraform's state".
 - `docs/README.md`, "Terraform's state": who takes the lock, and what a plan during an apply can show.
 - Check it on this pull request: cancel a plan while it runs by pushing over it, then see that the state has no lock and the next plan succeeds.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The empty commits are the pushes that cancelled, or tried to cancel, a running plan.
+- A pull request branched from `main` before this lands still plans with the lock until it is rebased.
+<!-- SECTION:NOTES:END -->
