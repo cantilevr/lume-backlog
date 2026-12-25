@@ -1,10 +1,10 @@
 ---
 id: LUME-357
 title: 'lume-tokens: a pre-commit hook checks format, lint and types'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:10:00Z'
+updated_date: '2026-12-25T19:11:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -30,17 +30,17 @@ Docs to update: lume-tokens `README.md`, the setup line on `core.hooksPath`, and
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A commit with a staged file that is not formatted is refused, and the message names the file
-- [ ] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
-- [ ] #3 A commit that leaves a type error is refused, and the message shows the error
-- [ ] #4 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
+- [x] #1 A commit with a staged file that is not formatted is refused, and the message names the file
+- [x] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
+- [x] #3 A commit that leaves a type error is refused, and the message shows the error
+- [x] #4 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +61,9 @@ Docs to update: lume-tokens `README.md`, the setup line on `core.hooksPath`, and
 - `docs/conventions.md`, named in the task, does not exist in this repo; the checks are listed in `docs/README.md`, so that is updated.
 - The dependency check reads the real tree: `package.json` staged with its updated `pnpm-lock.yaml` left unstaged is expected to pass the hook and fail CI's install.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-tokens/pull/11
+<!-- SECTION:FINAL_SUMMARY:END -->
