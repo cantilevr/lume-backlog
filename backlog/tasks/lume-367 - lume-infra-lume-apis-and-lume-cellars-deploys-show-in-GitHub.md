@@ -1,10 +1,10 @@
 ---
 id: LUME-367
 title: 'lume-infra: lume-api''s and lume-cellar''s deploys show in GitHub'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:36Z'
-updated_date: '2026-12-25T19:57:00Z'
+updated_date: '2026-12-25T20:03:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -55,3 +55,16 @@ Docs to update: lume-infra `docs/README.md`, how a version reaches production.
 - `docs/README.md`: how a version's deploy shows in GitHub, `lume-bot`'s new permission, and the one-time step that grants it.
 - Check it by running Argo CD 3.6.3's own `argocd admin notifications` on the rendered configuration, against a stand-in for GitHub's API.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **No new secret.** The notifications controller takes the name of the Secret it reads, and the chart limits its access to that one, so it uses `lume-infra-repo` as it is.
+- **In progress covers the rollout too.** A sync with one wave and no hooks records its images only once it has succeeded, so while it runs the version usually isn't known. In progress is also sent once it has synced and its pod isn't ready yet, which is where it will usually come from.
+- **Health can be stale just after a sync.** If the old pod's health is read first, success is sent early, then in progress, then the real outcome. In progress is sent once per sync, so a pod restarting later doesn't look like a deploy.
+- **Only in progress has a `oncePer`.** From the review: the engine never retries a failed send whose condition has one, so an outcome GitHub didn't take would have been lost until the next deploy. Without one, it is tried again at the application's next update.
+- **`requiredContexts: []`** is needed: without it GitHub refuses the deployment unless every check on the tag's commit passed.
+- **Limits:** a sync that fails before it reaches the Deployment has no image in its result, so it shows nothing in GitHub. Going back to an earlier version updates that version's old deployment, so the newer version's stays the latest one in GitHub (from the review; now in the README).
+- **If the notifications controller is down for a whole deploy** (sync and rollout), a success after a success isn't sent, and GitHub shows the previous version until the next deploy or change of health.
+- **To watch on the second deploy:** Argo CD can't set `production_environment: false`, as lume-site does so that GitHub makes earlier deployments inactive. By GitHub's documentation, earlier versions here may go on showing as active, below the latest.
+<!-- SECTION:NOTES:END -->
