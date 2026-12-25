@@ -1,10 +1,10 @@
 ---
 id: LUME-362
 title: 'lume-cellar: tests import across folders by alias, never ../'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-25T19:21:00Z'
+updated_date: '2026-12-25T19:23:00Z'
 labels:
   - cellar
 dependencies: []
@@ -28,16 +28,16 @@ Docs to update: lume-cellar `docs/conventions.md`, the Imports line.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No file in lume-cellar imports with ../ or ..
-- [ ] #2 Lint fails on a ../ import in src/, test/ or a config file, and passes on a ./ import of a sibling file
-- [ ] #3 The tests pass unchanged apart from their imports
+- [x] #1 No file in lume-cellar imports with ../ or ..
+- [x] #2 Lint fails on a ../ import in src/, test/ or a config file, and passes on a ./ import of a sibling file
+- [x] #3 The tests pass unchanged apart from their imports
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Docs to update: lume-cellar `docs/conventions.md`, the Imports line.
 - `simple-import-sort` puts `@test/` among the packages, before `@/`, as its groups already were.
 - `e2e/` has no alias: its specs and `playwright.config.ts` import `./support/…` and `./e2e/support/…`, which aren't `..`, and are left as they are.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/48
+<!-- SECTION:FINAL_SUMMARY:END -->
