@@ -1,10 +1,10 @@
 ---
 id: LUME-365
 title: 'lume-cellar: /health and /fail, with no underscore'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-23T03:01:25Z'
-updated_date: '2026-12-25T19:02:00Z'
+updated_date: '2026-12-25T19:05:00Z'
 labels:
   - cellar
 dependencies:
@@ -56,5 +56,7 @@ From `docs/conventions.md` (Running), `patterns/layout.md` and `patterns/testing
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-None yet.
+- `fail` is shaped as an address, as `_fail` wasn't, so the proxy passes it as `x-lume-address` and `app/i18n.ts` asks the API for that seller, once. There is none, so the page is in the language asked, as for any unknown address. `/health` is a route handler that never loads `i18n.ts`, so it still calls nothing.
+- `/_health` and `/_fail` now reach `[address]`, whose seller isn't found: "This catalogue doesn't exist", a 404.
+- LUME-364 (cantilevr/lume-api#153) must be in production before this lands: until then a seller could claim `health` or `fail`, and their catalogue would be hidden.
 <!-- SECTION:NOTES:END -->
