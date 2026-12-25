@@ -1,10 +1,10 @@
 ---
 id: LUME-361
 title: 'lume-console: tests import across folders by alias, never ../'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-25T19:34:00Z'
+updated_date: '2026-12-25T19:50:00Z'
 labels:
   - console
 dependencies: []
@@ -43,7 +43,7 @@ Docs to update: lume-console `docs/conventions.md`, where it says how imports cr
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- `@test/` for `test/`, as in lume-cellar (LUME-362), and `@build/` for `build/`, which one test imports, beside `@/` for `src/`, in `tsconfig.app.json`'s `paths`. Vite and Vitest read them there, with `resolve.tsconfigPaths`, instead of their own copy of `@/`, if that resolves everything; otherwise the aliases are listed in `vite.config.ts`.
+- `@test/` for `test/`, as in lume-cellar (LUME-362), and `@build/` for `build/`, which one test imports, beside `@/` for `src/`, in `tsconfig.app.json`'s `paths`. Vite and Vitest read them there, with `resolve.tsconfigPaths`, instead of their own copy of `@/`.
 - The `../` imports in `test/` become alias ones; nothing else in the tests changes.
 - ESLint refuses `..` in every file it lints, not only in `src/`: tests, end-to-end tests and config files too. `no-restricted-imports` covers `import` and `export … from`; `no-restricted-syntax` covers `import()`, in code and in types.
 - `docs/conventions.md`'s imports row says so.
@@ -53,4 +53,9 @@ Docs to update: lume-console `docs/conventions.md`, where it says how imports cr
 
 <!-- SECTION:NOTES:BEGIN -->
 - `test/build/headers.test.ts` imports `build/headers`, which is in neither `src/` nor `test/`. Agreed: a third alias, `@build/`.
+- `no-restricted-imports` doesn't see `import()`, in code or in a type, so `../` there passed lint, in `src/` too. A `no-restricted-syntax` selector now refuses both.
+- `resolve.tsconfigPaths` also resolves `@/` for the dev server and the production build, which `vite.config.ts` listed itself before.
+- `tsconfig.json` keeps only `@/`, its copy of the path for tools that read the root config, such as shadcn's CLI.
+- `e2e/` and the config files have no alias: they import `./support/…` and `./build/…`, which aren't `..`, and are left as they are.
+- The task says `./` is only for a file in the same folder, but `src/` also imports down with it, nearly all in the features' `index.ts` (`./api/…`), as lume-cellar does. Agreed: `./` may reach a folder below, so those imports stay, and `docs/conventions.md` says so.
 <!-- SECTION:NOTES:END -->
