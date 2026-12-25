@@ -1,10 +1,10 @@
 ---
 id: LUME-363
 title: 'lume-site: imports across folders by alias, never ../'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-25T19:10:00Z'
+updated_date: '2026-12-25T19:11:00Z'
 labels:
   - site
 dependencies: []
@@ -28,16 +28,16 @@ Docs to update: lume-site's conventions, if a document says how it imports.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No file in lume-site imports with ../ or ..
-- [ ] #2 Lint fails on a ../ import in a .ts or .astro file, and passes on a ./ import of a sibling file
-- [ ] #3 The site builds and its tests pass unchanged apart from their imports
+- [x] #1 No file in lume-site imports with ../ or ..
+- [x] #2 Lint fails on a ../ import in a .ts or .astro file, and passes on a ./ import of a sibling file
+- [x] #3 The site builds and its tests pass unchanged apart from their imports
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ Docs to update: lume-site's conventions, if a document says how it imports.
 - `src/content/provider.ts` is loaded by `astro.config.ts`; its `@/provider` import resolves there too.
 - `simple-import-sort` puts `./` before `@/`, so on the legal pages `Page`'s stylesheet now loads before `LegalText`'s. It is the only difference in the built HTML from `main`. All 11 pages, at 390px and 1280px, in Chromium and WebKit, have the same pixels and computed styles as `main`'s.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/18
+<!-- SECTION:FINAL_SUMMARY:END -->
