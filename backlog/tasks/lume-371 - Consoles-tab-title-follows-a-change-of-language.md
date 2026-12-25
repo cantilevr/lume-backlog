@@ -1,10 +1,10 @@
 ---
 id: LUME-371
 title: Console's tab title follows a change of language
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T01:48:07Z'
-updated_date: '2026-12-24T01:52:08Z'
+updated_date: '2026-12-25T19:01:00Z'
 labels:
   - console
 dependencies: []
@@ -37,3 +37,19 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `useChangeMyLanguage` calls `router.invalidate()` whenever it switches the language, so the routes' `head()` runs again and writes the title: on choosing, and on switching back when the call fails. Both your menu and the connect page's links use this hook, so one change covers both.
+- Invalidating also runs the signed-in routes' loading of you again, which sets the language from you in the cache. So the choice is put in the cache with the switch, and put back if the call fails; otherwise the page would return to the old language until the API answered.
+- A 401 still leaves the title to the sign-in page the session's end opens.
+- Tests: the title from your menu and from the connect page while the call is still out, and back in the old language when it fails.
+- `docs/patterns/language.md` and `docs/patterns/data.md` say so.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+None yet.
+<!-- SECTION:NOTES:END -->
