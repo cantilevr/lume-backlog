@@ -1,10 +1,10 @@
 ---
 id: LUME-357
 title: 'lume-tokens: a pre-commit hook checks format, lint and types'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:02:00Z'
+updated_date: '2026-12-25T19:10:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -46,8 +46,18 @@ Docs to update: lume-tokens `README.md`, the setup line on `core.hooksPath`, and
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- `.githooks/pre-commit`: a plain executable bash script that runs `pnpm format:check`, `pnpm lint` and `pnpm typecheck` on the whole repo, the same scripts `check.yml` runs, and stops at the first that fails. It changes and stages nothing.
+- `.githooks/pre-commit`: a plain executable bash script that runs `pnpm format:check`, `pnpm lint` and `pnpm typecheck` on the whole repo as the commit would hold it (the index, exported to a temporary folder that is removed after), the same scripts `check.yml` runs, and stops at the first that fails. It changes and stages nothing: pnpm is told to fail, not install, when the installed dependencies are out of date.
 - `README.md`: the setup line on `core.hooksPath` says the hook checks format, lint and types before every commit.
 - `docs/README.md`: "Checks and releases" says the hook runs the same checks locally. The task names `docs/conventions.md`, which this repo does not have; `docs/README.md` is where it lists its checks.
 - Verify each criterion by making real commits in a scratch clone: one unformatted, one failing lint, one with a type error, one clean.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- By default `pnpm <script>` installs out-of-date dependencies first, and that rewrote `pnpm-lock.yaml` in a test. The hook sets `pnpm_config_verify_deps_before_run=error`, so it refuses the commit and says to run `pnpm install`.
+- It checks the staged content, not the working tree, as agreed with the user in review: otherwise a file refused, formatted and committed again without `git add` went through unformatted. A local file git ignores can't block a commit either. lume-infra's hook does the same; lume-cli's checks the working tree.
+- Dependencies are checked in the real tree first; the copy links its `node_modules`, and pnpm would refuse the copy as a different workspace, so the check is off there.
+- `docs/conventions.md`, named in the task, does not exist in this repo; the checks are listed in `docs/README.md`, so that is updated.
+- The dependency check reads the real tree: `package.json` staged with its updated `pnpm-lock.yaml` left unstaged is expected to pass the hook and fail CI's install.
+<!-- SECTION:NOTES:END -->
