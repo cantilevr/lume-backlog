@@ -1,10 +1,10 @@
 ---
 id: LUME-363
 title: 'lume-site: imports across folders by alias, never ../'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-25T19:04:00Z'
+updated_date: '2026-12-25T19:10:00Z'
 labels:
   - site
 dependencies: []
@@ -53,4 +53,6 @@ Docs to update: lume-site's conventions, if a document says how it imports.
 
 <!-- SECTION:NOTES:BEGIN -->
 - `@functions/` is a second alias, agreed with the user: `test/redirect.test.ts` imports `functions/index.ts`, which is outside `src/`.
+- `src/content/provider.ts` is loaded by `astro.config.ts`; its `@/provider` import resolves there too.
+- `simple-import-sort` puts `./` before `@/`, so on the legal pages `Page`'s stylesheet now loads before `LegalText`'s. It is the only difference in the built HTML from `main`. All 11 pages, at 390px and 1280px, in Chromium and WebKit, have the same pixels and computed styles as `main`'s.
 <!-- SECTION:NOTES:END -->
