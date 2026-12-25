@@ -1,10 +1,10 @@
 ---
 id: LUME-358
 title: 'lume-cli: a pre-commit hook checks format, lint, types and unit tests'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:02:00Z'
+updated_date: '2026-12-25T19:08:00Z'
 labels:
   - cli
 dependencies: []
@@ -48,7 +48,7 @@ Docs to update: lume-cli `README.md`, the setup line on `core.hooksPath`, and `d
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. `.githooks/pre-commit`, a plain executable script like `lume-backlog`'s, that runs `pnpm check`: the script CI's `check` job runs after the build (`format:check`, `lint`, `typecheck`, `test`), over the whole repo. It writes and stages nothing.
+1. `.githooks/pre-commit`, a plain executable script like `lume-backlog`'s, that runs `pnpm check`, refusing instead of installing when packages are stale: the script CI's `check` job runs after the build (`format:check`, `lint`, `typecheck`, `test`), over the whole repo. It writes and stages nothing.
 2. `README.md`: the setup line on `core.hooksPath` says what both hooks do.
 3. `docs/conventions.md`: the `check` row of the CI table names the hook, as the `commitlint` row names `commit-msg`.
 4. Verify each acceptance criterion with real commits in a throwaway clone: one per kind of failure, and one that passes.
@@ -57,5 +57,9 @@ Docs to update: lume-cli `README.md`, the setup line on `core.hooksPath`, and `d
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-None yet.
+- The checks read the working tree, not the index, as "checks the whole repo" implies: with a partly staged file or an unstaged fix, the hook judges what is on disk. CI judges the commit. So a fix made but not staged lets the broken version through to CI. Agreed with the user: accepted, since refusing unstaged changes would block partial commits.
+- `pnpm check` stops at the first check that fails, so a commit with several kinds of failure shows them one at a time, as CI does.
+- A full run takes about 4 seconds here, not the task's 1 second; still cheap enough for every commit.
+- pnpm by default installs before running a script when `package.json` and the installed packages differ, which would rewrite `pnpm-lock.yaml` from inside the hook. `--config.verify-deps-before-run=error` makes it refuse and say to run `pnpm install` instead. Checked by committing a `package.json` with a dependency removed: refused, nothing changed.
+- The hook has no automated test: it is configuration, so it was checked with real commits.
 <!-- SECTION:NOTES:END -->
