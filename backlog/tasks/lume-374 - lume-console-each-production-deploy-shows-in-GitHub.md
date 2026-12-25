@@ -1,10 +1,10 @@
 ---
 id: LUME-374
 title: 'lume-console: each production deploy shows in GitHub'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-24T01:51:59Z'
-updated_date: '2026-12-25T23:09:00Z'
+updated_date: '2026-12-25T23:21:00Z'
 labels:
   - console
 dependencies: []
@@ -46,7 +46,21 @@ Docs to update: lume-console `docs/conventions.md`, the new workflow.
 <!-- SECTION:PLAN:BEGIN -->
 - `release.yml` and `version.yml` stop skipping pull requests merged into `main`, so every version that reaches production has a release (agreed with Diogo).
 - A new workflow, `deployment.yml`, runs `scripts/record-deployment.sh` on a push to `main`, as lume-site's does (LUME-375). It waits for the release's tag on the commit, creates a deployment of that tag in the environment `production`, in progress, and sets it to succeeded or failed from Cloudflare Pages' check.
-- One commit carries several "Cloudflare Pages" checks: its integration branch's preview, the production build, and later previews of branches made from `main`. The script leaves out a build that started before the push and a success that names its branch.
+- One commit carries several "Cloudflare Pages" checks: its integration branch's preview, the production build, and later previews of branches made from `main`. The script leaves out a success that names its branch and a failure that started before the push.
 - The script is run against this repo's real check history, with GitHub's writes stubbed, since it only runs for real once on `main`.
 - `docs/conventions.md` describes both changes.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The last pull request merged straight into `main` with no release was #79 (`db673a8`). Such merges are released from now on.
+- Ported from lume-site (LUME-375), with these differences, the last three from the review:
+  - The in-progress state sends no `log_url`, where lume-site sends an empty one.
+  - The deployment's link is the release's page, as LUME-367's is, not Console's address. The log link is Cloudflare's build.
+  - Only a failure is compared with the push's time. A success that names no branch is always production's, so a late `pushed_at` can't drop it.
+  - The docs say not to re-run an older version's workflow once a newer one is deployed: it would show as the latest.
+- Cloudflare's failed checks don't name a branch, so a preview that starts after the push and fails before production's build ends is taken for it. Both builds are of the same commit.
+- A success is preferred to a failure, so re-running the workflow after a build is retried in Cloudflare corrects the state.
+- The deployment sets `production_environment: false`, since GitHub's `auto_inactive` only makes earlier deployments inactive in non-production environments. From GitHub's documentation, not tried: check it on the second deploy.
+<!-- SECTION:NOTES:END -->
