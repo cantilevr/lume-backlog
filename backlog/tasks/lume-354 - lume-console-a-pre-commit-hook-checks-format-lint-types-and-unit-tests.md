@@ -1,10 +1,10 @@
 ---
 id: LUME-354
 title: 'lume-console: a pre-commit hook checks format, lint, types and unit tests'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:56:00Z'
+updated_date: '2026-12-25T22:55:00Z'
 labels:
   - console
 dependencies: []
@@ -51,12 +51,15 @@ Docs to update: lume-console `README.md`, the setup line on `core.hooksPath`, an
 - `.githooks/pre-commit`, as lume-cellar's (LUME-355): it runs `pnpm format:check`, `pnpm lint`, `pnpm typecheck` and `pnpm test`, the commands `check.yml` runs, with `CI=true`, and refuses the commit when one fails.
 - It checks the whole repo as the commit would hold it: the tree git would write from the index, extracted to a temporary folder that is removed after. Against the working tree, a file staged unformatted and then fixed without staging it again would pass, and be committed.
 - It refuses when the installed dependencies are out of date, instead of letting pnpm install them, which can rewrite `pnpm-lock.yaml`.
-- To check while building: that `test/ui/`, which runs in Chromium through Vite, works from the temporary folder with a linked `node_modules`.
 - `README.md`'s setup line and `docs/conventions.md`'s CI section describe the hook.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-None yet.
+- The script is lume-cellar's, unchanged.
+- The hook takes 28 to 44 seconds on macOS, not the 18 the task measured. On a very busy machine (load average 76, seen once in review) Vitest's workers timed out and a good commit was refused; it passed once the load dropped. A refusal stops at the first check that fails.
+- The browser tests in `test/ui/` run from the copy as they do in the repo.
+- The copy links to the repo's `node_modules`, where `tsc -b` keeps its build info, so the hook writes there. Checked that this doesn't mislead a later `pnpm typecheck`: after the hook passed with a type error left unstaged (in a new file, in an edited one, and with another file staged), `pnpm typecheck` still reported it.
+- A `package.json` staged without its updated `pnpm-lock.yaml` passes the hook when the working tree's own are in step, since dependencies are checked there; CI's `--frozen-lockfile` install refuses it, as in lume-cellar.
 <!-- SECTION:NOTES:END -->
