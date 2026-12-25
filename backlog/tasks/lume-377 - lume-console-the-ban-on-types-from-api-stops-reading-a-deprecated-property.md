@@ -1,0 +1,38 @@
+---
+id: LUME-377
+title: 'lume-console: the ban on types from api/ stops reading a deprecated property'
+status: To Do
+assignee: []
+created_date: '2026-12-25T19:52:51Z'
+updated_date: '2026-12-25T19:52:59Z'
+labels:
+  - console
+dependencies: []
+type: chore
+project: lume-console
+ordinal: 298000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+`noApiTypes` in `eslint.config.js` refuses a type taken from a feature's `api/`. For `import("…/api/…")` as a type, it finds the path through `TSImportType`'s `argument`, which typescript-eslint marks deprecated in favour of `source`. Once an upgrade removes `argument`, that selector would match nothing, and lint would pass those imports without an error. LUME-361's `noParentImportExpression`, in the same file, already reads `source`.
+
+Integration branch: chore/api-types-lint
+
+Docs to update: none
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Lint fails on `import("./api/…")` and `import("@/features/…/api/…")` used as a type, in a feature's pages, components and `index.ts`, and in `app/shell/`
+- [ ] #2 Lint passes on the same kind of import from a feature's `model/`
+- [ ] #3 No selector in `eslint.config.js` reads a property typescript-eslint marks deprecated
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->
