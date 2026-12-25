@@ -1,10 +1,10 @@
 ---
 id: LUME-365
 title: 'lume-cellar: /health and /fail, with no underscore'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-23T03:01:25Z'
-updated_date: '2026-12-25T19:05:00Z'
+updated_date: '2026-12-25T19:09:00Z'
 labels:
   - cellar
 dependencies:
@@ -29,16 +29,16 @@ Docs to update: lume-cellar `docs/conventions.md` (the health path, now a reserv
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 /health answers 200 with no body, and writes no log line
-- [ ] #2 /fail fails on purpose when LUME_TEST_FAILURES is 1, and is a 404 otherwise
-- [ ] #3 /_health and /_fail are no longer served
+- [x] #1 /health answers 200 with no body, and writes no log line
+- [x] #2 /fail fails on purpose when LUME_TEST_FAILURES is 1, and is a 404 otherwise
+- [x] #3 /_health and /_fail are no longer served
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ From `docs/conventions.md` (Running), `patterns/layout.md` and `patterns/testing
 - `/_health` and `/_fail` now reach `[address]`, whose seller isn't found: "This catalogue doesn't exist", a 404.
 - LUME-364 (cantilevr/lume-api#153) must be in production before this lands: until then a seller could claim `health` or `fail`, and their catalogue would be hidden.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/47
+<!-- SECTION:FINAL_SUMMARY:END -->
