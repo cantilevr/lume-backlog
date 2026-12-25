@@ -3,7 +3,7 @@ id: doc-5
 title: System overview
 type: other
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-21T18:30:00Z'
+updated_date: '2026-12-25T19:37:00Z'
 ---
 What lume runs on. This doc is a snapshot of the system as it is: when something changes, the doc
 changes. A deployable's own internals are documented in its repo.
@@ -50,6 +50,7 @@ flowchart LR
 | API | `api.lumeserve.com` |
 | Cellar catalogues | `cellar.lumeserve.com/<seller>` |
 | Public files (logos, photos) | `files.lumeserve.com` |
+| Argo CD's UI, only for you | `argocd.lumeserve.com` |
 
 ## Shared packages
 
@@ -68,17 +69,17 @@ flowchart LR
 | Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.lumeserve.com`, and a private one for the files sellers import, never served |
 | Console and site hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
-| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api`, `cellar` and `files` and terminates TLS; `www` redirects to `lumeserve.com`. Cloudflare keeps lume-cellar's resized photos, `/_next/image` on `cellar.lumeserve.com`, for 30 days, through the cache rule in `lume-infra` |
-| Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API and `cellar.lumeserve.com` to lume-cellar; nothing in the cluster is reachable from outside except the Kubernetes API |
+| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api`, `cellar`, `files` and `argocd` and terminates TLS; `www` redirects to `lumeserve.com`. Cloudflare Access stands in front of `argocd`, letting in only your email with an emailed code. Cloudflare keeps lume-cellar's resized photos, `/_next/image` on `cellar.lumeserve.com`, for 30 days, through the cache rule in `lume-infra` |
+| Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API, `cellar.lumeserve.com` to lume-cellar and `argocd.lumeserve.com` to Argo CD's UI; nothing in the cluster is reachable from outside except the Kubernetes API |
 | API network policy | k3s enforces network policies. Because the API trusts `CF-Connecting-IP`, only the tunnel (the `cloudflared` namespace) and lume-cellar's pods reach its port 8080, and only the `monitoring` namespace reaches its port 8081. Traffic from the server itself, such as the kubelet's probes, is always allowed |
 | AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
 | Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend. lume also receives mail, through Cloudflare Email Routing: `privacidade@lumeserve.com` is forwarded to your Gmail inbox (`ALERT_EMAIL`) |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
 | Payments | Stripe, each restaurant with its own connected account |
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
-| Infrastructure as code | `lume-infra`: Terraform for Hetzner Cloud (the server and its firewall), Cloudflare (DNS, Pages, R2, the tunnel), Grafana Cloud and Sentry, with its state in R2; a Helm chart per app |
+| Infrastructure as code | `lume-infra`: Terraform for Hetzner Cloud (the server and its firewall), Cloudflare (DNS, Pages, R2, the tunnel, Access), Grafana Cloud and Sentry, with its state in R2; a Helm chart per app |
 | Secrets | SOPS with age in `lume-infra`, decrypted by Argo CD with ksops; what Terraform generates, it writes into the cluster itself |
-| Deploys | Argo CD syncs the cluster from `lume-infra` |
+| Deploys | Argo CD syncs the cluster from `lume-infra`; its UI is at `argocd.lumeserve.com` |
 | Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
 | Errors | Sentry, free tier, EU region: the API, Console, lume-cellar and the restaurant apps report their errors |
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `lume-infra`, with a memory limit |
