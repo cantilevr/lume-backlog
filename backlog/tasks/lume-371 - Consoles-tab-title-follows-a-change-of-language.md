@@ -1,10 +1,10 @@
 ---
 id: LUME-371
 title: Console's tab title follows a change of language
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T01:48:07Z'
-updated_date: '2026-12-25T19:30:00Z'
+updated_date: '2026-12-25T19:33:00Z'
 labels:
   - console
 dependencies: []
@@ -26,16 +26,16 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Changing your language from your menu changes the tab's title to the new language at once
-- [ ] #2 Changing it from the languages under the connect page's card does the same
-- [ ] #3 When Change my language fails and the page switches back, the title is back in the old language too
+- [x] #1 Changing your language from your menu changes the tab's title to the new language at once
+- [x] #2 Changing it from the languages under the connect page's card does the same
+- [x] #3 When Change my language fails and the page switches back, the title is back in the old language too
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -58,3 +58,9 @@ Docs to update: none.
 - On a 401 while changing language, the title is briefly without the account's name, until `/sign-in` draws. Left as it is.
 - The e2e "adds a wine with two formats" failed once in WebKit, on `5c06215`, and passed on `f47ff4d`. The API's log has no request to add the wine, so its page never opened. The cause isn't known. The form's steps, run 1,922 times in WebKit against a mocked API, failed 3 times both with this change and without it, each before Save.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/89
+<!-- SECTION:FINAL_SUMMARY:END -->
