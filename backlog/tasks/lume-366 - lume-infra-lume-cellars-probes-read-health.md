@@ -1,10 +1,10 @@
 ---
 id: LUME-366
 title: 'lume-infra: lume-cellar''s probes read /health'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-23T03:01:25Z'
-updated_date: '2026-12-24T01:52:07Z'
+updated_date: '2026-12-25T22:47:00Z'
 labels:
   - cellar
 dependencies:
@@ -37,3 +37,19 @@ Docs to update: lume-infra `docs/README.md`, lume-cellar's probes and its uptime
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `docs/README.md` (lume-cellar's configuration; Alerts):
+
+- `charts/lume-cellar/templates/deployment.yaml`: the startup, liveness and readiness probes read `/health`.
+- `terraform/grafana.tf`: `lume-cellar-health`'s target becomes `https://cellar.lumeserve.com/health`. Its job name stays, so the "lume-cellar unreachable" rule still reads the same series.
+- `docs/README.md`: both places that name the path.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The image that serves `/health`, 0.1.39 (LUME-365), is already recorded on this branch, so the probes and the image reach `main` in one merge.
+<!-- SECTION:NOTES:END -->
