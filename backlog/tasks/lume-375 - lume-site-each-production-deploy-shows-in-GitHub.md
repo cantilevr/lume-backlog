@@ -1,10 +1,10 @@
 ---
 id: LUME-375
 title: 'lume-site: each production deploy shows in GitHub'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-24T01:52:02Z'
-updated_date: '2026-12-25T19:34:00Z'
+updated_date: '2026-12-25T19:43:00Z'
 labels:
   - site
 dependencies: []
@@ -44,9 +44,9 @@ Docs to update: lume-site `docs/conventions.md`, the new workflow.
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- `release.yml` and `version.yml` stop skipping pull requests merged into `main`, so every commit that reaches production has a release (agreed with Diogo).
-- A new workflow, `deployment.yml`, runs on a push to `main`, with a script in `scripts/`. It waits for the release's tag on the commit, creates a deployment of that tag in the environment `production`, in progress, and sets it to succeeded or failed from Cloudflare Pages' check.
-- One commit carries several "Cloudflare Pages" checks: its integration branch's preview, the production build, and later previews of branches made from `main`. The script takes only a build that started after the push and is not a branch preview.
+- `release.yml` and `version.yml` stop skipping pull requests merged into `main`, so every version that reaches production has a release (agreed with Diogo).
+- A new workflow, `deployment.yml`, runs `scripts/record-deployment.sh` on a push to `main`. It waits for the release's tag on the commit, creates a deployment of that tag in the environment `production`, in progress, and sets it to succeeded or failed from Cloudflare Pages' check.
+- One commit carries several "Cloudflare Pages" checks: its integration branch's preview, the production build, and later previews of branches made from `main`. The script leaves out a build that started before the push and a success that names its branch.
 - The script is run against real check history from this repo, with GitHub's writes stubbed, since it only runs for real once on `main`.
 - `docs/conventions.md` describes both changes.
 <!-- SECTION:PLAN:END -->
@@ -54,5 +54,8 @@ Docs to update: lume-site `docs/conventions.md`, the new workflow.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-In progress.
+- Three of the last seven pushes to `main` were pull requests merged straight into it, with no release. They are released from now on.
+- Cloudflare's failed checks don't name a branch, so a preview that starts after the push and fails before production's build ends is taken for it. The window is about a minute, and both builds are of the same commit.
+- A success is preferred to a failure, so re-running the workflow after a build is retried in Cloudflare corrects the state.
+- The deployment sets `production_environment: false`, since GitHub's `auto_inactive` only makes earlier deployments inactive in non-production environments. Seen in GitHub's documentation, not tried: check it on the second deploy.
 <!-- SECTION:NOTES:END -->
