@@ -1,10 +1,10 @@
 ---
 id: LUME-355
 title: 'lume-cellar: a pre-commit hook checks format, lint, types and unit tests'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:34:00Z'
+updated_date: '2026-12-25T19:35:00Z'
 labels:
   - cellar
 dependencies: []
@@ -31,18 +31,18 @@ Docs to update: lume-cellar `README.md`, the setup line on `core.hooksPath`, and
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A commit with a staged file that is not formatted is refused, and the message names the file
-- [ ] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
-- [ ] #3 A commit that leaves a type error is refused, and the message shows the error
-- [ ] #4 A commit that leaves a unit test failing is refused, and the message names the test
-- [ ] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
+- [x] #1 A commit with a staged file that is not formatted is refused, and the message names the file
+- [x] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
+- [x] #3 A commit that leaves a type error is refused, and the message shows the error
+- [x] #4 A commit that leaves a unit test failing is refused, and the message names the test
+- [x] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +66,9 @@ Docs to update: lume-cellar `README.md`, the setup line on `core.hooksPath`, and
   - It sets `CI=true`, so Vitest refuses a stray `it.only`, as it does in CI. Without it, the focused file's other tests were skipped and the commit went through.
   - It extracts `git write-tree`'s tree instead of using `git checkout-index`, which wrote a file added with `git add -N` as an empty one, and so refused a commit that doesn't hold it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-cellar/pull/49
+<!-- SECTION:FINAL_SUMMARY:END -->
