@@ -1,10 +1,10 @@
 ---
 id: LUME-368
 title: Argo CD's UI, only for you
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:36Z'
-updated_date: '2026-12-25T19:34:00Z'
+updated_date: '2026-12-25T19:35:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -29,16 +29,16 @@ Docs to update: lume-infra `docs/README.md`, Argo CD and the tunnel's hostnames;
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Argo CD's UI opens at its hostname for you, after you sign in
-- [ ] #2 Anyone else is stopped at the edge and never reaches Argo CD
-- [ ] #3 The UI shows every application with its synced revision and its health
+- [x] #1 Argo CD's UI opens at its hostname for you, after you sign in
+- [x] #2 Anyone else is stopped at the edge and never reaches Argo CD
+- [x] #3 The UI shows every application with its synced revision and its health
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ Docs to update: lume-infra `docs/README.md`, Argo CD and the tunnel's hostnames;
 - Setting `global.domain` changes only `argocd-cm`'s `url` and the checksums that restart the pods reading it.
 - From the review: the UI's delete removes what an application runs, and self-healing brings `lume-db` back empty, so the README says so.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/53
+<!-- SECTION:FINAL_SUMMARY:END -->
