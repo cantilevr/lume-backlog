@@ -1,10 +1,10 @@
 ---
 id: LUME-354
 title: 'lume-console: a pre-commit hook checks format, lint, types and unit tests'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-24T01:52:06Z'
+updated_date: '2026-12-25T19:56:00Z'
 labels:
   - console
 dependencies: []
@@ -44,3 +44,19 @@ Docs to update: lume-console `README.md`, the setup line on `core.hooksPath`, an
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `.githooks/pre-commit`, as lume-cellar's (LUME-355): it runs `pnpm format:check`, `pnpm lint`, `pnpm typecheck` and `pnpm test`, the commands `check.yml` runs, with `CI=true`, and refuses the commit when one fails.
+- It checks the whole repo as the commit would hold it: the tree git would write from the index, extracted to a temporary folder that is removed after. Against the working tree, a file staged unformatted and then fixed without staging it again would pass, and be committed.
+- It refuses when the installed dependencies are out of date, instead of letting pnpm install them, which can rewrite `pnpm-lock.yaml`.
+- To check while building: that `test/ui/`, which runs in Chromium through Vite, works from the temporary folder with a linked `node_modules`.
+- `README.md`'s setup line and `docs/conventions.md`'s CI section describe the hook.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+None yet.
+<!-- SECTION:NOTES:END -->
