@@ -1,10 +1,10 @@
 ---
 id: LUME-356
 title: 'lume-site: a pre-commit hook checks format, lint, types and unit tests'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:22:00Z'
+updated_date: '2026-12-25T19:25:00Z'
 labels:
   - site
 dependencies: []
@@ -31,18 +31,18 @@ Docs to update: lume-site `README.md`, the setup line on `core.hooksPath`, and `
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A commit with a staged file that is not formatted is refused, and the message names the file
-- [ ] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
-- [ ] #3 A commit that leaves a type error is refused, and the message shows the error
-- [ ] #4 A commit that leaves a unit test failing is refused, and the message names the test
-- [ ] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
+- [x] #1 A commit with a staged file that is not formatted is refused, and the message names the file
+- [x] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
+- [x] #3 A commit that leaves a type error is refused, and the message shows the error
+- [x] #4 A commit that leaves a unit test failing is refused, and the message names the test
+- [x] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +62,9 @@ Docs to update: lume-site `README.md`, the setup line on `core.hooksPath`, and `
 - `astro check` run from the copy writes Astro's cache to `node_modules/.astro`, as it does from the repo. Vitest adds about 10 KB to `node_modules/.vitest-cache` per commit, since it keys its cache on the folder's path.
 - A `package.json` staged without its updated `pnpm-lock.yaml` passes the hook, since dependencies are checked in the working tree; CI's `--frozen-lockfile` install refuses it. Found in review and left to CI: lume-tokens' hook does the same, and the task keeps the hook alike in every repo.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-site/pull/19
+<!-- SECTION:FINAL_SUMMARY:END -->
