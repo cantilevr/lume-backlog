@@ -1,10 +1,10 @@
 ---
 id: LUME-360
 title: 'lume-infra: a pre-commit hook checks format, charts and secrets'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:03:00Z'
+updated_date: '2026-12-25T19:14:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -55,10 +55,16 @@ Docs to update: lume-infra `README.md`, the setup line on `core.hooksPath`, and 
 - `.githooks/pre-commit`: runs `terraform fmt -check -recursive`, `scripts/check-charts.sh` and `scripts/check-sops.sh` in parallel and refuses the commit if any fails.
 - It checks the whole repo as the commit would hold it: the index, exported to a temporary folder that is removed after. Against the working tree, a file staged unformatted or unencrypted and then fixed without staging it again would pass, and be committed.
 - `README.md`'s setup line and `docs/conventions.md` describe the hook.
+- Added while building, at the user's request: `.env.example` lists the state bucket's two keys, `.env` is in `.gitignore`, and `README.md` and `docs/README.md` say how to use them.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-None yet.
+- The hook runs the scripts from the exported copy, made a git repo of its own because they find their files through git.
+- A commit takes under 5 seconds, with the upstream charts fetched.
+- `charts.yml` now shows one step instead of eight; a failure is printed under its check's name, and all failures show together. `helm lint`'s output shows only on failure.
+- `scripts/check-charts.sh` still prints `apps/` rendered, as the "Render apps" step did: `docs/conventions.md` relies on what CI renders to show a task's criteria.
+- Tested locally with Helm 4.3.2, while CI pins 3.22.1 and the conventions say Helm 3. Both pass today.
+- A push while this pull request's first plan ran cancelled it, and it left production's state locked, so the next plan failed. The lock was removed with `terraform force-unlock`, with the user's approval. `terraform.yml` still cancels a running plan on a new push, so it can happen again.
 <!-- SECTION:NOTES:END -->
