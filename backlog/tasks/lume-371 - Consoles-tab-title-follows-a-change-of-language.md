@@ -1,10 +1,10 @@
 ---
 id: LUME-371
 title: Console's tab title follows a change of language
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T01:48:07Z'
-updated_date: '2026-12-25T19:01:00Z'
+updated_date: '2026-12-25T19:30:00Z'
 labels:
   - console
 dependencies: []
@@ -41,15 +41,20 @@ Docs to update: none.
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- `useChangeMyLanguage` calls `router.invalidate()` whenever it switches the language, so the routes' `head()` runs again and writes the title: on choosing, and on switching back when the call fails. Both your menu and the connect page's links use this hook, so one change covers both.
-- Invalidating also runs the signed-in routes' loading of you again, which sets the language from you in the cache. So the choice is put in the cache with the switch, and put back if the call fails; otherwise the page would return to the old language until the API answered.
-- A 401 still leaves the title to the sign-in page the session's end opens.
-- Tests: the title from your menu and from the connect page while the call is still out, and back in the old language when it fails.
-- `docs/patterns/language.md` and `docs/patterns/data.md` say so.
+- `DocumentTitle`, in `app/`, takes the place of TanStack Router's `HeadContent` in the root route. It picks the same route `HeadContent` would, the last one shown that has a title, and calls that route's `head()` as it draws, so the title is drawn again when the language changes, like any other text.
+- `useChangeMyLanguage` doesn't change: it already switches the language on choosing, and back when the call fails.
+- Tests: the title from your menu, before the call answers and once it fails; from the connect page's links, on Ask and on Gone; and `DocumentTitle`'s own.
+- `docs/patterns/language.md`, `accessibility.md` and `features.md` say so.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-None yet.
+- The first version called `router.invalidate()` on each switch, as the sign-in page does. Review found that this also reloads the page's data: with the API unreachable, Agents became an error page, and Details could lose an unsaved edit; Gone and No access showed their loading state for about 500 ms before the title changed. Agreed with Diogo to redraw the title instead.
+- The router keeps the title it computed when a route loaded, and has no way to run `head()` again without loading, so `DocumentTitle` calls it itself, with a cast for its type.
+- `DocumentTitle` draws only a title. Every `head()` gives only that today; one that gave another tag would need it drawn too.
+- The sign-in page's `LanguageLinks` still calls `router.invalidate()`, which the title no longer needs. Left as it is, outside this task.
+- `DocumentTitle` also stops at a match the router marks `_notFound`, as `HeadContent` does: without it, going Forward from Wines to an address in Cellar that isn't a page crashed. `test/app/document-title.test.tsx` covers it.
+- On a 401 while changing language, the title is briefly without the account's name, until `/sign-in` draws. Left as it is.
+- The e2e "adds a wine with two formats" failed once in WebKit, on `5c06215`, and passed on `f47ff4d`. The API's log has no request to add the wine, so its page never opened. The cause isn't known. The form's steps, run 1,922 times in WebKit against a mocked API, failed 3 times both with this change and without it, each before Save.
 <!-- SECTION:NOTES:END -->
