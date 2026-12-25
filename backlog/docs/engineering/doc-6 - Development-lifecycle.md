@@ -3,7 +3,7 @@ id: doc-6
 title: Development lifecycle
 type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-15T19:05:34Z'
+updated_date: '2026-12-25T19:47:00Z'
 ---
 How work goes from a task to production, across every repo.
 
@@ -169,7 +169,8 @@ session with the user.
 
 Every repo uses semantic versions kept in git tags, computed by CI when a task merges into the
 integration branch, or when an integration branch is rebuilt (below). Nothing is written back into the
-repo.
+repo. `lume-site` also releases when a pull request merges into `main`, not only into an integration
+branch, so every version that reaches production has a release.
 
 | Repo | How the bump is decided |
 |---|---|
