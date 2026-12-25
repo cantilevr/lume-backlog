@@ -1,10 +1,10 @@
 ---
 id: LUME-366
 title: 'lume-infra: lume-cellar''s probes read /health'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-23T03:01:25Z'
-updated_date: '2026-12-25T22:49:00Z'
+updated_date: '2026-12-25T22:51:00Z'
 labels:
   - cellar
 dependencies:
@@ -27,15 +27,15 @@ Docs to update: lume-infra `docs/README.md`, lume-cellar's probes and its uptime
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-cellar's pods become ready and stay ready on the image that serves /health
-- [ ] #2 The lume-cellar unreachable check passes against https://cellar.lumeserve.com/health
+- [x] #1 lume-cellar's pods become ready and stay ready on the image that serves /health
+- [x] #2 The lume-cellar unreachable check passes against https://cellar.lumeserve.com/health
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,3 +56,9 @@ From `docs/README.md` (lume-cellar's configuration; Alerts):
 - The plan changes the check and its alert's summary in place. Its third change, the order of the R2 lifecycle rules, isn't from this task: this diff doesn't touch it.
 - `chore/pre-commit-hooks` (0.1.41) and `chore/imports-by-alias` (0.1.42) record lume-cellar images built without LUME-365, which don't serve `/health`. Whichever branch lands later needs lume-cellar rebased and a new image released: keeping the higher tag when the line conflicts would stall the rollout.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/55
+<!-- SECTION:FINAL_SUMMARY:END -->
