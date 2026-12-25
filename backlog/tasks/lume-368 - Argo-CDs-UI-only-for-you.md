@@ -1,10 +1,10 @@
 ---
 id: LUME-368
 title: Argo CD's UI, only for you
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:36Z'
-updated_date: '2026-12-24T01:52:08Z'
+updated_date: '2026-12-25T19:29:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -40,3 +40,19 @@ Docs to update: lume-infra `docs/README.md`, Argo CD and the tunnel's hostnames;
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `terraform/cloudflare.tf`: an emailed one-time PIN as Access's login method; an Access policy, `lume-argocd`, that allows only `argocd_email`; an Access application, `lume-argocd`, on `argocd.lumeserve.com`, with that policy and only that login method, and a session of 24 hours.
+- The tunnel sends `argocd.lumeserve.com` to `http://argocd-server.argocd.svc.cluster.local:80`, before the 404. Its proxied DNS record is created only after the Access application, so the hostname never resolves unprotected.
+- `argocd_email`, a sensitive variable, from a new GitHub Actions secret, `ARGOCD_EMAIL`, passed in the `terraform` workflow.
+- `environments/production/argo-cd/values.yaml`: Argo CD's own address, `argocd.lumeserve.com`, instead of the chart's `argocd.example.com`. Dex stays off, and the admin login stays on.
+- `docs/README.md`: Argo CD's UI, the tunnel's hostnames, the secret, the token's permissions, and the one-time steps.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Agreed with the user: the emailed code rather than Cloudflare's login; a secret of its own rather than `ALERT_EMAIL`; a 24-hour session.
+<!-- SECTION:NOTES:END -->
