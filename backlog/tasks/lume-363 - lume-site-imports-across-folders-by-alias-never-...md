@@ -1,10 +1,10 @@
 ---
 id: LUME-363
 title: 'lume-site: imports across folders by alias, never ../'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-24T01:52:07Z'
+updated_date: '2026-12-25T19:04:00Z'
 labels:
   - site
 dependencies: []
@@ -39,3 +39,18 @@ Docs to update: lume-site's conventions, if a document says how it imports.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `@/` for `src/` and `@functions/` for `functions/`, both in `tsconfig.json`'s `paths`. Astro reads them there; Vitest does too with `resolve.tsconfigPaths`.
+- Every `../` import becomes an alias import, in `src/`, `functions/` and `test/`.
+- ESLint's `no-restricted-imports` refuses `..` and `../*` in every `.ts` and `.astro` file.
+- `docs/conventions.md` gets the import rule.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `@functions/` is a second alias, agreed with the user: `test/redirect.test.ts` imports `functions/index.ts`, which is outside `src/`.
+<!-- SECTION:NOTES:END -->
