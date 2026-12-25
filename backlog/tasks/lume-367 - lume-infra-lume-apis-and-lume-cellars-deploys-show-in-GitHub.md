@@ -1,10 +1,10 @@
 ---
 id: LUME-367
 title: 'lume-infra: lume-api''s and lume-cellar''s deploys show in GitHub'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:36Z'
-updated_date: '2026-12-24T01:52:08Z'
+updated_date: '2026-12-25T19:57:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -44,3 +44,14 @@ Docs to update: lume-infra `docs/README.md`, how a version reaches production.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `environments/production/argo-cd/values.yaml`: turn on Argo CD's notifications controller, with a `github` service that signs in as `lume-bot`, one template that writes a GitHub deployment, and one trigger, `on-deploy`, with a condition per state: in progress, success, failure.
+- No new secret: the controller reads `lume-bot`'s App id, installation id and key from `lume-infra-repo`, the Secret that already holds them.
+- The deployment is in `cantilevr/<application>`, on the tag `v<version>`, with the version read from the image in the sync's result. It links to that tag's release.
+- `apps/templates/lume-api.yaml` and `lume-cellar.yaml`: each application subscribes to `on-deploy`.
+- `docs/README.md`: how a version's deploy shows in GitHub, `lume-bot`'s new permission, and the one-time step that grants it.
+- Check it by running Argo CD 3.6.3's own `argocd admin notifications` on the rendered configuration, against a stand-in for GitHub's API.
+<!-- SECTION:PLAN:END -->
