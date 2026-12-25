@@ -1,10 +1,10 @@
 ---
 id: LUME-364
 title: 'lume-api: health and fail are reserved addresses'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-23T03:01:15Z'
-updated_date: '2026-12-25T19:00:00Z'
+updated_date: '2026-12-25T19:09:00Z'
 labels:
   - cellar
 dependencies: []
@@ -49,5 +49,6 @@ Docs to update: lume-api `docs/modules/account/domain.md`, the reserved words in
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-None yet.
+- The admin API doesn't return an account's address, so the check for holders combines two reads: the public seller endpoint, which answers 404 when no account with Cellar on has the address, and the account list, which shows whether any account has Cellar off.
+- `chore/plain-health-and-fail-paths` didn't exist in this repo; it was created from `main`.
 <!-- SECTION:NOTES:END -->
