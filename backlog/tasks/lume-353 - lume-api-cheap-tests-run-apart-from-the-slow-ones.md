@@ -1,10 +1,10 @@
 ---
 id: LUME-353
 title: 'lume-api: cheap tests run apart from the slow ones'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:18:58Z'
-updated_date: '2026-12-24T01:52:05Z'
+updated_date: '2026-12-25T19:15:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -45,3 +45,21 @@ Docs to update: lume-api `docs/patterns/testing.md` (Kinds of tests: which kinds
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `@Tag("slow")` marks every test class that starts a Spring context, a container or WireMock. JUnit tags are inherited, so `UseCaseTest`, `WebTest` and `McpTest` carry it for the classes that extend them; the rest carry it themselves.
+- Two Gradle tasks over the one `test` source set, with complementary filters: `cheapTest` excludes the tag, `test` includes only it. Any test is in exactly one. Both share the same settings, and `check` depends on both.
+- `test` keeps its name for the slow side, so `./gradlew test -PwriteOpenApi`, `-PwriteJooq` and `-PwriteMcpTools`, all slow tests, work as documented.
+- A Konsist rule over the tests fails a test class whose file imports something that starts a context, a container or WireMock, when neither it nor a class it extends has the tag. Its own test runs it over fixtures.
+- CI's `check` job runs `./gradlew cheapTest`, then `./gradlew check`, which finds `cheapTest` up to date and runs the rest.
+- Docs: `docs/patterns/testing.md` and `docs/conventions.md`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Tests using `ApplicationContextRunner` are slow: it starts a Spring context, though a small one.
+- WireMock is neither a context nor a container, but the task lists the adapter tests, WireMock's among them, as slow, so they are.
+<!-- SECTION:NOTES:END -->
