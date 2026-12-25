@@ -1,10 +1,10 @@
 ---
 id: LUME-353
 title: 'lume-api: cheap tests run apart from the slow ones'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:18:58Z'
-updated_date: '2026-12-25T19:15:00Z'
+updated_date: '2026-12-25T19:35:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -50,7 +50,7 @@ Docs to update: lume-api `docs/patterns/testing.md` (Kinds of tests: which kinds
 
 <!-- SECTION:PLAN:BEGIN -->
 - `@Tag("slow")` marks every test class that starts a Spring context, a container or WireMock. JUnit tags are inherited, so `UseCaseTest`, `WebTest` and `McpTest` carry it for the classes that extend them; the rest carry it themselves.
-- Two Gradle tasks over the one `test` source set, with complementary filters: `cheapTest` excludes the tag, `test` includes only it. Any test is in exactly one. Both share the same settings, and `check` depends on both.
+- Two Gradle tasks over the one `test` source set, with complementary filters: `cheapTest` excludes the tag, `test` includes only it. Any test is in exactly one. `check` depends on both.
 - `test` keeps its name for the slow side, so `./gradlew test -PwriteOpenApi`, `-PwriteJooq` and `-PwriteMcpTools`, all slow tests, work as documented.
 - A Konsist rule over the tests fails a test class whose file imports something that starts a context, a container or WireMock, when neither it nor a class it extends has the tag. Its own test runs it over fixtures.
 - CI's `check` job runs `./gradlew cheapTest`, then `./gradlew check`, which finds `cheapTest` up to date and runs the rest.
@@ -62,4 +62,7 @@ Docs to update: lume-api `docs/patterns/testing.md` (Kinds of tests: which kinds
 <!-- SECTION:NOTES:BEGIN -->
 - Tests using `ApplicationContextRunner` are slow: it starts a Spring context, though a small one.
 - WireMock is neither a context nor a container, but the task lists the adapter tests, WireMock's among them, as slow, so they are.
+- `HealthTest` starts nothing itself, but its nested classes extend `WebTest`; the outer class is tagged, since the rule reads top-level classes.
+- The rule reads each file's own imports. A helper in another file that starts a container is left to review, as with the `@Isolated` rule; `TestDatabase` and `TestPostgres`, the two there are, are named in it.
+- `cheapTest` declares the `.kt` files as inputs: Konsist reads sources, so without that Gradle called it up to date after a change that broke a rule but compiled to the same classes.
 <!-- SECTION:NOTES:END -->
