@@ -1,10 +1,10 @@
 ---
 id: LUME-364
 title: 'lume-api: health and fail are reserved addresses'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-23T03:01:15Z'
-updated_date: '2026-12-24T01:52:07Z'
+updated_date: '2026-12-25T19:00:00Z'
 labels:
   - cellar
 dependencies: []
@@ -36,3 +36,18 @@ Docs to update: lume-api `docs/modules/account/domain.md`, the reserved words in
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add `health` and `fail` to `PublicAddress.RESERVED`. `PublicAddress.of` lowercases before it checks, so any case is refused with `account.address.reserved`.
+- Cover both words, in mixed case, in `PublicAddressTest`, beside the words already there.
+- Add both to the reserved words in `docs/modules/account/domain.md`.
+- Before merging, check that no account holds either word: a stored address is read back through `PublicAddress.of`, so an account holding one would stop loading.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+None yet.
+<!-- SECTION:NOTES:END -->
