@@ -1,10 +1,10 @@
 ---
 id: LUME-368
 title: Argo CD's UI, only for you
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:36Z'
-updated_date: '2026-12-25T19:29:00Z'
+updated_date: '2026-12-25T19:34:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -55,4 +55,8 @@ Docs to update: lume-infra `docs/README.md`, Argo CD and the tunnel's hostnames;
 
 <!-- SECTION:NOTES:BEGIN -->
 - Agreed with the user: the emailed code rather than Cloudflare's login; a secret of its own rather than `ALERT_EMAIL`; a 24-hour session.
+- New Zero Trust organisations offer Cloudflare's own login by default, so the application names the emailed code as its only login method.
+- The Access policy and login method need the Zero Trust organisation, which is made once in the dashboard: the plan passes without it, and without `ARGOCD_EMAIL`, so a green plan doesn't show the steps below are done. If an Access resource fails to apply, the DNS record isn't created, since it depends on the Access application.
+- Setting `global.domain` changes only `argocd-cm`'s `url` and the checksums that restart the pods reading it.
+- From the review: the UI's delete removes what an application runs, and self-healing brings `lume-db` back empty, so the README says so.
 <!-- SECTION:NOTES:END -->
