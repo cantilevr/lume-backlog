@@ -1,10 +1,10 @@
 ---
 id: LUME-364
 title: 'lume-api: health and fail are reserved addresses'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-23T03:01:15Z'
-updated_date: '2026-12-25T19:09:00Z'
+updated_date: '2026-12-25T19:10:00Z'
 labels:
   - cellar
 dependencies: []
@@ -26,15 +26,15 @@ Docs to update: lume-api `docs/modules/account/domain.md`, the reserved words in
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Claiming health or fail, in any case, is refused on address with account.address.reserved
-- [ ] #2 Before merging, no account holds health or fail
+- [x] #1 Claiming health or fail, in any case, is refused on address with account.address.reserved
+- [x] #2 Before merging, no account holds health or fail
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -52,3 +52,9 @@ Docs to update: lume-api `docs/modules/account/domain.md`, the reserved words in
 - The admin API doesn't return an account's address, so the check for holders combines two reads: the public seller endpoint, which answers 404 when no account with Cellar on has the address, and the account list, which shows whether any account has Cellar off.
 - `chore/plain-health-and-fail-paths` didn't exist in this repo; it was created from `main`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/153
+<!-- SECTION:FINAL_SUMMARY:END -->
