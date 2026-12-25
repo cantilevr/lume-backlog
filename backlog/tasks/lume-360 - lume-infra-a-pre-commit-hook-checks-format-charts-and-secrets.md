@@ -1,10 +1,10 @@
 ---
 id: LUME-360
 title: 'lume-infra: a pre-commit hook checks format, charts and secrets'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T19:14:00Z'
+updated_date: '2026-12-25T19:27:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -35,17 +35,17 @@ Docs to update: lume-infra `README.md`, the setup line on `core.hooksPath`, and 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A commit with a staged Terraform file that terraform fmt would change is refused, and the message names the file
-- [ ] #2 A commit that changes a chart, apps/ or an upstream chart's values so that it no longer lints or renders is refused
-- [ ] #3 A commit with a secrets.sops.yaml that is not encrypted is refused, and the message names the file
-- [ ] #4 A commit goes through when the whole repo passes, and the hook changes no file
+- [x] #1 A commit with a staged Terraform file that terraform fmt would change is refused, and the message names the file
+- [x] #2 A commit that changes a chart, apps/ or an upstream chart's values so that it no longer lints or renders is refused
+- [x] #3 A commit with a secrets.sops.yaml that is not encrypted is refused, and the message names the file
+- [x] #4 A commit goes through when the whole repo passes, and the hook changes no file
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,6 +65,13 @@ Docs to update: lume-infra `README.md`, the setup line on `core.hooksPath`, and 
 - A commit takes under 5 seconds, with the upstream charts fetched.
 - `charts.yml` now shows one step instead of eight; a failure is printed under its check's name, and all failures show together. `helm lint`'s output shows only on failure.
 - `scripts/check-charts.sh` still prints `apps/` rendered, as the "Render apps" step did: `docs/conventions.md` relies on what CI renders to show a task's criteria.
-- Tested locally with Helm 4.3.2, while CI pins 3.22.1 and the conventions say Helm 3. Both pass today.
-- A push while this pull request's first plan ran cancelled it, and it left production's state locked, so the next plan failed. The lock was removed with `terraform force-unlock`, with the user's approval. `terraform.yml` still cancels a running plan on a new push, so it can happen again.
+- CI's Helm moves from 3.22.1 to 4.3.2, at the user's request: the deployed Argo CD, v3.6.3, ships 4.3.2, so CI now checks with the version that renders production. Before the change, `apps/` and all nine charts were rendered with both versions: only blank lines differ. `docs/conventions.md` says Helm 4 and what moves the pin.
+- Renovate updates `azure/setup-helm`'s `version` by itself, which would take CI's Helm past Argo CD's, so `renovate.json` turns that off. In a local dry run, Renovate marks `helm` as disabled and skips its lookup; without the rule it looks it up.
+- A push while this pull request's first plan ran cancelled it, and it left production's state locked, so the next plan failed. The lock was removed with `terraform force-unlock`, with the user's approval. `terraform.yml` still cancels a running plan on a new push, so it can happen again; LUME-376 fixes that.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/52
+<!-- SECTION:FINAL_SUMMARY:END -->
