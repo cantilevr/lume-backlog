@@ -1,10 +1,10 @@
 ---
 id: LUME-360
 title: 'lume-infra: a pre-commit hook checks format, charts and secrets'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-24T01:52:06Z'
+updated_date: '2026-12-25T19:03:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -47,3 +47,18 @@ Docs to update: lume-infra `README.md`, the setup line on `core.hooksPath`, and 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `scripts/check-charts.sh`: what `charts.yml` does today (lint and render `apps/`, render each upstream chart and lint and render each chart in `charts/` with production's values), run in parallel. `charts.yml` calls it, so the hook and CI can't drift, as both already can with `scripts/check-sops.sh`. It prints a failed check's output, under its name.
+- `.githooks/pre-commit`: runs `terraform fmt -check -recursive`, `scripts/check-charts.sh` and `scripts/check-sops.sh` in parallel and refuses the commit if any fails.
+- It checks the whole repo as the commit would hold it: the index, exported to a temporary folder that is removed after. Against the working tree, a file staged unformatted or unencrypted and then fixed without staging it again would pass, and be committed.
+- `README.md`'s setup line and `docs/conventions.md` describe the hook.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+None yet.
+<!-- SECTION:NOTES:END -->
