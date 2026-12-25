@@ -1,10 +1,10 @@
 ---
 id: LUME-365
 title: 'lume-cellar: /health and /fail, with no underscore'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-23T03:01:25Z'
-updated_date: '2026-12-24T01:52:07Z'
+updated_date: '2026-12-25T19:02:00Z'
 labels:
   - cellar
 dependencies:
@@ -40,3 +40,21 @@ Docs to update: lume-cellar `docs/conventions.md` (the health path, now a reserv
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+From `docs/conventions.md` (Running), `patterns/layout.md` and `patterns/testing.md`:
+
+- `src/app/%5Fhealth/` becomes `src/app/health/`, and `src/app/%5Ffail/` becomes `src/app/fail/`; what they do doesn't change.
+- `platform/observability/request.ts` leaves `/health` out of the log, and Playwright's `webServer` waits on it.
+- The unit and end-to-end tests move to the new paths. The proxy and address tests that used `/_fail` as a path that isn't shaped as an address use `/_next`, which still exists.
+- `e2e/page.spec.ts` checks `/health`'s empty body, and that `/_health` and `/_fail` are 404s.
+- The three docs name the new paths, and say they're reserved addresses rather than ones no seller's address could take.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+None yet.
+<!-- SECTION:NOTES:END -->
