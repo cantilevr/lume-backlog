@@ -1,9 +1,10 @@
 ---
 id: LUME-374
 title: 'lume-console: each production deploy shows in GitHub'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-24T01:51:59Z'
+updated_date: '2026-12-25T23:09:00Z'
 labels:
   - console
 dependencies: []
@@ -39,3 +40,13 @@ Docs to update: lume-console `docs/conventions.md`, the new workflow.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `release.yml` and `version.yml` stop skipping pull requests merged into `main`, so every version that reaches production has a release (agreed with Diogo).
+- A new workflow, `deployment.yml`, runs `scripts/record-deployment.sh` on a push to `main`, as lume-site's does (LUME-375). It waits for the release's tag on the commit, creates a deployment of that tag in the environment `production`, in progress, and sets it to succeeded or failed from Cloudflare Pages' check.
+- One commit carries several "Cloudflare Pages" checks: its integration branch's preview, the production build, and later previews of branches made from `main`. The script leaves out a build that started before the push and a success that names its branch.
+- The script is run against this repo's real check history, with GitHub's writes stubbed, since it only runs for real once on `main`.
+- `docs/conventions.md` describes both changes.
+<!-- SECTION:PLAN:END -->
