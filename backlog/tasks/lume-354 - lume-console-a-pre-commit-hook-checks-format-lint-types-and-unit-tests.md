@@ -1,10 +1,10 @@
 ---
 id: LUME-354
 title: 'lume-console: a pre-commit hook checks format, lint, types and unit tests'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-25T22:55:00Z'
+updated_date: '2026-12-25T23:01:00Z'
 labels:
   - console
 dependencies: []
@@ -31,18 +31,18 @@ Docs to update: lume-console `README.md`, the setup line on `core.hooksPath`, an
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A commit with a staged file that is not formatted is refused, and the message names the file
-- [ ] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
-- [ ] #3 A commit that leaves a type error is refused, and the message shows the error
-- [ ] #4 A commit that leaves a unit test failing is refused, and the message names the test
-- [ ] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
+- [x] #1 A commit with a staged file that is not formatted is refused, and the message names the file
+- [x] #2 A commit with a staged file that fails lint is refused, and the message names the file and the rule
+- [x] #3 A commit that leaves a type error is refused, and the message shows the error
+- [x] #4 A commit that leaves a unit test failing is refused, and the message names the test
+- [x] #5 A commit that passes goes through, and the hook runs the same configuration CI runs, so it passes those CI steps
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +63,9 @@ Docs to update: lume-console `README.md`, the setup line on `core.hooksPath`, an
 - The copy links to the repo's `node_modules`, where `tsc -b` keeps its build info, so the hook writes there. Checked that this doesn't mislead a later `pnpm typecheck`: after the hook passed with a type error left unstaged (in a new file, in an edited one, and with another file staged), `pnpm typecheck` still reported it.
 - A `package.json` staged without its updated `pnpm-lock.yaml` passes the hook when the working tree's own are in step, since dependencies are checked there; CI's `--frozen-lockfile` install refuses it, as in lume-cellar.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/91
+<!-- SECTION:FINAL_SUMMARY:END -->
