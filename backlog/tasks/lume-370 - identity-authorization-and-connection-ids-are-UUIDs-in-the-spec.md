@@ -1,10 +1,10 @@
 ---
 id: LUME-370
 title: 'identity: authorization and connection ids are UUIDs in the spec'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T01:43:47Z'
-updated_date: '2026-12-24T01:52:08Z'
+updated_date: '2026-12-25T20:04:00Z'
 labels:
   - agents
 dependencies: []
@@ -42,3 +42,12 @@ Docs to update: identity's `get-authorization.md`, `deny-authorization.md`, `all
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `AgentController` takes the authorizations' `id` and `connectionId` as `UUID`, as `accountId` is, and `AllowAuthorizationRequest.authorization` becomes a `UUID`, as `RequestSignInLinkRequest`'s is. Its own parsing (`uuidOf`, `authorizationOf`) goes, so the machinery answers a malformed one with 400.
+- `openapi.json` is regenerated.
+- The web tests' "isn't a UUID" cases expect the 400 and the field at fault; the 404 stays for an unknown id.
+- identity's four use case docs drop "or an id that isn't a UUID" from their 404 rows and gain a 400 row, as `request-sign-in-link.md` has; `web.md`'s `AllowAuthorizationRequest` follows.
+<!-- SECTION:PLAN:END -->
