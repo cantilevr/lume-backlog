@@ -1,10 +1,10 @@
 ---
 id: LUME-366
 title: 'lume-infra: lume-cellar''s probes read /health'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-23T03:01:25Z'
-updated_date: '2026-12-25T22:47:00Z'
+updated_date: '2026-12-25T22:49:00Z'
 labels:
   - cellar
 dependencies:
@@ -52,4 +52,7 @@ From `docs/README.md` (lume-cellar's configuration; Alerts):
 
 <!-- SECTION:NOTES:BEGIN -->
 - The image that serves `/health`, 0.1.39 (LUME-365), is already recorded on this branch, so the probes and the image reach `main` in one merge.
+- Production today, on 0.1.38, answers 404 on `/health` and 200 on `/_health`. Merging to `main` starts Terraform's apply and Argo CD's sync separately, so the uptime check can fail until both are done, and "lume-cellar unreachable" may page.
+- The plan changes the check and its alert's summary in place. Its third change, the order of the R2 lifecycle rules, isn't from this task: this diff doesn't touch it.
+- `chore/pre-commit-hooks` (0.1.41) and `chore/imports-by-alias` (0.1.42) record lume-cellar images built without LUME-365, which don't serve `/health`. Whichever branch lands later needs lume-cellar rebased and a new image released: keeping the higher tag when the line conflicts would stall the rollout.
 <!-- SECTION:NOTES:END -->
