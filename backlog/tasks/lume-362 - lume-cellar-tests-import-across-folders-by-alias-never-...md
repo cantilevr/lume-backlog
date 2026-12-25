@@ -1,10 +1,10 @@
 ---
 id: LUME-362
 title: 'lume-cellar: tests import across folders by alias, never ../'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-updated_date: '2026-12-25T19:14:00Z'
+updated_date: '2026-12-25T19:21:00Z'
 labels:
   - cellar
 dependencies: []
@@ -44,7 +44,15 @@ Docs to update: lume-cellar `docs/conventions.md`, the Imports line.
 
 <!-- SECTION:PLAN:BEGIN -->
 - `@test/` for `test/`, beside `@/` for `src/`, in `tsconfig.json`'s `paths`. Vitest reads both there, with `resolve.tsconfigPaths`, instead of its own copy of `@/`.
-- The 22 `../` imports in `test/` become `@test/` ones; nothing else in the tests changes.
-- ESLint's `no-restricted-imports` refuses `..` in every file it lints, not only in `src/`: tests, end-to-end tests and config files too.
+- The `../` imports in `test/` become `@test/` ones; nothing else in the tests changes.
+- ESLint refuses `..` in every file it lints, not only in `src/`: tests, end-to-end tests and config files too. `no-restricted-imports` covers `import` and `export … from`; `no-restricted-syntax` covers `import()`, in code and in types.
 - `docs/conventions.md`'s Imports line says so.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `no-restricted-imports` doesn't see `import()`, which the tests use inside `vi.mock`, nor a type's `typeof import()`, so `../` there passed lint, in `src/` too. A `no-restricted-syntax` selector now refuses both.
+- `simple-import-sort` puts `@test/` among the packages, before `@/`, as its groups already were.
+- `e2e/` has no alias: its specs and `playwright.config.ts` import `./support/…` and `./e2e/support/…`, which aren't `..`, and are left as they are.
+<!-- SECTION:NOTES:END -->
