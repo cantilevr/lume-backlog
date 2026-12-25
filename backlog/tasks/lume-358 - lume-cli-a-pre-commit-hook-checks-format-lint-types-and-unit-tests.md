@@ -1,10 +1,10 @@
 ---
 id: LUME-358
 title: 'lume-cli: a pre-commit hook checks format, lint, types and unit tests'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-24T01:52:06Z'
+updated_date: '2026-12-25T19:02:00Z'
 labels:
   - cli
 dependencies: []
@@ -44,3 +44,18 @@ Docs to update: lume-cli `README.md`, the setup line on `core.hooksPath`, and `d
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. `.githooks/pre-commit`, a plain executable script like `lume-backlog`'s, that runs `pnpm check`: the script CI's `check` job runs after the build (`format:check`, `lint`, `typecheck`, `test`), over the whole repo. It writes and stages nothing.
+2. `README.md`: the setup line on `core.hooksPath` says what both hooks do.
+3. `docs/conventions.md`: the `check` row of the CI table names the hook, as the `commitlint` row names `commit-msg`.
+4. Verify each acceptance criterion with real commits in a throwaway clone: one per kind of failure, and one that passes.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+None yet.
+<!-- SECTION:NOTES:END -->
