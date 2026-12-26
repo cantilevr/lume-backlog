@@ -1,10 +1,10 @@
 ---
 id: LUME-377
 title: 'lume-console: the ban on types from api/ stops reading a deprecated property'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-25T19:52:51Z'
-updated_date: '2026-12-26T01:21:00Z'
+updated_date: '2026-12-26T01:29:00Z'
 labels:
   - console
 dependencies: []
@@ -44,3 +44,10 @@ Docs to update: none
 - Compare every other property the selectors in `eslint.config.js` read with those typescript-eslint marks deprecated.
 - Check it by linting those imports, from `api/` and from `model/`, as the contents of a page, a component, an `index.ts` and a shell file.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `argument` was the only deprecated property a selector read. Among the others, `computed` is deprecated only on an enum member; the selectors read it on `MemberExpression`.
+- `docs/conventions.md` describes what is refused, not how, so it doesn't change.
+<!-- SECTION:NOTES:END -->
