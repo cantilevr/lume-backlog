@@ -3,10 +3,10 @@ id: LUME-359
 title: >-
   lume-api: a pre-commit hook compiles, checks format and lint, and runs the
   cheap tests
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-24T01:52:06Z'
+updated_date: '2026-12-26T01:22:00Z'
 labels: []
 dependencies:
   - LUME-353
@@ -50,3 +50,13 @@ Docs to update: lume-api `README.md`, the setup line on `core.hooksPath`, and `d
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `.githooks/pre-commit`, a plain script, checks the whole repo as the commit would hold it: the staged content, not the working tree, as in lume-cellar and lume-tokens. A file fixed but not staged again is still refused.
+- The staged content is written to a folder inside the git directory (`.git/pre-commit`) that is kept between commits, so Gradle only redoes what changed. Only changed files are rewritten, and the working tree and the index are never touched.
+- In that copy it runs CI's commands: for `emails/`, install, build (the templates the API compiles with) and `check`; for `clients/`, install and `check`; then `./gradlew check` without `integrationTest` and `buildTest`, plus compiling `buildTest`.
+- No `pre-push` hook. Integration tests stay in CI.
+- Docs: `README.md` (setup) and `docs/conventions.md` (CI).
+<!-- SECTION:PLAN:END -->
