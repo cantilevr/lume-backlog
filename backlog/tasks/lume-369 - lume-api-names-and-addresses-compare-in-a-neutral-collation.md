@@ -1,10 +1,10 @@
 ---
 id: LUME-369
 title: 'lume-api: names and addresses compare in a neutral collation'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T15:10:00Z'
-updated_date: '2026-12-26T03:15:00Z'
+updated_date: '2026-12-26T03:20:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -27,16 +27,16 @@ Docs to update: lume-api `docs/`, every mention of `pt_primary` (cellar's persis
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No collation named for a market is left in the database or the code
-- [ ] #2 The wines' list, its filters and suggestions, the grapes' duplicate check, the same wine's lookup and the accounts' list sort and compare as before
-- [ ] #3 Each index that used the old collation is rebuilt on the new one and still serves its query
+- [x] #1 No collation named for a market is left in the database or the code
+- [x] #2 The wines' list, its filters and suggestions, the grapes' duplicate check, the same wine's lookup and the accounts' list sort and compare as before
+- [x] #3 Each index that used the old collation is rebuilt on the new one and still serves its query
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -57,3 +57,9 @@ Docs to update: lume-api `docs/`, every mention of `pt_primary` (cellar's persis
 - The jOOQ classes were regenerated and came out unchanged: they hold the indexes' names and columns, not their collations.
 - The released migrations still say `pt_primary`: they can't change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/157
+<!-- SECTION:FINAL_SUMMARY:END -->
