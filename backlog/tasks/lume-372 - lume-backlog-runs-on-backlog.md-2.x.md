@@ -1,10 +1,10 @@
 ---
 id: LUME-372
 title: lume-backlog runs on backlog.md 2.x
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T02:20:13Z'
-updated_date: '2026-12-24T01:45:52Z'
+updated_date: '2026-12-26T03:24:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -48,3 +48,16 @@ Docs to update: README.md (a task's project), the planning skill (the fields tab
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Run backlog.md 2.0.6's own migration on the data and commit it alone, so the 376 generated changes are separate from the ones written by hand. Set `check_active_branches: false` in the same step.
+2. Drop the label that only repeats the task's repo (`cellar` in lume-cellar, `console` in lume-console, `cli` in lume-cli, `site` in lume-site) with the backlog CLI, and check that nothing else in those tasks changed.
+3. `scripts/check-tasks.sh`: exactly one repo label instead of a project, and lume-backlog's own tasks told by it. Try it on tasks with no repo, two repos, no type, and no or too many acceptance criteria.
+4. `scripts/mark-delivered.sh` and `scripts/save-doc.sh`: `backlog doc edit`.
+5. Workflows: install `backlog.md@2.0.6` everywhere, and allow the docs agent `backlog agent-instructions`. `renovate.json` learns `npm install --global <name>@<version>`; check what it extracts and groups.
+6. Docs in this pull request: README.md, the planning and docs skills, CLAUDE.md, and doc-11 if it names a version.
+7. Run the status, docs and landing scripts under 2.0.6 against a local remote, with a branch from before the migration open.
+8. Before it is marked ready, bring the branch up to date with `main` and run the migration again for tasks that arrived meanwhile.
+<!-- SECTION:PLAN:END -->
