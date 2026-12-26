@@ -1,10 +1,10 @@
 ---
 id: LUME-372
 title: lume-backlog runs on backlog.md 2.x
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T02:20:13Z'
-updated_date: '2026-12-26T03:24:00Z'
+updated_date: '2026-12-26T03:38:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -53,7 +53,7 @@ Docs to update: README.md (a task's project), the planning skill (the fields tab
 
 <!-- SECTION:PLAN:BEGIN -->
 1. Run backlog.md 2.0.6's own migration on the data and commit it alone, so the 376 generated changes are separate from the ones written by hand. Set `check_active_branches: false` in the same step.
-2. Drop the label that only repeats the task's repo (`cellar` in lume-cellar, `console` in lume-console, `cli` in lume-cli, `site` in lume-site) with the backlog CLI, and check that nothing else in those tasks changed.
+2. Drop the label that only repeats the task's repo (`cellar` in lume-cellar, `console` in lume-console, `cli` in lume-cli, `site` in lume-site) with a one-off script, so the tasks keep their dates, and check with the CLI that nothing else in those tasks changed.
 3. `scripts/check-tasks.sh`: exactly one repo label instead of a project, and lume-backlog's own tasks told by it. Try it on tasks with no repo, two repos, no type, and no or too many acceptance criteria.
 4. `scripts/mark-delivered.sh` and `scripts/save-doc.sh`: `backlog doc edit`.
 5. Workflows: install `backlog.md@2.0.6` everywhere, and allow the docs agent `backlog agent-instructions`. `renovate.json` learns `npm install --global <name>@<version>`; check what it extracts and groups.
@@ -61,3 +61,13 @@ Docs to update: README.md (a task's project), the planning skill (the fields tab
 7. Run the status, docs and landing scripts under 2.0.6 against a local remote, with a branch from before the migration open.
 8. Before it is marked ready, bring the branch up to date with `main` and run the migration again for tasks that arrived meanwhile.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- 154 labels only repeated their task's repo (79 `console`, 42 `cellar`, 17 `cli`, 16 `site`). `backlog task edit --remove-label` sets the task's updated date, which 2.x's statistics take as a Done task's finish date: in a trial copy the median lead time went from 33 hours to 3 days. Agreed with the user: a one-off script removed just those lines, as an exception to changing tasks only through the CLI. It is not committed.
+- Moving a task on `main` changes its `updated_date`, the line above the labels the migration rewrites, so a task that moves while this pull request is open conflicts with it. That includes LUME-372 itself when the pull request is marked ready.
+- The first `backlog doc edit` of a document moves its `type:` line below its dates; the type is kept.
+- `scripts/check-tasks.sh` also fails a label that only repeats the task's repo, so the 154 cannot come back; the README and the planning skill say it enforces these rules.
+- After the merge, each machine's own install needs `npm install --global backlog.md@2.0.6`: 1.x does not know the migrated data's repo labels as projects.
+<!-- SECTION:NOTES:END -->
