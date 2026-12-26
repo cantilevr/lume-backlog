@@ -3,7 +3,7 @@ id: doc-7
 title: Engineering conventions
 type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-12-15T14:24:00Z'
+updated_date: '2026-12-25T19:12:00Z'
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
@@ -32,6 +32,10 @@ unless they all pass. `lume-tokens` pull requests also need a release label, `lu
 also run oasdiff, and `lume-cli` pull requests also compare their command manifest. While the
 `cantilevr` organisation is on GitHub's free plan, its private repositories can't protect a branch, so
 this is kept by hand: a pull request is merged only when CI passes.
+
+A code repo's `pre-commit` hook, from `.githooks/` like `commit-msg`, runs CI's cheap checks before each
+commit. It checks the staged content, not the working tree, and only refuses: it never changes or stages
+a file. The build and the end-to-end tests stay in CI.
 
 ## Dependencies
 
