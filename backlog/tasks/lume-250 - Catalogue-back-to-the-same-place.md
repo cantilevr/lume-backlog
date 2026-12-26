@@ -6,12 +6,11 @@ assignee: []
 created_date: '2026-12-15T00:45:20Z'
 updated_date: '2026-12-16T18:04:00Z'
 labels:
-  - cellar
+  - lume-cellar
 milestone: m-3
 dependencies:
   - LUME-249
 type: feature
-project: lume-cellar
 ordinal: 208000
 ---
 

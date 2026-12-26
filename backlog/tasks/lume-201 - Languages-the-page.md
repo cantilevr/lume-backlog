@@ -6,12 +6,11 @@ assignee: []
 created_date: '2026-12-14T19:53:52Z'
 updated_date: '2026-12-14T21:11:00Z'
 labels:
-  - console
+  - lume-console
 milestone: m-2
 dependencies:
   - LUME-197
 type: feature
-project: lume-console
 ordinal: 160000
 ---
 

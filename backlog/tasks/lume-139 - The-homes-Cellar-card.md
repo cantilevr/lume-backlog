@@ -7,13 +7,12 @@ created_date: '2026-12-08T15:25:43Z'
 updated_date: '2026-12-10T21:03:00Z'
 labels:
   - cellar
-  - console
+  - lume-console
 milestone: m-1
 dependencies:
   - LUME-138
   - LUME-134
 type: feature
-project: lume-console
 ordinal: 114000
 ---
 

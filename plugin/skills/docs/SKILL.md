@@ -51,7 +51,7 @@ repo's docs, not here.
 
 ## 5. Save it
 
-- `backlog doc create "<Title>" -p <folder> -t <type>`, then `backlog doc update <id> --content "..."`.
+- `backlog doc create "<Title>" -p <folder>`, then `backlog doc edit <id> --content "..."`.
   Never edit the markdown files directly.
 - A new document gets a row in the README's "Where to start" table.
 - Fix whatever the change made stale in other documents, the README, CLAUDE.md and the skills under

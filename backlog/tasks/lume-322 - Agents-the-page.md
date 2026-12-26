@@ -7,12 +7,11 @@ created_date: '2026-12-18T23:01:45Z'
 updated_date: '2026-12-21T13:50:00Z'
 labels:
   - agents
-  - console
+  - lume-console
 milestone: m-4
 dependencies:
   - LUME-320
 type: feature
-project: lume-console
 ordinal: 267000
 ---
 

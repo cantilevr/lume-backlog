@@ -8,11 +8,10 @@ assignee: []
 created_date: '2026-12-08T15:12:15Z'
 updated_date: '2026-12-08T16:45:00Z'
 labels:
-  - cli
+  - lume-cli
 dependencies:
   - LUME-106
 type: chore
-project: lume-cli
 ordinal: 89000
 ---
 

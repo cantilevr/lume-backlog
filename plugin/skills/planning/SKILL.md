@@ -10,7 +10,7 @@ description: How lume's work is planned into milestones and tasks, and the rules
 - The release document under `roadmap/`: which deliverable is next, and what it brings to each
   product and app.
 - The product and app documents that deliverable names, and the Glossary.
-- The Development lifecycle (doc-6), and `backlog instructions task-creation`.
+- The Development lifecycle (doc-6), and `backlog agent-instructions task-creation`.
 
 ## 2. Milestones
 
@@ -43,9 +43,9 @@ description: How lume's work is planned into milestones and tasks, and the rules
 | Field | Rule |
 |---|---|
 | Type | Required. `feature`: new behaviour. `bug`: works differently from what a document or criterion says. `chore`: upkeep with no change in behaviour (dependencies, tooling, infrastructure). `docs`: documents only. `spike`: a time-boxed investigation whose result is a finding, not code |
-| Project | Required: the one repo the task changes |
+| Repo | Required: exactly one repo label, the repo the task changes (`lume-api`) |
 | Milestone | Required for a `feature`. A task of another type may have none; in a code repo, its description then names its integration branch, `Integration branch: <type>/<what-it-does>`, shared by the tasks that land together (doc-6, Tasks with no milestone) |
-| Labels | The product or app the outcome is for: `cellar`, `console`, `cli`. A new product's label is added to `backlog/config.yml` when it starts |
+| Labels | The product or app the outcome is for: `cellar`, `console`, `cli`, `site`; left out when it only repeats the repo (`cellar` in `lume-cellar`), kept on any other repo's task. A new product's or repo's label is added to `backlog/config.yml` when it starts |
 | Acceptance criteria | One to five, written as behaviour someone can check, never as implementation. Each becomes a test or a check on staging |
 | Status | `To Do`, `In Progress` (draft pull request open), `Blocked` (parked, set by hand), `In Review` (pull request ready for review, waiting for the user), `Done`; it follows the pull request (doc-6) |
 

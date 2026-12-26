@@ -5,10 +5,10 @@ status: In Review
 assignee: []
 created_date: '2026-12-21T02:20:13Z'
 updated_date: '2026-12-26T03:38:00Z'
-labels: []
+labels:
+  - lume-backlog
 dependencies: []
 type: chore
-project: lume-backlog
 ---
 
 ## Description

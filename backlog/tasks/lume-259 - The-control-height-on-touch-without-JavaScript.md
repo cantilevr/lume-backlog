@@ -7,11 +7,11 @@ created_date: '2026-12-15T18:13:22Z'
 updated_date: '2026-12-15T18:19:00Z'
 labels:
   - cellar
+  - lume-tokens
 milestone: m-3
 dependencies:
   - LUME-216
 type: feature
-project: lume-tokens
 ordinal: 174500
 ---
 

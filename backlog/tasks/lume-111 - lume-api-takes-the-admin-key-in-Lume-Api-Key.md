@@ -7,9 +7,9 @@ created_date: '2026-12-03T01:15:52Z'
 updated_date: '2026-12-08T16:45:00Z'
 labels:
   - cli
+  - lume-api
 dependencies: []
 type: chore
-project: lume-api
 ---
 
 ## Description

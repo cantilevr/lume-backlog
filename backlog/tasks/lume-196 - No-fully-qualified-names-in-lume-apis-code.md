@@ -5,11 +5,11 @@ status: Done
 assignee: []
 created_date: '2026-12-12T13:41:00Z'
 updated_date: '2026-12-13T18:17:00Z'
-labels: []
+labels:
+  - lume-api
 dependencies:
   - LUME-194
 type: chore
-project: lume-api
 ---
 
 ## Description

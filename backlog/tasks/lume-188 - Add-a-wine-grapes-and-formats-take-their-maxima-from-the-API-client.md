@@ -7,11 +7,11 @@ created_date: '2026-12-11T12:10:59Z'
 updated_date: '2026-12-11T15:32:00Z'
 labels:
   - cellar
+  - lume-console
 milestone: m-1
 dependencies:
   - LUME-187
 type: chore
-project: lume-console
 ordinal: 119600
 ---
 

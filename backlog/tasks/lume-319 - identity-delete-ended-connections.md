@@ -7,12 +7,12 @@ created_date: '2026-12-18T23:01:36Z'
 updated_date: '2026-12-21T13:08:00Z'
 labels:
   - agents
+  - lume-api
 milestone: m-4
 dependencies:
   - LUME-318
   - LUME-317
 type: feature
-project: lume-api
 ordinal: 264000
 ---
 

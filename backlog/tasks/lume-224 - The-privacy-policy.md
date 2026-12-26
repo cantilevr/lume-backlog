@@ -6,13 +6,12 @@ assignee: []
 created_date: '2026-12-15T00:44:05Z'
 updated_date: '2026-12-15T17:59:00Z'
 labels:
-  - site
+  - lume-site
 milestone: m-3
 dependencies:
   - LUME-219
   - LUME-223
 type: feature
-project: lume-site
 ordinal: 182000
 ---
 

@@ -7,11 +7,11 @@ created_date: '2026-12-01T23:42:31Z'
 updated_date: '2026-12-02T01:20:00Z'
 labels:
   - console
+  - lume-infra
 milestone: m-0
 dependencies:
   - LUME-34
 type: chore
-project: lume-infra
 ---
 
 ## Description

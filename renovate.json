@@ -15,7 +15,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/^\\.githooks//", "/^\\.github/workflows//"],
-      "matchStrings": ["--package (?<depName>@?[a-z0-9@/.-]+?)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "matchStrings": ["(?:--package|npm install --global) (?<depName>@?[a-z0-9@/.-]+?)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
       "datasourceTemplate": "npm"
     }
   ]

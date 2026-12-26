@@ -8,11 +8,11 @@ updated_date: '2026-12-21T15:37:00Z'
 labels:
   - cellar
   - console
+  - lume-api
 milestone: m-4
 dependencies:
   - LUME-325
 type: feature
-project: lume-api
 ordinal: 271000
 ---
 

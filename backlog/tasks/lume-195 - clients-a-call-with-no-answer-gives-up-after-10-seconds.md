@@ -7,9 +7,9 @@ created_date: '2026-12-12T13:18:53Z'
 updated_date: '2026-12-13T17:54:00Z'
 labels:
   - console
+  - lume-api
 dependencies: []
 type: bug
-project: lume-api
 ---
 
 ## Description

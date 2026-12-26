@@ -7,10 +7,10 @@ created_date: '2026-12-15T00:43:31Z'
 updated_date: '2026-12-15T15:16:00Z'
 labels:
   - cellar
+  - lume-infra
 milestone: m-3
 dependencies: []
 type: chore
-project: lume-infra
 ordinal: 169000
 ---
 

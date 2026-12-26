@@ -6,10 +6,9 @@ assignee: []
 created_date: '2026-12-24T01:52:02Z'
 updated_date: '2026-12-25T19:46:00Z'
 labels:
-  - site
+  - lume-site
 dependencies: []
 type: chore
-project: lume-site
 ordinal: 296000
 ---
 

@@ -6,13 +6,12 @@ assignee: []
 created_date: '2026-11-27T01:12:00Z'
 updated_date: '2026-12-01T23:39:00Z'
 labels:
-  - console
+  - lume-console
 milestone: m-0
 dependencies:
   - LUME-33
   - LUME-34
 type: chore
-project: lume-console
 ordinal: 35000
 ---
 

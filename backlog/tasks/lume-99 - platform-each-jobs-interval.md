@@ -5,12 +5,12 @@ status: Done
 assignee: []
 created_date: '2026-12-07T10:27:11Z'
 updated_date: '2026-12-07T10:59:00Z'
-labels: []
+labels:
+  - lume-api
 milestone: m-0
 dependencies:
   - LUME-76
 type: feature
-project: lume-api
 ordinal: 77500
 ---
 

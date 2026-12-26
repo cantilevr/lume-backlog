@@ -7,10 +7,10 @@ created_date: '2026-12-17T20:01:12Z'
 updated_date: '2026-12-17T20:36:00Z'
 labels:
   - cellar
+  - lume-infra
 dependencies: []
 priority: high
 type: bug
-project: lume-infra
 ordinal: 226000
 ---
 

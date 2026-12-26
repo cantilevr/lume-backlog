@@ -7,9 +7,9 @@ created_date: '2026-12-21T01:43:47Z'
 updated_date: '2026-12-26T01:16:00Z'
 labels:
   - agents
+  - lume-api
 dependencies: []
 type: chore
-project: lume-api
 ---
 
 ## Description

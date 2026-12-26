@@ -5,12 +5,12 @@ status: Done
 assignee: []
 created_date: '2026-11-27T03:40:00Z'
 updated_date: '2026-11-27T03:58:00Z'
-labels: []
+labels:
+  - lume-backlog
 milestone: m-0
 dependencies:
   - LUME-3
 type: chore
-project: lume-backlog
 ordinal: 3500
 ---
 

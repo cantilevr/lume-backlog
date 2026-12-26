@@ -6,10 +6,9 @@ assignee: []
 created_date: '2026-12-21T02:35:34Z'
 updated_date: '2026-12-25T19:23:00Z'
 labels:
-  - cellar
+  - lume-cellar
 dependencies: []
 type: chore
-project: lume-cellar
 ---
 
 ## Description

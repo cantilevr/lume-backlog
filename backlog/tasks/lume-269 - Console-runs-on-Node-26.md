@@ -6,11 +6,10 @@ assignee: []
 created_date: '2026-12-17T16:43:03Z'
 updated_date: '2026-12-17T19:32:00Z'
 labels:
-  - console
+  - lume-console
 dependencies:
   - LUME-268
 type: chore
-project: lume-console
 ordinal: 217000
 ---
 

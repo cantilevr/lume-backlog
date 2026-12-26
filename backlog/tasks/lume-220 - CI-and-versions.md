@@ -6,12 +6,11 @@ assignee: []
 created_date: '2026-12-15T00:43:55Z'
 updated_date: '2026-12-15T14:58:00Z'
 labels:
-  - site
+  - lume-site
 milestone: m-3
 dependencies:
   - LUME-218
 type: chore
-project: lume-site
 ordinal: 178000
 ---
 

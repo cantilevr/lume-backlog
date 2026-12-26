@@ -7,9 +7,9 @@ created_date: '2026-12-08T20:35:42Z'
 updated_date: '2026-12-08T21:29:00Z'
 labels:
   - cli
+  - lume-api
 dependencies: []
 type: bug
-project: lume-api
 ordinal: 145000
 ---
 

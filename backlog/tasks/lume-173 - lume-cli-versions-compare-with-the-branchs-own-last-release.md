@@ -6,11 +6,10 @@ assignee: []
 created_date: '2026-12-08T21:56:58Z'
 updated_date: '2026-12-08T22:28:00Z'
 labels:
-  - cli
+  - lume-cli
 dependencies: []
 priority: low
 type: bug
-project: lume-cli
 ordinal: 148000
 ---
 

@@ -7,6 +7,7 @@ created_date: '2026-12-18T23:00:13Z'
 updated_date: '2026-12-19T00:45:09Z'
 labels:
   - agents
+  - lume-infra
 milestone: m-4
 dependencies:
   - LUME-282
@@ -18,7 +19,6 @@ dependencies:
   - LUME-288
   - LUME-289
 type: chore
-project: lume-infra
 ordinal: 235000
 ---
 
