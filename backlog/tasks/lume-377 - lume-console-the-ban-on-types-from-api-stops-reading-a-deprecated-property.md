@@ -1,10 +1,10 @@
 ---
 id: LUME-377
 title: 'lume-console: the ban on types from api/ stops reading a deprecated property'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-25T19:52:51Z'
-updated_date: '2026-12-26T01:29:00Z'
+updated_date: '2026-12-26T01:31:00Z'
 labels:
   - console
 dependencies: []
@@ -25,16 +25,16 @@ Docs to update: none
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Lint fails on `import("./api/…")` and `import("@/features/…/api/…")` used as a type, in a feature's pages, components and `index.ts`, and in `app/shell/`
-- [ ] #2 Lint passes on the same kind of import from a feature's `model/`
-- [ ] #3 No selector in `eslint.config.js` reads a property typescript-eslint marks deprecated
+- [x] #1 Lint fails on `import("./api/…")` and `import("@/features/…/api/…")` used as a type, in a feature's pages, components and `index.ts`, and in `app/shell/`
+- [x] #2 Lint passes on the same kind of import from a feature's `model/`
+- [x] #3 No selector in `eslint.config.js` reads a property typescript-eslint marks deprecated
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -51,3 +51,9 @@ Docs to update: none
 - `argument` was the only deprecated property a selector read. Among the others, `computed` is deprecated only on an enum member; the selectors read it on `MemberExpression`.
 - `docs/conventions.md` describes what is refused, not how, so it doesn't change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/93
+<!-- SECTION:FINAL_SUMMARY:END -->
