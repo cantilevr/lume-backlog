@@ -1,10 +1,10 @@
 ---
 id: LUME-369
 title: 'lume-api: names and addresses compare in a neutral collation'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-21T15:10:00Z'
-updated_date: '2026-12-24T01:52:08Z'
+updated_date: '2026-12-26T02:59:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -38,3 +38,13 @@ Docs to update: lume-api `docs/`, every mention of `pt_primary` (cellar's persis
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `cellar` V4 and `account` V5 create `cellar.primary` and `account.primary` (`und-u-ks-level1`, nondeterministic), rebuild `wine_list_order`, `wine_same`, `wine_grape_grape_key` and `account_by_name` on them under the same names, and drop the `pt_primary` ones, each migration in one transaction.
+- `JooqWineRepository` and `JooqAccountRepository` name the new collations; the jOOQ classes are regenerated.
+- `ListMyAccounts` sorts with Java's root collator instead of the `pt` one, so criterion #1 holds for the code too (agreed with Diogo).
+- Tests: no collation in the database has a market's locale; the wine list's and the accounts list's own queries are explained and read their index in order; `wine_same` is on the new collation. The existing order, filter, suggestion and duplicate tests stay as they are.
+- Docs: every mention of `pt_primary`, and of names comparing "as Portuguese does".
+<!-- SECTION:PLAN:END -->
