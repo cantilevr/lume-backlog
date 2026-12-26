@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-11-27T01:12:00Z'
 updated_date: '2026-12-01T22:03:00Z'
 labels:
-  - cli
   - lume-cli
 milestone: m-0
 dependencies:

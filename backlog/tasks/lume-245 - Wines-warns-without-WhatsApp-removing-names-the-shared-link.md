@@ -7,7 +7,6 @@ created_date: '2026-12-15T00:45:07Z'
 updated_date: '2026-12-16T13:52:00Z'
 labels:
   - cellar
-  - console
   - lume-console
 milestone: m-3
 dependencies:

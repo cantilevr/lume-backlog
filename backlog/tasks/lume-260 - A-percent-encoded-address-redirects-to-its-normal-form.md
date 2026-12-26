@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-16T13:07:41Z'
 updated_date: '2026-12-16T13:41:00Z'
 labels:
-  - cellar
   - lume-cellar
 milestone: m-3
 dependencies:

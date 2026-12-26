@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-18T23:00:10Z'
 updated_date: '2026-12-18T23:59:00Z'
 labels:
-  - site
   - agents
   - lume-site
 milestone: m-4

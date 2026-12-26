@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-14T22:28:40Z'
 updated_date: '2026-12-14T22:37:00Z'
 labels:
-  - console
   - lume-console
 dependencies: []
 type: chore

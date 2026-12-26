@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-08T15:12:43Z'
 updated_date: '2026-12-08T16:45:00Z'
 labels:
-  - cli
   - lume-cli
 dependencies:
   - LUME-111

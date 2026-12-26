@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-15T00:44:29Z'
 updated_date: '2026-12-15T18:00:00Z'
 labels:
-  - console
   - lume-console
 milestone: m-3
 dependencies:

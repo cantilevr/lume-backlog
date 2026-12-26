@@ -7,7 +7,6 @@ created_date: '2026-12-18T22:59:55Z'
 updated_date: '2026-12-18T23:44:00Z'
 labels:
   - agents
-  - cellar
   - lume-cellar
 milestone: m-4
 dependencies: []

@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-15T00:44:02Z'
 updated_date: '2026-12-15T16:04:00Z'
 labels:
-  - site
   - lume-site
 milestone: m-3
 dependencies:

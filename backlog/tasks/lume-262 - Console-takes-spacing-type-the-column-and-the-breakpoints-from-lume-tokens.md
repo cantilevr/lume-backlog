@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-15T14:28:19Z'
 updated_date: '2026-12-17T18:12:00Z'
 labels:
-  - console
   - lume-console
 dependencies:
   - LUME-256

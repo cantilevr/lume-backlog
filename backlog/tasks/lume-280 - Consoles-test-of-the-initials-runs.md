@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-16T13:24:02Z'
 updated_date: '2026-12-17T19:49:00Z'
 labels:
-  - console
   - lume-console
 dependencies: []
 type: bug

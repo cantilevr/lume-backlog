@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-15T14:28:19Z'
 updated_date: '2026-12-17T18:05:00Z'
 labels:
-  - cellar
   - lume-cellar
 dependencies:
   - LUME-261

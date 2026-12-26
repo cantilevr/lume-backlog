@@ -111,9 +111,9 @@ where it matters.
 A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a label naming the one repo it changes
 (`lume-api`), one to five acceptance criteria, and labels naming the product or app it is for
 (`cellar`, `console`, `cli`), left out when the repo's label already says it: all of Console's work is
-what is labelled `console` or `lume-console`. A feature belongs to a milestone; other types may not, and then, in a code repo, name an
-integration branch of their own. Anything not yet decided is a draft. `scripts/check-tasks.sh` checks
-these rules on every commit and in CI.
+what is labelled `console` or `lume-console`. A feature belongs to a milestone; other types may not,
+and then, in a code repo, name an integration branch of their own. Anything not yet decided is a draft.
+`scripts/check-tasks.sh` checks these rules on every commit and in CI.
 
 What changed, task by task, is in Backlog's milestones and tasks and in the `LUME-<n>` commits between
 two release tags; there is no changelog file.
