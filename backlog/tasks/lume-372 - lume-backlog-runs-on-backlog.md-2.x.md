@@ -1,14 +1,22 @@
 ---
 id: LUME-372
 title: lume-backlog runs on backlog.md 2.x
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T02:20:13Z'
-updated_date: '2026-12-26T03:38:00Z'
+updated_date: '2026-12-26T03:45:07Z'
+field_updated_at:
+  status: '2026-12-26T03:45:07.936Z'
+  content: '2026-12-26T03:45:07.936Z'
 labels:
   - lume-backlog
 dependencies: []
 type: chore
+workflow_history:
+  - at: '2026-12-26T03:45:07Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -35,18 +43,18 @@ Docs to update: README.md (a task's project), the planning skill (the fields tab
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every workflow in lume-backlog installs the same pinned 2.x version of backlog.md, and Renovate raises them together in one pull request
-- [ ] #2 The data in lume-backlog is migrated to 2.x and committed, so a local 2.x run changes no file, and no task carries a product's or app's label that only repeats its repo
-- [ ] #3 "check tasks" passes on main and on a pull request, and still fails a task that names no repo or more than one, has no type, or has the wrong number of acceptance criteria
-- [ ] #4 Moving a task's status, applying a task's docs and landing a milestone work as before under 2.x, also while a branch from before the migration is open
-- [ ] #5 CI reports no task as conflicting across branches, and a pull request that edits a task is checked on its own version of it
+- [x] #1 Every workflow in lume-backlog installs the same pinned 2.x version of backlog.md, and Renovate raises them together in one pull request
+- [x] #2 The data in lume-backlog is migrated to 2.x and committed, so a local 2.x run changes no file, and no task carries a product's or app's label that only repeats its repo
+- [x] #3 "check tasks" passes on main and on a pull request, and still fails a task that names no repo or more than one, has no type, or has the wrong number of acceptance criteria
+- [x] #4 Moving a task's status, applying a task's docs and landing a milestone work as before under 2.x, also while a branch from before the migration is open
+- [x] #5 CI reports no task as conflicting across branches, and a pull request that edits a task is checked on its own version of it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +79,9 @@ Docs to update: README.md (a task's project), the planning skill (the fields tab
 - `scripts/check-tasks.sh` also fails a label that only repeats the task's repo, so the 154 cannot come back; the README and the planning skill say it enforces these rules.
 - After the merge, each machine's own install needs `npm install --global backlog.md@2.0.6`: 1.x does not know the migrated data's repo labels as projects.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/116
+<!-- SECTION:FINAL_SUMMARY:END -->
