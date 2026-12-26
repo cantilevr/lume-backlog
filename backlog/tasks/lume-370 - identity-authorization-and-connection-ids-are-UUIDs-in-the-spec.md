@@ -1,10 +1,10 @@
 ---
 id: LUME-370
 title: 'identity: authorization and connection ids are UUIDs in the spec'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T01:43:47Z'
-updated_date: '2026-12-25T23:01:00Z'
+updated_date: '2026-12-26T01:16:00Z'
 labels:
   - agents
 dependencies: []
@@ -30,17 +30,17 @@ Docs to update: identity's `get-authorization.md`, `deny-authorization.md`, `all
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `openapi.json` types the `id` of `/identity/authorizations/{id}` and `/identity/authorizations/{id}/denial` as `format: uuid`
-- [ ] #2 An id there that isn't a UUID answers 400 `request.malformed`, with `id` as `request.field.malformed`, as every other path id does
-- [ ] #3 Allowing with an `authorization` that isn't a UUID answers 400 `request.malformed`, with `authorization` as `request.field.malformed`, and the spec types it as `format: uuid`
-- [ ] #4 Disconnecting an agent with a `connectionId` that isn't a UUID answers 400 `request.malformed`, with `connectionId` as `request.field.malformed`, and the spec types it as `format: uuid`
+- [x] #1 `openapi.json` types the `id` of `/identity/authorizations/{id}` and `/identity/authorizations/{id}/denial` as `format: uuid`
+- [x] #2 An id there that isn't a UUID answers 400 `request.malformed`, with `id` as `request.field.malformed`, as every other path id does
+- [x] #3 Allowing with an `authorization` that isn't a UUID answers 400 `request.malformed`, with `authorization` as `request.field.malformed`, and the spec types it as `format: uuid`
+- [x] #4 Disconnecting an agent with a `connectionId` that isn't a UUID answers 400 `request.malformed`, with `connectionId` as `request.field.malformed`, and the spec types it as `format: uuid`
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +60,9 @@ Docs to update: identity's `get-authorization.md`, `deny-authorization.md`, `all
 - Path ids are parsed as every other one is, by `UUID.fromString`, which also takes short forms such as `1-1-1-1-1`. The controller's stricter check is gone, so those answer 404 as unknown.
 - oasdiff counts each added `format: uuid` as a breaking change, so the `version` check needs the `breaking-change` label, and merging releases a major version.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/155
+<!-- SECTION:FINAL_SUMMARY:END -->
