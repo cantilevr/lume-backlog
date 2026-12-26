@@ -5,10 +5,10 @@ status: To Do
 assignee: []
 created_date: '2026-12-21T02:20:13Z'
 updated_date: '2026-12-24T01:45:52Z'
-labels: []
+labels:
+  - lume-backlog
 dependencies: []
 type: chore
-project: lume-backlog
 ---
 
 ## Description

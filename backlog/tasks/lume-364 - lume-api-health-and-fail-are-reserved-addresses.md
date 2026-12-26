@@ -7,9 +7,9 @@ created_date: '2026-12-23T03:01:15Z'
 updated_date: '2026-12-25T19:10:00Z'
 labels:
   - cellar
+  - lume-api
 dependencies: []
 type: chore
-project: lume-api
 ---
 
 ## Description

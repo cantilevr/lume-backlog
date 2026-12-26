@@ -5,11 +5,11 @@ status: Blocked
 assignee: []
 created_date: '2026-12-06T17:05:55Z'
 updated_date: '2026-12-10T13:17:32Z'
-labels: []
+labels:
+  - lume-infra
 dependencies: []
 priority: low
 type: bug
-project: lume-infra
 ---
 
 ## Description

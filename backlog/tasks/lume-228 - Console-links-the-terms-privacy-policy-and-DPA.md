@@ -7,11 +7,11 @@ created_date: '2026-12-15T00:44:21Z'
 updated_date: '2026-12-15T19:02:00Z'
 labels:
   - console
+  - lume-console
 milestone: m-3
 dependencies:
   - LUME-227
 type: feature
-project: lume-console
 ordinal: 186000
 ---
 

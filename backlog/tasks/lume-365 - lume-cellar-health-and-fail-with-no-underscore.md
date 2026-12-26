@@ -7,10 +7,10 @@ created_date: '2026-12-23T03:01:25Z'
 updated_date: '2026-12-25T19:09:00Z'
 labels:
   - cellar
+  - lume-cellar
 dependencies:
   - LUME-364
 type: chore
-project: lume-cellar
 ---
 
 ## Description

@@ -5,10 +5,10 @@ status: Done
 assignee: []
 created_date: '2026-12-10T22:06:16Z'
 updated_date: '2026-12-11T12:06:00Z'
-labels: []
+labels:
+  - lume-cli
 dependencies: []
 type: chore
-project: lume-cli
 ordinal: 153000
 ---
 

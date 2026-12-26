@@ -8,12 +8,12 @@ updated_date: '2026-12-20T10:14:00Z'
 labels:
   - agents
   - console
+  - lume-api
 milestone: m-4
 dependencies:
   - LUME-301
   - LUME-294
 type: feature
-project: lume-api
 ordinal: 247000
 ---
 

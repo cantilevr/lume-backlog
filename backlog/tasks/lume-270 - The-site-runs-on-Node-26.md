@@ -7,10 +7,10 @@ created_date: '2026-12-17T16:43:06Z'
 updated_date: '2026-12-17T18:27:00Z'
 labels:
   - site
+  - lume-site
 dependencies:
   - LUME-268
 type: chore
-project: lume-site
 ordinal: 218000
 ---
 

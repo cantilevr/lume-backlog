@@ -7,11 +7,11 @@ created_date: '2026-12-07T13:41:21Z'
 updated_date: '2026-12-07T14:01:11Z'
 labels:
   - console
+  - lume-console
 milestone: m-0
 dependencies: []
 priority: high
 type: bug
-project: lume-console
 ordinal: 84000
 ---
 

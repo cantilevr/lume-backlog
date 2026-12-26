@@ -7,11 +7,11 @@ created_date: '2026-11-27T01:12:00Z'
 updated_date: '2026-12-01T23:18:00Z'
 labels:
   - cli
+  - lume-cli
 milestone: m-0
 dependencies:
   - LUME-36
 type: chore
-project: lume-cli
 ordinal: 37000
 ---
 

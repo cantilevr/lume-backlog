@@ -8,9 +8,9 @@ updated_date: '2026-12-17T17:47:00Z'
 labels:
   - console
   - cellar
+  - lume-tokens
 dependencies: []
 type: chore
-project: lume-tokens
 ordinal: 214000
 ---
 

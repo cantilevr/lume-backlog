@@ -7,11 +7,11 @@ created_date: '2026-12-15T00:43:52Z'
 updated_date: '2026-12-15T15:24:00Z'
 labels:
   - site
+  - lume-infra
 milestone: m-3
 dependencies:
   - LUME-207
 type: chore
-project: lume-infra
 ordinal: 177000
 ---
 

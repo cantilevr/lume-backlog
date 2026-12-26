@@ -7,12 +7,12 @@ created_date: '2026-12-15T00:44:16Z'
 updated_date: '2026-12-15T18:30:00Z'
 labels:
   - site
+  - lume-site
 milestone: m-3
 dependencies:
   - LUME-224
   - LUME-225
 type: feature
-project: lume-site
 ordinal: 184000
 ---
 

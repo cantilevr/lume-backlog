@@ -8,11 +8,11 @@ updated_date: '2026-12-21T18:23:00Z'
 labels:
   - agents
   - cellar
+  - lume-api
 milestone: m-4
 dependencies:
   - LUME-331
 type: feature
-project: lume-api
 ordinal: 277000
 ---
 

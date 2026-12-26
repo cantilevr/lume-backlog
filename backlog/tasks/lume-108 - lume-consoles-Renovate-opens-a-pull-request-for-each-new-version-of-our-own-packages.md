@@ -9,10 +9,10 @@ created_date: '2026-11-27T00:40:00Z'
 updated_date: '2026-12-08T16:45:00Z'
 labels:
   - console
+  - lume-console
 dependencies:
   - LUME-105
 type: chore
-project: lume-console
 ---
 
 ## Description

@@ -8,9 +8,9 @@ updated_date: '2026-12-17T16:29:51Z'
 labels:
   - console
   - cellar
+  - lume-backlog
 dependencies: []
 type: spike
-project: lume-backlog
 ---
 
 ## Description

@@ -7,9 +7,9 @@ created_date: '2026-12-11T16:56:59Z'
 updated_date: '2026-12-13T17:29:00Z'
 labels:
   - cellar
+  - lume-console
 dependencies: []
 type: bug
-project: lume-console
 ---
 
 ## Description

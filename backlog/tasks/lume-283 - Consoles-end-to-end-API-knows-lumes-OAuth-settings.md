@@ -8,10 +8,10 @@ updated_date: '2026-12-18T23:38:00Z'
 labels:
   - agents
   - console
+  - lume-console
 milestone: m-4
 dependencies: []
 type: chore
-project: lume-console
 ordinal: 228000
 ---
 

@@ -7,10 +7,10 @@ created_date: '2026-12-08T15:13:08Z'
 updated_date: '2026-12-08T18:59:00Z'
 labels:
   - cli
+  - lume-cli
 dependencies: []
 priority: low
 type: bug
-project: lume-cli
 ordinal: 92000
 ---
 

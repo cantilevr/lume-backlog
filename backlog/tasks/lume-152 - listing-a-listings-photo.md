@@ -7,11 +7,11 @@ created_date: '2026-12-08T15:26:15Z'
 updated_date: '2026-12-11T16:30:00Z'
 labels:
   - cellar
+  - lume-api
 milestone: m-1
 dependencies:
   - LUME-151
 type: feature
-project: lume-api
 ordinal: 127000
 ---
 

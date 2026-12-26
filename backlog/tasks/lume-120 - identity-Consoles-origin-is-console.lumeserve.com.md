@@ -7,11 +7,11 @@ created_date: '2026-12-08T15:24:56Z'
 updated_date: '2026-12-09T00:17:00Z'
 labels:
   - console
+  - lume-api
 milestone: m-1
 dependencies:
   - LUME-119
 type: chore
-project: lume-api
 ordinal: 95000
 ---
 

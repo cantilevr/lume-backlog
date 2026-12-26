@@ -8,10 +8,10 @@ updated_date: '2026-12-18T23:44:00Z'
 labels:
   - agents
   - cellar
+  - lume-cellar
 milestone: m-4
 dependencies: []
 type: chore
-project: lume-cellar
 ordinal: 229000
 ---
 

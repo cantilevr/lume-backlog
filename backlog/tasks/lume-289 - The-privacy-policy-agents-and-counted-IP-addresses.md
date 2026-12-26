@@ -8,10 +8,10 @@ updated_date: '2026-12-18T23:59:00Z'
 labels:
   - site
   - agents
+  - lume-site
 milestone: m-4
 dependencies: []
 type: feature
-project: lume-site
 ordinal: 234000
 ---
 

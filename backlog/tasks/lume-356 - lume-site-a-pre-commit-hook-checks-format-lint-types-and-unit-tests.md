@@ -7,9 +7,9 @@ created_date: '2026-12-21T03:10:23Z'
 updated_date: '2026-12-25T19:25:00Z'
 labels:
   - site
+  - lume-site
 dependencies: []
 type: chore
-project: lume-site
 ---
 
 ## Description

@@ -8,10 +8,10 @@ updated_date: '2026-12-15T13:33:12Z'
 labels:
   - cellar
   - site
+  - lume-infra
 milestone: m-3
 dependencies: []
 type: chore
-project: lume-infra
 ordinal: 165000
 ---
 

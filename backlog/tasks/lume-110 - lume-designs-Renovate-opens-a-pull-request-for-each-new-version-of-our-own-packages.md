@@ -7,11 +7,11 @@ status: Done
 assignee: []
 created_date: '2026-12-08T15:12:18Z'
 updated_date: '2026-12-08T16:45:00Z'
-labels: []
+labels:
+  - lume-designs
 dependencies:
   - LUME-107
 type: chore
-project: lume-designs
 ordinal: 90000
 ---
 

@@ -5,13 +5,13 @@ status: Done
 assignee: []
 created_date: '2026-12-05T02:07:07Z'
 updated_date: '2026-12-07T00:57:00Z'
-labels: []
+labels:
+  - lume-infra
 milestone: m-0
 dependencies:
   - LUME-92
   - LUME-93
 type: chore
-project: lume-infra
 ordinal: 76700
 ---
 

@@ -7,9 +7,9 @@ created_date: '2026-12-12T17:27:20Z'
 updated_date: '2026-12-13T17:30:00Z'
 labels:
   - cellar
+  - lume-api
 dependencies: []
 type: bug
-project: lume-api
 ---
 
 ## Description

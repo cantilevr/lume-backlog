@@ -7,9 +7,9 @@ created_date: '2026-12-17T16:43:08Z'
 updated_date: '2026-12-17T18:26:00Z'
 labels:
   - cellar
+  - lume-cellar
 dependencies: []
 type: chore
-project: lume-cellar
 ordinal: 219000
 ---
 

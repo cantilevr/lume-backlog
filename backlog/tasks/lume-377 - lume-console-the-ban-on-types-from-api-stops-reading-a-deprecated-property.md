@@ -7,9 +7,9 @@ created_date: '2026-12-25T19:52:51Z'
 updated_date: '2026-12-26T01:31:00Z'
 labels:
   - console
+  - lume-console
 dependencies: []
 type: chore
-project: lume-console
 ordinal: 298000
 ---
 

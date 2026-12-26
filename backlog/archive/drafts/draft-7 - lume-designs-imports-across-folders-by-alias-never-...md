@@ -4,10 +4,10 @@ title: 'lume-designs: imports across folders by alias, never ../'
 status: Draft
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
-labels: []
+labels:
+  - lume-designs
 dependencies: []
 type: chore
-project: lume-designs
 ---
 
 ## Description

@@ -8,10 +8,10 @@ updated_date: '2026-12-11T10:45:00Z'
 labels:
   - cellar
   - console
+  - lume-console
 milestone: m-1
 dependencies: []
 type: bug
-project: lume-console
 ordinal: 117500
 ---
 

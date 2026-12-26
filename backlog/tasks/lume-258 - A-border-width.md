@@ -7,10 +7,10 @@ created_date: '2026-12-15T15:41:41Z'
 updated_date: '2026-12-15T15:47:00Z'
 labels:
   - site
+  - lume-tokens
 milestone: m-3
 dependencies: []
 type: feature
-project: lume-tokens
 ordinal: 180800
 ---
 

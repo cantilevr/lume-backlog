@@ -7,10 +7,10 @@ created_date: '2026-12-14T19:53:41Z'
 updated_date: '2026-12-14T20:16:00Z'
 labels:
   - console
+  - lume-api
 milestone: m-2
 dependencies: []
 type: feature
-project: lume-api
 ordinal: 156000
 ---
 
