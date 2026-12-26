@@ -1,10 +1,10 @@
 ---
 id: LUME-377
 title: 'lume-console: the ban on types from api/ stops reading a deprecated property'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-25T19:52:51Z'
-updated_date: '2026-12-25T19:52:59Z'
+updated_date: '2026-12-26T01:21:00Z'
 labels:
   - console
 dependencies: []
@@ -36,3 +36,11 @@ Docs to update: none
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `noApiTypes`' selector for `import("…/api/…")` as a type reads `TSImportType`'s `source` instead of the deprecated `argument`: `TSImportType[source.value=…]`. The pattern it matches stays the same.
+- Compare every other property the selectors in `eslint.config.js` read with those typescript-eslint marks deprecated.
+- Check it by linting those imports, from `api/` and from `model/`, as the contents of a page, a component, an `index.ts` and a shell file.
+<!-- SECTION:PLAN:END -->
