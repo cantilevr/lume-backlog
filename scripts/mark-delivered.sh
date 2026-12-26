@@ -24,5 +24,5 @@ row=$(DELIVERABLE=$deliverable perl -ne 'print if /^\|\s*\d+\s*\|\s*\Q$ENV{DELIV
 updated=$(DELIVERABLE=$deliverable STATUS="Delivered $date" perl -pe '
   s/^(\|\s*\d+\s*\|\s*\Q$ENV{DELIVERABLE}\E\s*\|.*\|)[^|]*\|$/$1 $ENV{STATUS} |/
 ' <<<"$body")
-backlog doc update "$id" --content "$updated" >/dev/null
+backlog doc edit "$id" --content "$updated" >/dev/null
 echo "LUME-0: mark $milestone Delivered"

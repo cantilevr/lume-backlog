@@ -8,4 +8,4 @@ content=${2:?content file}
 [[ $id =~ ^doc-[1-9][0-9]*$ ]] || { echo "not a document id: $id" >&2; exit 1; }
 [[ -f $content ]] || { echo "no content file: $content" >&2; exit 1; }
 
-backlog doc update "$id" --content "$(<"$content")" >/dev/null
+backlog doc edit "$id" --content "$(<"$content")" >/dev/null
