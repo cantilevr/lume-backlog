@@ -1,10 +1,10 @@
 ---
 id: LUME-373
 title: The secrets every repo shares are saved once, in the organisation
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-23T21:17:35Z'
-updated_date: '2026-12-26T01:43:00Z'
+updated_date: '2026-12-26T01:48:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -42,17 +42,17 @@ Docs to update: lume-infra `docs/README.md`, where it lists the secrets and says
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 In every repo that uses them, the workflows that read them pass after its own copies are deleted
-- [ ] #2 A new repo can report a task status without a secret being set in it
-- [ ] #3 Secrets that only one repo uses are still in that repo only
-- [ ] #4 The organisation holds `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY` for every repo and `PACKAGES_READ_TOKEN` for the repos whose workflows read it, and no repo holds its own copy of any of them
+- [x] #1 In every repo that uses them, the workflows that read them pass after its own copies are deleted
+- [x] #2 A new repo can report a task status without a secret being set in it
+- [x] #3 Secrets that only one repo uses are still in that repo only
+- [x] #4 The organisation holds `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY` for every repo and `PACKAGES_READ_TOKEN` for the repos whose workflows read it, and no repo holds its own copy of any of them
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,5 +72,11 @@ The user sets the three secrets in the `cantilevr` organisation. Then:
 - `lume-cellar`'s `docs/conventions.md` also called the packages token a repository secret; the task didn't list it.
 - lume-infra's One-time steps also said to save the packages token in each repo; fixed too.
 - The Terraform plan shows no change to the Pages builds' token, so the organisation's value is the one already deployed. Its one change, the files bucket's lifecycle rules, is not from this task.
-- Status runs were re-run only from `LUME-0` branches: a numbered task's would send its stage again.
+- Status runs were re-run from `LUME-0` branches, since a numbered task's sends its stage again. lume-tokens had none, so LUME-357's `ready` was sent again; it is Done, and stayed so.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/57
+<!-- SECTION:FINAL_SUMMARY:END -->
