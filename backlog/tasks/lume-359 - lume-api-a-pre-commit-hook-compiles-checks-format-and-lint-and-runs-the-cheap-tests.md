@@ -3,10 +3,10 @@ id: LUME-359
 title: >-
   lume-api: a pre-commit hook compiles, checks format and lint, and runs the
   cheap tests
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-26T01:41:00Z'
+updated_date: '2026-12-26T01:48:00Z'
 labels: []
 dependencies:
   - LUME-353
@@ -37,18 +37,18 @@ Docs to update: lume-api `README.md`, the setup line on `core.hooksPath`, and `d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A commit with a staged Kotlin file that is not formatted is refused, and the message names the file
-- [ ] #2 A commit with a staged Kotlin file that fails detekt is refused, and the message names the file and the rule
-- [ ] #3 A commit that leaves the code or the tests not compiling is refused, and the message shows the error
-- [ ] #4 A commit that leaves a domain or architecture test failing is refused, and the message names the test; no Spring context or container starts
-- [ ] #5 A commit with a staged file in emails/ or clients/ that fails its check is refused; a commit that passes goes through
+- [x] #1 A commit with a staged Kotlin file that is not formatted is refused, and the message names the file
+- [x] #2 A commit with a staged Kotlin file that fails detekt is refused, and the message names the file and the rule
+- [x] #3 A commit that leaves the code or the tests not compiling is refused, and the message shows the error
+- [x] #4 A commit that leaves a domain or architecture test failing is refused, and the message names the test; no Spring context or container starts
+- [x] #5 A commit with a staged file in emails/ or clients/ that fails its check is refused; a commit that passes goes through
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +71,9 @@ Docs to update: lume-api `README.md`, the setup line on `core.hooksPath`, and `d
 - Timed: about 45-50 s the first time, 5-10 s when nothing Kotlin changed, up to about 40 s when it did.
 - The repo's own `./gradlew test` doesn't read the copy: it passed with a rule-breaking file there.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-api/pull/156
+<!-- SECTION:FINAL_SUMMARY:END -->
