@@ -64,7 +64,8 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-44 Approvals | The outside approvals lume needs, how each is started, and where each stands |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
-`backlog task list --plain`, or `backlog browser` for the board.
+`backlog task list --plain`, or `backlog browser` for the board. Plain lists stop at 50 items;
+`--max-count <n>` shows more.
 
 ## How work is planned
 
