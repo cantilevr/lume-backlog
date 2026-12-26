@@ -1,10 +1,10 @@
 ---
 id: LUME-374
 title: 'lume-console: each production deploy shows in GitHub'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-24T01:51:59Z'
-updated_date: '2026-12-25T23:21:00Z'
+updated_date: '2026-12-26T01:16:00Z'
 labels:
   - console
 dependencies: []
@@ -29,16 +29,16 @@ Docs to update: lume-console `docs/conventions.md`, the new workflow.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-console shows a production environment in GitHub with the version running in it
-- [ ] #2 A deploy shows in progress from the push to main, then succeeded or failed as Cloudflare Pages' build does
-- [ ] #3 Each deployment links to the release it deploys
+- [x] #1 lume-console shows a production environment in GitHub with the version running in it
+- [x] #2 A deploy shows in progress from the push to main, then succeeded or failed as Cloudflare Pages' build does
+- [x] #3 Each deployment links to the release it deploys
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ Docs to update: lume-console `docs/conventions.md`, the new workflow.
 - A success is preferred to a failure, so re-running the workflow after a build is retried in Cloudflare corrects the state.
 - The deployment sets `production_environment: false`, since GitHub's `auto_inactive` only makes earlier deployments inactive in non-production environments. From GitHub's documentation, not tried: check it on the second deploy.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-console/pull/92
+<!-- SECTION:FINAL_SUMMARY:END -->
