@@ -1,10 +1,10 @@
 ---
 id: LUME-369
 title: 'lume-api: names and addresses compare in a neutral collation'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T15:10:00Z'
-updated_date: '2026-12-26T02:59:00Z'
+updated_date: '2026-12-26T03:15:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -48,3 +48,12 @@ Docs to update: lume-api `docs/`, every mention of `pt_primary` (cellar's persis
 - Tests: no collation in the database has a market's locale; the wine list's and the accounts list's own queries are explained and read their index in order; `wine_same` is on the new collation. The existing order, filter, suggestion and duplicate tests stay as they are.
 - Docs: every mention of `pt_primary`, and of names comparing "as Portuguese does".
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The two locales were compared on Postgres 18, before writing the migrations: every character of the Basic Multilingual Plane and 243,000 three-character strings rank the same in both. Java's `pt` and root collators have identical rules.
+- Deploying it: the API deploys as a rolling update, so from the new pod's migration until it's ready, the old pod's requests that name `pt_primary` (the wine list, its filters and suggestions, the duplicate checks, the admin's accounts list) fail. Rolling back to the image before this one fails the same way. Dropping the old collations in this release, rather than a later one, was agreed with Diogo.
+- The jOOQ classes were regenerated and came out unchanged: they hold the indexes' names and columns, not their collations.
+- The released migrations still say `pt_primary`: they can't change.
+<!-- SECTION:NOTES:END -->
