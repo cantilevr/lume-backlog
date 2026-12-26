@@ -108,9 +108,10 @@ The order follows from them:
 Effort is scored as if the capability were built on its own; work it shares with another is noted
 where it matters.
 
-A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a project (the one repo it changes),
-one to five acceptance criteria, and labels naming the product or app it is for (`cellar`, `console`,
-`cli`). A feature belongs to a milestone; other types may not, and then, in a code repo, name an
+A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a label naming the one repo it changes
+(`lume-api`), one to five acceptance criteria, and labels naming the product or app it is for
+(`cellar`, `console`, `cli`), left out when the repo's label already says it: all of Console's work is
+what is labelled `console` or `lume-console`. A feature belongs to a milestone; other types may not, and then, in a code repo, name an
 integration branch of their own. Anything not yet decided is a draft. `scripts/check-tasks.sh` checks
 these rules on every commit and in CI.
 
@@ -120,8 +121,9 @@ two release tags; there is no changelog file.
 ## Setup
 
 After cloning, run `git config core.hooksPath .githooks` once, so the task check runs before every
-commit and commitlint checks every commit message. The task check needs `backlog` and `jq`; the
-`commit-msg` hook runs commitlint through `npx`, so it needs Node.
+commit and commitlint checks every commit message. The task check needs `jq` and `backlog`, in the
+version the workflows install (`npm install --global backlog.md@<version>`), updated by hand when they
+move to a new one; the `commit-msg` hook runs commitlint through `npx`, so it needs Node.
 
 ## Code repos
 
