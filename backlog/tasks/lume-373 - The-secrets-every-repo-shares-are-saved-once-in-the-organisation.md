@@ -4,7 +4,7 @@ title: The secrets every repo shares are saved once, in the organisation
 status: Done
 assignee: []
 created_date: '2026-12-23T21:17:35Z'
-updated_date: '2026-12-26T01:48:00Z'
+updated_date: '2026-12-26T01:49:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -78,5 +78,5 @@ The user sets the three secrets in the `cantilevr` organisation. Then:
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-https://github.com/cantilevr/lume-infra/pull/57
+https://github.com/cantilevr/lume-console/pull/94
 <!-- SECTION:FINAL_SUMMARY:END -->
