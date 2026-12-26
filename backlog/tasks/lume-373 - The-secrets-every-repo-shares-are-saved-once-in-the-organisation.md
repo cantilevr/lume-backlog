@@ -1,10 +1,10 @@
 ---
 id: LUME-373
 title: The secrets every repo shares are saved once, in the organisation
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-23T21:17:35Z'
-updated_date: '2026-12-23T21:18:47Z'
+updated_date: '2026-12-26T01:33:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -54,3 +54,21 @@ Docs to update: lume-infra `docs/README.md`, where it lists the secrets and says
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The user sets the three secrets in the `cantilevr` organisation. Then:
+
+1. Check they exist and which repos they reach.
+2. Delete `lume-cellar`'s copies, the trial since it uses all three, and re-run its workflows.
+3. Once they pass, do the same in the other nine repos. `lume-designs` and `lume-tokens` lose a `PACKAGES_READ_TOKEN` no workflow reads.
+4. Say where the secrets are in the docs of `lume-infra`, `lume-console` and `lume-cellar`, one pull request each.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `lume-cellar`'s `docs/conventions.md` also called the packages token a repository secret; the task didn't list it.
+- Status runs were re-run only from `LUME-0` branches: a numbered task's would send its stage again.
+<!-- SECTION:NOTES:END -->
