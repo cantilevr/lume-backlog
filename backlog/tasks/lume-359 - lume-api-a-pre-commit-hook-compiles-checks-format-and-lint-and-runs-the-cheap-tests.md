@@ -3,10 +3,10 @@ id: LUME-359
 title: >-
   lume-api: a pre-commit hook compiles, checks format and lint, and runs the
   cheap tests
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-21T03:10:23Z'
-updated_date: '2026-12-26T01:22:00Z'
+updated_date: '2026-12-26T01:41:00Z'
 labels: []
 dependencies:
   - LUME-353
@@ -55,8 +55,19 @@ Docs to update: lume-api `README.md`, the setup line on `core.hooksPath`, and `d
 
 <!-- SECTION:PLAN:BEGIN -->
 - `.githooks/pre-commit`, a plain script, checks the whole repo as the commit would hold it: the staged content, not the working tree, as in lume-cellar and lume-tokens. A file fixed but not staged again is still refused.
-- The staged content is written to a folder inside the git directory (`.git/pre-commit`) that is kept between commits, so Gradle only redoes what changed. Only changed files are rewritten, and the working tree and the index are never touched.
+- The staged content is written to `build/pre-commit/`, which is ignored and kept between commits, so Gradle only redoes what changed. Only changed files are rewritten, and the working tree and the index are never touched.
 - In that copy it runs CI's commands: for `emails/`, install, build (the templates the API compiles with) and `check`; for `clients/`, install and `check`; then `./gradlew check` without `integrationTest` and `buildTest`, plus compiling `buildTest`.
 - No `pre-push` hook. Integration tests stay in CI.
 - Docs: `README.md` (setup) and `docs/conventions.md` (CI).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The copy can't be under `.git/`: the clients' build fails there with TS2883 errors, though it passes under other folders whose name starts with a dot. `./gradlew clean` removes it, and the next commit builds it again.
+- Dependencies are installed in the copy (`--frozen-lockfile --prefer-offline`), not linked from the working tree: `clients/`' workspace links would lead back to the working tree's `mutator`. It also refuses a `package.json` staged without its lockfile.
+- `buildTest`, the test of the Gradle build itself, isn't one of the cheap tests, so it is compiled and linted but not run.
+- Gradle stops at the first failure, so a commit with several is refused for one at a time.
+- Timed: about 45-50 s the first time, 5-10 s when nothing Kotlin changed, up to about 40 s when it did.
+- The repo's own `./gradlew test` doesn't read the copy: it passed with a rule-breaking file there.
+<!-- SECTION:NOTES:END -->
