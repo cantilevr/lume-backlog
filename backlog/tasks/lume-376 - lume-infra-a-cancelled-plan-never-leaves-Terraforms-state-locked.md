@@ -1,10 +1,10 @@
 ---
 id: LUME-376
 title: 'lume-infra: a cancelled plan never leaves Terraform''s state locked'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-25T19:19:08Z'
-updated_date: '2026-12-25T23:09:00Z'
+updated_date: '2026-12-26T01:26:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -24,15 +24,15 @@ Docs to update: lume-infra `docs/README.md`, "Terraform's state".
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After a pull request's plan is cancelled while running, the state has no lock and the next plan succeeds
-- [ ] #2 An apply on main still takes the lock
+- [x] #1 After a pull request's plan is cancelled while running, the state has no lock and the next plan succeeds
+- [x] #2 An apply on main still takes the lock
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -49,3 +49,9 @@ Docs to update: lume-infra `docs/README.md`, "Terraform's state".
 - The empty commits are the pushes that cancelled, or tried to cancel, a running plan.
 - A pull request branched from `main` before this lands still plans with the lock until it is rebased.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-infra/pull/56
+<!-- SECTION:FINAL_SUMMARY:END -->
