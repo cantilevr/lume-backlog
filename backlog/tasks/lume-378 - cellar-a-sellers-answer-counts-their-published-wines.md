@@ -4,10 +4,14 @@ title: 'cellar: a seller''s answer counts their published wines'
 status: To Do
 assignee: []
 created_date: '2026-12-26T12:39:52Z'
+updated_date: '2026-12-26T14:56:35Z'
+field_updated_at:
+  content: '2026-12-26T14:56:35.175Z'
 labels:
   - lume-api
   - cellar
-dependencies: []
+dependencies:
+  - LUME-393
 type: chore
 ordinal: 299000
 workflow_history:
@@ -58,6 +62,8 @@ sequenceDiagram
   Rd->>Repo: count(account, status PUBLISHED)
   UC-->>UC: SellerView, with wineCount
 ```
+
+Starts once `chore/commit-hash-versions` has landed (LUME-393 merges just before it does).
 
 Integration branch: chore/browser-filtering
 
