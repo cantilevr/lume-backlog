@@ -1,10 +1,10 @@
 ---
 id: LUME-373
 title: The secrets every repo shares are saved once, in the organisation
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-23T21:17:35Z'
-updated_date: '2026-12-26T01:33:00Z'
+updated_date: '2026-12-26T01:43:00Z'
 labels: []
 dependencies: []
 type: chore
@@ -70,5 +70,7 @@ The user sets the three secrets in the `cantilevr` organisation. Then:
 
 <!-- SECTION:NOTES:BEGIN -->
 - `lume-cellar`'s `docs/conventions.md` also called the packages token a repository secret; the task didn't list it.
+- lume-infra's One-time steps also said to save the packages token in each repo; fixed too.
+- The Terraform plan shows no change to the Pages builds' token, so the organisation's value is the one already deployed. Its one change, the files bucket's lifecycle rules, is not from this task.
 - Status runs were re-run only from `LUME-0` branches: a numbered task's would send its stage again.
 <!-- SECTION:NOTES:END -->
